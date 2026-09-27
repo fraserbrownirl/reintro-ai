@@ -1,0 +1,9 @@
+rule: R5
+why: >
+  needs_review is a deferral, not a verdict. Above the cap the chapter was not
+  classified, it was postponed, and the buckets downstream stages read are
+  provisional. Half the units deferred here.
+gate: scripts/bucket_fidelity_check.py
+args: ["{case}/buckets.yaml"]
+verdict: fail
+matches: needs_review .* shipped unjudged

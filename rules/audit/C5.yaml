@@ -1,0 +1,7 @@
+id: C5
+title: Prop scale / identity drift
+statement: Same diegetic prop changes recognizable scale or identity across adjacent plates.
+severity: should-fix
+class: A
+related:
+- D13

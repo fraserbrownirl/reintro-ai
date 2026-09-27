@@ -1,0 +1,33 @@
+character: gate_machine
+display_name: gate machine
+bible_version: v1
+embodiment: voice_only
+source: works/snowmoon1/movie/ch01_buckets_v1.yaml
+harvested_by: 'agent: no body in the text, so the name gate correctly refused a face'
+generator_policy: do_not_generate_a_portrait
+canon:
+- category: voice_manner
+  unit_n: 111
+  unit_id: ch01_u0111
+  bucket: dialog
+  quote: '"Verified, welcome"'
+  added_by: the machine embedded in the entrance gate
+implied: []
+invented_locked:
+  provenance: agent_invented
+  not_stross_canon: true
+  age_range: not a body
+  face: No portrait.
+  hair: not a body
+  skin_tone: not a body
+  height_build: not a body
+  default_expression: not a body
+  signature_silhouette: A machine embedded in the entrance gate. Not a person.
+look_summary: Voice only. A machine in the entrance gate. Do not generate a portrait.
+gaps: []
+next_steps:
+- No reference image. Do not generate a portrait.
+provenance:
+  ref_root: null
+  reference_images: []
+  policy: No portrait.

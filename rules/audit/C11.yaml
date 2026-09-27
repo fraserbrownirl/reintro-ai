@@ -1,0 +1,7 @@
+id: C11
+title: needs_review debt
+statement: Units still flagged without a decisive R1–R5 path or documented class.
+severity: should-fix
+class: B
+related:
+- R5

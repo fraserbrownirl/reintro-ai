@@ -1,0 +1,87 @@
+{
+  "form": "Audio-image book. Narration is core. Description is the carve-out. Dialog is character speech.\n",
+  "buckets": [
+    {
+      "id": "dialog",
+      "audio": true,
+      "label": "Character speaking"
+    },
+    {
+      "id": "narration",
+      "audio": true,
+      "label": "Narrator VO — primary carrier"
+    },
+    {
+      "id": "description",
+      "audio": false,
+      "label": "Visual-only / non-spoken texture"
+    }
+  ],
+  "rules": [
+    {
+      "n": "1",
+      "title": "Quoted in-world speech",
+      "bucket": "dialog",
+      "text": "Quoted character/AI/phone speech → dialog (incl. quote-continuation closing halves). Third-person VO wrongly quote-wrapped stays prose. Gates: scripts/bucket_fidelity_check.py."
+    },
+    {
+      "n": "2",
+      "title": "Scene break",
+      "bucket": "description",
+      "text": "Typographic separator (* * *) → description (never spoken). Gates: scripts/bucket_fidelity_check.py."
+    },
+    {
+      "n": "3",
+      "title": "Picture-cannot-carry",
+      "bucket": "narration|description",
+      "class": "visual_interpretation",
+      "text": "Stills-only picture test. Caption≠claim (S17; ch04 S747 inventory naming). Still-only onset/vocal struggle → narration (S31, S619). Performance-already-carries + dialog attribution crumbs → description (S34, S67, S587; ch04 S148 sigh/pout). Interior cognition is narration, not a crumb (ch04 S403). World≠scene: world-primary → narration; when both, world wins audio (S53, S182). Cut D12 bridge + presupposed prior event (S46, S70). Gates: scripts/bucket_fidelity_check.py."
+    },
+    {
+      "n": "3a",
+      "title": "Critical to reader context",
+      "bucket": "description",
+      "class": "not_critical_to_reader_context",
+      "text": "Candidate fails if cold listener does not need it for plot/causation/character/thesis/foreshadow/world how-it-works → description. Gates: scripts/bucket_fidelity_check.py. Instances: S5 , S11–S13, S34; ch04 S747. Do not use 3a to silence world-primary units (S53)."
+    },
+    {
+      "n": "3b",
+      "title": "Orphan deixis / visual impression",
+      "bucket": "description",
+      "class": "orphan_deixis_visual_impression",
+      "text": "If meaning hangs on here/this/that/the whole scene with no prior audio referent → description. Listener would ask “where is here?” Gates: scripts/bucket_fidelity_check.py. Instances: S5. After a scene break, new place/movement must be audio-established before dialog there (S107; ch04 flashback living-room S141)."
+    },
+    {
+      "n": "4",
+      "title": "Split mixed claims",
+      "bucket": "—",
+      "text": "One sentence with both visual and non-visual claims → split at claim boundary. No majority vote. Do not park an R4-splitable mix as R5 needs_review unless cut/TTS cite migration is staged (S224 parked with needs_review until cite-stable split). Gates: scripts/bucket_fidelity_check.py."
+    },
+    {
+      "n": "5",
+      "title": "Tie → narration",
+      "bucket": "narration",
+      "text": "Still unsure → narration + needs_review (required when reason cites R5). Prefer audio over silent demotion. Do not invent stageability in the reason. Gates: scripts/bucket_fidelity_check.py."
+    }
+  ],
+  "banned": [
+    "exact-phrase recovery",
+    "Keyword score totals",
+    "More scene nouns than think-verbs",
+    "Whole-line majority vote",
+    "Exact-phrase recovery as narration bar (extreme)",
+    "Vendor prompts (gpt2/motion) inside the script",
+    "Parallel gold-seed calibration YAML",
+    "Rule sprawl — new class without absorbability check",
+    "Instance patching without rule redesign + re-run",
+    "Re-touching already-reviewed earlier sentences",
+    "Assuming diegetic SFX in still-only version",
+    "Narrating accent/timbre gloss beside enacting dialog",
+    "Silencing world-primary prose as ambient HUD",
+    "Parking unexplained description-event plates under foreign VO (D12)",
+    "Leaving presupposed prior events unspoken",
+    "Narrating bare attribution/delivery crumbs",
+    "Honorific abbreviation splits treated as VO claims",
+    "Code owning prose verdict (agent judges; code segments/audits)"
+  ]
+}

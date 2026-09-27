@@ -1,0 +1,30 @@
+id: F2
+title: Safe area
+statement: |
+  No face may sit outside the region that survives the crop at the plate's motion
+  ceiling. Enforced by measuring the delivered pixels, never by asserting the
+  safe area in the prompt.
+rationale: |
+  This is the general form of the unverified-contract defect: one stage assumed a
+  property of another stage's output and nothing compared the delivered asset to
+  the assumption. Where a stage depends on a property of an upstream artifact,
+  measure it.
+evidence: |
+  YuNet face measurement over the delivered still (models/, vendored), reported
+  per plate with --overlay previews.
+severity: fail
+gates:
+- scripts/validate_plates.py
+thresholds:
+- framing.face_margin
+- framing.staged_min_frac
+- framing.staged_min_rel
+related:
+- F1
+- F3
+- C15
+instances:
+- cite: plate_19_S21
+  note: >-
+    Courier decapitated above the nose — the 16:9 cover-crop of a 3:2 delivery
+    threw away 7.8% off the top and bottom, and the Ken Burns push took more.

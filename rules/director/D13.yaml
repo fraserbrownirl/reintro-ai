@@ -1,0 +1,13 @@
+id: D13
+title: Prop scale / identity / state continuity
+statement: |
+  The same diegetic prop across plates (handoff box → inspection box → opened phone) must keep recognizable scale, identity, and temporal state (sealed → ringing → opened). A supermarket disposable-phone box cannot become a branded retail carton or shoebox; an opened-box plate cannot cover *the box rings*. Tip cuts must not reference missing regen plates. When regenerating, match the locked size/state from the first approved plate in the chain.
+severity: fail
+gates:
+- scripts/validate_cut.py
+instances:
+- cite: ''
+  note: S21/S29/S31/S32 (operator 2026-08-02)
+banned:
+- Prop scale / identity / state drift for the same object across adjacent plates (D13)
+- Tip cut referencing a plate_id that is not in inventory (D13)

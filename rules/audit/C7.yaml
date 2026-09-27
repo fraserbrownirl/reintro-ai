@@ -1,0 +1,11 @@
+id: C7
+title: False description
+statement: |
+  Load-bearing claim (thesis, causation, world/ecology, presupposed action, still-only onset sound) demoted out of audio. Includes scene-scale: after a scene break, new place/movement demoted so a cold listener never hears the transition before dialog there.
+severity: block
+class: B
+related:
+- R3
+- R3a
+- R5
+- still_only_carrier

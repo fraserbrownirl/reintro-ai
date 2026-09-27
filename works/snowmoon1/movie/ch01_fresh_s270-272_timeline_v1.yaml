@@ -1,0 +1,127 @@
+package_id: snowmoon1_ch01_fresh_s270-272_cut_v1
+cut: works/snowmoon1/movie/ch01_fresh_s270-272_cut_v1.yaml
+sound: null
+skill: .cursor/skills/illustrated-audiobook-cut
+unit_range:
+- 270
+- 272
+generator_stills: cursor_generate_image
+generator_tts: macos_say
+generator_sfx: null
+framing: works/snowmoon1/movie/ch01_framing.yaml
+prompt_source: description_and_judged_narration_scenery
+out: works/snowmoon1/out/video/ch01_fresh_s270-272_v1.mp4
+total_seconds: 9.566
+shot_count: 3
+inventory_plate_count: 231
+scene_brief:
+- scene: s270-272
+  units:
+  - 270
+  - 272
+  intention: The short walk ends at the door.
+shots:
+- plate_id: plate_S270_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S270_1.png
+  source_unit_n: 270
+  stages_phrase: Gladias stepped off the autobus
+  why: leave the bus
+  from_spoken: 270
+  through_spoken: 271
+  start: 0.0
+  seconds: 6.13
+  spans_spoken_units:
+  - 270
+  - 271
+  motion_preset: hold_breath
+  motion_requested: push
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.0
+    anchor: faces
+- plate_id: plate_S271_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S271_1.png
+  source_unit_n: 271
+  stages_phrase: a short walk along a street, he arrived at his house
+  why: the house, which the text barely describes, gets one establishing frame from its lock
+  from_spoken: 271
+  through_spoken: 272
+  start: 6.13
+  seconds: 2.904
+  spans_spoken_units:
+  - 271
+  - 272
+  motion_preset: pull
+  motion_requested: pull
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: centre
+- plate_id: plate_S272_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S272_1.png
+  source_unit_n: 272
+  stages_phrase: He opened the door
+  why: the cut into the house
+  from_spoken: 272
+  through_spoken: 272
+  start: 9.034
+  seconds: 0.532
+  spans_spoken_units:
+  - 272
+  motion_preset: hold_breath
+  motion_requested: pan_r
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.0
+    anchor: faces
+spine:
+- n: 270
+  id: ch01_u0270
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/200_S270_ch01_u0270_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 0.0
+  audio_start: 0.0
+  seconds: 4.158
+  end: 4.158
+- n: 271
+  id: ch01_u0271
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/201_S271_ch01_u0271_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 4.158
+  audio_start: 4.158
+  seconds: 3.959
+  end: 8.117
+- n: 272
+  id: ch01_u0272
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/202_S272_ch01_u0272_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 8.117
+  audio_start: 8.117
+  seconds: 1.449
+  end: 9.566
+sound_beds: []
+sound_hits: []

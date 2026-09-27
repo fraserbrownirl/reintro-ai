@@ -1,0 +1,96 @@
+package_id: snowmoon1_ch01_fresh_s108-122_cut_v1
+unit_range:
+- 108
+- 122
+plates: works/snowmoon1/movie/ch01_plates.yaml
+tts_manifest: works/snowmoon1/data/tts/ch01_fresh_v1_manifest.yaml
+buckets: works/snowmoon1/movie/ch01_buckets_v1.yaml
+scene_brief:
+- scene: s108-122
+  units:
+  - 108
+  - 122
+  intention: Enter through the barrier and put the purple robe on him before the field.
+notes: Each harvested picture is cut onto its sentence. Lines that name nothing visible keep the scene
+  already on screen.
+shots:
+- plate_id: plate_S108_1
+  from_spoken: 108
+  through_spoken: 108
+  at_offset_seconds: 0.0
+  hold_seconds: 2.093
+  why: arrive at the gate
+- plate_id: plate_S108_3
+  from_spoken: 108
+  through_spoken: 108
+  at_offset_seconds: 2.093
+  hold_seconds: 2.093
+  why: the entrance before the crowd, empty keeps the room while these lines name nothing a camera can
+    take
+- plate_id: plate_S108_2
+  from_spoken: 108
+  through_spoken: 108
+  at_offset_seconds: 4.186
+  hold_seconds: 1.046
+  why: the opening in the barrier, wider keeps the room while these lines name nothing a camera can take
+- plate_id: plate_S108_5
+  from_spoken: 108
+  through_spoken: 108
+  at_offset_seconds: 5.232
+  hold_seconds: 1.047
+  why: the barrier edge at the opening, insert keeps the room while these lines name nothing a camera
+    can take
+- plate_id: plate_S108_4
+  from_spoken: 108
+  through_spoken: 108
+  at_offset_seconds: 6.279
+  hold_seconds: 2.093
+  why: the opening from the side, orbit keeps the room while these lines name nothing a camera can take
+- plate_id: plate_S109_1
+  from_spoken: 108
+  through_spoken: 109
+  at_offset_seconds: 8.372
+  hold_seconds: 4.8
+  why: the credential check is this gesture at the circle
+- plate_id: plate_S110_1
+  from_spoken: 109
+  through_spoken: 113
+  at_offset_seconds: 4.5
+  hold_seconds: 11.5
+  why: the voice that says verified belongs to this machine
+- plate_id: plate_S114_1
+  from_spoken: 113
+  through_spoken: 115
+  at_offset_seconds: 0.663
+  hold_seconds: 9.743
+  why: carry him through into the venue
+- plate_id: plate_S115_1
+  from_spoken: 115
+  through_spoken: 115
+  at_offset_seconds: 0.207
+  hold_seconds: 5.025
+  why: the robe becomes visible here, on him and on others
+- plate_id: plate_S116_1
+  from_spoken: 115
+  through_spoken: 116
+  at_offset_seconds: 5.232
+  hold_seconds: 6.075
+  why: lock the robe's cut while he is still at the gate
+- plate_id: plate_S118_1
+  from_spoken: 116
+  through_spoken: 116
+  at_offset_seconds: 4.974
+  hold_seconds: 2.296
+  why: The other attendees were mostly wearing simple shirts, either plain colored
+- plate_id: plate_S119_1
+  from_spoken: 117
+  through_spoken: 117
+  at_offset_seconds: 0.0
+  hold_seconds: 0.845
+  why: Some were moving forward with clear intent and efficiency, just like Gladias.
+- plate_id: plate_S117_1
+  from_spoken: 117
+  through_spoken: 117
+  at_offset_seconds: 0.845
+  hold_seconds: 4.757
+  why: the shoes are part of the robe uniform

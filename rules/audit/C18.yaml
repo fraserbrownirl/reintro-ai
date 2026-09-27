@@ -1,0 +1,9 @@
+id: C18
+title: Place plate over-extension
+statement: Atmosphere coverage (D4) used to license unexplained event spectacles (violates
+  D12).
+severity: should-fix
+class: D
+related:
+- D4
+- D12

@@ -1,0 +1,7 @@
+id: D1
+title: Inventory, not shot list
+statement: |
+  Harvest many plates; the cut selects. Unused inventory is fine — never force every plate on screen. Starving a long VO stretch of picture changes is also a failure. Skipping a VO-named distinctive spectacle because regenerating a plate is inconvenient is lazy process — fail.
+severity: fail
+gates:
+- scripts/validate_cut.py

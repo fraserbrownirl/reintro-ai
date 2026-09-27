@@ -1,0 +1,1436 @@
+package_id: snowmoon1_ch01_fresh_s273-342_cut_v1
+cut: works/snowmoon1/movie/ch01_fresh_s273-342_cut_v1.yaml
+sound: null
+skill: .cursor/skills/illustrated-audiobook-cut
+unit_range:
+- 273
+- 342
+generator_stills: cursor_generate_image
+generator_tts: macos_say
+generator_sfx: null
+framing: works/snowmoon1/movie/ch01_framing.yaml
+prompt_source: description_and_judged_narration_scenery
+out: works/snowmoon1/out/video/ch01_fresh_s273-342_v1.mp4
+total_seconds: 221.287
+shot_count: 36
+inventory_plate_count: 231
+scene_brief:
+- scene: s273-342
+  units:
+  - 273
+  - 342
+  intention: Inside, the family arrives in pieces and dinner gathers them at the table.
+shots:
+- plate_id: plate_S286_2
+  plate: works/snowmoon1/out/ch01/stills/plate_S286_2.png
+  source_unit_n: 286
+  stages_phrase: Zven jumped down the stairs three steps at a time, and ran up to hug Gladias, who obliged
+  why: the hug, closer keeps the room while these lines name nothing a camera can take
+  from_spoken: 273
+  through_spoken: 273
+  start: 0.0
+  seconds: 1.618
+  spans_spoken_units:
+  - 273
+  motion_preset: push
+  motion_requested: push
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.0809
+    anchor: faces
+- plate_id: plate_S277_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S277_1.png
+  source_unit_n: 277
+  stages_phrase: what do we want for dinner
+  why: the question is the two of them in the room, not the food yet
+  from_spoken: 275
+  through_spoken: 278
+  start: 1.618
+  seconds: 7.04
+  spans_spoken_units:
+  - 275
+  - 277
+  - 278
+  motion_preset: pull
+  motion_requested: pull
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.0671
+    anchor: faces
+- plate_id: plate_S276_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S276_1.png
+  source_unit_n: 276
+  stages_phrase: ', she replied, and came out of her room to greet Gladias.'
+  why: ', she replied, and came out of her room to greet Gladias.'
+  from_spoken: 278
+  through_spoken: 281
+  start: 8.658
+  seconds: 9.074
+  spans_spoken_units:
+  - 278
+  - 279
+  - 280
+  - 281
+  motion_preset: hold_breath
+  motion_requested: pan_r
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.0
+    anchor: faces
+- plate_id: plate_S282_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S282_1.png
+  source_unit_n: 282
+  stages_phrase: Seila took out her hand device, and began to place the order
+  why: dinner starts on her device
+  from_spoken: 281
+  through_spoken: 283
+  start: 17.732
+  seconds: 5.602
+  spans_spoken_units:
+  - 281
+  - 282
+  - 283
+  motion_preset: hold_breath
+  motion_requested: pan_l
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.0
+    anchor: faces
+- plate_id: plate_S307_7
+  plate: works/snowmoon1/out/ch01/stills/plate_S307_7.png
+  source_unit_n: 307
+  stages_phrase: Gladias, Seila, Zven and Febric sat at the table and waited.
+  why: the room without them, empty keeps the room while these lines name nothing a camera can take
+  from_spoken: 283
+  through_spoken: 285
+  start: 23.334
+  seconds: 5.603
+  spans_spoken_units:
+  - 283
+  - 284
+  - 285
+  motion_preset: drift_up
+  motion_requested: drift_up
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: faces
+- plate_id: plate_S286_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S286_1.png
+  source_unit_n: 286
+  stages_phrase: Zven jumped down the stairs three steps at a time, and ran up to hug Gladias, who obliged
+  why: Zven arrives
+  from_spoken: 285
+  through_spoken: 286
+  start: 28.937
+  seconds: 5.633
+  spans_spoken_units:
+  - 285
+  - 286
+  motion_preset: hold_breath
+  motion_requested: hold_breath
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: faces
+- plate_id: plate_S287_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S287_1.png
+  source_unit_n: 287
+  stages_phrase: Febric, walked down more slowly, carrying his hand device in one hand, attached by a
+    cable to a larger compute box in the other
+  why: Febric's silhouette is this prop pair
+  from_spoken: 286
+  through_spoken: 287
+  start: 34.57
+  seconds: 11.5
+  spans_spoken_units:
+  - 286
+  - 287
+  motion_preset: hold_breath
+  motion_requested: push
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.0
+    anchor: faces
+- plate_id: plate_S286_3
+  plate: works/snowmoon1/out/ch01/stills/plate_S286_3.png
+  source_unit_n: 286
+  stages_phrase: Zven jumped down the stairs three steps at a time, and ran up to hug Gladias, who obliged
+  why: Zven and Gladias, orbit keeps the room while these lines name nothing a camera can take
+  from_spoken: 288
+  through_spoken: 294
+  start: 46.07
+  seconds: 8.948
+  spans_spoken_units:
+  - 288
+  - 290
+  - 292
+  - 294
+  motion_preset: pull
+  motion_requested: pull
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: faces
+- plate_id: plate_S297_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S297_1.png
+  source_unit_n: 297
+  stages_phrase: Seila sighed.
+  why: Seila sighed.
+  from_spoken: 295
+  through_spoken: 295
+  start: 55.018
+  seconds: 7.683
+  spans_spoken_units:
+  - 295
+  motion_preset: pan_r
+  motion_requested: pan_r
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.0579
+    anchor: faces
+- plate_id: plate_S296_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S296_1.png
+  source_unit_n: 296
+  stages_phrase: The bathroom door opened, and Lily slowly walked out, her eyes looking to the ground
+  why: Lily enters looking down
+  from_spoken: 295
+  through_spoken: 296
+  start: 62.701
+  seconds: 5.879
+  spans_spoken_units:
+  - 295
+  - 296
+  motion_preset: pan_l
+  motion_requested: pan_l
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.0394
+    anchor: faces
+- plate_id: plate_S300_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S300_1.png
+  source_unit_n: 300
+  stages_phrase: Seila turned, and put her arms around Lily.
+  why: Seila turned, and put her arms around Lily.
+  from_spoken: 298
+  through_spoken: 301
+  start: 68.58
+  seconds: 6.691
+  spans_spoken_units:
+  - 298
+  - 299
+  - 301
+  motion_preset: hold_breath
+  motion_requested: drift_up
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.0
+    anchor: faces
+- plate_id: plate_S303_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S303_1.png
+  source_unit_n: 303
+  stages_phrase: Lily turned her face further away from Seila and the family
+  why: the refusal of the embrace
+  from_spoken: 301
+  through_spoken: 304
+  start: 75.271
+  seconds: 4.8
+  spans_spoken_units:
+  - 301
+  - 303
+  - 304
+  motion_preset: hold_breath
+  motion_requested: hold_breath
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.0
+    anchor: faces
+- plate_id: plate_S304_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S304_1.png
+  source_unit_n: 304
+  stages_phrase: She ran forward, and sat down on the couch
+  why: she leaves them for the couch
+  from_spoken: 304
+  through_spoken: 305
+  start: 80.071
+  seconds: 3.83
+  spans_spoken_units:
+  - 304
+  - 305
+  motion_preset: push
+  motion_requested: push
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: faces
+- plate_id: plate_S305_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S305_1.png
+  source_unit_n: 305
+  stages_phrase: Seila sighed, and ordered Lily the number eight
+  why: she lets Lily go and still orders her food
+  from_spoken: 305
+  through_spoken: 306
+  start: 83.901
+  seconds: 3.149
+  spans_spoken_units:
+  - 305
+  - 306
+  motion_preset: hold_breath
+  motion_requested: pull
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.0
+    anchor: faces
+- plate_id: plate_S307_2
+  plate: works/snowmoon1/out/ch01/stills/plate_S307_2.png
+  source_unit_n: 307
+  stages_phrase: Gladias, Seila, Zven and Febric sat at the table and waited.
+  why: 'the room around the table (wider): Gladias, Seila, Zven and Febric sat at the table and waited.'
+  from_spoken: 306
+  through_spoken: 306
+  start: 87.05
+  seconds: 0.446
+  spans_spoken_units:
+  - 306
+  motion_preset: pan_r
+  motion_requested: pan_r
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: centre
+- plate_id: plate_S308_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S308_1.png
+  source_unit_n: 308
+  stages_phrase: On the couch, Lily took out her hand device, and began intently watching and quickly
+    tapping on the screen
+  why: she is gone into the screen
+  from_spoken: 306
+  through_spoken: 308
+  start: 87.496
+  seconds: 4.8
+  spans_spoken_units:
+  - 306
+  - 308
+  motion_preset: pan_l
+  motion_requested: pan_l
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: faces
+- plate_id: plate_S307_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S307_1.png
+  source_unit_n: 307
+  stages_phrase: Gladias, Seila, Zven and Febric sat at the table and waited.
+  why: Gladias, Seila, Zven and Febric sat at the table and waited.
+  from_spoken: 308
+  through_spoken: 309
+  start: 92.296
+  seconds: 11.5
+  spans_spoken_units:
+  - 308
+  - 309
+  motion_preset: drift_up
+  motion_requested: drift_up
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: centre
+- plate_id: plate_S311_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S311_1.png
+  source_unit_n: 311
+  stages_phrase: Gladias sighed.
+  why: Gladias sighed.
+  from_spoken: 309
+  through_spoken: 309
+  start: 103.796
+  seconds: 5.75
+  spans_spoken_units:
+  - 309
+  motion_preset: hold_breath
+  motion_requested: hold_breath
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.0
+    anchor: faces
+- plate_id: plate_S307_3
+  plate: works/snowmoon1/out/ch01/stills/plate_S307_3.png
+  source_unit_n: 307
+  stages_phrase: Gladias, Seila, Zven and Febric sat at the table and waited.
+  why: the people waiting at the table, closer keeps the room while these lines name nothing a camera
+    can take
+  from_spoken: 309
+  through_spoken: 310
+  start: 109.546
+  seconds: 5.75
+  spans_spoken_units:
+  - 309
+  - 310
+  motion_preset: push
+  motion_requested: push
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: faces
+- plate_id: plate_S304_2
+  plate: works/snowmoon1/out/ch01/stills/plate_S304_2.png
+  source_unit_n: 304
+  stages_phrase: She ran forward, and sat down on the couch
+  why: Lily on the couch, wider keeps the room while these lines name nothing a camera can take
+  from_spoken: 310
+  through_spoken: 310
+  start: 115.296
+  seconds: 3.334
+  spans_spoken_units:
+  - 310
+  motion_preset: pull
+  motion_requested: pull
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: faces
+- plate_id: plate_S314_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S314_1.png
+  source_unit_n: 314
+  stages_phrase: Are we still going to stay
+  why: Zven asks from the table; Vil is not pictured
+  from_spoken: 312
+  through_spoken: 316
+  start: 118.63
+  seconds: 10.399
+  spans_spoken_units:
+  - 312
+  - 313
+  - 314
+  - 316
+  motion_preset: hold_breath
+  motion_requested: pan_r
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.0
+    anchor: faces
+- plate_id: plate_S318_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S318_1.png
+  source_unit_n: 318
+  stages_phrase: Yay, I love Uncle Vil!
+  why: Zven at the table; the uncle he names is elsewhere
+  from_spoken: 318
+  through_spoken: 319
+  start: 129.029
+  seconds: 3.542
+  spans_spoken_units:
+  - 318
+  - 319
+  motion_preset: pan_l
+  motion_requested: pan_l
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.0889
+    anchor: faces
+- plate_id: plate_S322_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S322_1.png
+  source_unit_n: 322
+  stages_phrase: I love you both too
+  why: Febric says it to the two adults who are sitting there
+  from_spoken: 321
+  through_spoken: 324
+  start: 132.571
+  seconds: 7.825
+  spans_spoken_units:
+  - 321
+  - 322
+  - 323
+  - 324
+  motion_preset: drift_up
+  motion_requested: drift_up
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: faces
+- plate_id: plate_S325_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S325_1.png
+  source_unit_n: 325
+  stages_phrase: Gladias walked to the door, opened the door, and got a bag full of food boxes
+  why: dinner arrives
+  from_spoken: 325
+  through_spoken: 325
+  start: 140.396
+  seconds: 4.928
+  spans_spoken_units:
+  - 325
+  motion_preset: hold_breath
+  motion_requested: hold_breath
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: faces
+- plate_id: plate_S326_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S326_1.png
+  source_unit_n: 326
+  stages_phrase: He set the bag on the table, and took out and gave each person the food box with their
+    number on it
+  why: the family meal is these boxes
+  from_spoken: 325
+  through_spoken: 326
+  start: 145.324
+  seconds: 4.8
+  spans_spoken_units:
+  - 325
+  - 326
+  motion_preset: hold_breath
+  motion_requested: push
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.0
+    anchor: faces
+- plate_id: plate_S327_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S327_1.png
+  source_unit_n: 327
+  stages_phrase: Gladias, Seila, Febric and Zven all started eating.
+  why: Gladias, Seila, Febric and Zven all started eating.
+  from_spoken: 326
+  through_spoken: 330
+  start: 150.124
+  seconds: 5.75
+  spans_spoken_units:
+  - 326
+  - 328
+  - 330
+  motion_preset: pull
+  motion_requested: pull
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: faces
+- plate_id: plate_S307_4
+  plate: works/snowmoon1/out/ch01/stills/plate_S307_4.png
+  source_unit_n: 307
+  stages_phrase: Gladias, Seila, Zven and Febric sat at the table and waited.
+  why: across the table, ots keeps the room while these lines name nothing a camera can take
+  from_spoken: 330
+  through_spoken: 330
+  start: 155.874
+  seconds: 5.75
+  spans_spoken_units:
+  - 330
+  motion_preset: pan_r
+  motion_requested: pan_r
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: faces
+- plate_id: plate_S332_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S332_1.png
+  source_unit_n: 332
+  stages_phrase: Gladias and Seila both resumed eating.
+  why: Gladias and Seila both resumed eating.
+  from_spoken: 330
+  through_spoken: 330
+  start: 161.624
+  seconds: 5.75
+  spans_spoken_units:
+  - 330
+  motion_preset: pan_l
+  motion_requested: pan_l
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: faces
+- plate_id: plate_S307_5
+  plate: works/snowmoon1/out/ch01/stills/plate_S307_5.png
+  source_unit_n: 307
+  stages_phrase: Gladias, Seila, Zven and Febric sat at the table and waited.
+  why: around the table, orbit keeps the room while these lines name nothing a camera can take
+  from_spoken: 330
+  through_spoken: 331
+  start: 167.374
+  seconds: 5.75
+  spans_spoken_units:
+  - 330
+  - 331
+  motion_preset: drift_up
+  motion_requested: drift_up
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: faces
+- plate_id: plate_S304_3
+  plate: works/snowmoon1/out/ch01/stills/plate_S304_3.png
+  source_unit_n: 304
+  stages_phrase: She ran forward, and sat down on the couch
+  why: Lily on the couch, closer keeps the room while these lines name nothing a camera can take
+  from_spoken: 331
+  through_spoken: 331
+  start: 173.124
+  seconds: 2.195
+  spans_spoken_units:
+  - 331
+  motion_preset: hold_breath
+  motion_requested: hold_breath
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.0
+    anchor: faces
+- plate_id: plate_S333_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S333_1.png
+  source_unit_n: 333
+  stages_phrase: Lily walked up to the table, and began to open her food box
+  why: she joins them
+  from_spoken: 331
+  through_spoken: 333
+  start: 175.319
+  seconds: 11.5
+  spans_spoken_units:
+  - 331
+  - 333
+  motion_preset: push
+  motion_requested: push
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.0253
+    anchor: faces
+- plate_id: plate_S335_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S335_1.png
+  source_unit_n: 335
+  stages_phrase: He took it out
+  why: the anonymous message arrives on the device in his hand
+  from_spoken: 333
+  through_spoken: 336
+  start: 186.819
+  seconds: 7.762
+  spans_spoken_units:
+  - 333
+  - 334
+  - 335
+  - 336
+  motion_preset: hold_breath
+  motion_requested: pull
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.0
+    anchor: faces
+- plate_id: plate_S337_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S337_1.png
+  source_unit_n: 337
+  stages_phrase: From | Message | Time
+  why: From | Message | Time
+  from_spoken: 338
+  through_spoken: 338
+  start: 194.581
+  seconds: 5.75
+  spans_spoken_units:
+  - 338
+  motion_preset: pan_r
+  motion_requested: pan_r
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: centre
+- plate_id: plate_S307_6
+  plate: works/snowmoon1/out/ch01/stills/plate_S307_6.png
+  source_unit_n: 307
+  stages_phrase: Gladias, Seila, Zven and Febric sat at the table and waited.
+  why: the table top, insert keeps the room while these lines name nothing a camera can take
+  from_spoken: 338
+  through_spoken: 339
+  start: 200.331
+  seconds: 5.75
+  spans_spoken_units:
+  - 338
+  - 339
+  motion_preset: pan_l
+  motion_requested: pan_l
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: faces
+- plate_id: plate_S341_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S341_1.png
+  source_unit_n: 341
+  stages_phrase: Anonymous Rep score ≥ 200 Verified
+  why: the header is the screen; the bounty talk under it is not staged
+  from_spoken: 339
+  through_spoken: 341
+  start: 206.081
+  seconds: 5.854
+  spans_spoken_units:
+  - 339
+  - 341
+  motion_preset: hold_breath
+  motion_requested: drift_up
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.0
+    anchor: faces
+- plate_id: plate_S340_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S340_1.png
+  source_unit_n: 340
+  stages_phrase: From | Message | Time
+  why: From | Message | Time
+  from_spoken: 341
+  through_spoken: 342
+  start: 211.935
+  seconds: 9.352
+  spans_spoken_units:
+  - 341
+  - 342
+  motion_preset: hold_breath
+  motion_requested: hold_breath
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.0
+    anchor: faces
+spine:
+- n: 273
+  id: ch01_u0273
+  bucket: dialog
+  speaker: gladias
+  audio: works/snowmoon1/audio/ch01/fresh_v1/203_S273_ch01_u0273_gladias.mp3
+  pre_roll: 0.0
+  pad: 0.1
+  start: 0.0
+  audio_start: 0.0
+  seconds: 1.618
+  end: 1.618
+- n: 275
+  id: ch01_u0275
+  bucket: dialog
+  speaker: seila
+  audio: works/snowmoon1/audio/ch01/fresh_v1/204_S275_ch01_u0275_seila.mp3
+  pre_roll: 0.0
+  pad: 0.15
+  start: 1.618
+  audio_start: 1.618
+  seconds: 2.243
+  end: 3.86
+- n: 277
+  id: ch01_u0277
+  bucket: dialog
+  speaker: seila
+  audio: works/snowmoon1/audio/ch01/fresh_v1/205_S277_ch01_u0277_seila.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 3.86
+  audio_start: 3.86
+  seconds: 2.224
+  end: 6.085
+- n: 278
+  id: ch01_u0278
+  bucket: dialog
+  speaker: gladias
+  audio: works/snowmoon1/audio/ch01/fresh_v1/206_S278_ch01_u0278_gladias.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 6.085
+  audio_start: 6.085
+  seconds: 5.584
+  end: 11.668
+- n: 279
+  id: ch01_u0279
+  bucket: dialog
+  speaker: seila
+  audio: works/snowmoon1/audio/ch01/fresh_v1/207_S279_ch01_u0279_seila.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 11.668
+  audio_start: 11.668
+  seconds: 2.942
+  end: 14.611
+- n: 280
+  id: ch01_u0280
+  bucket: dialog
+  speaker: gladias
+  audio: works/snowmoon1/audio/ch01/fresh_v1/208_S280_ch01_u0280_gladias.mp3
+  pre_roll: 0.0
+  pad: 0.1
+  start: 14.611
+  audio_start: 14.611
+  seconds: 0.544
+  end: 15.155
+- n: 281
+  id: ch01_u0281
+  bucket: dialog
+  speaker: seila
+  audio: works/snowmoon1/audio/ch01/fresh_v1/209_S281_ch01_u0281_seila.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 15.155
+  audio_start: 15.155
+  seconds: 2.877
+  end: 18.032
+- n: 282
+  id: ch01_u0282
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/210_S282_ch01_u0282_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 18.032
+  audio_start: 18.032
+  seconds: 4.402
+  end: 22.433
+- n: 283
+  id: ch01_u0283
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/211_S283_ch01_u0283_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 22.433
+  audio_start: 22.433
+  seconds: 3.222
+  end: 25.655
+- n: 284
+  id: ch01_u0284
+  bucket: dialog
+  speaker: zven
+  audio: works/snowmoon1/audio/ch01/fresh_v1/212_S284_ch01_u0284_zven.mp3
+  pre_roll: 0.0
+  pad: 0.1
+  start: 25.655
+  audio_start: 25.655
+  seconds: 0.964
+  end: 26.62
+- n: 285
+  id: ch01_u0285
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/213_S285_ch01_u0285_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 26.62
+  audio_start: 26.62
+  seconds: 2.618
+  end: 29.237
+- n: 286
+  id: ch01_u0286
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/214_S286_ch01_u0286_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.42
+  start: 29.237
+  audio_start: 29.237
+  seconds: 6.404
+  end: 35.641
+- n: 287
+  id: ch01_u0287
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/215_S287_ch01_u0287_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.42
+  start: 35.641
+  audio_start: 35.641
+  seconds: 10.429
+  end: 46.07
+- n: 288
+  id: ch01_u0288
+  bucket: dialog
+  speaker: gladias
+  audio: works/snowmoon1/audio/ch01/fresh_v1/216_S288_ch01_u0288_gladias.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 46.07
+  audio_start: 46.07
+  seconds: 4.471
+  end: 50.541
+- n: 290
+  id: ch01_u0290
+  bucket: dialog
+  speaker: febric
+  audio: works/snowmoon1/audio/ch01/fresh_v1/217_S290_ch01_u0290_febric.mp3
+  pre_roll: 0.0
+  pad: 0.1
+  start: 50.541
+  audio_start: 50.541
+  seconds: 1.001
+  end: 51.542
+- n: 292
+  id: ch01_u0292
+  bucket: dialog
+  speaker: zven
+  audio: works/snowmoon1/audio/ch01/fresh_v1/218_S292_ch01_u0292_zven.mp3
+  pre_roll: 0.0
+  pad: 0.1
+  start: 51.542
+  audio_start: 51.542
+  seconds: 1.738
+  end: 53.28
+- n: 294
+  id: ch01_u0294
+  bucket: dialog
+  speaker: gladias
+  audio: works/snowmoon1/audio/ch01/fresh_v1/219_S294_ch01_u0294_gladias.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 53.28
+  audio_start: 53.28
+  seconds: 1.738
+  end: 55.018
+- n: 295
+  id: ch01_u0295
+  bucket: dialog
+  speaker: seila
+  audio: works/snowmoon1/audio/ch01/fresh_v1/220_S295_ch01_u0295_seila.mp3
+  pre_roll: 0.0
+  pad: 0.42
+  start: 55.018
+  audio_start: 55.018
+  seconds: 7.983
+  end: 63.001
+- n: 296
+  id: ch01_u0296
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/221_S296_ch01_u0296_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 63.001
+  audio_start: 63.001
+  seconds: 5.58
+  end: 68.58
+- n: 298
+  id: ch01_u0298
+  bucket: dialog
+  speaker: seila
+  audio: works/snowmoon1/audio/ch01/fresh_v1/222_S298_ch01_u0298_seila.mp3
+  pre_roll: 0.0
+  pad: 0.1
+  start: 68.58
+  audio_start: 68.58
+  seconds: 0.799
+  end: 69.38
+- n: 299
+  id: ch01_u0299
+  bucket: dialog
+  speaker: lily
+  audio: works/snowmoon1/audio/ch01/fresh_v1/223_S299_ch01_u0299_lily.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 69.38
+  audio_start: 69.38
+  seconds: 4.013
+  end: 73.392
+- n: 301
+  id: ch01_u0301
+  bucket: dialog
+  speaker: seila
+  audio: works/snowmoon1/audio/ch01/fresh_v1/224_S301_ch01_u0301_seila.mp3
+  pre_roll: 0.0
+  pad: 0.15
+  start: 73.392
+  audio_start: 73.392
+  seconds: 2.179
+  end: 75.571
+- n: 303
+  id: ch01_u0303
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/225_S303_ch01_u0303_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 75.571
+  audio_start: 75.571
+  seconds: 3.83
+  end: 79.401
+- n: 304
+  id: ch01_u0304
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/226_S304_ch01_u0304_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 79.401
+  audio_start: 79.401
+  seconds: 3.149
+  end: 82.55
+- n: 305
+  id: ch01_u0305
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/227_S305_ch01_u0305_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 82.55
+  audio_start: 82.55
+  seconds: 3.46
+  end: 86.01
+- n: 306
+  id: ch01_u0306
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/228_S306_ch01_u0306_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 86.01
+  audio_start: 86.01
+  seconds: 1.786
+  end: 87.796
+- n: 308
+  id: ch01_u0308
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/229_S308_ch01_u0308_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.42
+  start: 87.796
+  audio_start: 87.796
+  seconds: 12.177
+  end: 99.974
+- n: 309
+  id: ch01_u0309
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/230_S309_ch01_u0309_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.42
+  start: 99.974
+  audio_start: 99.974
+  seconds: 10.333
+  end: 110.307
+- n: 310
+  id: ch01_u0310
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/231_S310_ch01_u0310_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.42
+  start: 110.307
+  audio_start: 110.307
+  seconds: 8.323
+  end: 118.63
+- n: 312
+  id: ch01_u0312
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/232_S312_ch01_u0312_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 118.63
+  audio_start: 118.63
+  seconds: 1.527
+  end: 120.156
+- n: 313
+  id: ch01_u0313
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/233_S313_ch01_u0313_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 120.156
+  audio_start: 120.156
+  seconds: 4.651
+  end: 124.807
+- n: 314
+  id: ch01_u0314
+  bucket: dialog
+  speaker: zven
+  audio: works/snowmoon1/audio/ch01/fresh_v1/234_S314_ch01_u0314_zven.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 124.807
+  audio_start: 124.807
+  seconds: 3.429
+  end: 128.236
+- n: 316
+  id: ch01_u0316
+  bucket: dialog
+  speaker: seila
+  audio: works/snowmoon1/audio/ch01/fresh_v1/235_S316_ch01_u0316_seila.mp3
+  pre_roll: 0.0
+  pad: 0.1
+  start: 128.236
+  audio_start: 128.236
+  seconds: 0.793
+  end: 129.029
+- n: 318
+  id: ch01_u0318
+  bucket: dialog
+  speaker: zven
+  audio: works/snowmoon1/audio/ch01/fresh_v1/236_S318_ch01_u0318_zven.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 129.029
+  audio_start: 129.029
+  seconds: 1.972
+  end: 131.002
+- n: 319
+  id: ch01_u0319
+  bucket: dialog
+  speaker: febric
+  audio: works/snowmoon1/audio/ch01/fresh_v1/237_S319_ch01_u0319_febric.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 131.002
+  audio_start: 131.002
+  seconds: 1.569
+  end: 132.571
+- n: 321
+  id: ch01_u0321
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/238_S321_ch01_u0321_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 132.571
+  audio_start: 132.571
+  seconds: 2.047
+  end: 134.618
+- n: 322
+  id: ch01_u0322
+  bucket: dialog
+  speaker: febric
+  audio: works/snowmoon1/audio/ch01/fresh_v1/239_S322_ch01_u0322_febric.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 134.618
+  audio_start: 134.618
+  seconds: 3.377
+  end: 137.995
+- n: 323
+  id: ch01_u0323
+  bucket: dialog
+  speaker: gladias
+  audio: works/snowmoon1/audio/ch01/fresh_v1/240_S323_ch01_u0323_gladias.mp3
+  pre_roll: 0.0
+  pad: 0.1
+  start: 137.995
+  audio_start: 137.995
+  seconds: 1.102
+  end: 139.096
+- n: 324
+  id: ch01_u0324
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/241_S324_ch01_u0324_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 139.096
+  audio_start: 139.096
+  seconds: 1.299
+  end: 140.396
+- n: 325
+  id: ch01_u0325
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/242_S325_ch01_u0325_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 140.396
+  audio_start: 140.396
+  seconds: 5.228
+  end: 145.624
+- n: 326
+  id: ch01_u0326
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/243_S326_ch01_u0326_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.42
+  start: 145.624
+  audio_start: 145.624
+  seconds: 6.183
+  end: 151.806
+- n: 328
+  id: ch01_u0328
+  bucket: dialog
+  speaker: gladias
+  audio: works/snowmoon1/audio/ch01/fresh_v1/244_S328_ch01_u0328_gladias.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 151.806
+  audio_start: 151.806
+  seconds: 2.102
+  end: 153.909
+- n: 330
+  id: ch01_u0330
+  bucket: dialog
+  speaker: seila
+  audio: works/snowmoon1/audio/ch01/fresh_v1/245_S330_ch01_u0330_seila.mp3
+  pre_roll: 0.0
+  pad: 0.42
+  start: 153.909
+  audio_start: 153.909
+  seconds: 14.836
+  end: 168.744
+- n: 331
+  id: ch01_u0331
+  bucket: dialog
+  speaker: gladias
+  audio: works/snowmoon1/audio/ch01/fresh_v1/246_S331_ch01_u0331_gladias.mp3
+  pre_roll: 0.0
+  pad: 0.42
+  start: 168.744
+  audio_start: 168.744
+  seconds: 12.961
+  end: 181.705
+- n: 333
+  id: ch01_u0333
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/247_S333_ch01_u0333_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 181.705
+  audio_start: 181.705
+  seconds: 5.513
+  end: 187.218
+- n: 334
+  id: ch01_u0334
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/248_S334_ch01_u0334_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 187.218
+  audio_start: 187.218
+  seconds: 3.542
+  end: 190.76
+- n: 335
+  id: ch01_u0335
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/249_S335_ch01_u0335_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 190.76
+  audio_start: 190.76
+  seconds: 1.333
+  end: 192.094
+- n: 336
+  id: ch01_u0336
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/250_S336_ch01_u0336_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 192.094
+  audio_start: 192.094
+  seconds: 2.487
+  end: 194.581
+- n: 338
+  id: ch01_u0338
+  bucket: dialog
+  speaker: anonymous
+  audio: works/snowmoon1/audio/ch01/fresh_v1/251_S338_ch01_u0338_anonymous.mp3
+  pre_roll: 0.0
+  pad: 0.15
+  start: 194.581
+  audio_start: 194.581
+  seconds: 10.543
+  end: 205.124
+- n: 339
+  id: ch01_u0339
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/252_S339_ch01_u0339_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 205.124
+  audio_start: 205.124
+  seconds: 2.311
+  end: 207.435
+- n: 341
+  id: ch01_u0341
+  bucket: dialog
+  speaker: anonymous
+  audio: works/snowmoon1/audio/ch01/fresh_v1/253_S341_ch01_u0341_anonymous.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 207.435
+  audio_start: 207.435
+  seconds: 7.326
+  end: 214.761
+- n: 342
+  id: ch01_u0342
+  bucket: dialog
+  speaker: anonymous
+  audio: works/snowmoon1/audio/ch01/fresh_v1/254_S342_ch01_u0342_anonymous.mp3
+  pre_roll: 0.0
+  pad: 0.15
+  start: 214.761
+  audio_start: 214.761
+  seconds: 6.526
+  end: 221.287
+sound_beds: []
+sound_hits: []

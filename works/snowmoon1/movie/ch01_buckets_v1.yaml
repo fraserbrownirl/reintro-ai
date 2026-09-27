@@ -1,0 +1,2830 @@
+movie_id: snowmoon1_ch01_source_script
+version: snowmoon1_ch01_v1_agent
+extractor: agent
+model: cursor-agent-session
+source:
+  path: works/snowmoon1/source/chapter-1.txt
+  line_start: 1
+  line_end: 169
+  sha256: a0a523dc0c9b7ed15a7d1d6c925b86795d5d16cb01277f086c3bb69c1e994bdc
+bucket_model:
+  dialog: In-world character speech. Audio.
+  narration: Narrator VO — primary carrier. Audio.
+  description: Visual-only / non-spoken texture. Never audio.
+stats:
+  units:
+    narration: 209
+    description: 88
+    dialog: 45
+  words:
+    narration: 3198
+    description: 832
+    dialog: 412
+  needs_review: 0
+units:
+- id: ch01_u0001
+  source_lines:
+  - 1
+  - 1
+  bucket: narration
+  text: Meldan, Veridia · 3724 Snowmoon 3
+  reason: R3b scene establishment — the cold listener needs this place before the next beat.
+  needs_review: false
+- id: ch01_u0002
+  source_lines:
+  - 2
+  - 2
+  bucket: narration
+  text: Gladias was walking along a foot path, with tall trees towering on both sides.
+  reason: R3b scene establishment — the cold listener needs this place before the next beat.
+  needs_review: false
+- id: ch01_u0003
+  source_lines:
+  - 2
+  - 2
+  bucket: narration
+  text: ' A series of houses made out of large stone bricks lay behind the trees on both sides, medieval in style but without
+    any of the junk, dust on the ground, or other imperfections that a real medieval structure would have had a thousand years
+    earlier.'
+  reason: R3 world≠scene — how Veridia works; a still may show a symptom, the mechanism is spoken.
+  needs_review: false
+- id: ch01_u0004
+  source_lines:
+  - 2
+  - 2
+  bucket: description
+  text: ' A few of the houses featured small signs advertising clothing, flowers or food available for sale.'
+  reason: R3 visual_interpretation — stageable place, crowd, or view; the plot claim is spoken beside it.
+  needs_review: false
+- id: ch01_u0005
+  source_lines:
+  - 2
+  - 2
+  bucket: description
+  text: ' Each house seemed to meld seamlessly into the scattered leaves, plants and trees that surrounded it.'
+  reason: R3 visual_interpretation — stageable place, crowd, or view; the plot claim is spoken beside it.
+  needs_review: false
+- id: ch01_u0006
+  source_lines:
+  - 3
+  - 3
+  bucket: narration
+  text: He looked around, breathed in and briefly stopped to enjoy the nature, dense enough and quiet enough that he almost
+    forgot that he was in the middle of the Kalimar district of Meldan, the capital city of Veridia.
+  reason: R3b scene establishment — the cold listener needs this place before the next beat.
+  needs_review: false
+- id: ch01_u0007
+  source_lines:
+  - 4
+  - 4
+  bucket: narration
+  text: Suddenly, a small drone flew over his head.
+  reason: R3 still-only carrier — an onset the still cannot assert (buzz, voice, cheer, footsteps, doorbell).
+  needs_review: false
+- id: ch01_u0008
+  source_lines:
+  - 4
+  - 4
+  bucket: narration
+  text: ' Gladias instinctively checked his watch.'
+  reason: R3 picture-cannot-carry — the action decides what happens next; a still cannot assert it.
+  needs_review: false
+- id: ch01_u0009
+  source_lines:
+  - 4
+  - 4
+  bucket: description
+  text: ' Almost immediately, a green checkmark lit up.'
+  reason: R3 visual_interpretation — stageable place, crowd, or view; the plot claim is spoken beside it.
+  needs_review: false
+- id: ch01_u0010
+  source_lines:
+  - 4
+  - 4
+  bucket: narration
+  text: ' Even before he could fully process what had happened, his watch had engaged in a zero-knowledge authentication protocol,
+    and received a cryptographic attestation verifying that the drone was a toy, and its navigation algorithm had a safety
+    override that would prevent it from coming within five decimeters of a human without permission.'
+  reason: R3 world≠scene — how Veridia works; a still may show a symptom, the mechanism is spoken.
+  needs_review: false
+- id: ch01_u0011
+  source_lines:
+  - 4
+  - 4
+  bucket: narration
+  text: ' His watch had learned that the drone was not a threat - and nothing else.'
+  reason: R3 world≠scene — how Veridia works; a still may show a symptom, the mechanism is spoken.
+  needs_review: false
+- id: ch01_u0012
+  source_lines:
+  - 5
+  - 5
+  bucket: description
+  text: The drone flew off, and continued above a sidewalk branching off to the left.
+  reason: R3 visual_interpretation — stageable place, crowd, or view; the plot claim is spoken beside it.
+  needs_review: false
+- id: ch01_u0013
+  source_lines:
+  - 5
+  - 5
+  bucket: description
+  text: ' For a moment, Gladias could briefly see its shape: a small ball, with feather-like rotors on three sides.'
+  reason: R3 visual_interpretation — stageable place, crowd, or view; the plot claim is spoken beside it.
+  needs_review: false
+- id: ch01_u0014
+  source_lines:
+  - 5
+  - 5
+  bucket: description
+  text: ' And the very next moment, a young boy jumped up, and grabbed it with his hand while it was still in the sky.'
+  reason: R3 visual_interpretation — stageable place, crowd, or view; the plot claim is spoken beside it.
+  needs_review: false
+- id: ch01_u0015
+  source_lines:
+  - 6
+  - 6
+  bucket: dialog
+  text: '"Five points for me!"'
+  reason: R1 in-world quoted speech.
+  needs_review: false
+- id: ch01_u0016
+  source_lines:
+  - 6
+  - 6
+  bucket: description
+  text: ', the boy shouted excitedly.'
+  reason: R3 dialog_attribution_crumb — names the speaker beside the quote, not a separate claim.
+  needs_review: false
+- id: ch01_u0017
+  source_lines:
+  - 7
+  - 7
+  bucket: description
+  text: Gladias let his attention wander back to peacefully observing his surroundings.
+  reason: R3 visual_interpretation — stageable place, crowd, or view; the plot claim is spoken beside it.
+  needs_review: false
+- id: ch01_u0018
+  source_lines:
+  - 7
+  - 7
+  bucket: description
+  text: ' The boy who had just caught the ball was part of a family with four children, the younger two each riding a tricycle.'
+  reason: R3 visual_interpretation — stageable place, crowd, or view; the plot claim is spoken beside it.
+  needs_review: false
+- id: ch01_u0019
+  source_lines:
+  - 8
+  - 8
+  bucket: description
+  text: On another sidewalk branching off to the right, Gladias could see a grandmother with a small child.
+  reason: R3 visual_interpretation — stageable place, crowd, or view; the plot claim is spoken beside it.
+  needs_review: false
+- id: ch01_u0020
+  source_lines:
+  - 8
+  - 8
+  bucket: description
+  text: ' As they approached a bench and seemed to stop, a couple that was already sitting on the bench pre-emptively stood
+    up to offer their seats.'
+  reason: R3 visual_interpretation — stageable place, crowd, or view; the plot claim is spoken beside it.
+  needs_review: false
+- id: ch01_u0021
+  source_lines:
+  - 8
+  - 8
+  bucket: description
+  text: ' The grandmother thanked them, and sat down with her child.'
+  reason: R3 visual_interpretation — stageable place, crowd, or view; the plot claim is spoken beside it.
+  needs_review: false
+- id: ch01_u0022
+  source_lines:
+  - 9
+  - 9
+  bucket: narration
+  text: And playing into Gladias's ear this whole time, there was an audio program from Emerald, the local AI running from
+    Gladias's hand device, explaining the nuances of airborne virus transmission and how to calculate how much a given change
+    to a building's ventilation or density might affect total city-wide cases in an epidemic.
+  reason: R3 world≠scene — how Veridia works; a still may show a symptom, the mechanism is spoken.
+  needs_review: false
+- id: ch01_u0023
+  source_lines:
+  - 10
+  - 10
+  bucket: description
+  text: As Gladias walked forward, the houses soon gave way to thick green shrubbery.
+  reason: R3 visual_interpretation — stageable place, crowd, or view; the plot claim is spoken beside it.
+  needs_review: false
+- id: ch01_u0024
+  source_lines:
+  - 10
+  - 10
+  bucket: description
+  text: ' As soon as the shrubbery cleared, the foot path started gently curving upward.'
+  reason: R3 visual_interpretation — stageable place, crowd, or view; the plot claim is spoken beside it.
+  needs_review: false
+- id: ch01_u0025
+  source_lines:
+  - 10
+  - 10
+  bucket: narration
+  text: ' Smoothly, and suddenly, the path transitioned into a sky bridge above a busy road, with many cars and autobuses
+    and a few autonomous delivery vehicles passing beneath him.'
+  reason: R3b scene establishment — the cold listener needs this place before the next beat.
+  needs_review: false
+- id: ch01_u0026
+  source_lines:
+  - 10
+  - 10
+  bucket: description
+  text: ' A chilly breeze blew into his face.'
+  reason: R3 visual_interpretation — stageable place, crowd, or view; the plot claim is spoken beside it.
+  needs_review: false
+- id: ch01_u0027
+  source_lines:
+  - 11
+  - 11
+  bucket: dialog
+  text: '"Pause, I want to enjoy the view"'
+  reason: R1 in-world quoted speech.
+  needs_review: false
+- id: ch01_u0028
+  source_lines:
+  - 11
+  - 11
+  bucket: narration
+  text: ', Gladias said to Emerald, out of habit whispering the sentence so softly that only his throat muscles moved and
+    no sound at all left his lips.'
+  reason: R3 world≠scene — the line is subvocal; no sound leaves his lips, which a still cannot assert.
+  needs_review: false
+- id: ch01_u0029
+  source_lines:
+  - 11
+  - 11
+  bucket: narration
+  text: ' The silken cloth band tightly covering Gladias''s neck picked it up perfectly.'
+  reason: R3 world≠scene — how Veridia works; a still may show a symptom, the mechanism is spoken.
+  needs_review: false
+- id: ch01_u0030
+  source_lines:
+  - 12
+  - 12
+  bucket: description
+  text: He stopped in the middle of the sky bridge, turned to his left side, and looked forward.
+  reason: R3 visual_interpretation — stageable place, crowd, or view; the plot claim is spoken beside it.
+  needs_review: false
+- id: ch01_u0031
+  source_lines:
+  - 12
+  - 12
+  bucket: description
+  text: ' The busy road beneath him continued for about two kilometers, and then turned rightward.'
+  reason: R3 visual_interpretation — stageable place, crowd, or view; the plot claim is spoken beside it.
+  needs_review: false
+- id: ch01_u0032
+  source_lines:
+  - 12
+  - 12
+  bucket: description
+  text: ' Beyond that point, he could see a mountain covered with trees.'
+  reason: R3 visual_interpretation — stageable place, crowd, or view; the plot claim is spoken beside it.
+  needs_review: false
+- id: ch01_u0033
+  source_lines:
+  - 12
+  - 12
+  bucket: description
+  text: ' A few apartment buildings about fifteen storeys tall, decorated and shaped like over-sized medieval castle towers
+    though with far more windows on the sides, poked up high above the trees in several places on the lower half of the mountain
+    slope.'
+  reason: R3 visual_interpretation — stageable place, crowd, or view; the plot claim is spoken beside it.
+  needs_review: false
+- id: ch01_u0034
+  source_lines:
+  - 13
+  - 13
+  bucket: description
+  text: Gladias turned his face left once again, and took one last look at the natural world.
+  reason: R3 visual_interpretation — stageable place, crowd, or view; the plot claim is spoken beside it.
+  needs_review: false
+- id: ch01_u0035
+  source_lines:
+  - 13
+  - 13
+  bucket: narration
+  text: ' The nature in Veridia is beautiful, he thought.'
+  reason: R3 interior cognition — the thought or judgment is the claim, not a gesture.
+  needs_review: false
+- id: ch01_u0036
+  source_lines:
+  - 13
+  - 13
+  bucket: description
+  text: ' He then turned his face to the right, where the road continued past the sky bridge with a much higher density of
+    buildings.'
+  reason: R3 visual_interpretation — stageable place, crowd, or view; the plot claim is spoken beside it.
+  needs_review: false
+- id: ch01_u0037
+  source_lines:
+  - 13
+  - 13
+  bucket: narration
+  text: ' Today, his job was to offer opinions on the human world.'
+  reason: R3 interior cognition — the thought or judgment is the claim, not a gesture.
+  needs_review: false
+- id: ch01_u0038
+  source_lines:
+  - 14
+  - 14
+  bucket: narration
+  text: Gladias began to walk forward once more, and stepped off the sky bridge.
+  reason: R3b scene establishment — the cold listener needs this place before the next beat.
+  needs_review: false
+- id: ch01_u0039
+  source_lines:
+  - 14
+  - 14
+  bucket: description
+  text: ' On the left side, there was now a row of five-storey apartment buildings, interspersed with walking paths and small
+    shops selling various kinds of goods.'
+  reason: R3 visual_interpretation — stageable place, crowd, or view; the plot claim is spoken beside it.
+  needs_review: false
+- id: ch01_u0040
+  source_lines:
+  - 14
+  - 14
+  bucket: description
+  text: ' Both the walking paths and the sidewalk were protected from the sun by tall green trees.'
+  reason: R3 visual_interpretation — stageable place, crowd, or view; the plot claim is spoken beside it.
+  needs_review: false
+- id: ch01_u0041
+  source_lines:
+  - 15
+  - 15
+  bucket: description
+  text: On the right side, there was now a tall soundproof barrier, painted with green and blue colors, barely visible behind
+    another even thicker row of tall trees.
+  reason: R3 visual_interpretation — stageable place, crowd, or view; the plot claim is spoken beside it.
+  needs_review: false
+- id: ch01_u0042
+  source_lines:
+  - 16
+  - 16
+  bucket: narration
+  text: Shortly after he began walking beside the soundproof barrier, his hand device buzzed.
+  reason: R3 still-only carrier — an onset the still cannot assert (buzz, voice, cheer, footsteps, doorbell).
+  needs_review: false
+- id: ch01_u0043
+  source_lines:
+  - 17
+  - 17
+  bucket: description
+  text: 'Vote on: Badra St #1103'
+  reason: R3 caption≠claim — device chrome the still shows; the rule it applies is spoken beside it.
+  needs_review: false
+- id: ch01_u0044
+  source_lines:
+  - 18
+  - 18
+  bucket: description
+  text: 'Emerald AI summary: Five-storey apartment building.'
+  reason: R3 caption≠claim — device chrome the still shows; the rule it applies is spoken beside it.
+  needs_review: false
+- id: ch01_u0045
+  source_lines:
+  - 18
+  - 18
+  bucket: description
+  text: ' Blue-grey colored.'
+  reason: R3 caption≠claim — device chrome the still shows; the rule it applies is spoken beside it.
+  needs_review: false
+- id: ch01_u0046
+  source_lines:
+  - 19
+  - 19
+  bucket: description
+  text: -5 0 5
+  reason: R3 caption≠claim — device chrome the still shows; the rule it applies is spoken beside it.
+  needs_review: false
+- id: ch01_u0047
+  source_lines:
+  - 20
+  - 20
+  bucket: description
+  text: Select
+  reason: R3 caption≠claim — device chrome the still shows; the rule it applies is spoken beside it.
+  needs_review: false
+- id: ch01_u0048
+  source_lines:
+  - 21
+  - 21
+  bucket: narration
+  text: Gladias immediately knew what he was being asked to do.
+  reason: R3 picture-cannot-carry — the action decides what happens next; a still cannot assert it.
+  needs_review: false
+- id: ch01_u0049
+  source_lines:
+  - 21
+  - 21
+  bucket: narration
+  text: ' As a citizen of Veridia, he had been randomly selected by cryptographic sortition to vote on how much he liked the
+    building.'
+  reason: R3 world≠scene — how Veridia works; a still may show a symptom, the mechanism is spoken.
+  needs_review: false
+- id: ch01_u0050
+  source_lines:
+  - 22
+  - 22
+  bucket: narration
+  text: The goal of the voting, Gladias remembered from the Veridian civics lessons of his youth, was to determine the public
+    aesthetics tax - a major component of the composite land tax - that each building would have to pay.
+  reason: R3 world≠scene — how Veridia works; a still may show a symptom, the mechanism is spoken.
+  needs_review: false
+- id: ch01_u0051
+  source_lines:
+  - 22
+  - 22
+  bucket: narration
+  text: ' Developers paid a lot of attention to this.'
+  reason: R3 world≠scene — how Veridia works; a still may show a symptom, the mechanism is spoken.
+  needs_review: false
+- id: ch01_u0052
+  source_lines:
+  - 22
+  - 22
+  bucket: narration
+  text: ' In Veridia, making buildings that the public found appealing was not just a chance to show off their craft - it
+    was profitable.'
+  reason: R3 world≠scene — how Veridia works; a still may show a symptom, the mechanism is spoken.
+  needs_review: false
+- id: ch01_u0053
+  source_lines:
+  - 23
+  - 23
+  bucket: narration
+  text: 'Gladias looked at the building, the blue-grey colored Badra St #1103.'
+  reason: R3 picture-cannot-carry — the action decides what happens next; a still cannot assert it.
+  needs_review: false
+- id: ch01_u0054
+  source_lines:
+  - 23
+  - 23
+  bucket: narration
+  text: ' The structure seemed in-character, not too different from the other buildings on the same street.'
+  reason: R3 picture-cannot-carry — the action decides what happens next; a still cannot assert it.
+  needs_review: false
+- id: ch01_u0055
+  source_lines:
+  - 23
+  - 23
+  bucket: narration
+  text: ' The style was modern, but tasteful, nothing like the soulless rectangular concrete buildings that he was accustomed
+    to seeing in pictures of places like Freetown.'
+  reason: R3 world≠scene — how Veridia works; a still may show a symptom, the mechanism is spoken.
+  needs_review: false
+- id: ch01_u0056
+  source_lines:
+  - 23
+  - 23
+  bucket: description
+  text: ' It had footpaths on both sides, and both footpaths were covered by trees - just like the other buildings nearby.'
+  reason: R3 visual_interpretation — stageable place, crowd, or view; the plot claim is spoken beside it.
+  needs_review: false
+- id: ch01_u0057
+  source_lines:
+  - 24
+  - 24
+  bucket: narration
+  text: This was hard, Gladias realized.
+  reason: R3 interior cognition — the thought or judgment is the claim, not a gesture.
+  needs_review: false
+- id: ch01_u0058
+  source_lines:
+  - 24
+  - 24
+  bucket: narration
+  text: ' To get some inspiration, he waved his hand device, and took a look at the land tax rates that some of the other
+    nearby buildings were paying.'
+  reason: R3 interior cognition — the thought or judgment is the claim, not a gesture.
+  needs_review: false
+- id: ch01_u0059
+  source_lines:
+  - 24
+  - 24
+  bucket: narration
+  text: ' First, the building that he was supposed to vote on.'
+  reason: R3 picture-cannot-carry — the action decides what happens next; a still cannot assert it.
+  needs_review: false
+- id: ch01_u0060
+  source_lines:
+  - 25
+  - 25
+  bucket: description
+  text: 'Badra St #1103'
+  reason: R3 caption≠claim — device chrome the still shows; the rule it applies is spoken beside it.
+  needs_review: false
+- id: ch01_u0061
+  source_lines:
+  - 26
+  - 26
+  bucket: description
+  text: 'Base land tax: | 1.00%'
+  reason: R3 caption≠claim — device chrome the still shows; the rule it applies is spoken beside it.
+  needs_review: false
+- id: ch01_u0062
+  source_lines:
+  - 27
+  - 27
+  bucket: description
+  text: 'Aesthetics tax: | 0.18%'
+  reason: R3 caption≠claim — device chrome the still shows; the rule it applies is spoken beside it.
+  needs_review: false
+- id: ch01_u0063
+  source_lines:
+  - 28
+  - 28
+  bucket: description
+  text: 'Other rubric taxes: | 0.33%'
+  reason: R3 caption≠claim — device chrome the still shows; the rule it applies is spoken beside it.
+  needs_review: false
+- id: ch01_u0064
+  source_lines:
+  - 29
+  - 29
+  bucket: description
+  text: 'Total land tax: | 1.51%'
+  reason: R3 caption≠claim — device chrome the still shows; the rule it applies is spoken beside it.
+  needs_review: false
+- id: ch01_u0065
+  source_lines:
+  - 30
+  - 30
+  bucket: narration
+  text: 'He then turned to his left, and zoomed his hand device in to point at the first few genuinely different buildings
+    he could find: one building made with an architectural style mixing wood and stone, another with a garden on the roof,
+    and a third, smaller but more luxurious looking, that was shaped like an octahedron, and had a beautifully arranged square
+    garden along the perimeter of the territory with a maple tree brimming with red leaves at each corner.'
+  reason: R3 picture-cannot-carry — the action decides what happens next; a still cannot assert it.
+  needs_review: false
+- id: ch01_u0066
+  source_lines:
+  - 30
+  - 30
+  bucket: narration
+  text: ' All three paid aesthetics taxes significantly lower than Badra St #1103, and one was even slightly negative.'
+  reason: R3 world≠scene — how Veridia works; a still may show a symptom, the mechanism is spoken.
+  needs_review: false
+- id: ch01_u0067
+  source_lines:
+  - 31
+  - 31
+  bucket: narration
+  text: He then zoomed in to another building that he could barely make out in the distance.
+  reason: R3 picture-cannot-carry — the action decides what happens next; a still cannot assert it.
+  needs_review: false
+- id: ch01_u0068
+  source_lines:
+  - 31
+  - 31
+  bucket: narration
+  text: ' At this distance, the trees thickly lining the streets cleverly covered it up, but his hand device easily locked
+    on to it and downloaded both a close-up image and the tax percentages.'
+  reason: R3 world≠scene — how Veridia works; a still may show a symptom, the mechanism is spoken.
+  needs_review: false
+- id: ch01_u0069
+  source_lines:
+  - 32
+  - 32
+  bucket: narration
+  text: The building itself was a corporate headquarters for an aviation company.
+  reason: R3 world≠scene — how Veridia works; a still may show a symptom, the mechanism is spoken.
+  needs_review: false
+- id: ch01_u0070
+  source_lines:
+  - 32
+  - 32
+  bucket: description
+  text: ' The company had had the bright idea to make their office look like an aeroplane.'
+  reason: R3 visual_interpretation — stageable place, crowd, or view; the plot claim is spoken beside it.
+  needs_review: false
+- id: ch01_u0071
+  source_lines:
+  - 32
+  - 32
+  bucket: narration
+  text: ' It was impressive architecture, he thought, but he would certainly demand some compensation if he had to walk by
+    it every morning.'
+  reason: R3 interior cognition — the thought or judgment is the claim, not a gesture.
+  needs_review: false
+- id: ch01_u0072
+  source_lines:
+  - 33
+  - 33
+  bucket: narration
+  text: He checked its taxes.
+  reason: R3 picture-cannot-carry — the action decides what happens next; a still cannot assert it.
+  needs_review: false
+- id: ch01_u0073
+  source_lines:
+  - 34
+  - 34
+  bucket: description
+  text: 'Clearhill Ave #980'
+  reason: R3 caption≠claim — device chrome the still shows; the rule it applies is spoken beside it.
+  needs_review: false
+- id: ch01_u0074
+  source_lines:
+  - 35
+  - 35
+  bucket: description
+  text: 'Base land tax: | 1.00%'
+  reason: R3 caption≠claim — device chrome the still shows; the rule it applies is spoken beside it.
+  needs_review: false
+- id: ch01_u0075
+  source_lines:
+  - 36
+  - 36
+  bucket: description
+  text: 'Aesthetics tax: | 0.59%'
+  reason: R3 caption≠claim — device chrome the still shows; the rule it applies is spoken beside it.
+  needs_review: false
+- id: ch01_u0076
+  source_lines:
+  - 37
+  - 37
+  bucket: description
+  text: 'Other rubric taxes: | 0.30%'
+  reason: R3 caption≠claim — device chrome the still shows; the rule it applies is spoken beside it.
+  needs_review: false
+- id: ch01_u0077
+  source_lines:
+  - 38
+  - 38
+  bucket: description
+  text: 'Total land tax: | 1.89%'
+  reason: R3 caption≠claim — device chrome the still shows; the rule it applies is spoken beside it.
+  needs_review: false
+- id: ch01_u0078
+  source_lines:
+  - 39
+  - 39
+  bucket: narration
+  text: Well deserved, Gladias thought.
+  reason: R3 interior cognition — the thought or judgment is the claim, not a gesture.
+  needs_review: false
+- id: ch01_u0079
+  source_lines:
+  - 39
+  - 39
+  bucket: narration
+  text: ' Though he was glad that Veridia''s institutions let people with tastes that were so different from his express themselves,
+    even if they had to pay for the privilege.'
+  reason: R3 world≠scene — how Veridia works; a still may show a symptom, the mechanism is spoken.
+  needs_review: false
+- id: ch01_u0080
+  source_lines:
+  - 40
+  - 40
+  bucket: narration
+  text: Gladias's mind snapped back to his task.
+  reason: R3 interior cognition — the thought or judgment is the claim, not a gesture.
+  needs_review: false
+- id: ch01_u0081
+  source_lines:
+  - 40
+  - 40
+  bucket: narration
+  text: ' He was voting on the blue and grey building right in front of him.'
+  reason: R3 picture-cannot-carry — the action decides what happens next; a still cannot assert it.
+  needs_review: false
+- id: ch01_u0082
+  source_lines:
+  - 40
+  - 40
+  bucket: narration
+  text: ' He took a look at the interface again.'
+  reason: R3 picture-cannot-carry — the action decides what happens next; a still cannot assert it.
+  needs_review: false
+- id: ch01_u0083
+  source_lines:
+  - 41
+  - 41
+  bucket: description
+  text: 'Vote on: Badra St #1103'
+  reason: R3 caption≠claim — device chrome the still shows; the rule it applies is spoken beside it.
+  needs_review: false
+- id: ch01_u0084
+  source_lines:
+  - 42
+  - 42
+  bucket: description
+  text: 'Emerald AI summary: Five-storey apartment building.'
+  reason: R3 caption≠claim — device chrome the still shows; the rule it applies is spoken beside it.
+  needs_review: false
+- id: ch01_u0085
+  source_lines:
+  - 42
+  - 42
+  bucket: description
+  text: ' Blue-grey colored.'
+  reason: R3 caption≠claim — device chrome the still shows; the rule it applies is spoken beside it.
+  needs_review: false
+- id: ch01_u0086
+  source_lines:
+  - 43
+  - 43
+  bucket: description
+  text: -5 0 5
+  reason: R3 caption≠claim — device chrome the still shows; the rule it applies is spoken beside it.
+  needs_review: false
+- id: ch01_u0087
+  source_lines:
+  - 44
+  - 44
+  bucket: description
+  text: Select
+  reason: R3 caption≠claim — device chrome the still shows; the rule it applies is spoken beside it.
+  needs_review: false
+- id: ch01_u0088
+  source_lines:
+  - 45
+  - 45
+  bucket: narration
+  text: This was quadratic voting, he remembered.
+  reason: R3 world≠scene — how Veridia works; a still may show a symptom, the mechanism is spoken.
+  needs_review: false
+- id: ch01_u0089
+  source_lines:
+  - 45
+  - 45
+  bucket: narration
+  text: ' All his votes would be automatically shifted, stretched or squeezed so that the total average of the votes becomes
+    zero, and the average of the squares of the votes becomes one.'
+  reason: R3 world≠scene — how Veridia works; a still may show a symptom, the mechanism is spoken.
+  needs_review: false
+- id: ch01_u0090
+  source_lines:
+  - 45
+  - 45
+  bucket: narration
+  text: ' So there was no point in voting up on everything, down on everything, or overly extreme on everything.'
+  reason: R3 world≠scene — how Veridia works; a still may show a symptom, the mechanism is spoken.
+  needs_review: false
+- id: ch01_u0091
+  source_lines:
+  - 45
+  - 45
+  bucket: narration
+  text: ' It was best, mathematically provably best, to vote not just the direction you felt right, but also with the strength
+    you felt right - not more, not less.'
+  reason: R3 world≠scene — how Veridia works; a still may show a symptom, the mechanism is spoken.
+  needs_review: false
+- id: ch01_u0092
+  source_lines:
+  - 46
+  - 46
+  bucket: narration
+  text: Gladias's mind struggled.
+  reason: R3 interior cognition — the thought or judgment is the claim, not a gesture.
+  needs_review: false
+- id: ch01_u0093
+  source_lines:
+  - 46
+  - 46
+  bucket: narration
+  text: ' The aesthetics taxes given to each building seemed ... already fair?'
+  reason: R3 interior cognition — the thought or judgment is the claim, not a gesture.
+  needs_review: false
+- id: ch01_u0094
+  source_lines:
+  - 46
+  - 46
+  bucket: narration
+  text: ' Maybe the aeroplane building was perhaps being treated a little too harshly.'
+  reason: R3 interior cognition — the thought or judgment is the claim, not a gesture.
+  needs_review: false
+- id: ch01_u0095
+  source_lines:
+  - 46
+  - 46
+  bucket: narration
+  text: ' Allowing such a building to stand is not just a concession to people''s freedom to do their own thing on their own
+    land, it also brought genuine variety to Meldan.'
+  reason: R3 interior cognition — the thought or judgment is the claim, not a gesture.
+  needs_review: false
+- id: ch01_u0096
+  source_lines:
+  - 46
+  - 46
+  bucket: narration
+  text: ' Maybe it''s okay to have in what was already a corporate district.'
+  reason: R3 interior cognition — the thought or judgment is the claim, not a gesture.
+  needs_review: false
+- id: ch01_u0097
+  source_lines:
+  - 47
+  - 47
+  bucket: narration
+  text: 'Then he reminded himself that he was not voting on the aeroplane building, he was voting on Badra St #1103.'
+  reason: R3 interior cognition — the thought or judgment is the claim, not a gesture.
+  needs_review: false
+- id: ch01_u0098
+  source_lines:
+  - 48
+  - 48
+  bucket: narration
+  text: Right, he thought.
+  reason: R3 interior cognition — the thought or judgment is the claim, not a gesture.
+  needs_review: false
+- id: ch01_u0099
+  source_lines:
+  - 48
+  - 48
+  bucket: narration
+  text: ' What decision to make?'
+  reason: R3 interior cognition — the thought or judgment is the claim, not a gesture.
+  needs_review: false
+- id: ch01_u0100
+  source_lines:
+  - 48
+  - 48
+  bucket: narration
+  text: ' Support or oppose?'
+  reason: R3 interior cognition — the thought or judgment is the claim, not a gesture.
+  needs_review: false
+- id: ch01_u0101
+  source_lines:
+  - 49
+  - 49
+  bucket: narration
+  text: After thinking for a moment, he finally decided by raw instinct, and pushed the slider only a slight amount toward
+    the right.
+  reason: R3 picture-cannot-carry — the action decides what happens next; a still cannot assert it.
+  needs_review: false
+- id: ch01_u0102
+  source_lines:
+  - 50
+  - 50
+  bucket: narration
+  text: 'He hit '
+  reason: R3 picture-cannot-carry — the action decides what happens next; a still cannot assert it.
+  needs_review: false
+- id: ch01_u0103
+  source_lines:
+  - 50
+  - 50
+  bucket: dialog
+  text: '"Select"'
+  reason: R1 in-world quoted speech.
+  needs_review: false
+- id: ch01_u0104
+  source_lines:
+  - 50
+  - 50
+  bucket: description
+  text: .
+  reason: R3a not_critical_to_reader_context — punctuation left when the quote was split.
+  needs_review: false
+- id: ch01_u0105
+  source_lines:
+  - 51
+  - 51
+  bucket: narration
+  text: That was just a warmup, he thought - a random fluke that he had been assigned an aesthetics vote as a Veridian citizen
+    right before one of his more consequential votes as an Acolyte in the Order of Steering.
+  reason: R3 interior cognition — the thought or judgment is the claim, not a gesture.
+  needs_review: false
+- id: ch01_u0106
+  source_lines:
+  - 51
+  - 51
+  bucket: narration
+  text: ' That vote had been hard.'
+  reason: R3 interior cognition — the thought or judgment is the claim, not a gesture.
+  needs_review: false
+- id: ch01_u0107
+  source_lines:
+  - 51
+  - 51
+  bucket: narration
+  text: ' The vote that he was about to do would be far more challenging - and there, the system would be keeping score.'
+  reason: R3 interior cognition — the thought or judgment is the claim, not a gesture.
+  needs_review: false
+- id: ch01_u0108
+  source_lines:
+  - 52
+  - 52
+  bucket: narration
+  text: 'He continued walking, and after a minute he arrived at an opening in the soundproof barrier: the entrance to the
+    concert that he was attending.'
+  reason: R3b scene establishment — the cold listener needs this place before the next beat.
+  needs_review: false
+- id: ch01_u0109
+  source_lines:
+  - 53
+  - 53
+  bucket: narration
+  text: Gladias held his hand device near a circle with a glowing green outline on the entrance gate.
+  reason: R3 picture-cannot-carry — the action decides what happens next; a still cannot assert it.
+  needs_review: false
+- id: ch01_u0110
+  source_lines:
+  - 53
+  - 53
+  bucket: narration
+  text: ' He waited briefly as his hand device produced a cryptographic proof, and then a machine embedded in the entrance
+    gate verified it.'
+  reason: R3 picture-cannot-carry — the action decides what happens next; a still cannot assert it.
+  needs_review: false
+- id: ch01_u0111
+  source_lines:
+  - 54
+  - 54
+  bucket: dialog
+  text: '"Verified, welcome"'
+  reason: R1 in-world quoted speech.
+  needs_review: false
+- id: ch01_u0112
+  source_lines:
+  - 54
+  - 54
+  bucket: description
+  text: ', the machine said.'
+  reason: R3 dialog_attribution_crumb — names the speaker beside the quote, not a separate claim.
+  needs_review: false
+- id: ch01_u0113
+  source_lines:
+  - 55
+  - 55
+  bucket: narration
+  text: The gate learned that someone holding a valid and unused credential had arrived - and nothing else.
+  reason: R3 world≠scene — how Veridia works; a still may show a symptom, the mechanism is spoken.
+  needs_review: false
+- id: ch01_u0114
+  source_lines:
+  - 56
+  - 56
+  bucket: narration
+  text: Gladias passed through the gate, and headed toward the main concert area.
+  reason: R3b scene establishment — the cold listener needs this place before the next beat.
+  needs_review: false
+- id: ch01_u0115
+  source_lines:
+  - 57
+  - 57
+  bucket: narration
+  text: He could see a few of the attendees wearing the same signature Veridian Privacy Robe that he was wearing.
+  reason: R3 picture-cannot-carry — the action decides what happens next; a still cannot assert it.
+  needs_review: false
+- id: ch01_u0116
+  source_lines:
+  - 57
+  - 57
+  bucket: narration
+  text: ' This was a loose-fitting dark purple dress that covered the full body from the hood covering the wearer''s head
+    down to the ankles.'
+  reason: R3 world≠scene — how Veridia works; a still may show a symptom, the mechanism is spoken.
+  needs_review: false
+- id: ch01_u0117
+  source_lines:
+  - 57
+  - 57
+  bucket: narration
+  text: ' Below the ankles, privacy robe wearers all wore shoes of the same dark purple color.'
+  reason: R3 world≠scene — how Veridia works; a still may show a symptom, the mechanism is spoken.
+  needs_review: false
+- id: ch01_u0118
+  source_lines:
+  - 58
+  - 58
+  bucket: description
+  text: The other attendees were mostly wearing simple shirts, either plain colored or featuring slogans of their favorite
+    bands.
+  reason: R3 visual_interpretation — stageable place, crowd, or view; the plot claim is spoken beside it.
+  needs_review: false
+- id: ch01_u0119
+  source_lines:
+  - 59
+  - 59
+  bucket: description
+  text: Some were moving forward with clear intent and efficiency, just like Gladias.
+  reason: R3 visual_interpretation — stageable place, crowd, or view; the plot claim is spoken beside it.
+  needs_review: false
+- id: ch01_u0120
+  source_lines:
+  - 59
+  - 59
+  bucket: description
+  text: ' Others were dancing.'
+  reason: R3 visual_interpretation — stageable place, crowd, or view; the plot claim is spoken beside it.
+  needs_review: false
+- id: ch01_u0121
+  source_lines:
+  - 59
+  - 59
+  bucket: description
+  text: ' Others were chatting with each other.'
+  reason: R3 visual_interpretation — stageable place, crowd, or view; the plot claim is spoken beside it.
+  needs_review: false
+- id: ch01_u0122
+  source_lines:
+  - 59
+  - 59
+  bucket: description
+  text: ' And still others were walking forward calmly, simply trying to passively enjoy the show.'
+  reason: R3 visual_interpretation — stageable place, crowd, or view; the plot claim is spoken beside it.
+  needs_review: false
+- id: ch01_u0123
+  source_lines:
+  - 60
+  - 60
+  bucket: narration
+  text: Gladias emerged into a large open field surrounded by a high soundproof barrier - the same barrier that Gladias saw
+    before, but from the inside.
+  reason: R3b scene establishment — the cold listener needs this place before the next beat.
+  needs_review: false
+- id: ch01_u0124
+  source_lines:
+  - 61
+  - 61
+  bucket: narration
+  text: Gladias pushed through the crowd, as the noise became louder.
+  reason: R3 still-only carrier — an onset the still cannot assert (buzz, voice, cheer, footsteps, doorbell).
+  needs_review: false
+- id: ch01_u0125
+  source_lines:
+  - 61
+  - 61
+  bucket: description
+  text: ' He pulled on a strap on his privacy robe''s front face cover, tightening a belt that separated the area below his
+    nose from the area above his nose.'
+  reason: R3 visual_interpretation — stageable place, crowd, or view; the plot claim is spoken beside it.
+  needs_review: false
+- id: ch01_u0126
+  source_lines:
+  - 61
+  - 61
+  bucket: narration
+  text: ' The program on airborne virus transmission that he had been listening to only minutes earlier had primed him to
+    take care to not get sick.'
+  reason: R3 picture-cannot-carry — the action decides what happens next; a still cannot assert it.
+  needs_review: false
+- id: ch01_u0127
+  source_lines:
+  - 62
+  - 62
+  bucket: narration
+  text: He soon got to the concert stage area, and was able to clearly hear the gnarly voice of Dreadknot's lead singer.
+  reason: R3 still-only carrier — an onset the still cannot assert (buzz, voice, cheer, footsteps, doorbell).
+  needs_review: false
+- id: ch01_u0128
+  source_lines:
+  - 63
+  - 63
+  bucket: dialog
+  text: WE MEET THEM WITH OUR FURY IN OUR HEARTS
+  reason: R1 in-world speech — Dreadknot's lyric is sung aloud; the segmenter left it unquoted.
+  needs_review: false
+- id: ch01_u0129
+  source_lines:
+  - 64
+  - 64
+  bucket: dialog
+  text: AND FLAY THEIR FLESH WITH SHINING STEEL AND DARTS
+  reason: R1 in-world speech — Dreadknot's lyric is sung aloud; the segmenter left it unquoted.
+  needs_review: false
+- id: ch01_u0130
+  source_lines:
+  - 65
+  - 65
+  bucket: narration
+  text: Gladias took out his hand device again.
+  reason: R3 picture-cannot-carry — the action decides what happens next; a still cannot assert it.
+  needs_review: false
+- id: ch01_u0131
+  source_lines:
+  - 66
+  - 66
+  bucket: narration
+  text: Most people attending the concert were there to enjoy the music and hang out with their friends.
+  reason: R3 picture-cannot-carry — the action decides what happens next; a still cannot assert it.
+  needs_review: false
+- id: ch01_u0132
+  source_lines:
+  - 66
+  - 66
+  bucket: narration
+  text: ' For Gladias, this was certainly not his ideal entertainment - his preferred music was of a much softer and gentler
+    variety - but he did not dislike it either.'
+  reason: R3 interior cognition — the thought or judgment is the claim, not a gesture.
+  needs_review: false
+- id: ch01_u0133
+  source_lines:
+  - 66
+  - 66
+  bucket: narration
+  text: ' More than anything else, he found the concert interesting in an anthropological way, exploring the interests and
+    emotions of people he would otherwise have little interaction with.'
+  reason: R3 interior cognition — the thought or judgment is the claim, not a gesture.
+  needs_review: false
+- id: ch01_u0134
+  source_lines:
+  - 67
+  - 67
+  bucket: narration
+  text: But ultimately, Gladias was at the concert for quite a different purpose.
+  reason: R3 interior cognition — the thought or judgment is the claim, not a gesture.
+  needs_review: false
+- id: ch01_u0135
+  source_lines:
+  - 67
+  - 67
+  bucket: narration
+  text: ' Gladias checked the rubric on his hand device:'
+  reason: R3 picture-cannot-carry — the action decides what happens next; a still cannot assert it.
+  needs_review: false
+- id: ch01_u0136
+  source_lines:
+  - 68
+  - 68
+  bucket: description
+  text: Basic summary
+  reason: R3 caption≠claim — device chrome the still shows; the rule it applies is spoken beside it.
+  needs_review: false
+- id: ch01_u0137
+  source_lines:
+  - 69
+  - 69
+  bucket: description
+  text: Tier | Criteria | Tax rate
+  reason: R3 caption≠claim — device chrome the still shows; the rule it applies is spoken beside it.
+  needs_review: false
+- id: ch01_u0138
+  source_lines:
+  - 70
+  - 70
+  bucket: narration
+  text: 'Content strongly promotes two or more of the following: personal development, scientific and technical education,
+    kindness toward others, healthy family relationships, good conflict resolution practices, civic duty'
+  reason: R3 world≠scene — how Veridia works; a still may show a symptom, the mechanism is spoken.
+  needs_review: false
+- id: ch01_u0139
+  source_lines:
+  - 71
+  - 71
+  bucket: narration
+  text: Does not meet any Tier 4-5 criteria
+  reason: R3 world≠scene — how Veridia works; a still may show a symptom, the mechanism is spoken.
+  needs_review: false
+- id: ch01_u0140
+  source_lines:
+  - 72
+  - 72
+  bucket: narration
+  text: 1 | 0%
+  reason: R3 world≠scene — how Veridia works; a still may show a symptom, the mechanism is spoken.
+  needs_review: false
+- id: ch01_u0141
+  source_lines:
+  - 73
+  - 73
+  bucket: narration
+  text: 'Content weakly promotes one or more of the following: personal development, scientific and technical education, kindness
+    toward others, healthy family relationships, good conflict resolution practices, civic duty'
+  reason: R3 world≠scene — how Veridia works; a still may show a symptom, the mechanism is spoken.
+  needs_review: false
+- id: ch01_u0142
+  source_lines:
+  - 74
+  - 74
+  bucket: narration
+  text: Does not meet any Tier 4-5 criteria
+  reason: R3 world≠scene — how Veridia works; a still may show a symptom, the mechanism is spoken.
+  needs_review: false
+- id: ch01_u0143
+  source_lines:
+  - 75
+  - 75
+  bucket: narration
+  text: 2 | 10%
+  reason: R3 world≠scene — how Veridia works; a still may show a symptom, the mechanism is spoken.
+  needs_review: false
+- id: ch01_u0144
+  source_lines:
+  - 76
+  - 76
+  bucket: narration
+  text: Content does not meet any Tier 4-5 criteria
+  reason: R3 world≠scene — how Veridia works; a still may show a symptom, the mechanism is spoken.
+  needs_review: false
+- id: ch01_u0145
+  source_lines:
+  - 77
+  - 77
+  bucket: narration
+  text: 3 | 20%
+  reason: R3 world≠scene — how Veridia works; a still may show a symptom, the mechanism is spoken.
+  needs_review: false
+- id: ch01_u0146
+  source_lines:
+  - 78
+  - 78
+  bucket: narration
+  text: 'Content weakly promotes one or more of the following: violence, lawless behavior, use of anti-recommended substances,
+    gambling or risky investment, excessive display of wealth, poor conflict resolution practices, religious or ethnic hatred'
+  reason: R3 world≠scene — how Veridia works; a still may show a symptom, the mechanism is spoken.
+  needs_review: false
+- id: ch01_u0147
+  source_lines:
+  - 79
+  - 79
+  bucket: narration
+  text: 4 | 30%
+  reason: R3 world≠scene — how Veridia works; a still may show a symptom, the mechanism is spoken.
+  needs_review: false
+- id: ch01_u0148
+  source_lines:
+  - 80
+  - 80
+  bucket: narration
+  text: 'Content strongly promotes two or more of the following: violence, lawless behavior, use of anti-recommended substances,
+    gambling or risky investment, excessive display of wealth, poor conflict resolution practices, religious or ethnic hatred'
+  reason: R3 world≠scene — how Veridia works; a still may show a symptom, the mechanism is spoken.
+  needs_review: false
+- id: ch01_u0149
+  source_lines:
+  - 81
+  - 81
+  bucket: narration
+  text: 5 | 40%
+  reason: R3 world≠scene — how Veridia works; a still may show a symptom, the mechanism is spoken.
+  needs_review: false
+- id: ch01_u0150
+  source_lines:
+  - 82
+  - 82
+  bucket: narration
+  text: Tax rates increased by 2.5x on proceeds from Veridian national Quadratic Funding and Graph Funding.
+  reason: R3 world≠scene — how Veridia works; a still may show a symptom, the mechanism is spoken.
+  needs_review: false
+- id: ch01_u0151
+  source_lines:
+  - 82
+  - 82
+  bucket: description
+  text: ' View relevant precedents Back'
+  reason: R3 caption≠claim — device chrome the still shows; the rule it applies is spoken beside it.
+  needs_review: false
+- id: ch01_u0152
+  source_lines:
+  - 83
+  - 83
+  bucket: narration
+  text: In Veridia, very few things are strictly banned.
+  reason: R3 world≠scene — how Veridia works; a still may show a symptom, the mechanism is spoken.
+  needs_review: false
+- id: ch01_u0153
+  source_lines:
+  - 83
+  - 83
+  bucket: narration
+  text: ' If Dreadknot wanted to, they could have all their songs repeatedly shouting '
+  reason: R3 world≠scene — how Veridia works; a still may show a symptom, the mechanism is spoken.
+  needs_review: false
+- id: ch01_u0154
+  source_lines:
+  - 83
+  - 83
+  bucket: dialog
+  text: '"Hail the Arctic Emperor"'
+  reason: R1 in-world quoted speech.
+  needs_review: false
+- id: ch01_u0155
+  source_lines:
+  - 83
+  - 83
+  bucket: narration
+  text: ' and '
+  reason: R3 world≠scene — how Veridia works; a still may show a symptom, the mechanism is spoken.
+  needs_review: false
+- id: ch01_u0156
+  source_lines:
+  - 83
+  - 83
+  bucket: dialog
+  text: '"we hope all government officials get painfully murdered"'
+  reason: R1 in-world quoted speech.
+  needs_review: false
+- id: ch01_u0157
+  source_lines:
+  - 83
+  - 83
+  bucket: narration
+  text: ' over and over again, and they would never be shut down or go to jail.'
+  reason: R3 world≠scene — how Veridia works; a still may show a symptom, the mechanism is spoken.
+  needs_review: false
+- id: ch01_u0158
+  source_lines:
+  - 83
+  - 83
+  bucket: narration
+  text: ' But what Veridia does have is intricate systems of taxes and subsidies, maintained by a government-linked but decentralized
+    collective called the Order of Steering.'
+  reason: R3 world≠scene — how Veridia works; a still may show a symptom, the mechanism is spoken.
+  needs_review: false
+- id: ch01_u0159
+  source_lines:
+  - 84
+  - 84
+  bucket: narration
+  text: One part of this collective, the Keepers, voted on tax rubrics that determined what the taxes are.
+  reason: R3 world≠scene — how Veridia works; a still may show a symptom, the mechanism is spoken.
+  needs_review: false
+- id: ch01_u0160
+  source_lines:
+  - 84
+  - 84
+  bucket: narration
+  text: ' Another part, the Sentinels, audited individual businesses, each audit assigning a particular business a position
+    on a particular rubric.'
+  reason: R3 world≠scene — how Veridia works; a still may show a symptom, the mechanism is spoken.
+  needs_review: false
+- id: ch01_u0161
+  source_lines:
+  - 84
+  - 84
+  bucket: narration
+  text: ' Gladias was an Acolyte: an Order member in training.'
+  reason: R3 world≠scene — how Veridia works; a still may show a symptom, the mechanism is spoken.
+  needs_review: false
+- id: ch01_u0162
+  source_lines:
+  - 85
+  - 85
+  bucket: narration
+  text: And today, Gladias's task was to evaluate Dreadknot's position on the tax rubric for social impact of public performances.
+  reason: R3 world≠scene — how Veridia works; a still may show a symptom, the mechanism is spoken.
+  needs_review: false
+- id: ch01_u0163
+  source_lines:
+  - 86
+  - 86
+  bucket: dialog
+  text: THE SMOKE OF CITIES BURNING IN THE NIGHT
+  reason: R1 in-world speech — Dreadknot's lyric is sung aloud; the segmenter left it unquoted.
+  needs_review: false
+- id: ch01_u0164
+  source_lines:
+  - 87
+  - 87
+  bucket: dialog
+  text: WE LEAVE NO PLACE TO HIDE FOR ALL IN SIGHT
+  reason: R1 in-world speech — Dreadknot's lyric is sung aloud; the segmenter left it unquoted.
+  needs_review: false
+- id: ch01_u0165
+  source_lines:
+  - 88
+  - 88
+  bucket: narration
+  text: 'Gladias clicked '
+  reason: R3 picture-cannot-carry — the action decides what happens next; a still cannot assert it.
+  needs_review: false
+- id: ch01_u0166
+  source_lines:
+  - 88
+  - 88
+  bucket: dialog
+  text: '"View relevant precedents"'
+  reason: R1 in-world quoted speech.
+  needs_review: false
+- id: ch01_u0167
+  source_lines:
+  - 88
+  - 88
+  bucket: narration
+  text: ', and scrolled through them.'
+  reason: R3 picture-cannot-carry — the action decides what happens next; a still cannot assert it.
+  needs_review: false
+- id: ch01_u0168
+  source_lines:
+  - 88
+  - 88
+  bucket: narration
+  text: ' He pressed a side button.'
+  reason: R3 picture-cannot-carry — the action decides what happens next; a still cannot assert it.
+  needs_review: false
+- id: ch01_u0169
+  source_lines:
+  - 88
+  - 88
+  bucket: description
+  text: ' A small popup appeared on the top right: '
+  reason: R3 caption≠claim — device chrome the still shows; the rule it applies is spoken beside it.
+  needs_review: false
+- id: ch01_u0170
+  source_lines:
+  - 88
+  - 88
+  bucket: dialog
+  text: '"Emerald listening mode active"'
+  reason: R1 in-world quoted speech.
+  needs_review: false
+- id: ch01_u0171
+  source_lines:
+  - 88
+  - 88
+  bucket: description
+  text: .
+  reason: R3a not_critical_to_reader_context — punctuation left when the quote was split.
+  needs_review: false
+- id: ch01_u0172
+  source_lines:
+  - 88
+  - 88
+  bucket: narration
+  text: ' He did not speak; instead, he simply let Emerald listen to Dreadknot sing.'
+  reason: R3 picture-cannot-carry — the action decides what happens next; a still cannot assert it.
+  needs_review: false
+- id: ch01_u0173
+  source_lines:
+  - 88
+  - 88
+  bucket: narration
+  text: ' But even after five minutes of listening, only a few relevant precedents showed up.'
+  reason: R3 picture-cannot-carry — the action decides what happens next; a still cannot assert it.
+  needs_review: false
+- id: ch01_u0174
+  source_lines:
+  - 89
+  - 89
+  bucket: narration
+  text: 'Gladias switched the mode to '
+  reason: R3 picture-cannot-carry — the action decides what happens next; a still cannot assert it.
+  needs_review: false
+- id: ch01_u0175
+  source_lines:
+  - 89
+  - 89
+  bucket: dialog
+  text: '"analysis"'
+  reason: R1 in-world quoted speech.
+  needs_review: false
+- id: ch01_u0176
+  source_lines:
+  - 89
+  - 89
+  bucket: narration
+  text: ' and kept it listening for another five minutes.'
+  reason: R3 picture-cannot-carry — the action decides what happens next; a still cannot assert it.
+  needs_review: false
+- id: ch01_u0177
+  source_lines:
+  - 89
+  - 89
+  bucket: narration
+  text: ' Emerald listed some conclusions that sounded reasonable, but Gladias could tell it was unreliable.'
+  reason: R3 interior cognition — the thought or judgment is the claim, not a gesture.
+  needs_review: false
+- id: ch01_u0178
+  source_lines:
+  - 89
+  - 89
+  bucket: narration
+  text: ' There was just not enough source data on this kind of music for the Emerald AI to give good answers, and ultimately,
+    it was Gladias''s job to figure out when to defer to Emerald and when to let his own instinct have more of a say.'
+  reason: R3 interior cognition — the thought or judgment is the claim, not a gesture.
+  needs_review: false
+- id: ch01_u0179
+  source_lines:
+  - 89
+  - 89
+  bucket: narration
+  text: ' Here, instinct it was.'
+  reason: R3 interior cognition — the thought or judgment is the claim, not a gesture.
+  needs_review: false
+- id: ch01_u0180
+  source_lines:
+  - 90
+  - 90
+  bucket: narration
+  text: Well, the song was definitely violent.
+  reason: R3 interior cognition — the thought or judgment is the claim, not a gesture.
+  needs_review: false
+- id: ch01_u0181
+  source_lines:
+  - 91
+  - 91
+  bucket: narration
+  text: But on the other hand, over a century of Veridian civics lore made a distinction between advocating violence, and
+    merely showcasing it for entertainment value.
+  reason: R3 world≠scene — how Veridia works; a still may show a symptom, the mechanism is spoken.
+  needs_review: false
+- id: ch01_u0182
+  source_lines:
+  - 91
+  - 91
+  bucket: narration
+  text: ' Gladias could see and hear the audience dancing, cheering and enjoying the music.'
+  reason: R3 picture-cannot-carry — the action decides what happens next; a still cannot assert it.
+  needs_review: false
+- id: ch01_u0183
+  source_lines:
+  - 91
+  - 91
+  bucket: narration
+  text: ' They seemed to be having fun, not rising up in hatred against anyone.'
+  reason: R3 interior cognition — the thought or judgment is the claim, not a gesture.
+  needs_review: false
+- id: ch01_u0184
+  source_lines:
+  - 92
+  - 92
+  bucket: narration
+  text: But on the other other hand, Gladias knew that Sentinels in recent times paid less attention to that distinction than
+    before, and seemed to value a softer and gentler society almost as an end in itself.
+  reason: R3 world≠scene — how Veridia works; a still may show a symptom, the mechanism is spoken.
+  needs_review: false
+- id: ch01_u0185
+  source_lines:
+  - 93
+  - 93
+  bucket: narration
+  text: Gladias was not quite sure if this was what the Keepers who created that rubric intended, or if it was the right call
+    for society.
+  reason: R3 world≠scene — how Veridia works; a still may show a symptom, the mechanism is spoken.
+  needs_review: false
+- id: ch01_u0186
+  source_lines:
+  - 93
+  - 93
+  bucket: narration
+  text: ' In a few months, he would be a Sentinel in full standing, and would have more leeway to decide.'
+  reason: R3 world≠scene — how Veridia works; a still may show a symptom, the mechanism is spoken.
+  needs_review: false
+- id: ch01_u0187
+  source_lines:
+  - 93
+  - 93
+  bucket: narration
+  text: ' But for now, his freedom to decide was limited: the system was keeping score.'
+  reason: R3 world≠scene — how Veridia works; a still may show a symptom, the mechanism is spoken.
+  needs_review: false
+- id: ch01_u0188
+  source_lines:
+  - 94
+  - 94
+  bucket: description
+  text: Gladias looked down at his hand device.
+  reason: R3 caption≠claim — device chrome the still shows; the rule it applies is spoken beside it.
+  needs_review: false
+- id: ch01_u0189
+  source_lines:
+  - 95
+  - 95
+  bucket: description
+  text: Prediction score 50 60 70 80 90 100 3722 3723 3724 92
+  reason: R3 caption≠claim — device chrome the still shows; the rule it applies is spoken beside it.
+  needs_review: false
+- id: ch01_u0190
+  source_lines:
+  - 96
+  - 96
+  bucket: narration
+  text: Ten percent of the time, any audit made by Acolytes would be repeated by Sentinels.
+  reason: R3 world≠scene — how Veridia works; a still may show a symptom, the mechanism is spoken.
+  needs_review: false
+- id: ch01_u0191
+  source_lines:
+  - 96
+  - 96
+  bucket: narration
+  text: ' An Acolyte''s score reflected how well that portion of their votes predicted the Sentinels'' judgements.'
+  reason: R3 world≠scene — how Veridia works; a still may show a symptom, the mechanism is spoken.
+  needs_review: false
+- id: ch01_u0192
+  source_lines:
+  - 96
+  - 96
+  bucket: narration
+  text: ' Today, Gladias''s score was ninety two.'
+  reason: R3 world≠scene — how Veridia works; a still may show a symptom, the mechanism is spoken.
+  needs_review: false
+- id: ch01_u0193
+  source_lines:
+  - 96
+  - 96
+  bucket: narration
+  text: ' If it stayed above ninety, he would get in and become a Sentinel - or, if he changed his mind, a Keeper.'
+  reason: R3 world≠scene — how Veridia works; a still may show a symptom, the mechanism is spoken.
+  needs_review: false
+- id: ch01_u0194
+  source_lines:
+  - 96
+  - 96
+  bucket: narration
+  text: ' But if his score dropped by even three points, his career would be on hold for at least another year.'
+  reason: R3 world≠scene — how Veridia works; a still may show a symptom, the mechanism is spoken.
+  needs_review: false
+- id: ch01_u0195
+  source_lines:
+  - 97
+  - 97
+  bucket: narration
+  text: The rest of the screen was filled with chat messages.
+  reason: R3 picture-cannot-carry — the action decides what happens next; a still cannot assert it.
+  needs_review: false
+- id: ch01_u0196
+  source_lines:
+  - 97
+  - 97
+  bucket: narration
+  text: ' There were nine Acolytes assigned to this audit, split into three groups of three.'
+  reason: R3 picture-cannot-carry — the action decides what happens next; a still cannot assert it.
+  needs_review: false
+- id: ch01_u0197
+  source_lines:
+  - 97
+  - 97
+  bucket: narration
+  text: ' The other two members of his group could not agree.'
+  reason: R3 picture-cannot-carry — the action decides what happens next; a still cannot assert it.
+  needs_review: false
+- id: ch01_u0198
+  source_lines:
+  - 97
+  - 97
+  bucket: narration
+  text: ' One was insisting on Tier 3 - a sort of neutral judgement - and the other was harsher, demanding Tier 4.'
+  reason: R3 picture-cannot-carry — the action decides what happens next; a still cannot assert it.
+  needs_review: false
+- id: ch01_u0199
+  source_lines:
+  - 98
+  - 98
+  bucket: description
+  text: Gladias sighed.
+  reason: R3 performance_already_carries — the sigh, smile, or embrace is the picture.
+  needs_review: false
+- id: ch01_u0200
+  source_lines:
+  - 98
+  - 98
+  bucket: narration
+  text: ' The other two groups were probably thinking the same way.'
+  reason: R3 interior cognition — the thought or judgment is the claim, not a gesture.
+  needs_review: false
+- id: ch01_u0201
+  source_lines:
+  - 98
+  - 98
+  bucket: narration
+  text: ' If we simplify and say every other Acolyte was a coin-flip between Tier 3 and Tier 4, then by the binomial formula,
+    the probability the other six would also be evenly split was six choose three - 20 - divided by 64, or about thirty-one
+    percent.'
+  reason: R3 interior cognition — the thought or judgment is the claim, not a gesture.
+  needs_review: false
+- id: ch01_u0202
+  source_lines:
+  - 98
+  - 98
+  bucket: narration
+  text: ' Now if the other Acolytes'' votes were not coin-flips ... eh, calculating that exactly is too hard, but it''s definitely
+    lower, let''s just say twenty percent.'
+  reason: R3 interior cognition — the thought or judgment is the claim, not a gesture.
+  needs_review: false
+- id: ch01_u0203
+  source_lines:
+  - 98
+  - 98
+  bucket: narration
+  text: ' A twenty or thirty percent chance his vote would significantly affect Dreadknot''s tax rate for the next year.'
+  reason: R3 interior cognition — the thought or judgment is the claim, not a gesture.
+  needs_review: false
+- id: ch01_u0204
+  source_lines:
+  - 98
+  - 98
+  bucket: narration
+  text: ' Oh great.'
+  reason: R3 interior cognition — the thought or judgment is the claim, not a gesture.
+  needs_review: false
+- id: ch01_u0205
+  source_lines:
+  - 98
+  - 98
+  bucket: narration
+  text: ' Actual responsibility.'
+  reason: R3 interior cognition — the thought or judgment is the claim, not a gesture.
+  needs_review: false
+- id: ch01_u0206
+  source_lines:
+  - 99
+  - 99
+  bucket: description
+  text: Gladias looked around once more at the crowd.
+  reason: R3 visual_interpretation — stageable place, crowd, or view; the plot claim is spoken beside it.
+  needs_review: false
+- id: ch01_u0207
+  source_lines:
+  - 99
+  - 99
+  bucket: narration
+  text: ' The first song finished, and he heard them cheering.'
+  reason: R3 still-only carrier — an onset the still cannot assert (buzz, voice, cheer, footsteps, doorbell).
+  needs_review: false
+- id: ch01_u0208
+  source_lines:
+  - 99
+  - 99
+  bucket: narration
+  text: ' He felt a burst of courage.'
+  reason: R3 interior cognition — the thought or judgment is the claim, not a gesture.
+  needs_review: false
+- id: ch01_u0209
+  source_lines:
+  - 99
+  - 99
+  bucket: narration
+  text: ' He would take the ten percent chance of a hit to his prediction score.'
+  reason: R3 interior cognition — the thought or judgment is the claim, not a gesture.
+  needs_review: false
+- id: ch01_u0210
+  source_lines:
+  - 99
+  - 99
+  bucket: narration
+  text: ' Without thinking further, he pressed Tier 3.'
+  reason: R3 picture-cannot-carry — the action decides what happens next; a still cannot assert it.
+  needs_review: false
+- id: ch01_u0211
+  source_lines:
+  - 100
+  - 100
+  bucket: narration
+  text: For a brief moment, he felt proud of his decision.
+  reason: R3 interior cognition — the thought or judgment is the claim, not a gesture.
+  needs_review: false
+- id: ch01_u0212
+  source_lines:
+  - 101
+  - 101
+  bucket: dialog
+  text: '"HEY EVERYONE, IT''S AN ORDER MEMBER!"'
+  reason: R1 in-world quoted speech.
+  needs_review: false
+- id: ch01_u0213
+  source_lines:
+  - 101
+  - 101
+  bucket: narration
+  text: ', someone behind him yelled.'
+  reason: R3 picture-cannot-carry — the action decides what happens next; a still cannot assert it.
+  needs_review: false
+- id: ch01_u0214
+  source_lines:
+  - 102
+  - 102
+  bucket: narration
+  text: Gladias's body froze in shock for a moment.
+  reason: R3 interior cognition — the thought or judgment is the claim, not a gesture.
+  needs_review: false
+- id: ch01_u0215
+  source_lines:
+  - 102
+  - 102
+  bucket: narration
+  text: ' Before his mind could catch up, his eyes had already scanned the venue, and discovered the nearest exit.'
+  reason: R3 picture-cannot-carry — the action decides what happens next; a still cannot assert it.
+  needs_review: false
+- id: ch01_u0216
+  source_lines:
+  - 103
+  - 103
+  bucket: narration
+  text: He immediately understood what had happened.
+  reason: R3 interior cognition — the thought or judgment is the claim, not a gesture.
+  needs_review: false
+- id: ch01_u0217
+  source_lines:
+  - 103
+  - 103
+  bucket: narration
+  text: ' The security of the Order, particularly preventing influence and bribery, rests on the privacy of its members.'
+  reason: R3 world≠scene — how Veridia works; a still may show a symptom, the mechanism is spoken.
+  needs_review: false
+- id: ch01_u0218
+  source_lines:
+  - 103
+  - 103
+  bucket: narration
+  text: ' Order members are strictly forbidden to reveal their assigned task.'
+  reason: R3 world≠scene — how Veridia works; a still may show a symptom, the mechanism is spoken.
+  needs_review: false
+- id: ch01_u0219
+  source_lines:
+  - 103
+  - 103
+  bucket: narration
+  text: ' To make sure that Order members take their privacy seriously, they were kept on their toes by a sort of deliberately
+    engineered game.'
+  reason: R3 world≠scene — how Veridia works; a still may show a symptom, the mechanism is spoken.
+  needs_review: false
+- id: ch01_u0220
+  source_lines:
+  - 103
+  - 103
+  bucket: narration
+  text: ' Anyone can connect to the decentralized cryptographic network that manages the Order''s operations, and send in
+    a guess about what a particular Order member''s assigned task is, along with a small deposit.'
+  reason: R3 world≠scene — how Veridia works; a still may show a symptom, the mechanism is spoken.
+  needs_review: false
+- id: ch01_u0221
+  source_lines:
+  - 103
+  - 103
+  bucket: narration
+  text: ' If their guess is correct, the Order member''s salary is docked, and the discoverer gets half as a reward.'
+  reason: R3 world≠scene — how Veridia works; a still may show a symptom, the mechanism is spoken.
+  needs_review: false
+- id: ch01_u0222
+  source_lines:
+  - 104
+  - 104
+  bucket: narration
+  text: Before he could react any further, another man nearby, also wearing a privacy robe, broke and ran toward the fire
+    exit on the right.
+  reason: R3 picture-cannot-carry — the action decides what happens next; a still cannot assert it.
+  needs_review: false
+- id: ch01_u0223
+  source_lines:
+  - 104
+  - 104
+  bucket: narration
+  text: ' Everyone within ten meters took out their hand devices and pointed them at him, recording video.'
+  reason: R3 picture-cannot-carry — the action decides what happens next; a still cannot assert it.
+  needs_review: false
+- id: ch01_u0224
+  source_lines:
+  - 104
+  - 104
+  bucket: narration
+  text: ' Gladias immediately understood what had happened here too: a decoy.'
+  reason: R3 interior cognition — the thought or judgment is the claim, not a gesture.
+  needs_review: false
+- id: ch01_u0225
+  source_lines:
+  - 104
+  - 104
+  bucket: narration
+  text: ' Some member of the public altruistically diverting attention to himself, to give Gladias a chance to escape.'
+  reason: R3 interior cognition — the thought or judgment is the claim, not a gesture.
+  needs_review: false
+- id: ch01_u0226
+  source_lines:
+  - 105
+  - 105
+  bucket: narration
+  text: Gladias turned around, intending to run.
+  reason: R3 picture-cannot-carry — the action decides what happens next; a still cannot assert it.
+  needs_review: false
+- id: ch01_u0227
+  source_lines:
+  - 105
+  - 105
+  bucket: narration
+  text: ' But before he could take a step, he saw right in front of him a large burly man, pointing a hand device straight
+    at his face.'
+  reason: R3 picture-cannot-carry — the action decides what happens next; a still cannot assert it.
+  needs_review: false
+- id: ch01_u0228
+  source_lines:
+  - 106
+  - 106
+  bucket: narration
+  text: Gladias froze.
+  reason: R3 picture-cannot-carry — the action decides what happens next; a still cannot assert it.
+  needs_review: false
+- id: ch01_u0229
+  source_lines:
+  - 106
+  - 106
+  bucket: narration
+  text: ' At first, he thought that he was done for.'
+  reason: R3 interior cognition — the thought or judgment is the claim, not a gesture.
+  needs_review: false
+- id: ch01_u0230
+  source_lines:
+  - 106
+  - 106
+  bucket: narration
+  text: ' His mind raced through the possibilities, looking for any possible way out.'
+  reason: R3 interior cognition — the thought or judgment is the claim, not a gesture.
+  needs_review: false
+- id: ch01_u0231
+  source_lines:
+  - 106
+  - 106
+  bucket: narration
+  text: ' Finally, Gladias the thoughtful philosopher gave way to a different Gladias, more imaginative and mischievous -
+    a Gladias that had not been awake since recess in middle school.'
+  reason: R3 interior cognition — the thought or judgment is the claim, not a gesture.
+  needs_review: false
+- id: ch01_u0232
+  source_lines:
+  - 107
+  - 107
+  bucket: description
+  text: Gladias looked toward the right.
+  reason: R3 visual_interpretation — stageable place, crowd, or view; the plot claim is spoken beside it.
+  needs_review: false
+- id: ch01_u0233
+  source_lines:
+  - 108
+  - 108
+  bucket: dialog
+  text: '"Wait, is that a new screed from the Arctic Emperor?"'
+  reason: R1 in-world quoted speech.
+  needs_review: false
+- id: ch01_u0234
+  source_lines:
+  - 108
+  - 108
+  bucket: description
+  text: ', he asked.'
+  reason: R3 dialog_attribution_crumb — names the speaker beside the quote, not a separate claim.
+  needs_review: false
+- id: ch01_u0235
+  source_lines:
+  - 109
+  - 109
+  bucket: description
+  text: The man, confused, looked to where Gladias was looking.
+  reason: R3 visual_interpretation — stageable place, crowd, or view; the plot claim is spoken beside it.
+  needs_review: false
+- id: ch01_u0236
+  source_lines:
+  - 109
+  - 109
+  bucket: narration
+  text: ' At that moment, Gladias snatched the man''s hand device from his arm, and suddenly turned around.'
+  reason: R3 picture-cannot-carry — the action decides what happens next; a still cannot assert it.
+  needs_review: false
+- id: ch01_u0237
+  source_lines:
+  - 110
+  - 110
+  bucket: dialog
+  text: '"Delete all audio, images and video from the last longhour. Reboot."'
+  reason: R1 in-world quoted speech.
+  needs_review: false
+- id: ch01_u0238
+  source_lines:
+  - 111
+  - 111
+  bucket: narration
+  text: He began to run.
+  reason: R3 picture-cannot-carry — the action decides what happens next; a still cannot assert it.
+  needs_review: false
+- id: ch01_u0239
+  source_lines:
+  - 111
+  - 111
+  bucket: narration
+  text: ' A few ticks later, the device responded, '
+  reason: R3 picture-cannot-carry — the action decides what happens next; a still cannot assert it.
+  needs_review: false
+- id: ch01_u0240
+  source_lines:
+  - 111
+  - 111
+  bucket: dialog
+  text: '"4 files deleted"'
+  reason: R1 in-world quoted speech.
+  needs_review: false
+- id: ch01_u0241
+  source_lines:
+  - 111
+  - 111
+  bucket: narration
+  text: ', and briefly showed screenshots of some photos and videos.'
+  reason: R3 picture-cannot-carry — the action decides what happens next; a still cannot assert it.
+  needs_review: false
+- id: ch01_u0242
+  source_lines:
+  - 111
+  - 111
+  bucket: narration
+  text: ' The one on the bottom right was of Gladias''s face.'
+  reason: R3 picture-cannot-carry — the action decides what happens next; a still cannot assert it.
+  needs_review: false
+- id: ch01_u0243
+  source_lines:
+  - 111
+  - 111
+  bucket: narration
+  text: ' The screen turned black.'
+  reason: R3 picture-cannot-carry — the action decides what happens next; a still cannot assert it.
+  needs_review: false
+- id: ch01_u0244
+  source_lines:
+  - 112
+  - 112
+  bucket: narration
+  text: Gladias threw the hand device up into the air, hoping that his pursuer would choose not losing his device over chasing
+    him.
+  reason: R3 picture-cannot-carry — the action decides what happens next; a still cannot assert it.
+  needs_review: false
+- id: ch01_u0245
+  source_lines:
+  - 112
+  - 112
+  bucket: narration
+  text: ' He continued running.'
+  reason: R3 picture-cannot-carry — the action decides what happens next; a still cannot assert it.
+  needs_review: false
+- id: ch01_u0246
+  source_lines:
+  - 113
+  - 113
+  bucket: narration
+  text: Despite being slowed down by his shoes, which had high heels to raise his height to the same level as other robe wearers
+    and deliberately uneven soles to randomize his gait, Gladias managed to quickly reach the exit.
+  reason: R3 world≠scene — how Veridia works; a still may show a symptom, the mechanism is spoken.
+  needs_review: false
+- id: ch01_u0247
+  source_lines:
+  - 113
+  - 113
+  bucket: narration
+  text: ' Distracted by the rest of the commotion, the crowd seemed not to notice.'
+  reason: R3 picture-cannot-carry — the action decides what happens next; a still cannot assert it.
+  needs_review: false
+- id: ch01_u0248
+  source_lines:
+  - 114
+  - 114
+  bucket: narration
+  text: He exited the concert venue, and hopped onto a local autobus.
+  reason: R3b scene establishment — the cold listener needs this place before the next beat.
+  needs_review: false
+- id: ch01_u0249
+  source_lines:
+  - 115
+  - 115
+  bucket: narration
+  text: The autobus was nearly empty.
+  reason: R3b scene establishment — the cold listener needs this place before the next beat.
+  needs_review: false
+- id: ch01_u0250
+  source_lines:
+  - 115
+  - 115
+  bucket: narration
+  text: ' To his left, Gladias saw two other people, both wearing privacy robes.'
+  reason: R3 picture-cannot-carry — the action decides what happens next; a still cannot assert it.
+  needs_review: false
+- id: ch01_u0251
+  source_lines:
+  - 115
+  - 115
+  bucket: narration
+  text: ' Were they male, female, young or old, he could not tell.'
+  reason: R3 world≠scene — how Veridia works; a still may show a symptom, the mechanism is spoken.
+  needs_review: false
+- id: ch01_u0252
+  source_lines:
+  - 115
+  - 115
+  bucket: description
+  text: ' To his right, he saw a teenager wearing ordinary clothes and a backpack, who seemed to be coming home from school.'
+  reason: R3 visual_interpretation — stageable place, crowd, or view; the plot claim is spoken beside it.
+  needs_review: false
+- id: ch01_u0253
+  source_lines:
+  - 116
+  - 116
+  bucket: narration
+  text: His eyes wandered to the advertisements on the inside walls of the autobus.
+  reason: R3 picture-cannot-carry — the action decides what happens next; a still cannot assert it.
+  needs_review: false
+- id: ch01_u0254
+  source_lines:
+  - 117
+  - 117
+  bucket: narration
+  text: The first advertisement was a poster reminding Veridians of the importance of lifelong learning.
+  reason: R3 picture-cannot-carry — the action decides what happens next; a still cannot assert it.
+  needs_review: false
+- id: ch01_u0255
+  source_lines:
+  - 117
+  - 117
+  bucket: description
+  text: ' On the left side of the poster was a picture of a classroom with a child, a middle-aged woman, and a much older
+    man, all reading textbooks together.'
+  reason: R3 visual_interpretation — stageable place, crowd, or view; the plot claim is spoken beside it.
+  needs_review: false
+- id: ch01_u0256
+  source_lines:
+  - 117
+  - 117
+  bucket: narration
+  text: ' On the right side of the poster was the text:'
+  reason: R3 picture-cannot-carry — the action decides what happens next; a still cannot assert it.
+  needs_review: false
+- id: ch01_u0257
+  source_lines:
+  - 118
+  - 118
+  bucket: narration
+  text: School lasts until age 20.
+  reason: R3 world≠scene — how Veridia works; a still may show a symptom, the mechanism is spoken.
+  needs_review: false
+- id: ch01_u0258
+  source_lines:
+  - 118
+  - 118
+  bucket: narration
+  text: ' Education is every Veridian''s responsibility and duty for a lifetime.'
+  reason: R3 world≠scene — how Veridia works; a still may show a symptom, the mechanism is spoken.
+  needs_review: false
+- id: ch01_u0259
+  source_lines:
+  - 119
+  - 119
+  bucket: narration
+  text: Learn about Veridian Graph Funding-subsidized education programs for all ages today.
+  reason: R3 world≠scene — how Veridia works; a still may show a symptom, the mechanism is spoken.
+  needs_review: false
+- id: ch01_u0260
+  source_lines:
+  - 120
+  - 120
+  bucket: narration
+  text: The second advertisement was for Hydrafill, a brand selling water and various kinds of drinks.
+  reason: R3 picture-cannot-carry — the action decides what happens next; a still cannot assert it.
+  needs_review: false
+- id: ch01_u0261
+  source_lines:
+  - 120
+  - 120
+  bucket: narration
+  text: ' Nudged gently by Veridian Steering taxes, they had over the last twenty years become almost completely sugar free.'
+  reason: R3 world≠scene — how Veridia works; a still may show a symptom, the mechanism is spoken.
+  needs_review: false
+- id: ch01_u0262
+  source_lines:
+  - 121
+  - 121
+  bucket: description
+  text: On the left side of the advertisement, was the classic yellow and green colored Hydrafill bottle.
+  reason: R3 visual_interpretation — stageable place, crowd, or view; the plot claim is spoken beside it.
+  needs_review: false
+- id: ch01_u0263
+  source_lines:
+  - 121
+  - 121
+  bucket: narration
+  text: ' On the right side of the advertisement was the text:'
+  reason: R3 picture-cannot-carry — the action decides what happens next; a still cannot assert it.
+  needs_review: false
+- id: ch01_u0264
+  source_lines:
+  - 122
+  - 122
+  bucket: narration
+  text: Hydrafill
+  reason: R3 picture-cannot-carry — the action decides what happens next; a still cannot assert it.
+  needs_review: false
+- id: ch01_u0265
+  source_lines:
+  - 123
+  - 123
+  bucket: narration
+  text: Our drinks are proudly free of over 2,000 known poisons and anti-recommended substances.
+  reason: R3 picture-cannot-carry — the action decides what happens next; a still cannot assert it.
+  needs_review: false
+- id: ch01_u0266
+  source_lines:
+  - 124
+  - 124
+  bucket: description
+  text: Gladias smiled.
+  reason: R3 performance_already_carries — the sigh, smile, or embrace is the picture.
+  needs_review: false
+- id: ch01_u0267
+  source_lines:
+  - 125
+  - 125
+  bucket: narration
+  text: He wished that it had been the Hydrafill advertisement that he had been selected to vote on, and not the blue and
+    grey building.
+  reason: R3 interior cognition — the thought or judgment is the claim, not a gesture.
+  needs_review: false
+- id: ch01_u0268
+  source_lines:
+  - 125
+  - 125
+  bucket: narration
+  text: ' He would have slid the slider almost all the way to the right for this one, he knew.'
+  reason: R3 interior cognition — the thought or judgment is the claim, not a gesture.
+  needs_review: false
+- id: ch01_u0269
+  source_lines:
+  - 126
+  - 126
+  bucket: narration
+  text: We need more fun in the world.
+  reason: R3 interior cognition — the thought or judgment is the claim, not a gesture.
+  needs_review: false
+- id: ch01_u0270
+  source_lines:
+  - 127
+  - 127
+  bucket: narration
+  text: Fifteen minutes later, Gladias stepped off the autobus.
+  reason: R3b scene establishment — the cold listener needs this place before the next beat.
+  needs_review: false
+- id: ch01_u0271
+  source_lines:
+  - 127
+  - 127
+  bucket: narration
+  text: ' After a short walk along a street, he arrived at his house.'
+  reason: R3b scene establishment — the cold listener needs this place before the next beat.
+  needs_review: false
+- id: ch01_u0272
+  source_lines:
+  - 127
+  - 127
+  bucket: narration
+  text: ' He opened the door.'
+  reason: R3b scene establishment — the cold listener needs this place before the next beat.
+  needs_review: false
+- id: ch01_u0273
+  source_lines:
+  - 128
+  - 128
+  bucket: dialog
+  text: '"Are you home, Seila?"'
+  reason: R1 in-world quoted speech.
+  needs_review: false
+- id: ch01_u0274
+  source_lines:
+  - 128
+  - 128
+  bucket: description
+  text: ', he shouted.'
+  reason: R3 dialog_attribution_crumb — names the speaker beside the quote, not a separate claim.
+  needs_review: false
+- id: ch01_u0275
+  source_lines:
+  - 129
+  - 129
+  bucket: dialog
+  text: '"Was just writing up my blog post"'
+  reason: R1 in-world quoted speech.
+  needs_review: false
+- id: ch01_u0276
+  source_lines:
+  - 129
+  - 129
+  bucket: description
+  text: ', she replied, and came out of her room to greet Gladias.'
+  reason: R3 dialog_attribution_crumb — names the speaker beside the quote, not a separate claim.
+  needs_review: false
+- id: ch01_u0277
+  source_lines:
+  - 130
+  - 130
+  bucket: dialog
+  text: '"So, what do we want for dinner?"'
+  reason: R1 in-world quoted speech.
+  needs_review: false
+- id: ch01_u0278
+  source_lines:
+  - 131
+  - 131
+  bucket: dialog
+  text: '"Well, the Dzego food truck is coming in seven minutes, how about we have that again?"'
+  reason: R1 in-world quoted speech.
+  needs_review: false
+- id: ch01_u0279
+  source_lines:
+  - 132
+  - 132
+  bucket: dialog
+  text: '"Sure! I assume the number ten for you again?"'
+  reason: R1 in-world quoted speech.
+  needs_review: false
+- id: ch01_u0280
+  source_lines:
+  - 133
+  - 133
+  bucket: dialog
+  text: '"Yep!"'
+  reason: R1 in-world quoted speech.
+  needs_review: false
+- id: ch01_u0281
+  source_lines:
+  - 134
+  - 134
+  bucket: dialog
+  text: '"Okay, I''ll have the number thirteen this time."'
+  reason: R1 in-world quoted speech.
+  needs_review: false
+- id: ch01_u0282
+  source_lines:
+  - 135
+  - 135
+  bucket: narration
+  text: Seila took out her hand device, and began to place the order.
+  reason: R3 picture-cannot-carry — the action decides what happens next; a still cannot assert it.
+  needs_review: false
+- id: ch01_u0283
+  source_lines:
+  - 136
+  - 136
+  bucket: narration
+  text: They heard loud footsteps coming down the stairs.
+  reason: R3 still-only carrier — an onset the still cannot assert (buzz, voice, cheer, footsteps, doorbell).
+  needs_review: false
+- id: ch01_u0284
+  source_lines:
+  - 137
+  - 137
+  bucket: dialog
+  text: '"Dad is home!"'
+  reason: R1 in-world quoted speech.
+  needs_review: false
+- id: ch01_u0285
+  source_lines:
+  - 137
+  - 137
+  bucket: narration
+  text: ', the younger boy, Zven, shouted.'
+  reason: R3 picture-cannot-carry — the action decides what happens next; a still cannot assert it.
+  needs_review: false
+- id: ch01_u0286
+  source_lines:
+  - 137
+  - 137
+  bucket: narration
+  text: ' Zven jumped down the stairs three steps at a time, and ran up to hug Gladias, who obliged.'
+  reason: R3 picture-cannot-carry — the action decides what happens next; a still cannot assert it.
+  needs_review: false
+- id: ch01_u0287
+  source_lines:
+  - 138
+  - 138
+  bucket: narration
+  text: The older teenage boy, Febric, walked down more slowly, carrying his hand device in one hand, attached by a cable
+    to a larger compute box in the other.
+  reason: R3 picture-cannot-carry — the action decides what happens next; a still cannot assert it.
+  needs_review: false
+- id: ch01_u0288
+  source_lines:
+  - 139
+  - 139
+  bucket: dialog
+  text: '"We''re ordering from the Dzego food truck. What do you guys want?"'
+  reason: R1 in-world quoted speech.
+  needs_review: false
+- id: ch01_u0289
+  source_lines:
+  - 139
+  - 139
+  bucket: description
+  text: ', Gladias asked.'
+  reason: R3 dialog_attribution_crumb — names the speaker beside the quote, not a separate claim.
+  needs_review: false
+- id: ch01_u0290
+  source_lines:
+  - 140
+  - 140
+  bucket: dialog
+  text: '"Number four!"'
+  reason: R1 in-world quoted speech.
+  needs_review: false
+- id: ch01_u0291
+  source_lines:
+  - 140
+  - 140
+  bucket: description
+  text: ', Febric answered.'
+  reason: R3 dialog_attribution_crumb — names the speaker beside the quote, not a separate claim.
+  needs_review: false
+- id: ch01_u0292
+  source_lines:
+  - 141
+  - 141
+  bucket: dialog
+  text: '"Number five, I win!"'
+  reason: R1 in-world quoted speech.
+  needs_review: false
+- id: ch01_u0293
+  source_lines:
+  - 141
+  - 141
+  bucket: description
+  text: ', Zven shouted.'
+  reason: R3 dialog_attribution_crumb — names the speaker beside the quote, not a separate claim.
+  needs_review: false
+- id: ch01_u0294
+  source_lines:
+  - 142
+  - 142
+  bucket: dialog
+  text: '"What about Lily and Hreda?"'
+  reason: R1 in-world quoted speech.
+  needs_review: false
+- id: ch01_u0295
+  source_lines:
+  - 143
+  - 143
+  bucket: dialog
+  text: '"Lily''s in the bathroom. Hreda will be back from after-school number theory in a longhour. Come on, you know she
+    always gets the number nine."'
+  reason: R1 in-world quoted speech.
+  needs_review: false
+- id: ch01_u0296
+  source_lines:
+  - 144
+  - 144
+  bucket: narration
+  text: The bathroom door opened, and Lily slowly walked out, her eyes looking to the ground.
+  reason: R3 picture-cannot-carry — the action decides what happens next; a still cannot assert it.
+  needs_review: false
+- id: ch01_u0297
+  source_lines:
+  - 145
+  - 145
+  bucket: description
+  text: 'Seila sighed. '
+  reason: R3 performance_already_carries — the sigh, smile, or embrace is the picture.
+  needs_review: false
+- id: ch01_u0298
+  source_lines:
+  - 145
+  - 145
+  bucket: dialog
+  text: '"What happened?"'
+  reason: R1 in-world quoted speech.
+  needs_review: false
+- id: ch01_u0299
+  source_lines:
+  - 146
+  - 146
+  bucket: dialog
+  text: '"Sixty percent on the history exam. Whatever..."'
+  reason: R1 in-world quoted speech.
+  needs_review: false
+- id: ch01_u0300
+  source_lines:
+  - 147
+  - 147
+  bucket: description
+  text: 'Seila turned, and put her arms around Lily. '
+  reason: R3 performance_already_carries — the sigh, smile, or embrace is the picture.
+  needs_review: false
+- id: ch01_u0301
+  source_lines:
+  - 147
+  - 147
+  bucket: dialog
+  text: '"It''s okay to not be good at everything"'
+  reason: R1 in-world quoted speech.
+  needs_review: false
+- id: ch01_u0302
+  source_lines:
+  - 147
+  - 147
+  bucket: description
+  text: ', she said softly.'
+  reason: R3 dialog_attribution_crumb — softly beside the quote, not a separate claim.
+  needs_review: false
+- id: ch01_u0303
+  source_lines:
+  - 148
+  - 148
+  bucket: narration
+  text: Lily turned her face further away from Seila and the family.
+  reason: R3 picture-cannot-carry — the action decides what happens next; a still cannot assert it.
+  needs_review: false
+- id: ch01_u0304
+  source_lines:
+  - 148
+  - 148
+  bucket: narration
+  text: ' She ran forward, and sat down on the couch.'
+  reason: R3 picture-cannot-carry — the action decides what happens next; a still cannot assert it.
+  needs_review: false
+- id: ch01_u0305
+  source_lines:
+  - 149
+  - 149
+  bucket: narration
+  text: Seila sighed, and ordered Lily the number eight.
+  reason: R3 picture-cannot-carry — the action decides what happens next; a still cannot assert it.
+  needs_review: false
+- id: ch01_u0306
+  source_lines:
+  - 150
+  - 150
+  bucket: narration
+  text: Seila clicked order.
+  reason: R3 picture-cannot-carry — the action decides what happens next; a still cannot assert it.
+  needs_review: false
+- id: ch01_u0307
+  source_lines:
+  - 150
+  - 150
+  bucket: description
+  text: ' Gladias, Seila, Zven and Febric sat at the table and waited.'
+  reason: R3 visual_interpretation — stageable place, crowd, or view; the plot claim is spoken beside it.
+  needs_review: false
+- id: ch01_u0308
+  source_lines:
+  - 151
+  - 151
+  bucket: narration
+  text: On the couch, Lily took out her hand device, and began intently watching and quickly tapping on the screen, devoting
+    all her attention to some game that Gladias and Seila could never make out.
+  reason: R3 picture-cannot-carry — the action decides what happens next; a still cannot assert it.
+  needs_review: false
+- id: ch01_u0309
+  source_lines:
+  - 152
+  - 152
+  bucket: narration
+  text: This was Gladias and Seila's fourth last dinner with the kids - of whom Zven and Lily were theirs, and Febric and
+    Hreda were from their co-family, Uncle Vil and Aunt Daia.
+  reason: R3 world≠scene — how Veridia works; a still may show a symptom, the mechanism is spoken.
+  needs_review: false
+- id: ch01_u0310
+  source_lines:
+  - 152
+  - 152
+  bucket: narration
+  text: ' In four days, Uncle Vil and Aunt Daia were going to come and pick all four kids up, and take care of them for the
+    next half of the year.'
+  reason: R3 world≠scene — how Veridia works; a still may show a symptom, the mechanism is spoken.
+  needs_review: false
+- id: ch01_u0311
+  source_lines:
+  - 153
+  - 153
+  bucket: description
+  text: Gladias sighed.
+  reason: R3 performance_already_carries — the sigh, smile, or embrace is the picture.
+  needs_review: false
+- id: ch01_u0312
+  source_lines:
+  - 153
+  - 153
+  bucket: narration
+  text: ' He would miss the kids.'
+  reason: R3 interior cognition — the thought or judgment is the claim, not a gesture.
+  needs_review: false
+- id: ch01_u0313
+  source_lines:
+  - 153
+  - 153
+  bucket: narration
+  text: ' But at the same time, he was looking forward to the six months of freedom.'
+  reason: R3 interior cognition — the thought or judgment is the claim, not a gesture.
+  needs_review: false
+- id: ch01_u0314
+  source_lines:
+  - 154
+  - 154
+  bucket: dialog
+  text: '"Are we still going to stay with Uncle Vil for six months?"'
+  reason: R1 in-world quoted speech.
+  needs_review: false
+- id: ch01_u0315
+  source_lines:
+  - 154
+  - 154
+  bucket: description
+  text: ', Zven asked.'
+  reason: R3 dialog_attribution_crumb — names the speaker beside the quote, not a separate claim.
+  needs_review: false
+- id: ch01_u0316
+  source_lines:
+  - 155
+  - 155
+  bucket: dialog
+  text: '"Of course!"'
+  reason: R1 in-world quoted speech.
+  needs_review: false
+- id: ch01_u0317
+  source_lines:
+  - 155
+  - 155
+  bucket: description
+  text: ', Seila replied.'
+  reason: R3 dialog_attribution_crumb — names the speaker beside the quote, not a separate claim.
+  needs_review: false
+- id: ch01_u0318
+  source_lines:
+  - 156
+  - 156
+  bucket: dialog
+  text: '"Yay, I love Uncle Vil!"'
+  reason: R1 in-world quoted speech.
+  needs_review: false
+- id: ch01_u0319
+  source_lines:
+  - 157
+  - 157
+  bucket: dialog
+  text: '"For me Vil is Dad!"'
+  reason: R1 in-world quoted speech.
+  needs_review: false
+- id: ch01_u0320
+  source_lines:
+  - 157
+  - 157
+  bucket: description
+  text: ', Febric made a point of reminding.'
+  reason: R3 dialog_attribution_crumb — names the speaker beside the quote, not a separate claim.
+  needs_review: false
+- id: ch01_u0321
+  source_lines:
+  - 157
+  - 157
+  bucket: narration
+  text: ' He thought for a moment longer. '
+  reason: R3 interior cognition — the thought or judgment is the claim, not a gesture.
+  needs_review: false
+- id: ch01_u0322
+  source_lines:
+  - 157
+  - 157
+  bucket: dialog
+  text: '"Uncle Glad and Aunt Seila, I love you both too!"'
+  reason: R1 in-world quoted speech.
+  needs_review: false
+- id: ch01_u0323
+  source_lines:
+  - 158
+  - 158
+  bucket: dialog
+  text: '"And I love you."'
+  reason: R1 in-world quoted speech.
+  needs_review: false
+- id: ch01_u0324
+  source_lines:
+  - 159
+  - 159
+  bucket: narration
+  text: A doorbell rang.
+  reason: R3 still-only carrier — an onset the still cannot assert (buzz, voice, cheer, footsteps, doorbell).
+  needs_review: false
+- id: ch01_u0325
+  source_lines:
+  - 159
+  - 159
+  bucket: narration
+  text: ' Gladias walked to the door, opened the door, and got a bag full of food boxes.'
+  reason: R3 picture-cannot-carry — the action decides what happens next; a still cannot assert it.
+  needs_review: false
+- id: ch01_u0326
+  source_lines:
+  - 159
+  - 159
+  bucket: narration
+  text: ' He set the bag on the table, and took out and gave each person the food box with their number on it.'
+  reason: R3 picture-cannot-carry — the action decides what happens next; a still cannot assert it.
+  needs_review: false
+- id: ch01_u0327
+  source_lines:
+  - 159
+  - 159
+  bucket: description
+  text: ' Gladias, Seila, Febric and Zven all started eating.'
+  reason: R3 visual_interpretation — stageable place, crowd, or view; the plot claim is spoken beside it.
+  needs_review: false
+- id: ch01_u0328
+  source_lines:
+  - 160
+  - 160
+  bucket: dialog
+  text: '"Any plans once Vil is here?"'
+  reason: R1 in-world quoted speech.
+  needs_review: false
+- id: ch01_u0329
+  source_lines:
+  - 160
+  - 160
+  bucket: description
+  text: ', Gladias asked.'
+  reason: R3 dialog_attribution_crumb — names the speaker beside the quote, not a separate claim.
+  needs_review: false
+- id: ch01_u0330
+  source_lines:
+  - 161
+  - 161
+  bucket: dialog
+  text: '"I''m going to visit Freetown for a month or two, see Jahn, maybe figure out some blog post to write on the United
+    Cities. I''ve spent so much time reading about their co-governance, actually looking forward to seeing more how it all
+    connects to what''s on the ground."'
+  reason: R1 in-world quoted speech.
+  needs_review: false
+- id: ch01_u0331
+  source_lines:
+  - 162
+  - 162
+  bucket: dialog
+  text: '"Nice! I''m going to go on some long walks in the forest and take a deep dive with the bot on the environment and
+    biology rubrics. Still have four more audits to do before I can become a Sentinel!"'
+  reason: R1 in-world quoted speech.
+  needs_review: false
+- id: ch01_u0332
+  source_lines:
+  - 163
+  - 163
+  bucket: description
+  text: Gladias and Seila both resumed eating.
+  reason: R3 visual_interpretation — stageable place, crowd, or view; the plot claim is spoken beside it.
+  needs_review: false
+- id: ch01_u0333
+  source_lines:
+  - 163
+  - 163
+  bucket: narration
+  text: ' Quietly, Lily walked up to the table, and began to open her food box as well.'
+  reason: R3 picture-cannot-carry — the action decides what happens next; a still cannot assert it.
+  needs_review: false
+- id: ch01_u0334
+  source_lines:
+  - 164
+  - 164
+  bucket: narration
+  text: At that moment, Gladias's hand device buzzed.
+  reason: R3 still-only carrier — an onset the still cannot assert (buzz, voice, cheer, footsteps, doorbell).
+  needs_review: false
+- id: ch01_u0335
+  source_lines:
+  - 164
+  - 164
+  bucket: narration
+  text: ' He took it out.'
+  reason: R3 picture-cannot-carry — the action decides what happens next; a still cannot assert it.
+  needs_review: false
+- id: ch01_u0336
+  source_lines:
+  - 164
+  - 164
+  bucket: narration
+  text: ' A single notification popped up.'
+  reason: R3 picture-cannot-carry — the action decides what happens next; a still cannot assert it.
+  needs_review: false
+- id: ch01_u0337
+  source_lines:
+  - 165
+  - 165
+  bucket: description
+  text: From | Message | Time
+  reason: R3 caption≠claim — device chrome the still shows; the rule it applies is spoken beside it.
+  needs_review: false
+- id: ch01_u0338
+  source_lines:
+  - 166
+  - 166
+  bucket: dialog
+  text: Anonymous Rep score ≥ 200 Verified ✓ | → | I saw you at the concert, I know that you are in the Order. | 60259
+  reason: R1 in-world speech — the anonymous message is addressed to Gladias.
+  needs_review: false
+- id: ch01_u0339
+  source_lines:
+  - 167
+  - 167
+  bucket: narration
+  text: 'And a few ticks later, another:'
+  reason: R3 picture-cannot-carry — the action decides what happens next; a still cannot assert it.
+  needs_review: false
+- id: ch01_u0340
+  source_lines:
+  - 168
+  - 168
+  bucket: description
+  text: From | Message | Time
+  reason: R3 caption≠claim — device chrome the still shows; the rule it applies is spoken beside it.
+  needs_review: false
+- id: ch01_u0341
+  source_lines:
+  - 169
+  - 169
+  bucket: dialog
+  text: Anonymous Rep score ≥ 200 Verified ✓ | → | Don't worry, I'm not intending to report you for the bounty.
+  reason: R1 in-world speech — the anonymous message is addressed to Gladias.
+  needs_review: false
+- id: ch01_u0342
+  source_lines:
+  - 169
+  - 169
+  bucket: dialog
+  text: ' But I do have a request that I would like to make. | 60266'
+  reason: R1 in-world speech — the anonymous message is addressed to Gladias.
+  needs_review: false

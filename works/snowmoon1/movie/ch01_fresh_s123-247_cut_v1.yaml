@@ -1,0 +1,459 @@
+package_id: snowmoon1_ch01_fresh_s123-247_cut_v1
+unit_range:
+- 123
+- 247
+plates: works/snowmoon1/movie/ch01_plates.yaml
+tts_manifest: works/snowmoon1/data/tts/ch01_fresh_v1_manifest.yaml
+buckets: works/snowmoon1/movie/ch01_buckets_v1.yaml
+scene_brief:
+- scene: s123-247
+  units:
+  - 123
+  - 247
+  intention: The concert is the crowd, the device, and the run. Lyrics and the tax argument stay off the
+    picture.
+notes: Each harvested picture is cut onto its sentence. Lines that name nothing visible keep the scene
+  already on screen.
+shots:
+- plate_id: plate_S123_1
+  from_spoken: 123
+  through_spoken: 123
+  at_offset_seconds: 0.0
+  hold_seconds: 9.108
+  why: establish the field
+- plate_id: plate_S124_1
+  from_spoken: 123
+  through_spoken: 126
+  at_offset_seconds: 9.108
+  hold_seconds: 4.8
+  why: the crowd is the way to the stage
+- plate_id: plate_S125_1
+  from_spoken: 126
+  through_spoken: 126
+  at_offset_seconds: 0.508
+  hold_seconds: 7.324
+  why: He pulled on a strap on his privacy robe's front face cover, tightening a
+- plate_id: plate_S127_1
+  from_spoken: 126
+  through_spoken: 129
+  at_offset_seconds: 7.832
+  hold_seconds: 11.5
+  why: arrive at the stage without inventing a face for the singer
+- plate_id: plate_S130_1
+  from_spoken: 129
+  through_spoken: 131
+  at_offset_seconds: 1.698
+  hold_seconds: 5.728
+  why: the device returns; the song he just heard is not staged
+- plate_id: plate_S131_1
+  from_spoken: 131
+  through_spoken: 132
+  at_offset_seconds: 1.659
+  hold_seconds: 5.75
+  why: the audience is there for the music, which is the place around him
+- plate_id: plate_S247_3
+  from_spoken: 132
+  through_spoken: 132
+  at_offset_seconds: 1.979
+  hold_seconds: 5.75
+  why: the crowd, orbit keeps the room while these lines name nothing a camera can take
+- plate_id: plate_S123_2
+  from_spoken: 132
+  through_spoken: 133
+  at_offset_seconds: 7.729
+  hold_seconds: 11.5
+  why: the field and the barrier, wider keeps the room while these lines name nothing a camera can take
+- plate_id: plate_S123_3
+  from_spoken: 133
+  through_spoken: 133
+  at_offset_seconds: 8.616
+  hold_seconds: 2.239
+  why: the field with no one, empty keeps the room while these lines name nothing a camera can take
+- plate_id: plate_S136_1
+  from_spoken: 134
+  through_spoken: 134
+  at_offset_seconds: 0.0
+  hold_seconds: 4.419
+  why: Basic summary
+- plate_id: plate_S135_1
+  from_spoken: 134
+  through_spoken: 138
+  at_offset_seconds: 4.419
+  hold_seconds: 5.75
+  why: the rubric is on the device he is holding, not a separate place
+- plate_id: plate_S169_1
+  from_spoken: 138
+  through_spoken: 138
+  at_offset_seconds: 2.329
+  hold_seconds: 5.75
+  why: 'A small popup appeared on the top right: keeps the room while these lines name nothing a camera
+    can take'
+- plate_id: plate_S137_1
+  from_spoken: 138
+  through_spoken: 140
+  at_offset_seconds: 8.079
+  hold_seconds: 11.5
+  why: Tier | Criteria | Tax rate
+- plate_id: plate_S123_4
+  from_spoken: 140
+  through_spoken: 141
+  at_offset_seconds: 1.87
+  hold_seconds: 11.5
+  why: three-quarter across the field, orbit keeps the room while these lines name nothing a camera can
+    take
+- plate_id: plate_S123_5
+  from_spoken: 141
+  through_spoken: 143
+  at_offset_seconds: 11.454
+  hold_seconds: 7.785
+  why: the barrier across the field, depth keeps the room while these lines name nothing a camera can
+    take
+- plate_id: plate_S146_1
+  from_spoken: 144
+  through_spoken: 146
+  at_offset_seconds: 0.0
+  hold_seconds: 11.5
+  why: the screen shows the tier row; the listed acts are not performed
+- plate_id: plate_S146_2
+  from_spoken: 146
+  through_spoken: 147
+  at_offset_seconds: 6.253
+  hold_seconds: 11.5
+  why: the hand device in the crowd, wider keeps the room while these lines name nothing a camera can
+    take
+- plate_id: plate_S123_6
+  from_spoken: 147
+  through_spoken: 148
+  at_offset_seconds: 1.702
+  hold_seconds: 11.5
+  why: the open field grass, closer keeps the room while these lines name nothing a camera can take
+- plate_id: plate_S123_7
+  from_spoken: 148
+  through_spoken: 148
+  at_offset_seconds: 11.211
+  hold_seconds: 5.025
+  why: the grass underfoot, insert keeps the room while these lines name nothing a camera can take
+- plate_id: plate_S151_1
+  from_spoken: 149
+  through_spoken: 152
+  at_offset_seconds: 0.0
+  hold_seconds: 11.5
+  why: View relevant precedents Back
+- plate_id: plate_S123_8
+  from_spoken: 152
+  through_spoken: 156
+  at_offset_seconds: 1.672
+  hold_seconds: 11.5
+  why: the field ahead of him, ots keeps the room while these lines name nothing a camera can take
+- plate_id: plate_S124_2
+  from_spoken: 156
+  through_spoken: 158
+  at_offset_seconds: 2.545
+  hold_seconds: 11.5
+  why: the crowd around him, wider keeps the room while these lines name nothing a camera can take
+- plate_id: plate_S124_3
+  from_spoken: 158
+  through_spoken: 160
+  at_offset_seconds: 5.926
+  hold_seconds: 11.5
+  why: Gladias in the crowd, closer keeps the room while these lines name nothing a camera can take
+- plate_id: plate_S131_2
+  from_spoken: 160
+  through_spoken: 161
+  at_offset_seconds: 0.848
+  hold_seconds: 11.5
+  why: the crowd in the field, wider keeps the room while these lines name nothing a camera can take
+- plate_id: plate_S131_3
+  from_spoken: 161
+  through_spoken: 163
+  at_offset_seconds: 2.986
+  hold_seconds: 11.5
+  why: the crowd, orbit keeps the room while these lines name nothing a camera can take
+- plate_id: plate_S131_4
+  from_spoken: 163
+  through_spoken: 164
+  at_offset_seconds: 2.017
+  hold_seconds: 3.376
+  why: the field beside the crowd, empty keeps the room while these lines name nothing a camera can take
+- plate_id: plate_S167_1
+  from_spoken: 165
+  through_spoken: 168
+  at_offset_seconds: 0.0
+  hold_seconds: 6.295
+  why: the scroll is the picture; the slogans he did not click are not
+- plate_id: plate_S168_1
+  from_spoken: 170
+  through_spoken: 170
+  at_offset_seconds: 0.0
+  hold_seconds: 1.932
+  why: the press is what starts Emerald listening
+- plate_id: plate_S172_1
+  from_spoken: 172
+  through_spoken: 173
+  at_offset_seconds: 0.0
+  hold_seconds: 10.232
+  why: he does not speak; the picture is him letting the device listen
+- plate_id: plate_S174_1
+  from_spoken: 173
+  through_spoken: 177
+  at_offset_seconds: 5.143
+  hold_seconds: 11.5
+  why: the mode change is a hand on the device
+- plate_id: plate_S146_3
+  from_spoken: 177
+  through_spoken: 178
+  at_offset_seconds: 5.371
+  hold_seconds: 11.5
+  why: the device screen, closer keeps the room while these lines name nothing a camera can take
+- plate_id: plate_S146_4
+  from_spoken: 178
+  through_spoken: 181
+  at_offset_seconds: 10.679
+  hold_seconds: 11.5
+  why: the thumb on the device, insert keeps the room while these lines name nothing a camera can take
+- plate_id: plate_S182_2
+  from_spoken: 181
+  through_spoken: 181
+  at_offset_seconds: 3.123
+  hold_seconds: 1.787
+  why: the dancing audience, wider keeps the room while these lines name nothing a camera can take
+- plate_id: plate_S182_1
+  from_spoken: 181
+  through_spoken: 183
+  at_offset_seconds: 4.91
+  hold_seconds: 11.5
+  why: the fun he is weighing against the violent lyrics
+- plate_id: plate_S183_1
+  from_spoken: 183
+  through_spoken: 184
+  at_offset_seconds: 1.038
+  hold_seconds: 11.5
+  why: show the crowd as it is, not the uprising he decides is absent
+- plate_id: plate_S182_3
+  from_spoken: 184
+  through_spoken: 185
+  at_offset_seconds: 7.908
+  hold_seconds: 11.5
+  why: the dancers, orbit keeps the room while these lines name nothing a camera can take
+- plate_id: plate_S195_2
+  from_spoken: 185
+  through_spoken: 185
+  at_offset_seconds: 6.876
+  hold_seconds: 1.326
+  why: the device among the crowd, wider keeps the room while these lines name nothing a camera can take
+- plate_id: plate_S188_1
+  from_spoken: 186
+  through_spoken: 187
+  at_offset_seconds: 0.0
+  hold_seconds: 11.5
+  why: Gladias looked down at his hand device.
+- plate_id: plate_S189_1
+  from_spoken: 187
+  through_spoken: 192
+  at_offset_seconds: 5.398
+  hold_seconds: 11.5
+  why: Prediction score 50 60 70 80 90 100 3722 3723 3724 92
+- plate_id: plate_S195_3
+  from_spoken: 192
+  through_spoken: 193
+  at_offset_seconds: 0.092
+  hold_seconds: 9.659
+  why: the device, orbit keeps the room while these lines name nothing a camera can take
+- plate_id: plate_S195_1
+  from_spoken: 193
+  through_spoken: 196
+  at_offset_seconds: 6.588
+  hold_seconds: 11.5
+  why: the chat fills the screen; the argument in it is not acted out
+- plate_id: plate_S195_4
+  from_spoken: 196
+  through_spoken: 196
+  at_offset_seconds: 1.294
+  hold_seconds: 3.573
+  why: the message screen, closer keeps the room while these lines name nothing a camera can take
+- plate_id: plate_S199_1
+  from_spoken: 197
+  through_spoken: 200
+  at_offset_seconds: 0.0
+  hold_seconds: 11.5
+  why: Gladias sighed.
+- plate_id: plate_S214_2
+  from_spoken: 200
+  through_spoken: 201
+  at_offset_seconds: 1.046
+  hold_seconds: 11.5
+  why: Gladias frozen, closer keeps the room while these lines name nothing a camera can take
+- plate_id: plate_S214_3
+  from_spoken: 201
+  through_spoken: 202
+  at_offset_seconds: 9.038
+  hold_seconds: 11.5
+  why: Gladias frozen, orbit keeps the room while these lines name nothing a camera can take
+- plate_id: plate_S222_2
+  from_spoken: 202
+  through_spoken: 203
+  at_offset_seconds: 3.311
+  hold_seconds: 11.5
+  why: the decoy running, wider keeps the room while these lines name nothing a camera can take
+- plate_id: plate_S222_3
+  from_spoken: 203
+  through_spoken: 203
+  at_offset_seconds: 4.175
+  hold_seconds: 2.367
+  why: the decoy, orbit keeps the room while these lines name nothing a camera can take
+- plate_id: plate_S206_1
+  from_spoken: 204
+  through_spoken: 205
+  at_offset_seconds: 0.0
+  hold_seconds: 2.783
+  why: Gladias looked around once more at the crowd.
+- plate_id: plate_S207_1
+  from_spoken: 205
+  through_spoken: 208
+  at_offset_seconds: 1.749
+  hold_seconds: 4.8
+  why: the cheer is the beat before he presses Tier 3
+- plate_id: plate_S210_1
+  from_spoken: 208
+  through_spoken: 212
+  at_offset_seconds: 1.232
+  hold_seconds: 11.5
+  why: the vote is this press
+- plate_id: plate_S214_1
+  from_spoken: 212
+  through_spoken: 215
+  at_offset_seconds: 0.27
+  hold_seconds: 8.548
+  why: the shout stops him
+- plate_id: plate_S215_1
+  from_spoken: 215
+  through_spoken: 217
+  at_offset_seconds: 1.332
+  hold_seconds: 11.5
+  why: he is already looking for the way out
+- plate_id: plate_S227_2
+  from_spoken: 217
+  through_spoken: 219
+  at_offset_seconds: 3.381
+  hold_seconds: 11.5
+  why: the burly man, closer keeps the room while these lines name nothing a camera can take
+- plate_id: plate_S227_3
+  from_spoken: 219
+  through_spoken: 220
+  at_offset_seconds: 3.227
+  hold_seconds: 11.5
+  why: past Gladias at the man, ots keeps the room while these lines name nothing a camera can take
+- plate_id: plate_S238_2
+  from_spoken: 220
+  through_spoken: 221
+  at_offset_seconds: 6.565
+  hold_seconds: 8.286
+  why: Gladias running, wider keeps the room while these lines name nothing a camera can take
+- plate_id: plate_S222_1
+  from_spoken: 221
+  through_spoken: 222
+  at_offset_seconds: 2.142
+  hold_seconds: 11.5
+  why: the decoy is the run everyone watches
+- plate_id: plate_S223_1
+  from_spoken: 222
+  through_spoken: 224
+  at_offset_seconds: 6.773
+  hold_seconds: 11.5
+  why: the recording is the threat the decoy draws
+- plate_id: plate_S238_3
+  from_spoken: 224
+  through_spoken: 224
+  at_offset_seconds: 3.124
+  hold_seconds: 1.635
+  why: Gladias running, orbit keeps the room while these lines name nothing a camera can take
+- plate_id: plate_S226_1
+  from_spoken: 224
+  through_spoken: 227
+  at_offset_seconds: 4.759
+  hold_seconds: 11.5
+  why: the body turning is the shot
+- plate_id: plate_S227_1
+  from_spoken: 227
+  through_spoken: 230
+  at_offset_seconds: 1.43
+  hold_seconds: 11.5
+  why: the man blocking the run
+- plate_id: plate_S232_1
+  from_spoken: 230
+  through_spoken: 231
+  at_offset_seconds: 0.793
+  hold_seconds: 11.5
+  why: Gladias looked toward the right.
+- plate_id: plate_S247_2
+  from_spoken: 231
+  through_spoken: 233
+  at_offset_seconds: 7.256
+  hold_seconds: 7.343
+  why: the distracted crowd, wider keeps the room while these lines name nothing a camera can take
+- plate_id: plate_S236_1
+  from_spoken: 236
+  through_spoken: 236
+  at_offset_seconds: 0.0
+  hold_seconds: 5.5
+  why: the theft of the device is the escape
+- plate_id: plate_S235_1
+  from_spoken: 236
+  through_spoken: 237
+  at_offset_seconds: 5.5
+  hold_seconds: 5.576
+  why: The man, confused, looked to where Gladias was looking.
+- plate_id: plate_S238_1
+  from_spoken: 237
+  through_spoken: 240
+  at_offset_seconds: 4.818
+  hold_seconds: 4.8
+  why: he is moving
+- plate_id: plate_S241_1
+  from_spoken: 240
+  through_spoken: 242
+  at_offset_seconds: 0.101
+  hold_seconds: 6.417
+  why: the device shows what it deleted
+- plate_id: plate_S242_1
+  from_spoken: 242
+  through_spoken: 243
+  at_offset_seconds: 1.199
+  hold_seconds: 3.301
+  why: one thumbnail is him, and that is all the sentence shows
+- plate_id: plate_S243_1
+  from_spoken: 243
+  through_spoken: 244
+  at_offset_seconds: 1.186
+  hold_seconds: 3.314
+  why: the evidence is gone
+- plate_id: plate_S244_1
+  from_spoken: 244
+  through_spoken: 244
+  at_offset_seconds: 2.878
+  hold_seconds: 1.622
+  why: he buys the chase by giving the device back to the air
+- plate_id: plate_S246_1
+  from_spoken: 244
+  through_spoken: 246
+  at_offset_seconds: 4.5
+  hold_seconds: 11.5
+  why: the shoes are why the run is awkward, and they are part of the robe
+- plate_id: plate_S247_1
+  from_spoken: 246
+  through_spoken: 247
+  at_offset_seconds: 6.6
+  hold_seconds: 11.231
+  why: he gets out because the crowd is on the decoy
+ladder_exhausted:
+- scene: s123-247
+  operators_tried:
+  - closer
+  - depth
+  - empty
+  - insert
+  - orbit
+  - ots
+  - wider
+  why: Every angle harvested for this scene is already on screen, and the spoken bed still runs longer
+    than those frames can carry at a short hold.

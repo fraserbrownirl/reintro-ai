@@ -1,0 +1,10 @@
+id: C17
+title: Marathon hold or starved VO
+statement: |
+  Static plate beyond hard hold with no same-scene angle split; or long spoken stretch with no justified picture change.
+severity: should-fix
+class: D
+related:
+- D5
+- D3
+- D11

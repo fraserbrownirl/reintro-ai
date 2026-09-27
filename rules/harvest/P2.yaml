@@ -1,0 +1,8 @@
+id: P2
+title: Derive every later image from the scene anchor
+statement: |
+  Every image after a scene's first is DERIVED from that scene's anchor, not re-rolled from the text. One anchor per scene (the single text-to-image roll, composed from the scene lock card, P8); every further image is generated with the anchor still as its first reference image plus an operator from the closed vocabulary — wider, closer, insert, reverse, ots, orbit, empty, depth, hands (scripts/derivation.py). An operator may only move the camera or the attention: a derivation may not introduce an object, person, or place absent from both the anchor and the scene's source text — that would be a new claim (D10/P5), not an angle. Derive from the anchor only, never from another derivation (drift compounds along a chain). Repeat an operator on one anchor only for a different declared `subject`, else the two images are near-duplicates. Why this replaces free re-rolls: D16 needs one image per shot, and an independent text roll of the same sentence re-invents the room — the thinner the description, the more the generator invents (ch03 S3/S4/S5 of one scene measured 139° apart in hue and a third apart in exposure). Write records with build_plates.py --derive; gate with scripts/validate_plate_derivation.py, which MEASURES the delivered pixels against the anchor (illumination/palette continuity per operator class, face geometry consistent with the operator declared) because prompt text is a request, never a guarantee.
+severity: fail
+gates:
+- scripts/derivation.py
+- scripts/validate_plate_derivation.py

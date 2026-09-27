@@ -1,0 +1,22 @@
+movie_id: case_tie_break_sweep
+version: 1
+extractor: fixture
+model: agent-judge
+bucket_model: three-bucket
+source:
+  path: cases/R5/tie-break-sweep/source.txt
+  line_start: 1
+  line_end: 2
+units:
+- id: case_u0001
+  source_lines: [1, 1]
+  bucket: narration
+  text: Manfred crosses the concourse with the tram bell still ringing behind him.
+  reason: 'R5 default — tie, prefer audio.'
+  needs_review: false
+- id: case_u0002
+  source_lines: [2, 2]
+  bucket: dialog
+  text: '"You''re late," she says, without looking up from the terminal.'
+  reason: Quoted in-world speech (R1).
+  needs_review: false

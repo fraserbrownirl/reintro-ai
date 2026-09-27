@@ -1,0 +1,58 @@
+character: febric
+bible_version: v1
+source: works/snowmoon1/movie/ch01_buckets_v1.yaml
+harvested_by: name_gate + shared facet vocabulary (no per-character regex)
+name_gate: \bFebric\b
+generator_policy: cursor_generate_image
+gaps:
+- face
+- hair
+- skin_tone
+canon:
+- category: body_look
+  unit_n: 287
+  unit_id: ch01_u0287
+  bucket: narration
+  quote: The older teenage boy, Febric, walked down more slowly, carrying his hand device in one hand,
+    attached by a cable to a larger compute box in the other.
+- category: props
+  unit_n: 287
+  unit_id: ch01_u0287
+  bucket: narration
+  quote: The older teenage boy, Febric, walked down more slowly, carrying his hand device in one hand,
+    attached by a cable to a larger compute box in the other.
+implied: []
+invented_locked:
+  provenance: agent_invented
+  not_stross_canon: true
+  age_range: older teenage boy. Canon. No age number.
+  face: Invented. Longer teenage face, distinct from Zven, no marks. Not described as resembling Gladias
+    and Seila's children.
+  hair: Invented. Dark, a little longer than Zven's, off the eyes.
+  skin_tone: Invented. Light olive. Separate from Seila, Zven, and Lily, because he is the co-family's
+    son and the text gives no shared look.
+  height_build: 'Canon: walks down more slowly than Zven. Invented scale: a head taller than Zven.'
+  default_expression: 'No expression described. Invented: level, unhurried, not smiling.'
+  signature_silhouette: 'Canon: hand device in one hand, cable to a larger compute box in the other. Invented
+    clothes: plain shirt, no logo, cable visible.'
+look_summary: 'Febric, older teenage boy. Canon. No age number.: Invented. Longer teenage face, distinct
+  from Zven, no marks. Not described as resembling Gladias and Seila''s children.. Hair: Invented. Dark,
+  a little longer than Zven''s, off the eyes.. Build: Canon: walks down more slowly than Zven. Invented
+  scale: a head taller than Zven.. Skin: Invented. Light olive. Separate from Seila, Zven, and Lily, because
+  he is the co-family''s son and the text gives no shared look.. Expression: No expression described.
+  Invented: level, unhurried, not smiling.. Wardrobe silhouette (locked): Canon: hand device in one hand,
+  cable to a larger compute box in the other. Invented clothes: plain shirt, no logo, cable visible..
+  Photoreal cinematic character reference, identity-stable, no logo text.'
+next_steps:
+- Locks decided and labeled agent_invented. No reference image yet — do not generate a still from an unlabeled
+  face.
+provenance:
+  ref_root: null
+  reference_images: []
+  policy: Every reference_images entry must be traceable to this bible's canon harvest or invented_locked
+    (labeled). Face-match measurement is a later gate.
+display_name: Febric
+embodiment: embodied
+canon_notes:
+- Older teenage boy. Son of Uncle Vil and Aunt Daia, living with Gladias and Seila this half-year. He
+  calls Vil dad and Gladias uncle.

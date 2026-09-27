@@ -1,0 +1,7 @@
+id: P8
+title: One scene lock card per scene
+statement: |
+  A scene's look is harvested ONCE into a scene lock card (movie/ch0N_scene_locks.yaml: id, units, place, interior_exterior, layout, light, time_of_day, cast, props with state, palette, invented) before any image of it exists; every unstated look decision is listed under `invented`, same discipline as the character bibles — one labelled invention per scene, not forty silent ones. The lock card is the written form of the D15 place lock and the source of every derivation prompt's place clause. Recurring non-humans use refs/<name>/canonical.* on every generate call; derivations additionally carry the anchor still. Gate: scripts/validate_plate_derivation.py (missing or partial lock card is FAIL).
+severity: fail
+gates:
+- scripts/validate_plate_derivation.py

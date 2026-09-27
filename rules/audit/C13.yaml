@@ -1,0 +1,13 @@
+id: C13
+title: Stageable prose without inventory (description or narrated scenery)
+statement: |
+  A stageable line got no picture. Two halves: (a) a description unit with no inventory shot (R-P1); (b) NARRATED scenery with no inventory - prose that describes place, light, weather, crowd, structure or a prop-in-state while the picture holds something else. (b) is the bigger defect in practice: classification gives the spoken buckets most of the visual writing, so harvest that reads description only builds inventory from leftovers and the cut parks them under scenic VO. A tip can be D16-clean, framing-clean and still score sub-5 because the movie looks starved beside the words it reads (operator 2026-08-06, ch02). Audit method: walk the spoken bed and ask of each scenic narration line whether a picture of what it describes is on screen while it is said; a scene where the answer is repeatedly no is a harvest finding, not a cut nit. Legitimate supply is R-P5 narration_scenery (judged on committed sheets, phrase quoted literally, three stageability tests answered), NOT a keyword sweep. Gate: scripts/validate_scenery_harvest.py; share of narration_scenery in inventory is printed there and a chapter of dense prose showing ~0% has not done this pass.
+severity: should-fix
+class: C
+related:
+- R-P1
+- R-P5
+- D10
+- D1
+gates:
+- scripts/validate_scenery_harvest.py

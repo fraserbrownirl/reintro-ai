@@ -1,0 +1,1544 @@
+package_id: snowmoon1_ch01_fresh_s038-107_cut_v1
+cut: works/snowmoon1/movie/ch01_fresh_s038-107_cut_v1.yaml
+sound: null
+skill: .cursor/skills/illustrated-audiobook-cut
+unit_range:
+- 38
+- 107
+generator_stills: cursor_generate_image
+generator_tts: macos_say
+generator_sfx: null
+framing: works/snowmoon1/movie/ch01_framing.yaml
+prompt_source: description_and_judged_narration_scenery
+out: works/snowmoon1/out/video/ch01_fresh_s038-107_v1.mp4
+total_seconds: 269.123
+shot_count: 45
+inventory_plate_count: 231
+scene_brief:
+- scene: s038-107
+  units:
+  - 38
+  - 107
+  intention: Walk the barrier street and cast the Badra vote on the device. The civics lesson stays on
+    the street and the slider.
+shots:
+- plate_id: plate_S39_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S39_1.png
+  source_unit_n: 39
+  stages_phrase: the left side, there was now a row of five-storey apartment buildings, interspersed with
+    walking paths and small shops selling variou
+  why: the left side, there was now a row of five-storey apartment buildings, interspersed with walking
+    paths and small shops selling variou
+  from_spoken: 38
+  through_spoken: 38
+  start: 0.0
+  seconds: 2.539
+  spans_spoken_units:
+  - 38
+  motion_preset: push
+  motion_requested: push
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.0899
+    anchor: faces
+- plate_id: plate_S38_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S38_1.png
+  source_unit_n: 38
+  stages_phrase: stepped off the sky bridge
+  why: cross from the bridge into the street he will vote on
+  from_spoken: 38
+  through_spoken: 38
+  start: 2.539
+  seconds: 2.263
+  spans_spoken_units:
+  - 38
+  motion_preset: pull
+  motion_requested: pull
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: centre
+- plate_id: plate_S41_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S41_1.png
+  source_unit_n: 41
+  stages_phrase: On the right side, there was now a tall soundproof barrier, painted with green
+  why: On the right side, there was now a tall soundproof barrier, painted with green
+  from_spoken: 42
+  through_spoken: 42
+  start: 4.802
+  seconds: 1.138
+  spans_spoken_units:
+  - 42
+  motion_preset: pan_r
+  motion_requested: pan_r
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: centre
+- plate_id: plate_S42_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S42_1.png
+  source_unit_n: 42
+  stages_phrase: walking beside the soundproof barrier
+  why: put the barrier in frame as he starts the vote walk
+  from_spoken: 42
+  through_spoken: 42
+  start: 5.94
+  seconds: 4.438
+  spans_spoken_units:
+  - 42
+  motion_preset: pan_l
+  motion_requested: pan_l
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: centre
+- plate_id: plate_S46_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S46_1.png
+  source_unit_n: 46
+  stages_phrase: -5 0 5
+  why: -5 0 5
+  from_spoken: 48
+  through_spoken: 48
+  start: 10.378
+  seconds: 3.444
+  spans_spoken_units:
+  - 48
+  motion_preset: drift_up
+  motion_requested: drift_up
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: faces
+- plate_id: plate_S47_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S47_1.png
+  source_unit_n: 47
+  stages_phrase: Select
+  why: Select
+  from_spoken: 49
+  through_spoken: 49
+  start: 13.822
+  seconds: 4.952
+  spans_spoken_units:
+  - 49
+  motion_preset: hold_breath
+  motion_requested: hold_breath
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: centre
+- plate_id: plate_S49_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S49_1.png
+  source_unit_n: 49
+  stages_phrase: vote on how much he liked the building
+  why: he is in front of the building the vote is about
+  from_spoken: 49
+  through_spoken: 50
+  start: 18.774
+  seconds: 5.75
+  spans_spoken_units:
+  - 49
+  - 50
+  motion_preset: push
+  motion_requested: push
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: faces
+- plate_id: plate_S41_6
+  plate: works/snowmoon1/out/ch01/stills/plate_S41_6.png
+  source_unit_n: 41
+  stages_phrase: On the right side, there was now a tall soundproof barrier, painted with green
+  why: the barrier receding, depth keeps the room while these lines name nothing a camera can take
+  from_spoken: 50
+  through_spoken: 50
+  start: 24.524
+  seconds: 5.75
+  spans_spoken_units:
+  - 50
+  motion_preset: pull
+  motion_requested: pull
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: centre
+- plate_id: plate_S43_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S43_1.png
+  source_unit_n: 43
+  stages_phrase: 'Vote on: Badra St #1103'
+  why: 'Vote on: Badra St #1103 keeps the room while these lines name nothing a camera can take'
+  from_spoken: 50
+  through_spoken: 50
+  start: 30.274
+  seconds: 2.223
+  spans_spoken_units:
+  - 50
+  motion_preset: pan_r
+  motion_requested: pan_r
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: centre
+- plate_id: plate_S52_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S52_1.png
+  source_unit_n: 52
+  stages_phrase: making buildings that the public found appealing
+  why: the street of buildings is what the sentence puts in front of him
+  from_spoken: 50
+  through_spoken: 52
+  start: 32.497
+  seconds: 11.5
+  spans_spoken_units:
+  - 50
+  - 51
+  - 52
+  motion_preset: pan_l
+  motion_requested: pan_l
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: centre
+- plate_id: plate_S53_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S53_1.png
+  source_unit_n: 53
+  stages_phrase: 'Gladias looked at the building, the blue-grey colored Badra St #1103'
+  why: the building the vote is about
+  from_spoken: 52
+  through_spoken: 53
+  start: 43.997
+  seconds: 7.652
+  spans_spoken_units:
+  - 52
+  - 53
+  motion_preset: drift_up
+  motion_requested: drift_up
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: centre
+- plate_id: plate_S54_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S54_1.png
+  source_unit_n: 54
+  stages_phrase: not too different from the other buildings on the same street
+  why: show that Badra St matches its neighbors
+  from_spoken: 53
+  through_spoken: 55
+  start: 51.649
+  seconds: 7.369
+  spans_spoken_units:
+  - 53
+  - 54
+  - 55
+  motion_preset: hold_breath
+  motion_requested: hold_breath
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: centre
+- plate_id: plate_S56_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S56_1.png
+  source_unit_n: 56
+  stages_phrase: It had footpaths on both sides, and both footpaths were covered by trees -
+  why: It had footpaths on both sides, and both footpaths were covered by trees -
+  from_spoken: 55
+  through_spoken: 55
+  start: 59.018
+  seconds: 5.75
+  spans_spoken_units:
+  - 55
+  motion_preset: push
+  motion_requested: push
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.0412
+    anchor: faces
+- plate_id: plate_S40_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S40_1.png
+  source_unit_n: 40
+  stages_phrase: Both the walking paths and the sidewalk were protected from the sun by tall green trees.
+  why: Both the walking paths and the sidewalk were protected from the sun by tall green trees. keeps
+    the room while these lines name nothing a camera can take
+  from_spoken: 55
+  through_spoken: 57
+  start: 64.768
+  seconds: 5.75
+  spans_spoken_units:
+  - 55
+  - 57
+  motion_preset: pull
+  motion_requested: pull
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: centre
+- plate_id: plate_S58_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S58_1.png
+  source_unit_n: 58
+  stages_phrase: he waved his hand device, and took a look at the land tax rates that some of the other
+    nearby buildings were paying
+  why: turn him from Badra St toward the other buildings
+  from_spoken: 57
+  through_spoken: 58
+  start: 70.518
+  seconds: 6.319
+  spans_spoken_units:
+  - 57
+  - 58
+  motion_preset: pan_r
+  motion_requested: pan_r
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: faces
+- plate_id: plate_S60_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S60_1.png
+  source_unit_n: 60
+  stages_phrase: 'Badra St #1103'
+  why: 'Badra St #1103'
+  from_spoken: 58
+  through_spoken: 59
+  start: 76.837
+  seconds: 3.181
+  spans_spoken_units:
+  - 58
+  - 59
+  motion_preset: pan_l
+  motion_requested: pan_l
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: centre
+- plate_id: plate_S61_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S61_1.png
+  source_unit_n: 61
+  stages_phrase: 'Base land tax: | 1.00%'
+  why: 'Base land tax: | 1.00%'
+  from_spoken: 59
+  through_spoken: 65
+  start: 80.018
+  seconds: 3.534
+  spans_spoken_units:
+  - 59
+  - 65
+  motion_preset: hold_breath
+  motion_requested: drift_up
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.0
+    anchor: faces
+- plate_id: plate_S65_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S65_1.png
+  source_unit_n: 65
+  stages_phrase: one building made with an architectural style mixing wood and stone, another with a garden
+    on the roof, and a third, smaller but more luxurious looking, that was shaped like an octahedron,
+    and had a beautifully arranged square garden along the perimeter of the territory with a maple tree
+    brimming with red leaves at each corner
+  why: these are the different buildings he frames against Badra St
+  from_spoken: 65
+  through_spoken: 65
+  start: 83.552
+  seconds: 11.5
+  spans_spoken_units:
+  - 65
+  motion_preset: hold_breath
+  motion_requested: hold_breath
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: centre
+- plate_id: plate_S63_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S63_1.png
+  source_unit_n: 63
+  stages_phrase: 'Other rubric taxes: | 0.33%'
+  why: 'Other rubric taxes: | 0.33%'
+  from_spoken: 65
+  through_spoken: 65
+  start: 95.052
+  seconds: 11.5
+  spans_spoken_units:
+  - 65
+  motion_preset: hold_breath
+  motion_requested: push
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.0
+    anchor: faces
+- plate_id: plate_S64_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S64_1.png
+  source_unit_n: 64
+  stages_phrase: 'Total land tax: | 1.51%'
+  why: 'Total land tax: | 1.51%'
+  from_spoken: 65
+  through_spoken: 66
+  start: 106.552
+  seconds: 5.75
+  spans_spoken_units:
+  - 65
+  - 66
+  motion_preset: hold_breath
+  motion_requested: pull
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.0
+    anchor: faces
+- plate_id: plate_S45_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S45_1.png
+  source_unit_n: 45
+  stages_phrase: Blue-grey colored.
+  why: Blue-grey colored. keeps the room while these lines name nothing a camera can take
+  from_spoken: 66
+  through_spoken: 66
+  start: 112.302
+  seconds: 5.75
+  spans_spoken_units:
+  - 66
+  motion_preset: hold_breath
+  motion_requested: pan_r
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.0
+    anchor: faces
+- plate_id: plate_S67_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S67_1.png
+  source_unit_n: 67
+  stages_phrase: zoomed in to another building that he could barely make out in the distance
+  why: send the look down the street to the building the trees hide
+  from_spoken: 66
+  through_spoken: 68
+  start: 118.052
+  seconds: 5.045
+  spans_spoken_units:
+  - 66
+  - 67
+  - 68
+  motion_preset: pan_l
+  motion_requested: pan_l
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: faces
+- plate_id: plate_S68_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S68_1.png
+  source_unit_n: 68
+  stages_phrase: the trees thickly lining the streets cleverly covered it up
+  why: the trees are why he needs the device to see the building
+  from_spoken: 68
+  through_spoken: 68
+  start: 123.097
+  seconds: 5.266
+  spans_spoken_units:
+  - 68
+  motion_preset: drift_up
+  motion_requested: drift_up
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: centre
+- plate_id: plate_S70_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S70_1.png
+  source_unit_n: 70
+  stages_phrase: The company had had the bright idea to make their office look like an aeroplane.
+  why: The company had had the bright idea to make their office look like an aeroplane.
+  from_spoken: 68
+  through_spoken: 69
+  start: 128.363
+  seconds: 10.36
+  spans_spoken_units:
+  - 68
+  - 69
+  motion_preset: hold_breath
+  motion_requested: hold_breath
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: centre
+- plate_id: plate_S73_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S73_1.png
+  source_unit_n: 73
+  stages_phrase: 'Clearhill Ave #980'
+  why: 'Clearhill Ave #980'
+  from_spoken: 71
+  through_spoken: 71
+  start: 138.723
+  seconds: 8.252
+  spans_spoken_units:
+  - 71
+  motion_preset: push
+  motion_requested: push
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: centre
+- plate_id: plate_S74_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S74_1.png
+  source_unit_n: 74
+  stages_phrase: 'Base land tax: | 1.00%'
+  why: 'Base land tax: | 1.00%'
+  from_spoken: 72
+  through_spoken: 72
+  start: 146.975
+  seconds: 1.694
+  spans_spoken_units:
+  - 72
+  motion_preset: hold_breath
+  motion_requested: pull
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.0
+    anchor: faces
+- plate_id: plate_S76_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S76_1.png
+  source_unit_n: 76
+  stages_phrase: 'Other rubric taxes: | 0.30%'
+  why: 'Other rubric taxes: | 0.30%'
+  from_spoken: 78
+  through_spoken: 79
+  start: 148.669
+  seconds: 3.605
+  spans_spoken_units:
+  - 78
+  - 79
+  motion_preset: pan_r
+  motion_requested: pan_r
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.1084
+    anchor: faces
+- plate_id: plate_S77_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S77_1.png
+  source_unit_n: 77
+  stages_phrase: 'Total land tax: | 1.89%'
+  why: 'Total land tax: | 1.89%'
+  from_spoken: 79
+  through_spoken: 79
+  start: 152.274
+  seconds: 5.75
+  spans_spoken_units:
+  - 79
+  motion_preset: pan_l
+  motion_requested: pan_l
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: centre
+- plate_id: plate_S62_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S62_1.png
+  source_unit_n: 62
+  stages_phrase: 'Aesthetics tax: | 0.18%'
+  why: 'Aesthetics tax: | 0.18% keeps the room while these lines name nothing a camera can take'
+  from_spoken: 79
+  through_spoken: 80
+  start: 158.024
+  seconds: 5.75
+  spans_spoken_units:
+  - 79
+  - 80
+  motion_preset: drift_up
+  motion_requested: drift_up
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: centre
+- plate_id: plate_S83_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S83_1.png
+  source_unit_n: 83
+  stages_phrase: 'Vote on: Badra St #1103'
+  why: 'Vote on: Badra St #1103'
+  from_spoken: 81
+  through_spoken: 81
+  start: 163.774
+  seconds: 0.63
+  spans_spoken_units:
+  - 81
+  motion_preset: hold_breath
+  motion_requested: hold_breath
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.0
+    anchor: faces
+- plate_id: plate_S81_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S81_1.png
+  source_unit_n: 81
+  stages_phrase: the blue and grey building right in front of him
+  why: return the frame to the building he is actually voting on
+  from_spoken: 81
+  through_spoken: 82
+  start: 164.404
+  seconds: 4.8
+  spans_spoken_units:
+  - 81
+  - 82
+  motion_preset: push
+  motion_requested: push
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: centre
+- plate_id: plate_S84_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S84_1.png
+  source_unit_n: 84
+  stages_phrase: 'Emerald AI summary: Five-storey apartment building.'
+  why: 'Emerald AI summary: Five-storey apartment building.'
+  from_spoken: 82
+  through_spoken: 82
+  start: 169.204
+  seconds: 0.987
+  spans_spoken_units:
+  - 82
+  motion_preset: hold_breath
+  motion_requested: pull
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.0
+    anchor: faces
+- plate_id: plate_S86_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S86_1.png
+  source_unit_n: 86
+  stages_phrase: -5 0 5
+  why: -5 0 5
+  from_spoken: 88
+  through_spoken: 89
+  start: 170.191
+  seconds: 4.535
+  spans_spoken_units:
+  - 88
+  - 89
+  motion_preset: pan_r
+  motion_requested: pan_r
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: centre
+- plate_id: plate_S87_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S87_1.png
+  source_unit_n: 87
+  stages_phrase: Select
+  why: Select
+  from_spoken: 89
+  through_spoken: 89
+  start: 174.726
+  seconds: 5.75
+  spans_spoken_units:
+  - 89
+  motion_preset: hold_breath
+  motion_requested: pan_l
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.0
+    anchor: faces
+- plate_id: plate_S75_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S75_1.png
+  source_unit_n: 75
+  stages_phrase: 'Aesthetics tax: | 0.59%'
+  why: 'Aesthetics tax: | 0.59% keeps the room while these lines name nothing a camera can take'
+  from_spoken: 89
+  through_spoken: 90
+  start: 180.476
+  seconds: 5.75
+  spans_spoken_units:
+  - 89
+  - 90
+  motion_preset: hold_breath
+  motion_requested: drift_up
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.0
+    anchor: faces
+- plate_id: plate_S41_4
+  plate: works/snowmoon1/out/ch01/stills/plate_S41_4.png
+  source_unit_n: 41
+  stages_phrase: On the right side, there was now a tall soundproof barrier, painted with green
+  why: green and blue paint, insert keeps the room while these lines name nothing a camera can take
+  from_spoken: 90
+  through_spoken: 90
+  start: 186.226
+  seconds: 4.121
+  spans_spoken_units:
+  - 90
+  motion_preset: hold_breath
+  motion_requested: hold_breath
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: centre
+- plate_id: plate_S91_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S91_1.png
+  source_unit_n: 91
+  stages_phrase: to vote not just the direction
+  why: the slider is the vote; the formula stays off the picture
+  from_spoken: 91
+  through_spoken: 91
+  start: 190.347
+  seconds: 10.662
+  spans_spoken_units:
+  - 91
+  motion_preset: hold_breath
+  motion_requested: push
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.0
+    anchor: faces
+- plate_id: plate_S94_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S94_1.png
+  source_unit_n: 94
+  stages_phrase: the aeroplane building was perhaps being treated
+  why: the aeroplane headquarters is down the street; nothing is done to it
+  from_spoken: 92
+  through_spoken: 95
+  start: 201.009
+  seconds: 11.5
+  spans_spoken_units:
+  - 92
+  - 93
+  - 94
+  - 95
+  motion_preset: pull
+  motion_requested: pull
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: centre
+- plate_id: plate_S44_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S44_1.png
+  source_unit_n: 44
+  stages_phrase: 'Emerald AI summary: Five-storey apartment building.'
+  why: 'Emerald AI summary: Five-storey apartment building. keeps the room while these lines name nothing
+    a camera can take'
+  from_spoken: 95
+  through_spoken: 95
+  start: 212.509
+  seconds: 5.836
+  spans_spoken_units:
+  - 95
+  motion_preset: pan_r
+  motion_requested: pan_r
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.0369
+    anchor: faces
+- plate_id: plate_S41_5
+  plate: works/snowmoon1/out/ch01/stills/plate_S41_5.png
+  source_unit_n: 41
+  stages_phrase: On the right side, there was now a tall soundproof barrier, painted with green
+  why: three-quarter of the barrier, orbit keeps the room while these lines name nothing a camera can
+    take
+  from_spoken: 95
+  through_spoken: 96
+  start: 218.345
+  seconds: 5.837
+  spans_spoken_units:
+  - 95
+  - 96
+  motion_preset: pan_l
+  motion_requested: pan_l
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: centre
+- plate_id: plate_S97_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S97_1.png
+  source_unit_n: 97
+  stages_phrase: 'he was voting on Badra St #1103'
+  why: he corrects himself onto Badra, and Badra is the building in frame
+  from_spoken: 96
+  through_spoken: 99
+  start: 224.182
+  seconds: 11.873
+  spans_spoken_units:
+  - 96
+  - 97
+  - 98
+  - 99
+  motion_preset: drift_up
+  motion_requested: drift_up
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: faces
+- plate_id: plate_S101_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S101_1.png
+  source_unit_n: 101
+  stages_phrase: pushed the slider only a slight amount toward the right
+  why: the decision is a small push, and the picture is that push
+  from_spoken: 99
+  through_spoken: 102
+  start: 236.055
+  seconds: 11.5
+  spans_spoken_units:
+  - 99
+  - 100
+  - 101
+  - 102
+  motion_preset: hold_breath
+  motion_requested: hold_breath
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: centre
+- plate_id: plate_S41_2
+  plate: works/snowmoon1/out/ch01/stills/plate_S41_2.png
+  source_unit_n: 41
+  stages_phrase: On the right side, there was now a tall soundproof barrier, painted with green
+  why: the barrier along the street, wider keeps the room while these lines name nothing a camera can
+    take
+  from_spoken: 102
+  through_spoken: 105
+  start: 247.555
+  seconds: 5.75
+  spans_spoken_units:
+  - 102
+  - 103
+  - 105
+  motion_preset: push
+  motion_requested: push
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: centre
+- plate_id: plate_S85_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S85_1.png
+  source_unit_n: 85
+  stages_phrase: Blue-grey colored.
+  why: Blue-grey colored. keeps the room while these lines name nothing a camera can take
+  from_spoken: 105
+  through_spoken: 105
+  start: 253.305
+  seconds: 5.75
+  spans_spoken_units:
+  - 105
+  motion_preset: pull
+  motion_requested: pull
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.0944
+    anchor: faces
+- plate_id: plate_S41_3
+  plate: works/snowmoon1/out/ch01/stills/plate_S41_3.png
+  source_unit_n: 41
+  stages_phrase: On the right side, there was now a tall soundproof barrier, painted with green
+  why: the barrier with no one, empty keeps the room while these lines name nothing a camera can take
+  from_spoken: 105
+  through_spoken: 107
+  start: 259.055
+  seconds: 10.068
+  spans_spoken_units:
+  - 105
+  - 106
+  - 107
+  motion_preset: pan_r
+  motion_requested: pan_r
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: centre
+spine:
+- n: 38
+  id: ch01_u0038
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/17_S38_ch01_u0038_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 0.0
+  audio_start: 0.0
+  seconds: 4.802
+  end: 4.802
+- n: 42
+  id: ch01_u0042
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/18_S42_ch01_u0042_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 4.802
+  audio_start: 4.802
+  seconds: 5.576
+  end: 10.378
+- n: 48
+  id: ch01_u0048
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/19_S48_ch01_u0048_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 10.378
+  audio_start: 10.378
+  seconds: 3.444
+  end: 13.822
+- n: 49
+  id: ch01_u0049
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/20_S49_ch01_u0049_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.42
+  start: 13.822
+  audio_start: 13.822
+  seconds: 8.082
+  end: 21.905
+- n: 50
+  id: ch01_u0050
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/21_S50_ch01_u0050_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.42
+  start: 21.905
+  audio_start: 21.905
+  seconds: 13.927
+  end: 35.832
+- n: 51
+  id: ch01_u0051
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/22_S51_ch01_u0051_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 35.832
+  audio_start: 35.832
+  seconds: 2.909
+  end: 38.742
+- n: 52
+  id: ch01_u0052
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/23_S52_ch01_u0052_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.42
+  start: 38.742
+  audio_start: 38.742
+  seconds: 8.407
+  end: 47.149
+- n: 53
+  id: ch01_u0053
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/24_S53_ch01_u0053_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 47.149
+  audio_start: 47.149
+  seconds: 5.463
+  end: 52.612
+- n: 54
+  id: ch01_u0054
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/25_S54_ch01_u0054_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 52.612
+  audio_start: 52.612
+  seconds: 5.543
+  end: 58.155
+- n: 55
+  id: ch01_u0055
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/26_S55_ch01_u0055_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.42
+  start: 58.155
+  audio_start: 58.155
+  seconds: 9.916
+  end: 68.071
+- n: 57
+  id: ch01_u0057
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/27_S57_ch01_u0057_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 68.071
+  audio_start: 68.071
+  seconds: 2.81
+  end: 70.881
+- n: 58
+  id: ch01_u0058
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/28_S58_ch01_u0058_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.42
+  start: 70.881
+  audio_start: 70.881
+  seconds: 8.633
+  end: 79.514
+- n: 59
+  id: ch01_u0059
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/29_S59_ch01_u0059_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 79.514
+  audio_start: 79.514
+  seconds: 3.535
+  end: 83.048
+- n: 65
+  id: ch01_u0065
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/30_S65_ch01_u0065_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.42
+  start: 83.048
+  audio_start: 83.048
+  seconds: 27.063
+  end: 110.112
+- n: 66
+  id: ch01_u0066
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/31_S66_ch01_u0066_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 110.112
+  audio_start: 110.112
+  seconds: 8.073
+  end: 118.184
+- n: 67
+  id: ch01_u0067
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/32_S67_ch01_u0067_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 118.184
+  audio_start: 118.184
+  seconds: 4.599
+  end: 122.783
+- n: 68
+  id: ch01_u0068
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/33_S68_ch01_u0068_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.42
+  start: 122.783
+  audio_start: 122.783
+  seconds: 11.398
+  end: 134.181
+- n: 69
+  id: ch01_u0069
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/34_S69_ch01_u0069_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 134.181
+  audio_start: 134.181
+  seconds: 4.541
+  end: 138.723
+- n: 71
+  id: ch01_u0071
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/35_S71_ch01_u0071_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.42
+  start: 138.723
+  audio_start: 138.723
+  seconds: 8.253
+  end: 146.975
+- n: 72
+  id: ch01_u0072
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/36_S72_ch01_u0072_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 146.975
+  audio_start: 146.975
+  seconds: 1.694
+  end: 148.669
+- n: 78
+  id: ch01_u0078
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/37_S78_ch01_u0078_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 148.669
+  audio_start: 148.669
+  seconds: 2.421
+  end: 151.09
+- n: 79
+  id: ch01_u0079
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/38_S79_ch01_u0079_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.42
+  start: 151.09
+  audio_start: 151.09
+  seconds: 9.731
+  end: 160.821
+- n: 80
+  id: ch01_u0080
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/39_S80_ch01_u0080_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 160.821
+  audio_start: 160.821
+  seconds: 2.953
+  end: 163.774
+- n: 81
+  id: ch01_u0081
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/40_S81_ch01_u0081_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 163.774
+  audio_start: 163.774
+  seconds: 3.871
+  end: 167.645
+- n: 82
+  id: ch01_u0082
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/41_S82_ch01_u0082_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 167.645
+  audio_start: 167.645
+  seconds: 2.546
+  end: 170.191
+- n: 88
+  id: ch01_u0088
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/42_S88_ch01_u0088_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 170.191
+  audio_start: 170.191
+  seconds: 3.066
+  end: 173.257
+- n: 89
+  id: ch01_u0089
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/43_S89_ch01_u0089_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.42
+  start: 173.257
+  audio_start: 173.257
+  seconds: 10.22
+  end: 183.476
+- n: 90
+  id: ch01_u0090
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/44_S90_ch01_u0090_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.42
+  start: 183.476
+  audio_start: 183.476
+  seconds: 6.87
+  end: 190.347
+- n: 91
+  id: ch01_u0091
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/45_S91_ch01_u0091_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.42
+  start: 190.347
+  audio_start: 190.347
+  seconds: 10.663
+  end: 201.009
+- n: 92
+  id: ch01_u0092
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/46_S92_ch01_u0092_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 201.009
+  audio_start: 201.009
+  seconds: 2.091
+  end: 203.1
+- n: 93
+  id: ch01_u0093
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/47_S93_ch01_u0093_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 203.1
+  audio_start: 203.1
+  seconds: 4.425
+  end: 207.525
+- n: 94
+  id: ch01_u0094
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/48_S94_ch01_u0094_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 207.525
+  audio_start: 207.525
+  seconds: 4.579
+  end: 212.104
+- n: 95
+  id: ch01_u0095
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/49_S95_ch01_u0095_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.42
+  start: 212.104
+  audio_start: 212.104
+  seconds: 9.84
+  end: 221.943
+- n: 96
+  id: ch01_u0096
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/50_S96_ch01_u0096_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 221.943
+  audio_start: 221.943
+  seconds: 4.166
+  end: 226.109
+- n: 97
+  id: ch01_u0097
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/51_S97_ch01_u0097_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.42
+  start: 226.109
+  audio_start: 226.109
+  seconds: 7.658
+  end: 233.767
+- n: 98
+  id: ch01_u0098
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/52_S98_ch01_u0098_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 233.767
+  audio_start: 233.767
+  seconds: 1.739
+  end: 235.506
+- n: 99
+  id: ch01_u0099
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/53_S99_ch01_u0099_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 235.506
+  audio_start: 235.506
+  seconds: 1.653
+  end: 237.159
+- n: 100
+  id: ch01_u0100
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/54_S100_ch01_u0100_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 237.159
+  audio_start: 237.159
+  seconds: 1.638
+  end: 238.797
+- n: 101
+  id: ch01_u0101
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/55_S101_ch01_u0101_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.42
+  start: 238.797
+  audio_start: 238.797
+  seconds: 8.133
+  end: 246.93
+- n: 102
+  id: ch01_u0102
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/56_S102_ch01_u0102_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.15
+  start: 246.93
+  audio_start: 246.93
+  seconds: 0.702
+  end: 247.632
+- n: 103
+  id: ch01_u0103
+  bucket: dialog
+  speaker: hand_device
+  audio: works/snowmoon1/audio/ch01/fresh_v1/57_S103_ch01_u0103_hand_device.mp3
+  pre_roll: 0.0
+  pad: 0.1
+  start: 247.632
+  audio_start: 247.632
+  seconds: 0.861
+  end: 248.494
+- n: 105
+  id: ch01_u0105
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/58_S105_ch01_u0105_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.42
+  start: 248.494
+  audio_start: 248.494
+  seconds: 12.344
+  end: 260.837
+- n: 106
+  id: ch01_u0106
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/59_S106_ch01_u0106_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 260.837
+  audio_start: 260.837
+  seconds: 1.639
+  end: 262.476
+- n: 107
+  id: ch01_u0107
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/60_S107_ch01_u0107_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.42
+  start: 262.476
+  audio_start: 262.476
+  seconds: 6.647
+  end: 269.123
+sound_beds: []
+sound_hits: []

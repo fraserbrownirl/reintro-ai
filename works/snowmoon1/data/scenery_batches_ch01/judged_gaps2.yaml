@@ -1,0 +1,83 @@
+notes: snowmoon1 ch01 gap harvest so lecture lines can sit under a nearby real picture
+harvest:
+- n: 49
+  stages_phrase: vote on how much he liked the building
+  scene: sc_038_107
+  framing_class: Medium mid-shot waist-up, grounded location light
+  tests:
+    photographable: Gladias on the shaded street, device in hand, facing the blue-grey building
+    literal: the building is what the vote is about; sortition is not drawn
+    scene_member: Badra St on the barrier street
+  why: he is in front of the building the vote is about
+- n: 52
+  stages_phrase: making buildings that the public found appealing
+  scene: sc_038_107
+  framing_class: Wide establishing shot, grounded location light
+  tests:
+    photographable: the row of finished buildings along the street
+    literal: the buildings are standing there; profit is not a picture
+    scene_member: the same barrier street
+  why: the street of buildings is what the sentence puts in front of him
+- n: 91
+  stages_phrase: to vote not just the direction
+  scene: sc_038_107
+  framing_class: Close-up insert, tight detail, grounded location light
+  tests:
+    photographable: the vote slider on the hand device
+    literal: the direction of a vote is the slider; the proof is not drawn
+    scene_member: the device already open on Badra
+  why: the slider is the vote; the formula stays off the picture
+- n: 94
+  stages_phrase: the aeroplane building was perhaps being treated
+  scene: sc_038_107
+  framing_class: Wide establishing shot, grounded location light
+  tests:
+    photographable: the distant aviation headquarters shaped like an aeroplane
+    literal: the building is the one he is judging; harsh treatment is not staged
+    scene_member: Clearhill Ave behind the trees, same walk
+  why: the aeroplane headquarters is down the street; nothing is done to it
+- n: 97
+  stages_phrase: 'he was voting on Badra St #1103'
+  scene: sc_038_107
+  framing_class: Medium mid-shot waist-up, grounded location light
+  tests:
+    photographable: the blue-grey Badra building he turns back to
+    literal: Badra is the building in front of him
+    scene_member: Badra St, the vote already open
+  why: he corrects himself onto Badra, and Badra is the building in frame
+- n: 277
+  stages_phrase: what do we want for dinner
+  scene: sc_273_342
+  framing_class: Medium mid-shot waist-up, grounded location light
+  tests:
+    photographable: Seila and Gladias in the room as she asks about dinner
+    literal: dinner is the meal they are about to order
+    scene_member: the house, before the truck arrives
+  why: the question is the two of them in the room, not the food yet
+- n: 314
+  stages_phrase: Are we still going to stay
+  scene: sc_273_342
+  framing_class: Medium mid-shot waist-up, grounded location light
+  tests:
+    photographable: Zven at the table asking
+    literal: the question is spoken at the table; Uncle Vil is not in the house
+    scene_member: the dinner table
+  why: Zven asks from the table; Vil is not pictured
+- n: 318
+  stages_phrase: Yay, I love Uncle Vil!
+  scene: sc_273_342
+  framing_class: Medium mid-shot waist-up, grounded location light
+  tests:
+    photographable: Zven at the table, pleased
+    literal: the pleasure is his; Vil is still not in the room
+    scene_member: the same table
+  why: Zven at the table; the uncle he names is elsewhere
+- n: 322
+  stages_phrase: I love you both too
+  scene: sc_273_342
+  framing_class: Medium mid-shot waist-up, grounded location light
+  tests:
+    photographable: Febric facing Gladias and Seila at the table
+    literal: both of them are in the room with him
+    scene_member: the dinner table
+  why: Febric says it to the two adults who are sitting there

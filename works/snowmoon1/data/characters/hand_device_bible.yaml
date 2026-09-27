@@ -1,0 +1,33 @@
+character: hand_device
+display_name: hand device
+bible_version: v1
+embodiment: voice_only
+source: works/snowmoon1/movie/ch01_buckets_v1.yaml
+harvested_by: 'agent: no body in the text, so the name gate correctly refused a face'
+generator_policy: do_not_generate_a_portrait
+canon:
+- category: props
+  unit_n: 103
+  unit_id: ch01_u0103
+  bucket: dialog
+  quote: '"Select"'
+  added_by: button label he hits; the words are the interface, not a person
+implied: []
+invented_locked:
+  provenance: agent_invented
+  not_stross_canon: true
+  age_range: not a body
+  face: No portrait.
+  hair: not a body
+  skin_tone: not a body
+  height_build: not a body
+  default_expression: not a body
+  signature_silhouette: A hand device. Not a person.
+look_summary: Voice only. On-screen labels and the snatched device's reply. Do not generate a portrait.
+gaps: []
+next_steps:
+- No reference image. Do not generate a portrait.
+provenance:
+  ref_root: null
+  reference_images: []
+  policy: No portrait.

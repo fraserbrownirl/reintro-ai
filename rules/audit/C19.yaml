@@ -1,0 +1,8 @@
+id: C19
+title: Cast contradicts source cue
+statement: |
+  Accent/gender/age/tone stated in text not reflected in cast (or unacknowledged cue); placeholder shipped as if source-specified.
+severity: block
+class: E
+related:
+- voice_cast_harvest

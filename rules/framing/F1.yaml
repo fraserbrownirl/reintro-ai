@@ -1,0 +1,17 @@
+id: F1
+title: Canvas
+statement: |
+  Delivery is 1920x1080. A still of any delivered aspect is cropped to it, never
+  padded, so a composition only ships if it survives the crop.
+rationale: |
+  The generator returns whatever aspect it likes — empirically 1536x1024 (3:2)
+  however hard the prompt asks for 16:9 — and the assembler cover-crops. Stating
+  the aspect in a prompt is a request; the canvas is the contract.
+severity: fail
+gates:
+- scripts/validate_plates.py
+- scripts/framing.py::solve_framing
+related:
+- F2
+- F3
+- C15

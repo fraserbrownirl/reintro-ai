@@ -1,0 +1,9 @@
+rule: R5
+why: >
+  R5 is the tie-break of last resort. A chapter whose narration is mostly
+  R5-defaulted was swept toward audio rather than judged line by line, which is
+  what a keyword classifier's output looks like from the outside.
+gate: scripts/bucket_fidelity_check.py
+args: ["{case}/buckets.yaml"]
+verdict: fail
+matches: R5-default narration share

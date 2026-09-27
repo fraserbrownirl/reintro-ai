@@ -1,0 +1,68 @@
+# batch_4.json — 22 spans
+
+--- S321 kind=prose src:157
+ He thought for a moment longer. 
+
+--- S322 kind=dialog_quote src:157
+"Uncle Glad and Aunt Seila, I love you both too!"
+
+--- S323 kind=dialog_quote src:158
+"And I love you."
+
+--- S324 kind=prose src:159
+A doorbell rang.
+
+--- S325 kind=prose src:159
+ Gladias walked to the door, opened the door, and got a bag full of food boxes.
+
+--- S326 kind=prose src:159
+ He set the bag on the table, and took out and gave each person the food box with their number on it.
+
+--- S327 kind=prose src:159
+ Gladias, Seila, Febric and Zven all started eating.
+
+--- S328 kind=dialog_quote src:160
+"Any plans once Vil is here?"
+
+--- S329 kind=prose src:160
+, Gladias asked.
+
+--- S330 kind=dialog_quote src:161
+"I'm going to visit Freetown for a month or two, see Jahn, maybe figure out some blog post to write on the United Cities. I've spent so much time reading about their co-governance, actually looking forward to seeing more how it all connects to what's on the ground."
+
+--- S331 kind=dialog_quote src:162
+"Nice! I'm going to go on some long walks in the forest and take a deep dive with the bot on the environment and biology rubrics. Still have four more audits to do before I can become a Sentinel!"
+
+--- S332 kind=prose src:163
+Gladias and Seila both resumed eating.
+
+--- S333 kind=prose src:163
+ Quietly, Lily walked up to the table, and began to open her food box as well.
+
+--- S334 kind=prose src:164
+At that moment, Gladias's hand device buzzed.
+
+--- S335 kind=prose src:164
+ He took it out.
+
+--- S336 kind=prose src:164
+ A single notification popped up.
+
+--- S337 kind=prose src:165
+From | Message | Time
+
+--- S338 kind=prose src:166
+Anonymous Rep score ≥ 200 Verified ✓ | → | I saw you at the concert, I know that you are in the Order. | 60259
+
+--- S339 kind=prose src:167
+And a few ticks later, another:
+
+--- S340 kind=prose src:168
+From | Message | Time
+
+--- S341 kind=prose src:169
+Anonymous Rep score ≥ 200 Verified ✓ | → | Don't worry, I'm not intending to report you for the bounty.
+
+--- S342 kind=prose src:169
+ But I do have a request that I would like to make. | 60266
+

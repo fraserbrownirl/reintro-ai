@@ -1,0 +1,8 @@
+id: R5
+title: Tie → narration
+statement: |
+  Still unsure → narration + needs_review (required when reason cites R5). Prefer audio over silent demotion. Do not invent stageability in the reason.
+severity: fail
+bucket: narration
+gates:
+- scripts/bucket_fidelity_check.py

@@ -1,0 +1,242 @@
+# batch_3.json — 80 spans
+
+--- S241 kind=prose src:111
+, and briefly showed screenshots of some photos and videos.
+
+--- S242 kind=prose src:111
+ The one on the bottom right was of Gladias's face.
+
+--- S243 kind=prose src:111
+ The screen turned black.
+
+--- S244 kind=prose src:112
+Gladias threw the hand device up into the air, hoping that his pursuer would choose not losing his device over chasing him.
+
+--- S245 kind=prose src:112
+ He continued running.
+
+--- S246 kind=prose src:113
+Despite being slowed down by his shoes, which had high heels to raise his height to the same level as other robe wearers and deliberately uneven soles to randomize his gait, Gladias managed to quickly reach the exit.
+
+--- S247 kind=prose src:113
+ Distracted by the rest of the commotion, the crowd seemed not to notice.
+
+--- S248 kind=prose src:114
+He exited the concert venue, and hopped onto a local autobus.
+
+--- S249 kind=prose src:115
+The autobus was nearly empty.
+
+--- S250 kind=prose src:115
+ To his left, Gladias saw two other people, both wearing privacy robes.
+
+--- S251 kind=prose src:115
+ Were they male, female, young or old, he could not tell.
+
+--- S252 kind=prose src:115
+ To his right, he saw a teenager wearing ordinary clothes and a backpack, who seemed to be coming home from school.
+
+--- S253 kind=prose src:116
+His eyes wandered to the advertisements on the inside walls of the autobus.
+
+--- S254 kind=prose src:117
+The first advertisement was a poster reminding Veridians of the importance of lifelong learning.
+
+--- S255 kind=prose src:117
+ On the left side of the poster was a picture of a classroom with a child, a middle-aged woman, and a much older man, all reading textbooks together.
+
+--- S256 kind=prose src:117
+ On the right side of the poster was the text:
+
+--- S257 kind=prose src:118
+School lasts until age 20.
+
+--- S258 kind=prose src:118
+ Education is every Veridian's responsibility and duty for a lifetime.
+
+--- S259 kind=prose src:119
+Learn about Veridian Graph Funding-subsidized education programs for all ages today.
+
+--- S260 kind=prose src:120
+The second advertisement was for Hydrafill, a brand selling water and various kinds of drinks.
+
+--- S261 kind=prose src:120
+ Nudged gently by Veridian Steering taxes, they had over the last twenty years become almost completely sugar free.
+
+--- S262 kind=prose src:121
+On the left side of the advertisement, was the classic yellow and green colored Hydrafill bottle.
+
+--- S263 kind=prose src:121
+ On the right side of the advertisement was the text:
+
+--- S264 kind=prose src:122
+Hydrafill
+
+--- S265 kind=prose src:123
+Our drinks are proudly free of over 2,000 known poisons and anti-recommended substances.
+
+--- S266 kind=prose src:124
+Gladias smiled.
+
+--- S267 kind=prose src:125
+He wished that it had been the Hydrafill advertisement that he had been selected to vote on, and not the blue and grey building.
+
+--- S268 kind=prose src:125
+ He would have slid the slider almost all the way to the right for this one, he knew.
+
+--- S269 kind=prose src:126
+We need more fun in the world.
+
+--- S270 kind=prose src:127
+Fifteen minutes later, Gladias stepped off the autobus.
+
+--- S271 kind=prose src:127
+ After a short walk along a street, he arrived at his house.
+
+--- S272 kind=prose src:127
+ He opened the door.
+
+--- S273 kind=dialog_quote src:128
+"Are you home, Seila?"
+
+--- S274 kind=prose src:128
+, he shouted.
+
+--- S275 kind=dialog_quote src:129
+"Was just writing up my blog post"
+
+--- S276 kind=prose src:129
+, she replied, and came out of her room to greet Gladias.
+
+--- S277 kind=dialog_quote src:130
+"So, what do we want for dinner?"
+
+--- S278 kind=dialog_quote src:131
+"Well, the Dzego food truck is coming in seven minutes, how about we have that again?"
+
+--- S279 kind=dialog_quote src:132
+"Sure! I assume the number ten for you again?"
+
+--- S280 kind=dialog_quote src:133
+"Yep!"
+
+--- S281 kind=dialog_quote src:134
+"Okay, I'll have the number thirteen this time."
+
+--- S282 kind=prose src:135
+Seila took out her hand device, and began to place the order.
+
+--- S283 kind=prose src:136
+They heard loud footsteps coming down the stairs.
+
+--- S284 kind=dialog_quote src:137
+"Dad is home!"
+
+--- S285 kind=prose src:137
+, the younger boy, Zven, shouted.
+
+--- S286 kind=prose src:137
+ Zven jumped down the stairs three steps at a time, and ran up to hug Gladias, who obliged.
+
+--- S287 kind=prose src:138
+The older teenage boy, Febric, walked down more slowly, carrying his hand device in one hand, attached by a cable to a larger compute box in the other.
+
+--- S288 kind=dialog_quote src:139
+"We're ordering from the Dzego food truck. What do you guys want?"
+
+--- S289 kind=prose src:139
+, Gladias asked.
+
+--- S290 kind=dialog_quote src:140
+"Number four!"
+
+--- S291 kind=prose src:140
+, Febric answered.
+
+--- S292 kind=dialog_quote src:141
+"Number five, I win!"
+
+--- S293 kind=prose src:141
+, Zven shouted.
+
+--- S294 kind=dialog_quote src:142
+"What about Lily and Hreda?"
+
+--- S295 kind=dialog_quote src:143
+"Lily's in the bathroom. Hreda will be back from after-school number theory in a longhour. Come on, you know she always gets the number nine."
+
+--- S296 kind=prose src:144
+The bathroom door opened, and Lily slowly walked out, her eyes looking to the ground.
+
+--- S297 kind=prose src:145
+Seila sighed. 
+
+--- S298 kind=dialog_quote src:145
+"What happened?"
+
+--- S299 kind=dialog_quote src:146
+"Sixty percent on the history exam. Whatever..."
+
+--- S300 kind=prose src:147
+Seila turned, and put her arms around Lily. 
+
+--- S301 kind=dialog_quote src:147
+"It's okay to not be good at everything"
+
+--- S302 kind=prose src:147
+, she said softly.
+
+--- S303 kind=prose src:148
+Lily turned her face further away from Seila and the family.
+
+--- S304 kind=prose src:148
+ She ran forward, and sat down on the couch.
+
+--- S305 kind=prose src:149
+Seila sighed, and ordered Lily the number eight.
+
+--- S306 kind=prose src:150
+Seila clicked order.
+
+--- S307 kind=prose src:150
+ Gladias, Seila, Zven and Febric sat at the table and waited.
+
+--- S308 kind=prose src:151
+On the couch, Lily took out her hand device, and began intently watching and quickly tapping on the screen, devoting all her attention to some game that Gladias and Seila could never make out.
+
+--- S309 kind=prose src:152
+This was Gladias and Seila's fourth last dinner with the kids - of whom Zven and Lily were theirs, and Febric and Hreda were from their co-family, Uncle Vil and Aunt Daia.
+
+--- S310 kind=prose src:152
+ In four days, Uncle Vil and Aunt Daia were going to come and pick all four kids up, and take care of them for the next half of the year.
+
+--- S311 kind=prose src:153
+Gladias sighed.
+
+--- S312 kind=prose src:153
+ He would miss the kids.
+
+--- S313 kind=prose src:153
+ But at the same time, he was looking forward to the six months of freedom.
+
+--- S314 kind=dialog_quote src:154
+"Are we still going to stay with Uncle Vil for six months?"
+
+--- S315 kind=prose src:154
+, Zven asked.
+
+--- S316 kind=dialog_quote src:155
+"Of course!"
+
+--- S317 kind=prose src:155
+, Seila replied.
+
+--- S318 kind=dialog_quote src:156
+"Yay, I love Uncle Vil!"
+
+--- S319 kind=dialog_quote src:157
+"For me Vil is Dad!"
+
+--- S320 kind=prose src:157
+, Febric made a point of reminding.
+

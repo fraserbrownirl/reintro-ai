@@ -1,0 +1,134 @@
+[
+  {
+    "span_index": 320,
+    "bucket": "narration",
+    "reason": "R3 interior cognition \u2014 the thought or judgment is the claim, not a gesture.",
+    "needs_review": false
+  },
+  {
+    "span_index": 321,
+    "bucket": "dialog",
+    "reason": "R1 in-world quoted speech.",
+    "needs_review": false
+  },
+  {
+    "span_index": 322,
+    "bucket": "dialog",
+    "reason": "R1 in-world quoted speech.",
+    "needs_review": false
+  },
+  {
+    "span_index": 323,
+    "bucket": "narration",
+    "reason": "R3 still-only carrier \u2014 an onset the still cannot assert (buzz, voice, cheer, footsteps, doorbell).",
+    "needs_review": false
+  },
+  {
+    "span_index": 324,
+    "bucket": "narration",
+    "reason": "R3 picture-cannot-carry \u2014 the action decides what happens next; a still cannot assert it.",
+    "needs_review": false
+  },
+  {
+    "span_index": 325,
+    "bucket": "narration",
+    "reason": "R3 picture-cannot-carry \u2014 the action decides what happens next; a still cannot assert it.",
+    "needs_review": false
+  },
+  {
+    "span_index": 326,
+    "bucket": "description",
+    "reason": "R3 visual_interpretation \u2014 stageable place, crowd, or view; the plot claim is spoken beside it.",
+    "needs_review": false
+  },
+  {
+    "span_index": 327,
+    "bucket": "dialog",
+    "reason": "R1 in-world quoted speech.",
+    "needs_review": false
+  },
+  {
+    "span_index": 328,
+    "bucket": "description",
+    "reason": "R3 dialog_attribution_crumb \u2014 names the speaker beside the quote, not a separate claim.",
+    "needs_review": false
+  },
+  {
+    "span_index": 329,
+    "bucket": "dialog",
+    "reason": "R1 in-world quoted speech.",
+    "needs_review": false
+  },
+  {
+    "span_index": 330,
+    "bucket": "dialog",
+    "reason": "R1 in-world quoted speech.",
+    "needs_review": false
+  },
+  {
+    "span_index": 331,
+    "bucket": "description",
+    "reason": "R3 visual_interpretation \u2014 stageable place, crowd, or view; the plot claim is spoken beside it.",
+    "needs_review": false
+  },
+  {
+    "span_index": 332,
+    "bucket": "narration",
+    "reason": "R3 picture-cannot-carry \u2014 the action decides what happens next; a still cannot assert it.",
+    "needs_review": false
+  },
+  {
+    "span_index": 333,
+    "bucket": "narration",
+    "reason": "R3 still-only carrier \u2014 an onset the still cannot assert (buzz, voice, cheer, footsteps, doorbell).",
+    "needs_review": false
+  },
+  {
+    "span_index": 334,
+    "bucket": "narration",
+    "reason": "R3 picture-cannot-carry \u2014 the action decides what happens next; a still cannot assert it.",
+    "needs_review": false
+  },
+  {
+    "span_index": 335,
+    "bucket": "narration",
+    "reason": "R3 picture-cannot-carry \u2014 the action decides what happens next; a still cannot assert it.",
+    "needs_review": false
+  },
+  {
+    "span_index": 336,
+    "bucket": "description",
+    "reason": "R3 caption\u2260claim \u2014 device chrome the still shows; the rule it applies is spoken beside it.",
+    "needs_review": false
+  },
+  {
+    "span_index": 337,
+    "bucket": "dialog",
+    "reason": "R1 in-world speech \u2014 the anonymous message is addressed to Gladias.",
+    "needs_review": false
+  },
+  {
+    "span_index": 338,
+    "bucket": "narration",
+    "reason": "R3 picture-cannot-carry \u2014 the action decides what happens next; a still cannot assert it.",
+    "needs_review": false
+  },
+  {
+    "span_index": 339,
+    "bucket": "description",
+    "reason": "R3 caption\u2260claim \u2014 device chrome the still shows; the rule it applies is spoken beside it.",
+    "needs_review": false
+  },
+  {
+    "span_index": 340,
+    "bucket": "dialog",
+    "reason": "R1 in-world speech \u2014 the anonymous message is addressed to Gladias.",
+    "needs_review": false
+  },
+  {
+    "span_index": 341,
+    "bucket": "dialog",
+    "reason": "R1 in-world speech \u2014 the anonymous message is addressed to Gladias.",
+    "needs_review": false
+  }
+]

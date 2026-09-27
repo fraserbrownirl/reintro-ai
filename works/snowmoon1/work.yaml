@@ -1,0 +1,12 @@
+id: snowmoon1
+title: Snowmoon
+license: GPL-3.0-only
+origin: https://vitalik.eth.limo/snowmoon/html/chapter-1.html
+note: >
+  Chapter 1 of Snowmoon, as its own workbook. The other chapters of the book
+  are not this workbook. The rail is shared; the artifacts are not Accelerando's.
+chapters:
+  1:
+    title: Chapter 1
+    source: source/chapter-1.txt
+    origin: https://vitalik.eth.limo/snowmoon/html/chapter-1.html

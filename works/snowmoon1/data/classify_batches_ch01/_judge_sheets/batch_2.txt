@@ -1,0 +1,242 @@
+# batch_2.json — 80 spans
+
+--- S161 kind=prose src:84
+ Gladias was an Acolyte: an Order member in training.
+
+--- S162 kind=prose src:85
+And today, Gladias's task was to evaluate Dreadknot's position on the tax rubric for social impact of public performances.
+
+--- S163 kind=prose src:86
+THE SMOKE OF CITIES BURNING IN THE NIGHT
+
+--- S164 kind=prose src:87
+WE LEAVE NO PLACE TO HIDE FOR ALL IN SIGHT
+
+--- S165 kind=prose src:88
+Gladias clicked 
+
+--- S166 kind=dialog_quote src:88
+"View relevant precedents"
+
+--- S167 kind=prose src:88
+, and scrolled through them.
+
+--- S168 kind=prose src:88
+ He pressed a side button.
+
+--- S169 kind=prose src:88
+ A small popup appeared on the top right: 
+
+--- S170 kind=dialog_quote src:88
+"Emerald listening mode active"
+
+--- S171 kind=prose src:88
+.
+
+--- S172 kind=prose src:88
+ He did not speak; instead, he simply let Emerald listen to Dreadknot sing.
+
+--- S173 kind=prose src:88
+ But even after five minutes of listening, only a few relevant precedents showed up.
+
+--- S174 kind=prose src:89
+Gladias switched the mode to 
+
+--- S175 kind=dialog_quote src:89
+"analysis"
+
+--- S176 kind=prose src:89
+ and kept it listening for another five minutes.
+
+--- S177 kind=prose src:89
+ Emerald listed some conclusions that sounded reasonable, but Gladias could tell it was unreliable.
+
+--- S178 kind=prose src:89
+ There was just not enough source data on this kind of music for the Emerald AI to give good answers, and ultimately, it was Gladias's job to figure out when to defer to Emerald and when to let his own instinct have more of a say.
+
+--- S179 kind=prose src:89
+ Here, instinct it was.
+
+--- S180 kind=prose src:90
+Well, the song was definitely violent.
+
+--- S181 kind=prose src:91
+But on the other hand, over a century of Veridian civics lore made a distinction between advocating violence, and merely showcasing it for entertainment value.
+
+--- S182 kind=prose src:91
+ Gladias could see and hear the audience dancing, cheering and enjoying the music.
+
+--- S183 kind=prose src:91
+ They seemed to be having fun, not rising up in hatred against anyone.
+
+--- S184 kind=prose src:92
+But on the other other hand, Gladias knew that Sentinels in recent times paid less attention to that distinction than before, and seemed to value a softer and gentler society almost as an end in itself.
+
+--- S185 kind=prose src:93
+Gladias was not quite sure if this was what the Keepers who created that rubric intended, or if it was the right call for society.
+
+--- S186 kind=prose src:93
+ In a few months, he would be a Sentinel in full standing, and would have more leeway to decide.
+
+--- S187 kind=prose src:93
+ But for now, his freedom to decide was limited: the system was keeping score.
+
+--- S188 kind=prose src:94
+Gladias looked down at his hand device.
+
+--- S189 kind=prose src:95
+Prediction score 50 60 70 80 90 100 3722 3723 3724 92
+
+--- S190 kind=prose src:96
+Ten percent of the time, any audit made by Acolytes would be repeated by Sentinels.
+
+--- S191 kind=prose src:96
+ An Acolyte's score reflected how well that portion of their votes predicted the Sentinels' judgements.
+
+--- S192 kind=prose src:96
+ Today, Gladias's score was ninety two.
+
+--- S193 kind=prose src:96
+ If it stayed above ninety, he would get in and become a Sentinel - or, if he changed his mind, a Keeper.
+
+--- S194 kind=prose src:96
+ But if his score dropped by even three points, his career would be on hold for at least another year.
+
+--- S195 kind=prose src:97
+The rest of the screen was filled with chat messages.
+
+--- S196 kind=prose src:97
+ There were nine Acolytes assigned to this audit, split into three groups of three.
+
+--- S197 kind=prose src:97
+ The other two members of his group could not agree.
+
+--- S198 kind=prose src:97
+ One was insisting on Tier 3 - a sort of neutral judgement - and the other was harsher, demanding Tier 4.
+
+--- S199 kind=prose src:98
+Gladias sighed.
+
+--- S200 kind=prose src:98
+ The other two groups were probably thinking the same way.
+
+--- S201 kind=prose src:98
+ If we simplify and say every other Acolyte was a coin-flip between Tier 3 and Tier 4, then by the binomial formula, the probability the other six would also be evenly split was six choose three - 20 - divided by 64, or about thirty-one percent.
+
+--- S202 kind=prose src:98
+ Now if the other Acolytes' votes were not coin-flips ... eh, calculating that exactly is too hard, but it's definitely lower, let's just say twenty percent.
+
+--- S203 kind=prose src:98
+ A twenty or thirty percent chance his vote would significantly affect Dreadknot's tax rate for the next year.
+
+--- S204 kind=prose src:98
+ Oh great.
+
+--- S205 kind=prose src:98
+ Actual responsibility.
+
+--- S206 kind=prose src:99
+Gladias looked around once more at the crowd.
+
+--- S207 kind=prose src:99
+ The first song finished, and he heard them cheering.
+
+--- S208 kind=prose src:99
+ He felt a burst of courage.
+
+--- S209 kind=prose src:99
+ He would take the ten percent chance of a hit to his prediction score.
+
+--- S210 kind=prose src:99
+ Without thinking further, he pressed Tier 3.
+
+--- S211 kind=prose src:100
+For a brief moment, he felt proud of his decision.
+
+--- S212 kind=dialog_quote src:101
+"HEY EVERYONE, IT'S AN ORDER MEMBER!"
+
+--- S213 kind=prose src:101
+, someone behind him yelled.
+
+--- S214 kind=prose src:102
+Gladias's body froze in shock for a moment.
+
+--- S215 kind=prose src:102
+ Before his mind could catch up, his eyes had already scanned the venue, and discovered the nearest exit.
+
+--- S216 kind=prose src:103
+He immediately understood what had happened.
+
+--- S217 kind=prose src:103
+ The security of the Order, particularly preventing influence and bribery, rests on the privacy of its members.
+
+--- S218 kind=prose src:103
+ Order members are strictly forbidden to reveal their assigned task.
+
+--- S219 kind=prose src:103
+ To make sure that Order members take their privacy seriously, they were kept on their toes by a sort of deliberately engineered game.
+
+--- S220 kind=prose src:103
+ Anyone can connect to the decentralized cryptographic network that manages the Order's operations, and send in a guess about what a particular Order member's assigned task is, along with a small deposit.
+
+--- S221 kind=prose src:103
+ If their guess is correct, the Order member's salary is docked, and the discoverer gets half as a reward.
+
+--- S222 kind=prose src:104
+Before he could react any further, another man nearby, also wearing a privacy robe, broke and ran toward the fire exit on the right.
+
+--- S223 kind=prose src:104
+ Everyone within ten meters took out their hand devices and pointed them at him, recording video.
+
+--- S224 kind=prose src:104
+ Gladias immediately understood what had happened here too: a decoy.
+
+--- S225 kind=prose src:104
+ Some member of the public altruistically diverting attention to himself, to give Gladias a chance to escape.
+
+--- S226 kind=prose src:105
+Gladias turned around, intending to run.
+
+--- S227 kind=prose src:105
+ But before he could take a step, he saw right in front of him a large burly man, pointing a hand device straight at his face.
+
+--- S228 kind=prose src:106
+Gladias froze.
+
+--- S229 kind=prose src:106
+ At first, he thought that he was done for.
+
+--- S230 kind=prose src:106
+ His mind raced through the possibilities, looking for any possible way out.
+
+--- S231 kind=prose src:106
+ Finally, Gladias the thoughtful philosopher gave way to a different Gladias, more imaginative and mischievous - a Gladias that had not been awake since recess in middle school.
+
+--- S232 kind=prose src:107
+Gladias looked toward the right.
+
+--- S233 kind=dialog_quote src:108
+"Wait, is that a new screed from the Arctic Emperor?"
+
+--- S234 kind=prose src:108
+, he asked.
+
+--- S235 kind=prose src:109
+The man, confused, looked to where Gladias was looking.
+
+--- S236 kind=prose src:109
+ At that moment, Gladias snatched the man's hand device from his arm, and suddenly turned around.
+
+--- S237 kind=dialog_quote src:110
+"Delete all audio, images and video from the last longhour. Reboot."
+
+--- S238 kind=prose src:111
+He began to run.
+
+--- S239 kind=prose src:111
+ A few ticks later, the device responded, 
+
+--- S240 kind=dialog_quote src:111
+"4 files deleted"
+

@@ -1,0 +1,75 @@
+character: seila
+bible_version: v1
+source: works/snowmoon1/movie/ch01_buckets_v1.yaml
+harvested_by: name_gate + shared facet vocabulary (no per-character regex)
+name_gate: \bSeila\b
+generator_policy: cursor_generate_image
+gaps:
+- face
+- hair
+- skin_tone
+- height_build
+- signature_silhouette
+canon:
+- category: body_look
+  unit_n: 303
+  unit_id: ch01_u0303
+  bucket: narration
+  quote: Lily turned her face further away from Seila and the family.
+- category: gesture_bearing
+  unit_n: 276
+  unit_id: ch01_u0276
+  bucket: description
+  quote: she replied, and came out of her room to greet Gladias.
+  added_by: 'coreference: she is Seila, answering him'
+- category: gesture_bearing
+  unit_n: 297
+  unit_id: ch01_u0297
+  bucket: description
+  quote: Seila sighed.
+  added_by: named; sigh is bearing, already a facet — included so the lock cites it beside the face-away
+    row
+- category: gesture_bearing
+  unit_n: 300
+  unit_id: ch01_u0300
+  bucket: description
+  quote: Seila turned, and put her arms around Lily.
+  added_by: named; the embrace is the look the text actually gives her
+implied: []
+invented_locked:
+  provenance: agent_invented
+  not_stross_canon: true
+  age_range: adult; Gladias's partner, parent of Zven and Lily. Febric calls her Aunt Seila. No age number
+    in the text.
+  face: 'Invented. The text never describes her face: oval, dark brown eyes, no marks.'
+  hair: Invented. Dark, worn down, to the shoulder. The text never mentions her hair.
+  skin_tone: Invented. Medium warm brown. The text never mentions her skin. Zven and Lily use this same
+    invented coloring so the household holds still to still; that resemblance is invented too.
+  height_build: Invented. Adult, neither tall nor slight. The text gives no build.
+  default_expression: 'A sigh, then her arms around Lily, are canon. Invented resting look: quiet, mouth
+    closed, not a smile.'
+  signature_silhouette: Invented. Plain dark long-sleeve top, no logo, no privacy robe — the text never
+    puts her in one. A hand device when she orders dinner.
+look_summary: 'Seila, adult; Gladias''s partner, parent of Zven and Lily. Febric calls her Aunt Seila.
+  No age number in the text.: Invented. The text never describes her face: oval, dark brown eyes, no marks..
+  Hair: Invented. Dark, worn down, to the shoulder. The text never mentions her hair.. Build: Invented.
+  Adult, neither tall nor slight. The text gives no build.. Skin: Invented. Medium warm brown. The text
+  never mentions her skin. Zven and Lily use this same invented coloring so the household holds still
+  to still; that resemblance is invented too.. Expression: A sigh, then her arms around Lily, are canon.
+  Invented resting look: quiet, mouth closed, not a smile.. Wardrobe silhouette (locked): Invented. Plain
+  dark long-sleeve top, no logo, no privacy robe — the text never puts her in one. A hand device when
+  she orders dinner.. Photoreal cinematic character reference, identity-stable, no logo text.'
+next_steps:
+- Locks decided and labeled agent_invented. No reference image yet — do not generate a still from an unlabeled
+  face.
+provenance:
+  ref_root: null
+  reference_images: []
+  policy: Every reference_images entry must be traceable to this bible's canon harvest or invented_locked
+    (labeled). Face-match measurement is a later gate.
+display_name: Seila
+embodiment: embodied
+canon_notes:
+- The only name-gated look row is Lily turning her face away from Seila. That is Lily's face, not Seila's.
+- 'Canon bearing, not in the harvest because the facet list missed it or the sentence splits: she comes
+  out of her room, sighs, and puts her arms around Lily.'

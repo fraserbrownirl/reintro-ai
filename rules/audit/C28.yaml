@@ -1,0 +1,16 @@
+id: C28
+title: Metaphor / idiom literalized as scenery
+statement: |
+  Figurative VO, finance slang, idiom, or internal sensation was harvested or cut as if it were a concrete visible spectacle — e.g. 'Moldovan pyramid scheme' → stone pyramid beside Manfred at the airport. Picture must hold established place/body (D4) unless VO asserts a concrete visible claim (D10). Never prompt GenerateImage from narration/dialog text that is not a D10 supplemental spectacle.
+severity: block
+class: A
+related:
+- D17
+- D10
+- D4
+- R-P1
+- R-P5
+instances:
+- cite: ''
+  note: |
+    ch02 plate_S29_1 under airport VO (operator 2026-08-05). Now partly mechanical: scenery harvest runs a figurative watchlist (simile, market/finance abstraction, interior sensation, period-thesis abstraction, software abstraction) over the staged phrase and demands a written figurative_defense for any hit, so a literalized metaphor should be refused at harvest rather than found in the render. A shipped plate staging a figurative phrase means either the defense is bogus (report the defense text) or the marking bypassed the gate

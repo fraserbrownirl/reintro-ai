@@ -1,0 +1,406 @@
+{
+ "chapter": 1,
+ "batch": 1,
+ "units": [
+  {
+   "n": 135,
+   "bucket": "narration",
+   "text": " Gladias checked the rubric on his hand device:"
+  },
+  {
+   "n": 138,
+   "bucket": "narration",
+   "text": "Content strongly promotes two or more of the following: personal development, scientific and technical education, kindness toward others, healthy family relationships, good conflict resolution practices, civic duty"
+  },
+  {
+   "n": 139,
+   "bucket": "narration",
+   "text": "Does not meet any Tier 4-5 criteria"
+  },
+  {
+   "n": 140,
+   "bucket": "narration",
+   "text": "1 | 0%"
+  },
+  {
+   "n": 141,
+   "bucket": "narration",
+   "text": "Content weakly promotes one or more of the following: personal development, scientific and technical education, kindness toward others, healthy family relationships, good conflict resolution practices, civic duty"
+  },
+  {
+   "n": 142,
+   "bucket": "narration",
+   "text": "Does not meet any Tier 4-5 criteria"
+  },
+  {
+   "n": 143,
+   "bucket": "narration",
+   "text": "2 | 10%"
+  },
+  {
+   "n": 144,
+   "bucket": "narration",
+   "text": "Content does not meet any Tier 4-5 criteria"
+  },
+  {
+   "n": 145,
+   "bucket": "narration",
+   "text": "3 | 20%"
+  },
+  {
+   "n": 146,
+   "bucket": "narration",
+   "text": "Content weakly promotes one or more of the following: violence, lawless behavior, use of anti-recommended substances, gambling or risky investment, excessive display of wealth, poor conflict resolution practices, religious or ethnic hatred"
+  },
+  {
+   "n": 147,
+   "bucket": "narration",
+   "text": "4 | 30%"
+  },
+  {
+   "n": 148,
+   "bucket": "narration",
+   "text": "Content strongly promotes two or more of the following: violence, lawless behavior, use of anti-recommended substances, gambling or risky investment, excessive display of wealth, poor conflict resolution practices, religious or ethnic hatred"
+  },
+  {
+   "n": 149,
+   "bucket": "narration",
+   "text": "5 | 40%"
+  },
+  {
+   "n": 150,
+   "bucket": "narration",
+   "text": "Tax rates increased by 2.5x on proceeds from Veridian national Quadratic Funding and Graph Funding."
+  },
+  {
+   "n": 152,
+   "bucket": "narration",
+   "text": "In Veridia, very few things are strictly banned."
+  },
+  {
+   "n": 153,
+   "bucket": "narration",
+   "text": " If Dreadknot wanted to, they could have all their songs repeatedly shouting "
+  },
+  {
+   "n": 154,
+   "bucket": "dialog",
+   "text": "\"Hail the Arctic Emperor\""
+  },
+  {
+   "n": 155,
+   "bucket": "narration",
+   "text": " and "
+  },
+  {
+   "n": 156,
+   "bucket": "dialog",
+   "text": "\"we hope all government officials get painfully murdered\""
+  },
+  {
+   "n": 157,
+   "bucket": "narration",
+   "text": " over and over again, and they would never be shut down or go to jail."
+  },
+  {
+   "n": 158,
+   "bucket": "narration",
+   "text": " But what Veridia does have is intricate systems of taxes and subsidies, maintained by a government-linked but decentralized collective called the Order of Steering."
+  },
+  {
+   "n": 159,
+   "bucket": "narration",
+   "text": "One part of this collective, the Keepers, voted on tax rubrics that determined what the taxes are."
+  },
+  {
+   "n": 160,
+   "bucket": "narration",
+   "text": " Another part, the Sentinels, audited individual businesses, each audit assigning a particular business a position on a particular rubric."
+  },
+  {
+   "n": 161,
+   "bucket": "narration",
+   "text": " Gladias was an Acolyte: an Order member in training."
+  },
+  {
+   "n": 162,
+   "bucket": "narration",
+   "text": "And today, Gladias's task was to evaluate Dreadknot's position on the tax rubric for social impact of public performances."
+  },
+  {
+   "n": 163,
+   "bucket": "dialog",
+   "text": "THE SMOKE OF CITIES BURNING IN THE NIGHT"
+  },
+  {
+   "n": 164,
+   "bucket": "dialog",
+   "text": "WE LEAVE NO PLACE TO HIDE FOR ALL IN SIGHT"
+  },
+  {
+   "n": 165,
+   "bucket": "narration",
+   "text": "Gladias clicked "
+  },
+  {
+   "n": 166,
+   "bucket": "dialog",
+   "text": "\"View relevant precedents\""
+  },
+  {
+   "n": 167,
+   "bucket": "narration",
+   "text": ", and scrolled through them."
+  },
+  {
+   "n": 168,
+   "bucket": "narration",
+   "text": " He pressed a side button."
+  },
+  {
+   "n": 170,
+   "bucket": "dialog",
+   "text": "\"Emerald listening mode active\""
+  },
+  {
+   "n": 172,
+   "bucket": "narration",
+   "text": " He did not speak; instead, he simply let Emerald listen to Dreadknot sing."
+  },
+  {
+   "n": 173,
+   "bucket": "narration",
+   "text": " But even after five minutes of listening, only a few relevant precedents showed up."
+  },
+  {
+   "n": 174,
+   "bucket": "narration",
+   "text": "Gladias switched the mode to "
+  },
+  {
+   "n": 175,
+   "bucket": "dialog",
+   "text": "\"analysis\""
+  },
+  {
+   "n": 176,
+   "bucket": "narration",
+   "text": " and kept it listening for another five minutes."
+  },
+  {
+   "n": 177,
+   "bucket": "narration",
+   "text": " Emerald listed some conclusions that sounded reasonable, but Gladias could tell it was unreliable."
+  },
+  {
+   "n": 178,
+   "bucket": "narration",
+   "text": " There was just not enough source data on this kind of music for the Emerald AI to give good answers, and ultimately, it was Gladias's job to figure out when to defer to Emerald and when to let his own instinct have more of a say."
+  },
+  {
+   "n": 179,
+   "bucket": "narration",
+   "text": " Here, instinct it was."
+  },
+  {
+   "n": 180,
+   "bucket": "narration",
+   "text": "Well, the song was definitely violent."
+  },
+  {
+   "n": 181,
+   "bucket": "narration",
+   "text": "But on the other hand, over a century of Veridian civics lore made a distinction between advocating violence, and merely showcasing it for entertainment value."
+  },
+  {
+   "n": 182,
+   "bucket": "narration",
+   "text": " Gladias could see and hear the audience dancing, cheering and enjoying the music."
+  },
+  {
+   "n": 183,
+   "bucket": "narration",
+   "text": " They seemed to be having fun, not rising up in hatred against anyone."
+  },
+  {
+   "n": 184,
+   "bucket": "narration",
+   "text": "But on the other other hand, Gladias knew that Sentinels in recent times paid less attention to that distinction than before, and seemed to value a softer and gentler society almost as an end in itself."
+  },
+  {
+   "n": 185,
+   "bucket": "narration",
+   "text": "Gladias was not quite sure if this was what the Keepers who created that rubric intended, or if it was the right call for society."
+  },
+  {
+   "n": 186,
+   "bucket": "narration",
+   "text": " In a few months, he would be a Sentinel in full standing, and would have more leeway to decide."
+  },
+  {
+   "n": 187,
+   "bucket": "narration",
+   "text": " But for now, his freedom to decide was limited: the system was keeping score."
+  },
+  {
+   "n": 190,
+   "bucket": "narration",
+   "text": "Ten percent of the time, any audit made by Acolytes would be repeated by Sentinels."
+  },
+  {
+   "n": 191,
+   "bucket": "narration",
+   "text": " An Acolyte's score reflected how well that portion of their votes predicted the Sentinels' judgements."
+  },
+  {
+   "n": 192,
+   "bucket": "narration",
+   "text": " Today, Gladias's score was ninety two."
+  },
+  {
+   "n": 193,
+   "bucket": "narration",
+   "text": " If it stayed above ninety, he would get in and become a Sentinel - or, if he changed his mind, a Keeper."
+  },
+  {
+   "n": 194,
+   "bucket": "narration",
+   "text": " But if his score dropped by even three points, his career would be on hold for at least another year."
+  },
+  {
+   "n": 195,
+   "bucket": "narration",
+   "text": "The rest of the screen was filled with chat messages."
+  },
+  {
+   "n": 196,
+   "bucket": "narration",
+   "text": " There were nine Acolytes assigned to this audit, split into three groups of three."
+  },
+  {
+   "n": 197,
+   "bucket": "narration",
+   "text": " The other two members of his group could not agree."
+  },
+  {
+   "n": 198,
+   "bucket": "narration",
+   "text": " One was insisting on Tier 3 - a sort of neutral judgement - and the other was harsher, demanding Tier 4."
+  },
+  {
+   "n": 200,
+   "bucket": "narration",
+   "text": " The other two groups were probably thinking the same way."
+  },
+  {
+   "n": 201,
+   "bucket": "narration",
+   "text": " If we simplify and say every other Acolyte was a coin-flip between Tier 3 and Tier 4, then by the binomial formula, the probability the other six would also be evenly split was six choose three - 20 - divided by 64, or about thirty-one percent."
+  },
+  {
+   "n": 202,
+   "bucket": "narration",
+   "text": " Now if the other Acolytes' votes were not coin-flips ... eh, calculating that exactly is too hard, but it's definitely lower, let's just say twenty percent."
+  },
+  {
+   "n": 203,
+   "bucket": "narration",
+   "text": " A twenty or thirty percent chance his vote would significantly affect Dreadknot's tax rate for the next year."
+  },
+  {
+   "n": 204,
+   "bucket": "narration",
+   "text": " Oh great."
+  },
+  {
+   "n": 205,
+   "bucket": "narration",
+   "text": " Actual responsibility."
+  },
+  {
+   "n": 207,
+   "bucket": "narration",
+   "text": " The first song finished, and he heard them cheering."
+  },
+  {
+   "n": 208,
+   "bucket": "narration",
+   "text": " He felt a burst of courage."
+  },
+  {
+   "n": 209,
+   "bucket": "narration",
+   "text": " He would take the ten percent chance of a hit to his prediction score."
+  },
+  {
+   "n": 210,
+   "bucket": "narration",
+   "text": " Without thinking further, he pressed Tier 3."
+  },
+  {
+   "n": 211,
+   "bucket": "narration",
+   "text": "For a brief moment, he felt proud of his decision."
+  },
+  {
+   "n": 212,
+   "bucket": "dialog",
+   "text": "\"HEY EVERYONE, IT'S AN ORDER MEMBER!\""
+  },
+  {
+   "n": 213,
+   "bucket": "narration",
+   "text": ", someone behind him yelled."
+  },
+  {
+   "n": 214,
+   "bucket": "narration",
+   "text": "Gladias's body froze in shock for a moment."
+  },
+  {
+   "n": 215,
+   "bucket": "narration",
+   "text": " Before his mind could catch up, his eyes had already scanned the venue, and discovered the nearest exit."
+  },
+  {
+   "n": 216,
+   "bucket": "narration",
+   "text": "He immediately understood what had happened."
+  },
+  {
+   "n": 217,
+   "bucket": "narration",
+   "text": " The security of the Order, particularly preventing influence and bribery, rests on the privacy of its members."
+  },
+  {
+   "n": 218,
+   "bucket": "narration",
+   "text": " Order members are strictly forbidden to reveal their assigned task."
+  },
+  {
+   "n": 219,
+   "bucket": "narration",
+   "text": " To make sure that Order members take their privacy seriously, they were kept on their toes by a sort of deliberately engineered game."
+  },
+  {
+   "n": 220,
+   "bucket": "narration",
+   "text": " Anyone can connect to the decentralized cryptographic network that manages the Order's operations, and send in a guess about what a particular Order member's assigned task is, along with a small deposit."
+  },
+  {
+   "n": 221,
+   "bucket": "narration",
+   "text": " If their guess is correct, the Order member's salary is docked, and the discoverer gets half as a reward."
+  },
+  {
+   "n": 222,
+   "bucket": "narration",
+   "text": "Before he could react any further, another man nearby, also wearing a privacy robe, broke and ran toward the fire exit on the right."
+  },
+  {
+   "n": 223,
+   "bucket": "narration",
+   "text": " Everyone within ten meters took out their hand devices and pointed them at him, recording video."
+  }
+ ]
+}

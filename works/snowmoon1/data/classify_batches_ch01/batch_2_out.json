@@ -1,0 +1,482 @@
+[
+  {
+    "span_index": 160,
+    "bucket": "narration",
+    "reason": "R3 world\u2260scene \u2014 how Veridia works; a still may show a symptom, the mechanism is spoken.",
+    "needs_review": false
+  },
+  {
+    "span_index": 161,
+    "bucket": "narration",
+    "reason": "R3 world\u2260scene \u2014 how Veridia works; a still may show a symptom, the mechanism is spoken.",
+    "needs_review": false
+  },
+  {
+    "span_index": 162,
+    "bucket": "dialog",
+    "reason": "R1 in-world speech \u2014 Dreadknot's lyric is sung aloud; the segmenter left it unquoted.",
+    "needs_review": false
+  },
+  {
+    "span_index": 163,
+    "bucket": "dialog",
+    "reason": "R1 in-world speech \u2014 Dreadknot's lyric is sung aloud; the segmenter left it unquoted.",
+    "needs_review": false
+  },
+  {
+    "span_index": 164,
+    "bucket": "narration",
+    "reason": "R3 picture-cannot-carry \u2014 the action decides what happens next; a still cannot assert it.",
+    "needs_review": false
+  },
+  {
+    "span_index": 165,
+    "bucket": "dialog",
+    "reason": "R1 in-world quoted speech.",
+    "needs_review": false
+  },
+  {
+    "span_index": 166,
+    "bucket": "narration",
+    "reason": "R3 picture-cannot-carry \u2014 the action decides what happens next; a still cannot assert it.",
+    "needs_review": false
+  },
+  {
+    "span_index": 167,
+    "bucket": "narration",
+    "reason": "R3 picture-cannot-carry \u2014 the action decides what happens next; a still cannot assert it.",
+    "needs_review": false
+  },
+  {
+    "span_index": 168,
+    "bucket": "description",
+    "reason": "R3 caption\u2260claim \u2014 device chrome the still shows; the rule it applies is spoken beside it.",
+    "needs_review": false
+  },
+  {
+    "span_index": 169,
+    "bucket": "dialog",
+    "reason": "R1 in-world quoted speech.",
+    "needs_review": false
+  },
+  {
+    "span_index": 170,
+    "bucket": "description",
+    "reason": "R3a not_critical_to_reader_context \u2014 punctuation left when the quote was split.",
+    "needs_review": false
+  },
+  {
+    "span_index": 171,
+    "bucket": "narration",
+    "reason": "R3 picture-cannot-carry \u2014 the action decides what happens next; a still cannot assert it.",
+    "needs_review": false
+  },
+  {
+    "span_index": 172,
+    "bucket": "narration",
+    "reason": "R3 picture-cannot-carry \u2014 the action decides what happens next; a still cannot assert it.",
+    "needs_review": false
+  },
+  {
+    "span_index": 173,
+    "bucket": "narration",
+    "reason": "R3 picture-cannot-carry \u2014 the action decides what happens next; a still cannot assert it.",
+    "needs_review": false
+  },
+  {
+    "span_index": 174,
+    "bucket": "dialog",
+    "reason": "R1 in-world quoted speech.",
+    "needs_review": false
+  },
+  {
+    "span_index": 175,
+    "bucket": "narration",
+    "reason": "R3 picture-cannot-carry \u2014 the action decides what happens next; a still cannot assert it.",
+    "needs_review": false
+  },
+  {
+    "span_index": 176,
+    "bucket": "narration",
+    "reason": "R3 interior cognition \u2014 the thought or judgment is the claim, not a gesture.",
+    "needs_review": false
+  },
+  {
+    "span_index": 177,
+    "bucket": "narration",
+    "reason": "R3 interior cognition \u2014 the thought or judgment is the claim, not a gesture.",
+    "needs_review": false
+  },
+  {
+    "span_index": 178,
+    "bucket": "narration",
+    "reason": "R3 interior cognition \u2014 the thought or judgment is the claim, not a gesture.",
+    "needs_review": false
+  },
+  {
+    "span_index": 179,
+    "bucket": "narration",
+    "reason": "R3 interior cognition \u2014 the thought or judgment is the claim, not a gesture.",
+    "needs_review": false
+  },
+  {
+    "span_index": 180,
+    "bucket": "narration",
+    "reason": "R3 world\u2260scene \u2014 how Veridia works; a still may show a symptom, the mechanism is spoken.",
+    "needs_review": false
+  },
+  {
+    "span_index": 181,
+    "bucket": "narration",
+    "reason": "R3 picture-cannot-carry \u2014 the action decides what happens next; a still cannot assert it.",
+    "needs_review": false
+  },
+  {
+    "span_index": 182,
+    "bucket": "narration",
+    "reason": "R3 interior cognition \u2014 the thought or judgment is the claim, not a gesture.",
+    "needs_review": false
+  },
+  {
+    "span_index": 183,
+    "bucket": "narration",
+    "reason": "R3 world\u2260scene \u2014 how Veridia works; a still may show a symptom, the mechanism is spoken.",
+    "needs_review": false
+  },
+  {
+    "span_index": 184,
+    "bucket": "narration",
+    "reason": "R3 world\u2260scene \u2014 how Veridia works; a still may show a symptom, the mechanism is spoken.",
+    "needs_review": false
+  },
+  {
+    "span_index": 185,
+    "bucket": "narration",
+    "reason": "R3 world\u2260scene \u2014 how Veridia works; a still may show a symptom, the mechanism is spoken.",
+    "needs_review": false
+  },
+  {
+    "span_index": 186,
+    "bucket": "narration",
+    "reason": "R3 world\u2260scene \u2014 how Veridia works; a still may show a symptom, the mechanism is spoken.",
+    "needs_review": false
+  },
+  {
+    "span_index": 187,
+    "bucket": "description",
+    "reason": "R3 caption\u2260claim \u2014 device chrome the still shows; the rule it applies is spoken beside it.",
+    "needs_review": false
+  },
+  {
+    "span_index": 188,
+    "bucket": "description",
+    "reason": "R3 caption\u2260claim \u2014 device chrome the still shows; the rule it applies is spoken beside it.",
+    "needs_review": false
+  },
+  {
+    "span_index": 189,
+    "bucket": "narration",
+    "reason": "R3 world\u2260scene \u2014 how Veridia works; a still may show a symptom, the mechanism is spoken.",
+    "needs_review": false
+  },
+  {
+    "span_index": 190,
+    "bucket": "narration",
+    "reason": "R3 world\u2260scene \u2014 how Veridia works; a still may show a symptom, the mechanism is spoken.",
+    "needs_review": false
+  },
+  {
+    "span_index": 191,
+    "bucket": "narration",
+    "reason": "R3 world\u2260scene \u2014 how Veridia works; a still may show a symptom, the mechanism is spoken.",
+    "needs_review": false
+  },
+  {
+    "span_index": 192,
+    "bucket": "narration",
+    "reason": "R3 world\u2260scene \u2014 how Veridia works; a still may show a symptom, the mechanism is spoken.",
+    "needs_review": false
+  },
+  {
+    "span_index": 193,
+    "bucket": "narration",
+    "reason": "R3 world\u2260scene \u2014 how Veridia works; a still may show a symptom, the mechanism is spoken.",
+    "needs_review": false
+  },
+  {
+    "span_index": 194,
+    "bucket": "narration",
+    "reason": "R3 picture-cannot-carry \u2014 the action decides what happens next; a still cannot assert it.",
+    "needs_review": false
+  },
+  {
+    "span_index": 195,
+    "bucket": "narration",
+    "reason": "R3 picture-cannot-carry \u2014 the action decides what happens next; a still cannot assert it.",
+    "needs_review": false
+  },
+  {
+    "span_index": 196,
+    "bucket": "narration",
+    "reason": "R3 picture-cannot-carry \u2014 the action decides what happens next; a still cannot assert it.",
+    "needs_review": false
+  },
+  {
+    "span_index": 197,
+    "bucket": "narration",
+    "reason": "R3 picture-cannot-carry \u2014 the action decides what happens next; a still cannot assert it.",
+    "needs_review": false
+  },
+  {
+    "span_index": 198,
+    "bucket": "description",
+    "reason": "R3 performance_already_carries \u2014 the sigh, smile, or embrace is the picture.",
+    "needs_review": false
+  },
+  {
+    "span_index": 199,
+    "bucket": "narration",
+    "reason": "R3 interior cognition \u2014 the thought or judgment is the claim, not a gesture.",
+    "needs_review": false
+  },
+  {
+    "span_index": 200,
+    "bucket": "narration",
+    "reason": "R3 interior cognition \u2014 the thought or judgment is the claim, not a gesture.",
+    "needs_review": false
+  },
+  {
+    "span_index": 201,
+    "bucket": "narration",
+    "reason": "R3 interior cognition \u2014 the thought or judgment is the claim, not a gesture.",
+    "needs_review": false
+  },
+  {
+    "span_index": 202,
+    "bucket": "narration",
+    "reason": "R3 interior cognition \u2014 the thought or judgment is the claim, not a gesture.",
+    "needs_review": false
+  },
+  {
+    "span_index": 203,
+    "bucket": "narration",
+    "reason": "R3 interior cognition \u2014 the thought or judgment is the claim, not a gesture.",
+    "needs_review": false
+  },
+  {
+    "span_index": 204,
+    "bucket": "narration",
+    "reason": "R3 interior cognition \u2014 the thought or judgment is the claim, not a gesture.",
+    "needs_review": false
+  },
+  {
+    "span_index": 205,
+    "bucket": "description",
+    "reason": "R3 visual_interpretation \u2014 stageable place, crowd, or view; the plot claim is spoken beside it.",
+    "needs_review": false
+  },
+  {
+    "span_index": 206,
+    "bucket": "narration",
+    "reason": "R3 still-only carrier \u2014 an onset the still cannot assert (buzz, voice, cheer, footsteps, doorbell).",
+    "needs_review": false
+  },
+  {
+    "span_index": 207,
+    "bucket": "narration",
+    "reason": "R3 interior cognition \u2014 the thought or judgment is the claim, not a gesture.",
+    "needs_review": false
+  },
+  {
+    "span_index": 208,
+    "bucket": "narration",
+    "reason": "R3 interior cognition \u2014 the thought or judgment is the claim, not a gesture.",
+    "needs_review": false
+  },
+  {
+    "span_index": 209,
+    "bucket": "narration",
+    "reason": "R3 picture-cannot-carry \u2014 the action decides what happens next; a still cannot assert it.",
+    "needs_review": false
+  },
+  {
+    "span_index": 210,
+    "bucket": "narration",
+    "reason": "R3 interior cognition \u2014 the thought or judgment is the claim, not a gesture.",
+    "needs_review": false
+  },
+  {
+    "span_index": 211,
+    "bucket": "dialog",
+    "reason": "R1 in-world quoted speech.",
+    "needs_review": false
+  },
+  {
+    "span_index": 212,
+    "bucket": "narration",
+    "reason": "R3 picture-cannot-carry \u2014 the action decides what happens next; a still cannot assert it.",
+    "needs_review": false
+  },
+  {
+    "span_index": 213,
+    "bucket": "narration",
+    "reason": "R3 interior cognition \u2014 the thought or judgment is the claim, not a gesture.",
+    "needs_review": false
+  },
+  {
+    "span_index": 214,
+    "bucket": "narration",
+    "reason": "R3 picture-cannot-carry \u2014 the action decides what happens next; a still cannot assert it.",
+    "needs_review": false
+  },
+  {
+    "span_index": 215,
+    "bucket": "narration",
+    "reason": "R3 interior cognition \u2014 the thought or judgment is the claim, not a gesture.",
+    "needs_review": false
+  },
+  {
+    "span_index": 216,
+    "bucket": "narration",
+    "reason": "R3 world\u2260scene \u2014 how Veridia works; a still may show a symptom, the mechanism is spoken.",
+    "needs_review": false
+  },
+  {
+    "span_index": 217,
+    "bucket": "narration",
+    "reason": "R3 world\u2260scene \u2014 how Veridia works; a still may show a symptom, the mechanism is spoken.",
+    "needs_review": false
+  },
+  {
+    "span_index": 218,
+    "bucket": "narration",
+    "reason": "R3 world\u2260scene \u2014 how Veridia works; a still may show a symptom, the mechanism is spoken.",
+    "needs_review": false
+  },
+  {
+    "span_index": 219,
+    "bucket": "narration",
+    "reason": "R3 world\u2260scene \u2014 how Veridia works; a still may show a symptom, the mechanism is spoken.",
+    "needs_review": false
+  },
+  {
+    "span_index": 220,
+    "bucket": "narration",
+    "reason": "R3 world\u2260scene \u2014 how Veridia works; a still may show a symptom, the mechanism is spoken.",
+    "needs_review": false
+  },
+  {
+    "span_index": 221,
+    "bucket": "narration",
+    "reason": "R3 picture-cannot-carry \u2014 the action decides what happens next; a still cannot assert it.",
+    "needs_review": false
+  },
+  {
+    "span_index": 222,
+    "bucket": "narration",
+    "reason": "R3 picture-cannot-carry \u2014 the action decides what happens next; a still cannot assert it.",
+    "needs_review": false
+  },
+  {
+    "span_index": 223,
+    "bucket": "narration",
+    "reason": "R3 interior cognition \u2014 the thought or judgment is the claim, not a gesture.",
+    "needs_review": false
+  },
+  {
+    "span_index": 224,
+    "bucket": "narration",
+    "reason": "R3 interior cognition \u2014 the thought or judgment is the claim, not a gesture.",
+    "needs_review": false
+  },
+  {
+    "span_index": 225,
+    "bucket": "narration",
+    "reason": "R3 picture-cannot-carry \u2014 the action decides what happens next; a still cannot assert it.",
+    "needs_review": false
+  },
+  {
+    "span_index": 226,
+    "bucket": "narration",
+    "reason": "R3 picture-cannot-carry \u2014 the action decides what happens next; a still cannot assert it.",
+    "needs_review": false
+  },
+  {
+    "span_index": 227,
+    "bucket": "narration",
+    "reason": "R3 picture-cannot-carry \u2014 the action decides what happens next; a still cannot assert it.",
+    "needs_review": false
+  },
+  {
+    "span_index": 228,
+    "bucket": "narration",
+    "reason": "R3 interior cognition \u2014 the thought or judgment is the claim, not a gesture.",
+    "needs_review": false
+  },
+  {
+    "span_index": 229,
+    "bucket": "narration",
+    "reason": "R3 interior cognition \u2014 the thought or judgment is the claim, not a gesture.",
+    "needs_review": false
+  },
+  {
+    "span_index": 230,
+    "bucket": "narration",
+    "reason": "R3 interior cognition \u2014 the thought or judgment is the claim, not a gesture.",
+    "needs_review": false
+  },
+  {
+    "span_index": 231,
+    "bucket": "description",
+    "reason": "R3 visual_interpretation \u2014 stageable place, crowd, or view; the plot claim is spoken beside it.",
+    "needs_review": false
+  },
+  {
+    "span_index": 232,
+    "bucket": "dialog",
+    "reason": "R1 in-world quoted speech.",
+    "needs_review": false
+  },
+  {
+    "span_index": 233,
+    "bucket": "description",
+    "reason": "R3 dialog_attribution_crumb \u2014 names the speaker beside the quote, not a separate claim.",
+    "needs_review": false
+  },
+  {
+    "span_index": 234,
+    "bucket": "description",
+    "reason": "R3 visual_interpretation \u2014 stageable place, crowd, or view; the plot claim is spoken beside it.",
+    "needs_review": false
+  },
+  {
+    "span_index": 235,
+    "bucket": "narration",
+    "reason": "R3 picture-cannot-carry \u2014 the action decides what happens next; a still cannot assert it.",
+    "needs_review": false
+  },
+  {
+    "span_index": 236,
+    "bucket": "dialog",
+    "reason": "R1 in-world quoted speech.",
+    "needs_review": false
+  },
+  {
+    "span_index": 237,
+    "bucket": "narration",
+    "reason": "R3 picture-cannot-carry \u2014 the action decides what happens next; a still cannot assert it.",
+    "needs_review": false
+  },
+  {
+    "span_index": 238,
+    "bucket": "narration",
+    "reason": "R3 picture-cannot-carry \u2014 the action decides what happens next; a still cannot assert it.",
+    "needs_review": false
+  },
+  {
+    "span_index": 239,
+    "bucket": "dialog",
+    "reason": "R1 in-world quoted speech.",
+    "needs_review": false
+  }
+]

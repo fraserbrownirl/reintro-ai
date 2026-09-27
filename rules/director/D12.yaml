@@ -1,0 +1,20 @@
+id: D12
+title: Event plate needs spoken backup
+statement: |
+  Inverse of D10. If a plate’s load-bearing content is an event that does not read from the still alone, concurrent spoken VO must name or clearly imply that event — or the plate stays unused. If spoken VO presupposes a prior physical event (*It hits the water*), that prior event must already be in earlier audio. After spoken onset of aftermath, cut off the mid-event plate (do not hold the throw under splash VO). Place/atmosphere hold-through (D4) never licenses a plate whose source geography contradicts the spoken span (clinic/Rome suite under TGV buffet VO). It does license a same-scene plate under units that author no picture. Out-of-range source plates under foreign place are defects to clear, not WARN-and-ship. D5 alt-splits must stay same room-family (D15).
+severity: fail
+gates:
+- scripts/validate_cut.py
+instances:
+- cite: S46
+  note: roller-blader
+- cite: S70
+  note: throw before S71 splash
+- cite: S70
+  note: plate must leave at S71 (operator 2026-08-02)
+- cite: ch02 S258–S332
+  note: clinic/Rome under Channel Tunnel (operator 2026-08-04)
+banned:
+- Showing an unexplained event spectacle with no spoken backup (D12)
+- Onset/aftermath VO whose presupposed prior event was never spoken (D12)
+- Holding a mid-event plate under aftermath VO after spoken onset (D12)

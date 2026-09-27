@@ -1,0 +1,30 @@
+form: |
+  Audio-image book. Narration is core. Description is the carve-out. Dialog is character speech.
+buckets:
+- id: dialog
+  audio: true
+  label: Character speaking
+- id: narration
+  audio: true
+  label: Narrator VO — primary carrier
+- id: description
+  audio: false
+  label: Visual-only / non-spoken texture
+banned:
+- Keyword score totals
+- More scene nouns than think-verbs
+- Whole-line majority vote
+- Exact-phrase recovery as narration bar (extreme)
+- Vendor prompts (gpt2/motion) inside the script
+- Parallel gold-seed calibration YAML
+- Rule sprawl — new class without absorbability check
+- Instance patching without rule redesign + re-run
+- Re-touching already-reviewed earlier sentences
+- Assuming diegetic SFX in still-only version
+- Narrating accent/timbre gloss beside enacting dialog
+- Silencing world-primary prose as ambient HUD
+- Parking unexplained description-event plates under foreign VO (D12)
+- Leaving presupposed prior events unspoken
+- Narrating bare attribution/delivery crumbs
+- Honorific abbreviation splits treated as VO claims
+- Code owning prose verdict (agent judges; code segments/audits)

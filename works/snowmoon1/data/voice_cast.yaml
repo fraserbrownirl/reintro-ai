@@ -1,0 +1,163 @@
+provider: macos_say
+endpoint: null
+default_model: macos_say
+default_speed: 1.0
+free_provider: macos_say
+free_default_rate: 180
+free_default_speed: 1.0
+style_capable_models: []
+notes: >
+  Snowmoon chapter 1. No accent is stated anywhere in the chapter, so every
+  say voice is a free-TTS choice and is labeled as such. Gender and age are
+  taken from the text where the text gives them.
+voices:
+  narrator:
+    model: macos_say
+    voice: Kathy
+    say_voice: Kathy
+    say_language: American
+    say_rate: 180
+    notes: >
+      No narrator accent or gender is in the text. Kathy is the free-TTS
+      speaking voice. That gender is invented. Alex is not installed on this
+      machine, so it is not the narrator.
+  gladias:
+    model: macos_say
+    voice: Reed (English (US))
+    say_voice: Reed (English (US))
+    say_language: American
+    say_rate: 172
+    acknowledges_traits:
+    - unit_n: 28
+      trait: voice_quality
+    - unit_n: 274
+      trait: voice_quality
+    notes: >
+      Adult man (he/his). No accent in the text. Reed is the free-TTS speaking
+      voice. S28: the line to Emerald is whispered so softly that no sound
+      leaves his lips — subvocal, not this speaking voice. S274: he shouts
+      "Are you home, Seila?" That shout is one line, not the locked voice.
+  seila:
+    model: macos_say
+    voice: Samantha
+    say_voice: Samantha
+    say_language: American
+    say_rate: 168
+    acknowledges_traits:
+    - unit_n: 302
+      trait: voice_quality
+    notes: >
+      Adult woman (she). No accent in the text. Samantha is the free-TTS
+      voice. S302: she says the line to Lily softly.
+  zven:
+    model: macos_say
+    voice: Junior
+    say_voice: Junior
+    say_language: American
+    say_rate: 200
+    acknowledges_traits:
+    - unit_n: 285
+      trait: voice_quality
+    - unit_n: 293
+      trait: voice_quality
+    notes: >
+      The younger boy. Junior is the child voice. S285 and S293: he shouts.
+      No accent in the text.
+  febric:
+    model: macos_say
+    voice: Rocko (English (US))
+    say_voice: Rocko (English (US))
+    say_language: American
+    say_rate: 165
+    notes: >
+      Older teenage boy. No vocal description in the text. Rocko is the
+      free-TTS voice, slower than Zven because the text has him walk slowly.
+      That pace is invented as a voice rate.
+  lily:
+    model: macos_say
+    voice: Flo (English (US))
+    say_voice: Flo (English (US))
+    say_language: American
+    say_rate: 158
+    notes: >
+      School-age girl (she; a history exam). Flo is an adult female voice used
+      because no child female voice is installed. That age gap is a free-TTS
+      approximation, labeled. No accent and no vocal quality in the text.
+  drone_boy:
+    model: macos_say
+    voice: Eddy (English (US))
+    say_voice: Eddy (English (US))
+    say_language: American
+    say_rate: 210
+    acknowledges_traits:
+    - unit_n: 16
+      trait: voice_quality
+    notes: >
+      A young boy, one beat, not Zven. S16: he shouted excitedly. Eddy is not
+      a child voice; Junior is locked to Zven. They are never in the same
+      scene. The age gap is a free-TTS approximation, labeled.
+  dreadknot:
+    model: macos_say
+    voice: Ralph
+    say_voice: Ralph
+    say_language: American
+    say_rate: 145
+    acknowledges_traits:
+    - unit_n: 127
+      trait: voice_quality
+    - unit_n: 153
+      trait: voice_quality
+    notes: >
+      Lead singer, heard not seen. S127: a gnarly voice. Ralph is the rough
+      free-TTS approximation of gnarly. The singer's gender is not in the
+      text; Ralph is male-coded, and that gender is invented. S153: the
+      hypothetical slogans are the band shouting.
+  concert_yeller:
+    model: macos_say
+    voice: Fred
+    say_voice: Fred
+    say_language: American
+    say_rate: 205
+    acknowledges_traits:
+    - unit_n: 213
+      trait: voice_quality
+    notes: >
+      Someone behind Gladias. S213: yelled. Gender is not in the text. Fred
+      is male-coded, and that gender is invented. One line.
+  hand_device:
+    model: macos_say
+    voice: Zarvox
+    say_voice: Zarvox
+    say_language: American
+    say_rate: 160
+    notes: >
+      The hand device's own labels and the snatched device's reply. Zarvox is
+      a machine timbre. Not a person. No vocal description beyond being a device.
+  gate_machine:
+    model: macos_say
+    voice: Albert
+    say_voice: Albert
+    say_language: American
+    say_rate: 150
+    notes: >
+      The machine in the entrance gate ("Verified, welcome"). Albert is a
+      second machine timbre so it is not the hand device. Not a person.
+  emerald:
+    model: macos_say
+    voice: Shelley (English (US))
+    say_voice: Shelley (English (US))
+    say_language: American
+    say_rate: 170
+    notes: >
+      The local AI on Gladias's hand device. Not a body. Shelley's gender is
+      not in the text and is invented. Distinct from the hand device's Zarvox
+      so a popup is not the same speaker as a button.
+  anonymous:
+    model: macos_say
+    voice: Sandy (English (US))
+    say_voice: Sandy (English (US))
+    say_language: American
+    say_rate: 165
+    notes: >
+      Written sender, no body, no gender, no accent. Sandy's gender is
+      invented. One sender across the two messages.

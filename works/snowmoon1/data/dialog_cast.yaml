@@ -1,0 +1,52 @@
+notes: >
+  Chapter 1 speaking cast, judged from attribution crumbs and turn order.
+  UI labels that the quote-splitter kept as dialog are the hand device, not
+  Gladias. S323 ("And I love you.") is Gladias answering Febric; the other
+  parent is not named on that line. The footpath child is drone_boy, not the
+  common noun boy, so he is not Zven or Febric.
+by_unit_id:
+  ch01_u0015: drone_boy
+  ch01_u0027: gladias
+  ch01_u0103: hand_device
+  ch01_u0111: gate_machine
+  ch01_u0128: dreadknot
+  ch01_u0129: dreadknot
+  ch01_u0154: dreadknot
+  ch01_u0156: dreadknot
+  ch01_u0163: dreadknot
+  ch01_u0164: dreadknot
+  ch01_u0166: hand_device
+  ch01_u0170: emerald
+  ch01_u0175: hand_device
+  ch01_u0212: concert_yeller
+  ch01_u0233: gladias
+  ch01_u0237: gladias
+  ch01_u0240: hand_device
+  ch01_u0273: gladias
+  ch01_u0275: seila
+  ch01_u0277: seila
+  ch01_u0278: gladias
+  ch01_u0279: seila
+  ch01_u0280: gladias
+  ch01_u0281: seila
+  ch01_u0284: zven
+  ch01_u0288: gladias
+  ch01_u0290: febric
+  ch01_u0292: zven
+  ch01_u0294: gladias
+  ch01_u0295: seila
+  ch01_u0298: seila
+  ch01_u0299: lily
+  ch01_u0301: seila
+  ch01_u0314: zven
+  ch01_u0316: seila
+  ch01_u0318: zven
+  ch01_u0319: febric
+  ch01_u0322: febric
+  ch01_u0323: gladias
+  ch01_u0328: gladias
+  ch01_u0330: seila
+  ch01_u0331: gladias
+  ch01_u0338: anonymous
+  ch01_u0341: anonymous
+  ch01_u0342: anonymous

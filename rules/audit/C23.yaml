@@ -1,0 +1,10 @@
+id: C23
+title: VO truncated or mid-sentence seam
+statement: |
+  Voice cuts off mid-sentence, or an abrupt spoken-bed seam (hard pre_roll silence / missing TTS / over-trim) makes a complete line sound truncated. Measure file vs text; inspect spine junctions (~scene breaks, D9 pickups).
+severity: block
+class: E
+related:
+- D9
+- trim_silence
+- spoken_spine

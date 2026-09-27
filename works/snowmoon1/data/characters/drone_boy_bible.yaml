@@ -1,0 +1,35 @@
+character: drone_boy
+display_name: the boy on the footpath
+bible_version: v1
+embodiment: single_beat
+source: works/snowmoon1/movie/ch01_buckets_v1.yaml
+harvested_by: 'agent: one beat, common noun boy, not a named recurring face'
+generator_policy: single_beat_do_not_reuse_the_face
+canon:
+- category: gesture_bearing
+  unit_n: 14
+  unit_id: ch01_u0014
+  bucket: description
+  quote: a young boy jumped up, and grabbed it with his hand while it was still in the sky.
+  added_by: one beat; he is not Zven and not Febric. The word boy is a common noun.
+implied: []
+invented_locked:
+  provenance: agent_invented
+  not_stross_canon: true
+  age_range: a young boy. No age number. Not Zven and not Febric.
+  face: Not locked. One beat only. Any face a still shows is invented and must not be reused.
+  hair: not described
+  skin_tone: not described. Do not copy Seila, Zven, or Lily.
+  height_build: a young boy, mid-jump. Nothing else is given.
+  default_expression: he shouts excitedly. No other expression is described.
+  signature_silhouette: A young boy, mid-jump, hand on a small ball-drone. Nothing else is described.
+look_summary: One beat. A young boy on the footpath jumps and grabs a ball-drone, then shouts. No face,
+  hair, or clothes are described. Do not reuse Zven or Febric. Do not treat any generated face as a recurring
+  character.
+gaps: []
+next_steps:
+- No reference image. Do not generate a portrait.
+provenance:
+  ref_root: null
+  reference_images: []
+  policy: No portrait.

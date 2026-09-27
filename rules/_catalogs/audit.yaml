@@ -1,0 +1,22 @@
+form: |
+  Production audit. Reviewer agent walks defect classes; recommends rule-set changes. Does not patch tip YAML.
+skill: .cursor/skills/production-audit/SKILL.md
+version: 11
+severity:
+- block
+- should-fix
+- doc-clarify
+layers:
+- id: A
+  label: Wrong picture for the spoken moment
+- id: B
+  label: Classification (bucket) defects
+- id: C
+  label: Inventory / plate harvest defects
+- id: D
+  label: Cut grammar defects
+- id: E
+  label: Voice and sound defects
+- id: F
+  label: Cross-pipeline continuity
+banned: []

@@ -1,0 +1,35 @@
+movie_id: case_r5_judged
+version: 1
+extractor: fixture
+model: agent-judge
+bucket_model: three-bucket
+source:
+  path: cases/R5/judged-chapter/source.txt
+  line_start: 1
+  line_end: 4
+units:
+- id: case_u0001
+  source_lines: [1, 1]
+  bucket: narration
+  text: Manfred crosses the concourse with the tram bell still ringing behind him.
+  reason: World-primary movement claim the picture cannot say (R3).
+  needs_review: false
+- id: case_u0002
+  source_lines: [2, 2]
+  bucket: dialog
+  text: '"You''re late," she says, without looking up from the terminal.'
+  reason: Quoted in-world speech (R1).
+  needs_review: false
+- id: case_u0003
+  source_lines: [3, 3]
+  bucket: narration
+  text: The yard outside is empty, but the warehouse next door is packing pallets
+    all night.
+  reason: Narrated place the still cannot claim across time (R3).
+  needs_review: false
+- id: case_u0004
+  source_lines: [4, 4]
+  bucket: narration
+  text: He wonders whether the arbitrage still holds at this hour.
+  reason: Interior cognition is narration, not a crumb (R3).
+  needs_review: false

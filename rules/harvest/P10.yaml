@@ -1,0 +1,7 @@
+id: P10
+title: Live buckets decide harvest legality
+statement: |
+  Live buckets decide harvest legality: a plate whose source_unit is currently narration/dialog is illegal unless it carries a judged legitimacy class - inventory_kind: narration_scenery (with quoted phrase, three answered stageability tests and an existing harvest_sheet) or supplemental_spectacle (concrete D10 event). Reclassify or purge otherwise; do not ship stale description labels on spoken units, and do not stamp a legitimacy class the sheets do not support - validate_cut checks the phrase is really quoted and the sheet really exists, validate_scenery_harvest.py checks the rest.
+severity: fail
+gates:
+- scripts/build_plates.py

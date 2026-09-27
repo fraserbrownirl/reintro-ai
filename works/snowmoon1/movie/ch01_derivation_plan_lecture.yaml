@@ -1,0 +1,31 @@
+package_id: snowmoon1_ch01_derivation_plan_lecture
+notes: Further angles of pictures already on screen, for spoken stretches in the same field that name nothing to photograph.
+scenes:
+  - scene: sc_123_247
+    anchor: plate_S123_1
+    anchor_reason: The open field is already established. These are unused angles of that field.
+    derivations:
+      - {operator: closer, subject: the open field grass, beat: 123, why: The ground of the field, nearer.}
+      - {operator: insert, subject: the grass underfoot, beat: 123, why: The field at his feet.}
+      - {operator: ots, subject: the field ahead of him, beat: 123, why: The field from behind his shoulder.}
+  - scene: sc_123_247
+    anchor: plate_S131_1
+    anchor_reason: The crowd enjoying the music is a later moment than the empty field.
+    derivations:
+      - {operator: wider, subject: the crowd in the field, beat: 131, why: More of the people around him.}
+      - {operator: orbit, subject: the crowd, beat: 131, why: The same crowd from the side.}
+      - {operator: empty, subject: the field beside the crowd, beat: 131, why: The open ground at the edge of the crowd.}
+  - scene: sc_123_247
+    anchor: plate_S146_1
+    anchor_reason: The rubric on the device is a prop state of its own.
+    derivations:
+      - {operator: wider, subject: the hand device in the crowd, beat: 146, why: The device and the people just around it.}
+      - {operator: closer, subject: the device screen, beat: 146, why: The screen he is reading.}
+      - {operator: insert, subject: the thumb on the device, beat: 146, why: The hand on the device.}
+  - scene: sc_123_247
+    anchor: plate_S195_1
+    anchor_reason: The chat-filled screen is a later state of the same device.
+    derivations:
+      - {operator: wider, subject: the device among the crowd, beat: 195, why: The device and the field around it.}
+      - {operator: orbit, subject: the device, beat: 195, why: The same screen from the side.}
+      - {operator: closer, subject: the message screen, beat: 195, why: The screen, nearer.}

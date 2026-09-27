@@ -1,0 +1,20 @@
+id: D15
+title: Recurring non-human + place geography lock
+statement: |
+  Recurring creatures / iconic props that appear in ≥2 plates (Aineko, etc.) need a canonical reference image under refs/<name>/ used on every GenerateImage call — same discipline as Manfred. Named humans in the plate source (Amber, Pierre, …) likewise pull refs/<name>/ — never a silent wrong-chapter default (ch04 Manfred refs on Amber habitat plates). Do not free-roll a new cat each suite beat. Established places keep geography AND interior/exterior identity: once a continuous scene is in the hotel suite / bedroom / bathroom, adjacent plates must stay in that room family unless spoken VO moves location. No silent inside↔outside flips. Bedroom/suite coverage is a locked room family of coherent angles (FOV, furniture layout, time-of-day), not a random hotel collage. Diegetic media-on-screen stays in established place (Barney on Amber's viewport — not a desert dinosaur).
+severity: fail
+gates:
+- scripts/validate_cut.py
+instances:
+- cite: ''
+  note: Aineko + suite (S106)
+- cite: ''
+  note: bedroom chaos (operator 2026-08-04)
+- cite: ''
+  note: |
+    ch04 Amber refs / Barney viewport (audit 2026-08-06). The lock is written, not remembered: the scene lock card (P8) states place, layout, light, time of day, cast, prop state and palette, and every image of the scene either IS the anchor built from it or a measured derivation of that anchor (P2)
+banned:
+- Free-rolling a new Aineko (or other recurring non-human) each plate (D15)
+- Free-rolling established place geography across suite/hotel plates (D15)
+- Silent interior↔exterior or wrong-room flips inside one continuous scene (D15)
+- Bedroom/suite FOV and furniture layout free-roll (D15 / audit class 26)

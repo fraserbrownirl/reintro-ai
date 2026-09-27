@@ -1,0 +1,230 @@
+{
+  "form": "Illustrated audiobook. Plates are inventory. The cut is taste. Assembler never invents an edit.\n",
+  "skill": ".cursor/skills/illustrated-audiobook-cut/SKILL.md",
+  "layers": [
+    {
+      "id": "inventory",
+      "label": "Plates (R-P) — harvest from description + supplemental spectacle; many available"
+    },
+    {
+      "id": "cut",
+      "label": "Cut YAML — which plate when, and why"
+    },
+    {
+      "id": "sound",
+      "label": "Sound YAML — place beds + source-named accent hits under VO"
+    },
+    {
+      "id": "executor",
+      "label": "Assembler — dissolves / Ken Burns / mix / mux only"
+    }
+  ],
+  "rules": [
+    {
+      "n": "1",
+      "title": "Inventory, not shot list",
+      "text": "Harvest many plates; the cut selects. Unused inventory is fine — never force every plate on screen. Starving a long VO stretch of picture changes is also a failure. Skipping a VO-named distinctive spectacle because regenerating a plate is inconvenient is lazy process — fail. Gates: scripts/validate_cut.py."
+    },
+    {
+      "n": "2",
+      "title": "Spoken bed is the runtime",
+      "text": "Picture track rides continuous narration/dialog VO. Do not insert silence to advance inventory or pad to a target duration — that is a slideshow. Directed pickup silence before a spoken unit is allowed under D9. Gates: scripts/validate_cut.py."
+    },
+    {
+      "n": "3",
+      "title": "Cut on intention",
+      "text": "Change picture when subject, power, tone, named spectacle, or body-staging claim shifts — not when MIN_SHOT expires or the next unused plate is due. Gates: scripts/validate_cut.py."
+    },
+    {
+      "n": "4",
+      "title": "Place scenery spans time",
+      "text": "Place / atmosphere / body-in-location plates may cover spoken lines after their source unit **while the continuous scene stays in that place-family**. Do not pin scenery to a sentence index. A spoken unit that authors no picture — nothing was harvested from it — holds that place too: a same-scene plate may cover it past the two-unit slack, and a further angle of a picture already shown on its own words may sit entirely on that stretch. The 12s cap still applies, so a long unpictured run is split across unused same-scene images. A plate from another place stays illegal. The picture's own words still get a shot (P11). This does **not** license floating an unexplained event spectacle under foreign VO — see D12 — and does **not** license pulling an earlier place's plate forward under a later place (airport under hotel VO, clinic under TGV, tourist Edinburgh street under apartment / Franklin Collective / night-Aineko VO). Onset-event plates (stand-and-walk start, drain-and-go) are **not** place beds for later foreign VO. Prop scale/identity/state across those spans is locked by D13. Prefer the most recent unused same-scene plate; never rotate an older place-family back in after a later place has been established. **Bridging stills** (out-of-scene leftovers under later VO because inventory is thin) are a harvest blocker, not D4 — tip masters must not pin them. Stamping `place_hold` + identical `d12_defense` on a plurality of shots to clear D12 / zero-inventory gates is gate-optimizing, not D4 (ch04 free-TTS tip). Gates: scripts/validate_cut.py."
+    },
+    {
+      "n": "5",
+      "title": "Hard hold cap (static plate)",
+      "text": "No single static plate may remain on screen longer than MAX_HOLD_SECONDS (12.0s in scripts/cut_timing.py) — emergency ceiling only. Author typical holds in the **3–5s** range; validate_cut WARNs at ≥5s and FAILs when median hold ≥8s. Prefer a second unused same-scene angle (D11) before extending. Mechanical angle cycling with the **same why** under long VO is fair-share (banned), not intention (D3). Slideshow (every sentence) remains banned. A segment whose median hold sits near the 12s cap was authored to the cap — redo it. Instances: suite ping-pong S90–S104 (operator 2026-08-02); ch02 v3 p50≈6s still read as drag (operator 2026-08-04); ch04 free-TTS p50=10.5s rode under an 11s floor (operator audit 2026-08-06). Thin scenes can deadlock D5 against D16 (no image twice, but nothing left to cut to). The single exit is a declared `ladder_exhausted:` block in the cut — scene plus the derivation operators tried (>=6 of the nine) — and it only stands when the cut is already using every in-range image it has; validate_cut then downgrades the hold-p50 FAIL to a WARN. A declaration is an admission the harvest ran out, so those long holds get the motion the plate was granted. It is not a licence to author to the cap, and it never licenses repeating an image."
+    },
+    {
+      "n": "6",
+      "title": "Every cut needs a why",
+      "text": "Each shot in the cut YAML carries a one-line why. If you cannot say why, drop the cut. Gates: scripts/validate_cut.py."
+    },
+    {
+      "n": "7",
+      "title": "Place ambience",
+      "text": "Continuous place beds may run under VO from established location / scene_brief — even when no sentence says “noise.” Beds sit ~18–20 dB under dialogue. Assembler never invents a bed. Gates: scripts/validate_cut.py."
+    },
+    {
+      "n": "8",
+      "title": "Accent hits reinforce",
+      "text": "When the source names a sonic event (box rings, phone chirps, tram bells), author a timed hit under/with VO. Hits reinforce; they do not demote S31-class onset narration or rewrite R3. Hits sit ~12–18 dB under dialogue, above beds. Gates: scripts/validate_cut.py."
+    },
+    {
+      "n": "9",
+      "title": "Directed pickup",
+      "text": "When attention enters a new place, a new scene (* * *), or a thesis/argument line, the cut may declare pre_roll_seconds before that spoken unit: picture and place bed continue; VO is silent; then speech starts. Taste lives in the cut — not an assembler default. Cap ≤2.5s. If you cannot name the structural reason in why, do not add it. Worked: S15 windmill after S9 scene break. Gates: scripts/validate_cut.py."
+    },
+    {
+      "n": "10",
+      "title": "VO-named spectacle needs picture",
+      "text": "When spoken VO asserts a concrete *visible* event, surface, or distinctive gear/macabre claim the listener is invited to imagine (HUD kitsch, streetlight camera wink, bush jacket with sixty-four sewn clusters, dead kittens mailed to him), the cut must show a plate that stages that *distinctive* claim — not a generic stand-in. Author a supplemental plate if needed. Verify the still actually reads the claim before shipping. Metaphor, idiom, finance slang, and internal sensation are not D10 spectacles — see D17. Gates: scripts/validate_cut.py. Instances: S53 kitsch; S88 jacket clusters; S104 kitten-mail (operator 2026-08-02). The same principle covers narrated PLACE, not only named events: prose that describes the room, the yard, the weather or the crowd earns a picture of it (harvest class P5b narration_scenery), cut onto the words it quotes (P11). Starving scenic VO of picture while description leftovers hold the screen is the defect D10 exists to prevent, at scene scale."
+    },
+    {
+      "n": "11",
+      "title": "Same-scene multi-angle",
+      "text": "A picture change may be a different view of the same scene (wide → MCU → insert → reverse) without a new location or a new description unit. Multi-angle coverage is first-class inventory, the normal way to satisfy D5, and the only legal way to keep a long scene on screen — each angle is its own image, cut once, with its own intention in why (D3/D6/D16). Returning to an earlier angle is reuse, not coverage: harvest another angle instead. Multi-angle supply is produced by derivation, not by re-prompting the sentence: anchor once, then step the camera with the P2 operator vocabulary off that anchor. Gates: scripts/validate_cut.py."
+    },
+    {
+      "n": "12",
+      "title": "Event plate needs spoken backup",
+      "text": "Inverse of D10. If a plate’s load-bearing content is an event that does not read from the still alone, concurrent spoken VO must name or clearly imply that event — or the plate stays unused. If spoken VO presupposes a prior physical event (*It hits the water*), that prior event must already be in earlier audio. After spoken onset of aftermath, cut off the mid-event plate (do not hold the throw under splash VO). Place/atmosphere hold-through (D4) never licenses a plate whose source geography contradicts the spoken span (clinic/Rome suite under TGV buffet VO). It does license a same-scene plate under units that author no picture. Out-of-range source plates under foreign place are defects to clear, not WARN-and-ship. D5 alt-splits must stay same room-family (D15). Gates: scripts/validate_cut.py. Instances: S46 roller-blader; S70 throw before S71 splash; S70 plate must leave at S71 (operator 2026-08-02); ch02 S258–S332 clinic/Rome under Channel Tunnel (operator 2026-08-04)."
+    },
+    {
+      "n": "13",
+      "title": "Prop scale / identity / state continuity",
+      "text": "The same diegetic prop across plates (handoff box → inspection box → opened phone) must keep recognizable scale, identity, and temporal state (sealed → ringing → opened). A supermarket disposable-phone box cannot become a branded retail carton or shoebox; an opened-box plate cannot cover *the box rings*. Tip cuts must not reference missing regen plates. When regenerating, match the locked size/state from the first approved plate in the chain. Gates: scripts/validate_cut.py. Instances: S21/S29/S31/S32 (operator 2026-08-02)."
+    },
+    {
+      "n": "14",
+      "title": "VO body-staging lock",
+      "text": "If spoken VO asserts a body/prop configuration (*holds the phone to his ear*), the plate under that line must show that configuration — not a conflicting one (looking down at the phone in both hands). Prop state is included (closed box while it rings). Same-scene multi-angle is fine; contradiction is not. Gates: scripts/validate_cut.py. Instances: S40; S31 vs open-box plate (operator 2026-08-02). Performance is part of the lock: gaze and affect belong to the beat - no direct-to-camera address unless the source stages being addressed, and expression must not contradict the tone of the VO under it (a lens-smirk under grief narration is a D14 break)."
+    },
+    {
+      "n": "15",
+      "title": "Recurring non-human + place geography lock",
+      "text": "Recurring creatures / iconic props that appear in ≥2 plates (Aineko, etc.) need a canonical reference image under refs/<name>/ used on every GenerateImage call — same discipline as Manfred. Named humans in the plate source (Amber, Pierre, …) likewise pull refs/<name>/ — never a silent wrong-chapter default (ch04 Manfred refs on Amber habitat plates). Do not free-roll a new cat each suite beat. Established places keep geography AND interior/exterior identity: once a continuous scene is in the hotel suite / bedroom / bathroom, adjacent plates must stay in that room family unless spoken VO moves location. No silent inside↔outside flips. Bedroom/suite coverage is a locked room family of coherent angles (FOV, furniture layout, time-of-day), not a random hotel collage. Diegetic media-on-screen stays in established place (Barney on Amber's viewport — not a desert dinosaur). Gates: scripts/validate_cut.py. Instances: Aineko + suite (S106); bedroom chaos (operator 2026-08-04); ch04 Amber refs / Barney viewport (audit 2026-08-06). The lock is written, not remembered: the scene lock card (P8) states place, layout, light, time of day, cast, prop state and palette, and every image of the scene either IS the anchor built from it or a measured derivation of that anchor (P2)."
+    },
+    {
+      "n": "16",
+      "title": "One image, once, per movie (inventory richness)",
+      "text": "A movie may not put the same image on screen twice. Every shot in a chapter master draws a still that appears nowhere else in that movie — not a second shot in the same segment, not a dialogue coverage return, not a later re-establish in another segment, not an A/B alternation. Image identity is the delivered pixels, not the plate id: two plate ids sharing a still_path or byte-identical stills are ONE image and may be cut once between them. There is no reuse budget to ride: the old ≥2x-warn / ≤3-narration / ≤4-spread / ≥5x-FAIL thresholds are withdrawn, because thresholds are what let the same stills recur chapter-wide (ch01–ch04 tips rode 197 images under 382 shots, 248 under 656). Consequence at harvest: distinct usable in-range stills must be >= the segment's shot count (~spoken_seconds / 4s authoring band, plus headroom for framing FAILs). A spoken bed the local harvest cannot cover with unique images is a HARVEST BLOCKER: harvest more same-scene angles (D11 multi-angle is the normal supply), never a return, never a longer hold to hide the shortfall, never foreign / prior-scene leftovers. Duration is covered by more pictures, not by re-showing one. Richness is compositional too, not just id-count: an inventory of same-template medium shots is monoculture even when every plate id differs — per scene, used plates span >=3 composition classes (wide/establishing, medium, close/insert, over-shoulder, environment-only) and every prompt states its shot size. Gates: scripts/validate_cut.py (per segment AND master recursion, by byte identity), scripts/validate_plate_variety.py. Instances: suite S85–S104 plate_S106_* thrash; bedroom S253–S275; ch02 TGV S257–S332 (operator 2026-08-04); ch03 one plate in 16/17 segments; operator 2026-08-06 — \"the movie CANNOT utilise the same image twice.\" The supply of unique images is the derivation ladder (P2), not more text rolls: anchor once per scene, then wider/closer/insert/reverse/ots/orbit/empty/depth/hands off that anchor, each measured against it. When the ladder is genuinely spent, declare `ladder_exhausted` (D5) — never repeat an image."
+    },
+    {
+      "n": "17",
+      "title": "Figurative VO is not a staging brief",
+      "text": "Idiom, metaphor, finance slang, and internal sensation in narration/dialog are not concrete visible claims. Do not harvest them as description plates and do not cut a still that literalizes the trope as scenery (*Moldovan pyramid scheme* → stone pyramid; *feels it in his guts* → abdominal insert). Under those lines, hold established place / body-in-location (D4) or a true D10 supplemental spectacle if the VO also names something visible. Chronological 'next inventory' under figurative VO is a D3 failure. Gates: scripts/validate_cut.py. Instances: ch02 airport S29 / plate_S29_1 (operator 2026-08-05). The boundary is enforced, not trusted: scenery harvest runs a watchlist over the staged phrase (simile frame, market/finance abstraction, interior sensation/cognition, period-thesis abstraction, software abstraction) and a hit must be answered with a written figurative_defense naming what is literally in frame, or the plate is refused. The watchlist decides nothing on its own - it forces the judge to argue - and D17 still means most figurative lines harvest NOTHING and hold place instead."
+    }
+  ],
+  "banned": [
+    "Any static plate hold longer than MAX_HOLD_SECONDS (D5)",
+    "Unmotivated silence between spoken lines (inventory advance / duration padding). Directed pre_roll_seconds under D9 is not this",
+    "Harvesting narration/dialog text as a description plate prompt (unless marked inventory_kind: supplemental_spectacle for a concrete D10 claim)",
+    "Hearing a named visual spectacle in VO with no matching plate (D10)",
+    "Generic stand-in plate that fails to stage the distinctive VO claim (D10)",
+    "A derivation that introduces an object, person, or place absent from both its anchor and the scene's source text (that is a new claim, D10/P5, dressed as camera work)",
+    "Showing an unexplained event spectacle with no spoken backup (D12)",
+    "Onset/aftermath VO whose presupposed prior event was never spoken (D12)",
+    "Holding a mid-event plate under aftermath VO after spoken onset (D12)",
+    "Prop scale / identity / state drift for the same object across adjacent plates (D13)",
+    "Tip cut referencing a plate_id that is not in inventory (D13)",
+    "VO says to-the-ear / mid-action / sealed-ring while the plate shows a conflicting pose or open state (D14)",
+    "Free-rolling a new Aineko (or other recurring non-human) each plate (D15)",
+    "Free-rolling established place geography across suite/hotel plates (D15)",
+    "Silent interior↔exterior or wrong-room flips inside one continuous scene (D15)",
+    "Bedroom/suite FOV and furniture layout free-roll (D15 / audit class 26)",
+    "Putting the same image on screen twice anywhere in a movie — second shot in a segment, dialogue coverage return, A/B alternation, cross-segment re-establish, or twin bytes / shared still_path under a different plate id (D16)",
+    "Thrashing the same 2–3 plates while unused same-scene inventory exists (D16)",
+    "Shipping a tip segment with zero in-range plates covering a long spoken bed (D16)",
+    "Covering a spoken bed with returns, A/B rotation, or longer holds because unique inventory is short — that is a harvest blocker, not a cut (D16)",
+    "Used inventory with zero wide/establishing or environment plate on a multi-shot tip segment (D16)",
+    "Literalizing metaphor, idiom, or finance slang as scenery (D17 / audit class 28)",
+    "A scenery plate whose staged phrase is figurative with no recorded figurative_defense (D17 / audit class 28)",
+    "Fair-share / LRU / pack N plates into T seconds",
+    "Chronological / forward-only / next-inventory tip cuts whose why admits the algorithm (D1∩D3)",
+    "Forcing every inventory plate on screen",
+    "Cutting on every sentence boundary by default",
+    "Parking one still under a long VO stretch when another angle of the same scene would serve",
+    "Using a near-miss / gag action plate as generic coverage under foreign VO",
+    "Shipping a still whose bytes match another chapter's same plate_id, or whose still_path escapes out/ch0N/stills/ (audit class 27)",
+    "Mechanical multi-angle ping-pong with identical why under long VO (D5∩D3)",
+    "Using an onset-event plate as place coverage under later foreign VO (D4∩D12)",
+    "Rotating an earlier place-family plate under VO after a later place is established (D4∩D12∩D15)",
+    "Bridging stills: out-of-scene leftovers under later VO because inventory is thin (D4∩D16) — harvest blocker, never tip-pin",
+    "Numbered unique whys that still share a bridging/under-hold/in-scene-plate stem (D1∩D3 scaffold evasion)",
+    "Labeling authored_by: judgment on a scaffold-majority cut (D1∩D3)",
+    "D5 alt-splitting with out-of-range / foreign-geography plates when the spoken place differs (D12∩D15∩D16)",
+    "Authoring tip cuts to the 12s hold cap as a target (D5∩D16)",
+    "Authoring median holds above ~5s when unused same-scene inventory exists (D5∩D16)",
+    "Clearing a framing FAIL by swapping a foreign / prior-scene plate into the tip cut (class 15)",
+    "Rotating multi-template why stamps that evade single-stem ≥50% detection (D1∩D3 / class 16)",
+    "Inventing a new closed why-stamp vocabulary after a prior stamp set was banned (D1∩D3 / class 16)",
+    "Shipping a tip cut whose undefended D12 rate is high while validate_cut is green (D4∩D12)",
+    "Cycling in-range inventory under foreign VO so out-of-segment D12 stays 0% while source-disjoint rate is majority (D4∩D12 / class 1∩16)",
+    "Authoring nearly every shot to one identical hold_seconds under the p50≥8 gate (D5∩D16 / class 25)",
+    "Shipping review HTML whose buckets/shots lag the tip YAML (console freshness)",
+    "Assembler inventing an edit when no cut YAML is provided",
+    "One-off still swaps with no why and no cut revision",
+    "Explainer whooshes / UI pops as audiobook grammar",
+    "Assembler inventing ambience or SFX cues",
+    "Hits that replace spoken onset narration (still-only R3)",
+    "Assembler inventing pre-roll / breath at scene breaks without a cut field",
+    "Re-rolling a fresh text-to-image call for a second angle of a scene that already has an anchor (each roll re-invents the room; derive from the anchor — P2)",
+    "Deriving from a derivation (drift compounds; the anchor is the only parent)",
+    "Two derivations sharing one anchor and one operator with no distinct subject (near-duplicate images)",
+    "Generating any image of a scene before its lock card exists, or leaving unstated look decisions out of `invented` (silent invention — P8)",
+    "Declaring `ladder_exhausted` while in-range harvest sits unused, or to justify authoring toward the 12s cap",
+    "Keyword / regex sweeping narration for 'scenery' words instead of judging each spoken line on sheets (the generatable substitute for judgment - same violation class as ch02's regex classifier)",
+    "inventory_kind: narration_scenery stamped without its evidence (phrase quoted from the sentence, three answered stageability tests, an existing committed harvest_sheet, a locked scene)",
+    "Giving an unpeopled scenery plate a protagonist face ref or a waist-up framing because the harvest default said so (the quoted words decide who is in frame)",
+    "Cutting a scenery plate away from the words it quotes when at_offset_seconds could put it on them (P11)",
+    "Reading only `description` units at harvest and then covering scenic narration with leftovers (P1)"
+  ],
+  "plate_harvest": [
+    {
+      "n": "P1",
+      "title": "Description is the floor of harvest, not its extent",
+      "text": "Every stageable description unit gets >=1 inventory shot - and description is the FLOOR of harvest, not its whole extent. In prose like this, classification hands the spoken buckets most of the visual writing: the concourse, the empty yard with the busy warehouse next door, the light on the canal are all narrated. Harvest that reads description only builds inventory from what is left over (stage directions, crumbs, attribution fragments) and then the cut parks leftovers under scenic VO - green gates, starved picture (operator 2026-08-06 scored a D16-clean ch02 tip sub-5 for exactly this). So spoken units are ALSO read for harvest, per line, by judgment, under P5. Gates: scripts/build_plates.py."
+    },
+    {
+      "n": "P2",
+      "title": "Derive every later image from the scene anchor",
+      "text": "Every image after a scene's first is DERIVED from that scene's anchor, not re-rolled from the text. One anchor per scene (the single text-to-image roll, composed from the scene lock card, P8); every further image is generated with the anchor still as its first reference image plus an operator from the closed vocabulary — wider, closer, insert, reverse, ots, orbit, empty, depth, hands (scripts/derivation.py). An operator may only move the camera or the attention: a derivation may not introduce an object, person, or place absent from both the anchor and the scene's source text — that would be a new claim (D10/P5), not an angle. Derive from the anchor only, never from another derivation (drift compounds along a chain). Repeat an operator on one anchor only for a different declared `subject`, else the two images are near-duplicates. Why this replaces free re-rolls: D16 needs one image per shot, and an independent text roll of the same sentence re-invents the room — the thinner the description, the more the generator invents (ch03 S3/S4/S5 of one scene measured 139° apart in hue and a third apart in exposure). Write records with build_plates.py --derive; gate with scripts/validate_plate_derivation.py, which MEASURES the delivered pixels against the anchor (illumination/palette continuity per operator class, face geometry consistent with the operator declared) because prompt text is a request, never a guarantee."
+    },
+    {
+      "n": "P3",
+      "title": "Staged phrase is a literal substring",
+      "text": "For description harvest, stages_phrase must be a literal substring of the source unit Gates: scripts/build_plates.py."
+    },
+    {
+      "n": "P4",
+      "title": "Only declared exclusions may lack coverage",
+      "text": "Only declared exclusions may lack description coverage Gates: scripts/build_plates.py."
+    },
+    {
+      "n": "P5",
+      "title": "Two judged legitimacy classes for spoken units",
+      "text": "Spoken units may author pictures in exactly two judged classes, both marked and both evidenced. (a) inventory_kind: supplemental_spectacle - a concrete visible EVENT the VO names (D10). (b) inventory_kind: narration_scenery - narrated PLACE / light / weather / crowd / structure / prop-in-state / body-in-location that a camera could be pointed at. Legitimacy is a per-line judgment recorded against three tests: photographable (name what the frame would hold), literal (the noun does literal work, not figure of speech), scene_member (belongs to a locked scene, or names a NEW place that needs its own lock card). The judgment is made on committed judge sheets (data/scenery_batches_ch0N/_judge_sheets/, emitted by build_plates.py --emit-scenery-sheets, ingested by --scenery) - the same provenance discipline as classification batches, because 'which narration is scenery' is judgment and a keyword sweep over street|room|sky is the banned generatable substitute. Every scenery plate carries: stages_phrase quoted LITERALLY from the spoken sentence (P3), the three answers, its harvest_sheet, its scene, and a figurative_defense whenever the phrase trips the D17 watchlist (idiom, simile, market abstraction, interior sensation). Who is in frame follows the quoted words - an unpeopled scenery plate takes no face ref and no protagonist default. Because the plate's source unit IS the unit being spoken, it needs no D12 defense; it instead owes phrase-accurate placement (P11). Never prompt from figurative narration (D17). Gates: scripts/build_plates.py."
+    },
+    {
+      "n": "P6",
+      "title": "Undefended event spectacle stays cut-optional",
+      "text": "Event-spectacle plates that fail D12 self-explain test are harvest-OK / cut-optional — unused is the correct default until spoken backup exists Gates: scripts/build_plates.py."
+    },
+    {
+      "n": "P7",
+      "title": "Prop chains declare locked scale, identity, state",
+      "text": "Prop chains (handoff→inspect→open) declare locked scale, identity, and state; later plates must match (D13) Gates: scripts/build_plates.py."
+    },
+    {
+      "n": "P8",
+      "title": "One scene lock card per scene",
+      "text": "A scene's look is harvested ONCE into a scene lock card (movie/ch0N_scene_locks.yaml: id, units, place, interior_exterior, layout, light, time_of_day, cast, props with state, palette, invented) before any image of it exists; every unstated look decision is listed under `invented`, same discipline as the character bibles — one labelled invention per scene, not forty silent ones. The lock card is the written form of the D15 place lock and the source of every derivation prompt's place clause. Recurring non-humans use refs/<name>/canonical.* on every generate call; derivations additionally carry the anchor still. Gate: scripts/validate_plate_derivation.py (missing or partial lock card is FAIL)."
+    },
+    {
+      "n": "P9",
+      "title": "Consoles re-rendered from tip before ship",
+      "text": "Review consoles (buckets + cut HTML) must be re-rendered from tip YAML before ship — stale HTML is FAIL Gates: scripts/build_plates.py."
+    },
+    {
+      "n": "P10",
+      "title": "Live buckets decide harvest legality",
+      "text": "Live buckets decide harvest legality: a plate whose source_unit is currently narration/dialog is illegal unless it carries a judged legitimacy class - inventory_kind: narration_scenery (with quoted phrase, three answered stageability tests and an existing harvest_sheet) or supplemental_spectacle (concrete D10 event). Reclassify or purge otherwise; do not ship stale description labels on spoken units, and do not stamp a legitimacy class the sheets do not support - validate_cut checks the phrase is really quoted and the sheet really exists, validate_scenery_harvest.py checks the rest. Gates: scripts/build_plates.py."
+    },
+    {
+      "n": "P11",
+      "title": "Cut the picture onto the words it quotes",
+      "text": "A picture harvested from spoken words is cut ONTO those words. Landing on the right sentence is not landing on the right words: a scenic line can run twenty words and name its subject at the end. cut_timing.phrase_window maps the staged phrase's character span onto the clip's MEASURED speech duration; a shot whose window misses that estimate by more than PHRASE_WINDOW_TOLERANCE fails in validate_cut, and a near miss warns. Place it with at_offset_seconds - pre_roll is only legal where a shot opens a unit (D9). Description-sourced place coverage is not timed this way; it answers to D4/D12 instead. Gates: scripts/build_plates.py."
+    }
+  ]
+}

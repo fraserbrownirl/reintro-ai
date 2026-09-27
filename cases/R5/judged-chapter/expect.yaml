@@ -1,0 +1,9 @@
+rule: R5
+why: >
+  A chapter whose units are each decided by a named rule, with no deferrals,
+  passes the degenerate-classification caps. This is the control case: without
+  it, a gate that failed everything would look correct.
+gate: scripts/bucket_fidelity_check.py
+args: ["{case}/buckets.yaml"]
+verdict: pass
+matches: PASS

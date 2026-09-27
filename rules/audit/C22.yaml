@@ -1,0 +1,9 @@
+id: C22
+title: TTS pacing artifact
+statement: |
+  Spoken line speeds up absurdly then normalizes — usually API speed stacked with atempo-to-target_wpm, or per-line WPM leaps that the ear reads as chipmunk then reset. Cap compound stretch; prefer style_preamble tempo over mechanical ≥1.25×.
+severity: block
+class: E
+related:
+- voice_cast_speed
+- atempo_cap

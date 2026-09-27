@@ -1,0 +1,33 @@
+character: concert_yeller
+display_name: someone behind him
+bible_version: v1
+embodiment: single_beat
+source: works/snowmoon1/movie/ch01_buckets_v1.yaml
+harvested_by: 'agent: no body in the text, so the name gate correctly refused a face'
+generator_policy: do_not_generate_a_portrait
+canon:
+- category: voice_manner
+  unit_n: 212
+  unit_id: ch01_u0212
+  bucket: dialog
+  quote: '"HEY EVERYONE, IT''S AN ORDER MEMBER!"'
+  added_by: someone behind Gladias yelled; no body is described
+implied: []
+invented_locked:
+  provenance: agent_invented
+  not_stross_canon: true
+  age_range: not a body
+  face: No portrait.
+  hair: not a body
+  skin_tone: not a body
+  height_build: not a body
+  default_expression: not a body
+  signature_silhouette: A voice behind Gladias. Not a described person.
+look_summary: One shouted line from someone behind Gladias. No body is described. Do not invent a portrait.
+gaps: []
+next_steps:
+- No reference image. Do not generate a portrait.
+provenance:
+  ref_root: null
+  reference_images: []
+  policy: No portrait.

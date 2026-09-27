@@ -1,0 +1,364 @@
+package_id: snowmoon1_ch01_fresh_s023-037_cut_v1
+cut: works/snowmoon1/movie/ch01_fresh_s023-037_cut_v1.yaml
+sound: null
+skill: .cursor/skills/illustrated-audiobook-cut
+unit_range:
+- 23
+- 37
+generator_stills: cursor_generate_image
+generator_tts: macos_say
+generator_sfx: null
+framing: works/snowmoon1/movie/ch01_framing.yaml
+prompt_source: description_and_judged_narration_scenery
+out: works/snowmoon1/out/video/ch01_fresh_s023-037_v1.mp4
+total_seconds: 35.084
+shot_count: 12
+inventory_plate_count: 231
+scene_brief:
+- scene: s023-037
+  units:
+  - 23
+  - 37
+  intention: Leave the trees, cross the sky bridge, and look down at the traffic.
+shots:
+- plate_id: plate_S24_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S24_1.png
+  source_unit_n: 24
+  stages_phrase: As soon as the shrubbery cleared, the foot path started gently curving upward.
+  why: As soon as the shrubbery cleared, the foot path started gently curving upward.
+  from_spoken: 25
+  through_spoken: 25
+  start: 0.0
+  seconds: 1.211
+  spans_spoken_units:
+  - 25
+  motion_preset: push
+  motion_requested: push
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: centre
+- plate_id: plate_S25_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S25_1.png
+  source_unit_n: 25
+  stages_phrase: the path transitioned into a sky bridge above a busy road, with many cars and autobuses
+    and a few autonomous delivery vehicles passing beneath him
+  why: land the bridge and the traffic under it
+  from_spoken: 25
+  through_spoken: 25
+  start: 1.211
+  seconds: 4.8
+  spans_spoken_units:
+  - 25
+  motion_preset: pull
+  motion_requested: pull
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: centre
+- plate_id: plate_S23_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S23_1.png
+  source_unit_n: 23
+  stages_phrase: As Gladias walked forward, the houses soon gave way to thick green shrubbery.
+  why: As Gladias walked forward, the houses soon gave way to thick green shrubbery.
+  from_spoken: 25
+  through_spoken: 25
+  start: 6.011
+  seconds: 5.177
+  spans_spoken_units:
+  - 25
+  motion_preset: pan_r
+  motion_requested: pan_r
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: centre
+- plate_id: plate_S26_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S26_1.png
+  source_unit_n: 26
+  stages_phrase: A chilly breeze blew into his face.
+  why: A chilly breeze blew into his face.
+  from_spoken: 27
+  through_spoken: 27
+  start: 11.188
+  seconds: 2.477
+  spans_spoken_units:
+  - 27
+  motion_preset: hold_breath
+  motion_requested: pan_l
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.0
+    anchor: faces
+- plate_id: plate_S30_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S30_1.png
+  source_unit_n: 30
+  stages_phrase: He stopped in the middle of the sky bridge, turned to his left side, and looked forward.
+  why: He stopped in the middle of the sky bridge, turned to his left side, and looked forward.
+  from_spoken: 28
+  through_spoken: 28
+  start: 13.665
+  seconds: 2.116
+  spans_spoken_units:
+  - 28
+  motion_preset: hold_breath
+  motion_requested: drift_up
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.0
+    anchor: faces
+- plate_id: plate_S28_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S28_1.png
+  source_unit_n: 28
+  stages_phrase: whispering the sentence so softly that only his throat muscles moved and no sound at
+    all left his lips
+  why: show the subvocal, not a spoken sentence
+  from_spoken: 28
+  through_spoken: 28
+  start: 15.781
+  seconds: 6.641
+  spans_spoken_units:
+  - 28
+  motion_preset: hold_breath
+  motion_requested: hold_breath
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.0
+    anchor: faces
+- plate_id: plate_S29_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S29_1.png
+  source_unit_n: 29
+  stages_phrase: The silken cloth band tightly covering Gladias's neck
+  why: the band is what picks the whisper up
+  from_spoken: 28
+  through_spoken: 29
+  start: 22.422
+  seconds: 4.8
+  spans_spoken_units:
+  - 28
+  - 29
+  motion_preset: hold_breath
+  motion_requested: push
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.0
+    anchor: faces
+- plate_id: plate_S31_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S31_1.png
+  source_unit_n: 31
+  stages_phrase: The busy road beneath him continued for about two kilometers, and then turned rightward.
+  why: The busy road beneath him continued for about two kilometers, and then turned rightward.
+  from_spoken: 29
+  through_spoken: 29
+  start: 27.222
+  seconds: 0.518
+  spans_spoken_units:
+  - 29
+  motion_preset: hold_breath
+  motion_requested: pull
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.0
+    anchor: faces
+- plate_id: plate_S33_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S33_1.png
+  source_unit_n: 33
+  stages_phrase: A few apartment buildings about fifteen storeys tall, decorated and shaped like over-sized
+    medieval
+  why: A few apartment buildings about fifteen storeys tall, decorated and shaped like over-sized medieval
+  from_spoken: 35
+  through_spoken: 35
+  start: 27.74
+  seconds: 1.673
+  spans_spoken_units:
+  - 35
+  motion_preset: pan_r
+  motion_requested: pan_r
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: centre
+- plate_id: plate_S32_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S32_1.png
+  source_unit_n: 32
+  stages_phrase: Beyond that point, he could see a mountain covered with trees.
+  why: Beyond that point, he could see a mountain covered with trees. keeps the room while these lines
+    name nothing a camera can take
+  from_spoken: 35
+  through_spoken: 35
+  start: 29.413
+  seconds: 1.673
+  spans_spoken_units:
+  - 35
+  motion_preset: pan_l
+  motion_requested: pan_l
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: centre
+- plate_id: plate_S36_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S36_1.png
+  source_unit_n: 36
+  stages_phrase: his face to the right, where the road continued past the sky bridge with a much higher
+    density of buildings
+  why: his face to the right, where the road continued past the sky bridge with a much higher density
+    of buildings
+  from_spoken: 37
+  through_spoken: 37
+  start: 31.086
+  seconds: 1.999
+  spans_spoken_units:
+  - 37
+  motion_preset: hold_breath
+  motion_requested: drift_up
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.0
+    anchor: faces
+- plate_id: plate_S34_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S34_1.png
+  source_unit_n: 34
+  stages_phrase: Gladias turned his face left once again, and took one last look at the natural world.
+  why: Gladias turned his face left once again, and took one last look at the natural world. keeps the
+    room while these lines name nothing a camera can take
+  from_spoken: 37
+  through_spoken: 37
+  start: 33.085
+  seconds: 1.999
+  spans_spoken_units:
+  - 37
+  motion_preset: hold_breath
+  motion_requested: hold_breath
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.0
+    anchor: faces
+spine:
+- n: 25
+  id: ch01_u0025
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/11_S25_ch01_u0025_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.42
+  start: 0.0
+  audio_start: 0.0
+  seconds: 11.188
+  end: 11.188
+- n: 27
+  id: ch01_u0027
+  bucket: dialog
+  speaker: gladias
+  audio: works/snowmoon1/audio/ch01/fresh_v1/12_S27_ch01_u0027_gladias.mp3
+  pre_roll: 0.0
+  pad: 0.15
+  start: 11.188
+  audio_start: 11.188
+  seconds: 2.477
+  end: 13.665
+- n: 28
+  id: ch01_u0028
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/13_S28_ch01_u0028_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.42
+  start: 13.665
+  audio_start: 13.665
+  seconds: 9.057
+  end: 22.722
+- n: 29
+  id: ch01_u0029
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/14_S29_ch01_u0029_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 22.722
+  audio_start: 22.722
+  seconds: 5.018
+  end: 27.74
+- n: 35
+  id: ch01_u0035
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/15_S35_ch01_u0035_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 27.74
+  audio_start: 27.74
+  seconds: 3.346
+  end: 31.086
+- n: 37
+  id: ch01_u0037
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/16_S37_ch01_u0037_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 31.086
+  audio_start: 31.086
+  seconds: 3.998
+  end: 35.084
+sound_beds: []
+sound_hits: []

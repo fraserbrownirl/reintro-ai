@@ -1,0 +1,381 @@
+{
+  "form": "Production audit. Reviewer agent walks defect classes; recommends rule-set changes. Does not patch tip YAML.\n",
+  "skill": ".cursor/skills/production-audit/SKILL.md",
+  "version": 11,
+  "severity": [
+    "block",
+    "should-fix",
+    "doc-clarify"
+  ],
+  "layers": [
+    {
+      "id": "A",
+      "label": "Wrong picture for the spoken moment"
+    },
+    {
+      "id": "B",
+      "label": "Classification (bucket) defects"
+    },
+    {
+      "id": "C",
+      "label": "Inventory / plate harvest defects"
+    },
+    {
+      "id": "D",
+      "label": "Cut grammar defects"
+    },
+    {
+      "id": "E",
+      "label": "Voice and sound defects"
+    },
+    {
+      "id": "F",
+      "label": "Cross-pipeline continuity"
+    }
+  ],
+  "classes": [
+    {
+      "id": 1,
+      "layer": "A",
+      "name": "Wrong topic / scene image",
+      "related": [
+        "D3",
+        "D6",
+        "D10",
+        "D17"
+      ],
+      "severity_default": "block",
+      "text": "Plate under VO stages a different subject, place, or beat than the spoken claim (or unrelated inventory leftovers). Includes picture/script desync and chronological next-inventory dumps that ignore the spoken place. Instances: airport VO with stone-pyramid plate from 'Moldovan pyramid scheme' (operator 2026-08-05)."
+    },
+    {
+      "id": 2,
+      "layer": "A",
+      "name": "VO-named spectacle missing",
+      "related": [
+        "D10"
+      ],
+      "severity_default": "should-fix",
+      "text": "VO asserts a concrete distinctive visual; cut holds a generic body/place stand-in that does not read that claim. Its scenery twin is class 13(b): VO-described PLACE with no picture of that place. Same remedy - judged narration harvest (R-P5), cut onto the quoted words (R-P11)."
+    },
+    {
+      "id": 3,
+      "layer": "A",
+      "name": "Event plate under foreign VO",
+      "related": [
+        "D12",
+        "D4"
+      ],
+      "severity_default": "should-fix",
+      "text": "Unexplained event/gag parked under lines that do not speak it; or aftermath VO with no prior spoken event."
+    },
+    {
+      "id": 4,
+      "layer": "A",
+      "name": "Body-staging contradiction",
+      "related": [
+        "D14"
+      ],
+      "severity_default": "should-fix",
+      "text": "VO body/prop configuration conflicts with the plate under that line (e.g. phone-to-ear vs inspecting device)."
+    },
+    {
+      "id": 5,
+      "layer": "A",
+      "name": "Prop scale / identity drift",
+      "related": [
+        "D13"
+      ],
+      "severity_default": "should-fix",
+      "text": "Same diegetic prop changes recognizable scale or identity across adjacent plates."
+    },
+    {
+      "id": 6,
+      "layer": "A",
+      "name": "Recurring non-human identity break",
+      "related": [
+        "D15"
+      ],
+      "severity_default": "should-fix",
+      "text": "Iconic creature/prop (e.g. Aineko) free-rolls look between plates instead of locked refs. Includes wrong-chapter face refs on GenerateImage (e.g. Manfred refs on Amber habitat plates) when the source names another character — harvest must pull refs/<name>/ for every named subject."
+    },
+    {
+      "id": 7,
+      "layer": "B",
+      "name": "False description",
+      "related": [
+        "R3",
+        "R3a",
+        "R5",
+        "still_only_carrier"
+      ],
+      "severity_default": "block",
+      "text": "Load-bearing claim (thesis, causation, world/ecology, presupposed action, still-only onset sound) demoted out of audio. Includes scene-scale: after a scene break, new place/movement demoted so a cold listener never hears the transition before dialog there."
+    },
+    {
+      "id": 8,
+      "layer": "B",
+      "name": "False narration",
+      "related": [
+        "R3",
+        "R3a",
+        "R3b",
+        "dialog_attribution_crumb",
+        "atomic_unit"
+      ],
+      "severity_default": "block",
+      "text": "Stageable picture/caption/orphan deixis/performance-already-carries gloss kept as VO when R3/R3a/R3b should make it description. Includes keeping scene-transition blocking as the only carrier when destination/purpose needed audio."
+    },
+    {
+      "id": 9,
+      "layer": "B",
+      "name": "False dialog",
+      "related": [
+        "R1"
+      ],
+      "severity_default": "block",
+      "text": "Quote-wrapped third-person prose treated as character speech (or real speech missed, including quote-continuation closing halves parked in description)."
+    },
+    {
+      "id": 10,
+      "layer": "B",
+      "name": "Mixed-claim swallow",
+      "related": [
+        "R4"
+      ],
+      "severity_default": "should-fix",
+      "text": "Visual + non-visual claims collapsed by majority vote instead of split at claim boundary."
+    },
+    {
+      "id": 11,
+      "layer": "B",
+      "name": "needs_review debt",
+      "related": [
+        "R5"
+      ],
+      "severity_default": "should-fix",
+      "text": "Units still flagged without a decisive R1–R5 path or documented class."
+    },
+    {
+      "id": 12,
+      "layer": "B",
+      "name": "Reason / class mismatch",
+      "related": [
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5"
+      ],
+      "severity_default": "doc-clarify",
+      "text": "Bucket might be right, but reason cites the wrong rule or named class (procedure not transferable)."
+    },
+    {
+      "id": 13,
+      "layer": "C",
+      "name": "Stageable prose without inventory (description or narrated scenery)",
+      "related": [
+        "R-P1",
+        "R-P5",
+        "D10",
+        "D1"
+      ],
+      "severity_default": "should-fix",
+      "text": "A stageable line got no picture. Two halves: (a) a description unit with no inventory shot (R-P1); (b) NARRATED scenery with no inventory - prose that describes place, light, weather, crowd, structure or a prop-in-state while the picture holds something else. (b) is the bigger defect in practice: classification gives the spoken buckets most of the visual writing, so harvest that reads description only builds inventory from leftovers and the cut parks them under scenic VO. A tip can be D16-clean, framing-clean and still score sub-5 because the movie looks starved beside the words it reads (operator 2026-08-06, ch02). Audit method: walk the spoken bed and ask of each scenic narration line whether a picture of what it describes is on screen while it is said; a scene where the answer is repeatedly no is a harvest finding, not a cut nit. Legitimate supply is R-P5 narration_scenery (judged on committed sheets, phrase quoted literally, three stageability tests answered), NOT a keyword sweep. Gate: scripts/validate_scenery_harvest.py; share of narration_scenery in inventory is printed there and a chapter of dense prose showing ~0% has not done this pass."
+    },
+    {
+      "id": 14,
+      "layer": "C",
+      "name": "stages_phrase fidelity",
+      "related": [
+        "R-P3",
+        "R-P4"
+      ],
+      "severity_default": "should-fix",
+      "text": "Plate claims a phrase that is not a literal substring of its source unit, or stages the wrong clause of a mixed unit."
+    },
+    {
+      "id": 15,
+      "layer": "C",
+      "name": "Framing / crop salvage failure",
+      "related": [
+        "R-P5",
+        "F1",
+        "F2",
+        "F3"
+      ],
+      "severity_default": "block",
+      "text": "Delivered still fails safe-area / motion budget (heads cut, unsavable composition) — unverified producer↔consumer contract. Clearing F1–F3 by substituting a foreign / prior-scene still into the cut (`framing-safe swap`) is the same class defect as shipping the unsavable crop — regenerate or harvest a same-scene angle."
+    },
+    {
+      "id": 16,
+      "layer": "D",
+      "name": "Slideshow or inventory fair-share",
+      "related": [
+        "D1",
+        "D2",
+        "D3"
+      ],
+      "severity_default": "should-fix",
+      "text": "Cuts driven by unused plates / sentence cadence rather than intention; or silence invented to advance pictures. Includes scaffold evasion: uniquely numbered whys that still admit bridging / place-hold / under-hold stems; rotating multi-template stamp families (same-scene body/place / picture the beat / stay in… / angle plate_… / A/B return / VO needs / claim→show / narration spine / make visible via / answers the line / listener catches / turn lands on / pressure of / reply beat / spoken needs faces / picture carries / establish with / hold while VO says / beat stays on screen) that keep any one stem under 50%; framing-fail→foreign swaps; zero in-range inventory bridged by prior-scene leftovers; tip notes that confess inventory starvation / place-locked; place_hold+identical d12_defense stamps used to launder D12 / harvest-blocker gates; and clearing named stamp bans by inventing a new closed vocabulary that still covers ≥50% of shots (ch04 remade tip)."
+    },
+    {
+      "id": 17,
+      "layer": "D",
+      "name": "Marathon hold or starved VO",
+      "related": [
+        "D5",
+        "D3",
+        "D11"
+      ],
+      "severity_default": "should-fix",
+      "text": "Static plate beyond hard hold with no same-scene angle split; or long spoken stretch with no justified picture change."
+    },
+    {
+      "id": 18,
+      "layer": "D",
+      "name": "Place plate over-extension",
+      "related": [
+        "D4",
+        "D12"
+      ],
+      "severity_default": "should-fix",
+      "text": "Atmosphere coverage (D4) used to license unexplained event spectacles (violates D12)."
+    },
+    {
+      "id": 19,
+      "layer": "E",
+      "name": "Cast contradicts source cue",
+      "related": [
+        "voice_cast_harvest"
+      ],
+      "severity_default": "block",
+      "text": "Accent/gender/age/tone stated in text not reflected in cast (or unacknowledged cue); placeholder shipped as if source-specified."
+    },
+    {
+      "id": 20,
+      "layer": "E",
+      "name": "Sound grammar break",
+      "related": [
+        "D7",
+        "D8"
+      ],
+      "severity_default": "should-fix",
+      "text": "Missing place bed where location is established; source-named accent hit missing; hit used to replace onset narration; beds-only or hits-only overcorrection; explainer whooshes."
+    },
+    {
+      "id": 21,
+      "layer": "F",
+      "name": "Layer desync",
+      "related": [
+        "D13",
+        "validate_review_consoles",
+        "validate_plate_provenance"
+      ],
+      "severity_default": "block",
+      "text": "Spoken unit lacks TTS; cut references missing/unknown plate; sound anchors outside spoken bed; master pin points at stale segment animatic; review HTML lagging YAML version. Includes plate still_path escaping the chapter package root (see class 27)."
+    },
+    {
+      "id": 22,
+      "layer": "E",
+      "name": "TTS pacing artifact",
+      "related": [
+        "voice_cast_speed",
+        "atempo_cap"
+      ],
+      "severity_default": "block",
+      "text": "Spoken line speeds up absurdly then normalizes — usually API speed stacked with atempo-to-target_wpm, or per-line WPM leaps that the ear reads as chipmunk then reset. Cap compound stretch; prefer style_preamble tempo over mechanical ≥1.25×."
+    },
+    {
+      "id": 23,
+      "layer": "E",
+      "name": "VO truncated or mid-sentence seam",
+      "related": [
+        "D9",
+        "trim_silence",
+        "spoken_spine"
+      ],
+      "severity_default": "block",
+      "text": "Voice cuts off mid-sentence, or an abrupt spoken-bed seam (hard pre_roll silence / missing TTS / over-trim) makes a complete line sound truncated. Measure file vs text; inspect spine junctions (~scene breaks, D9 pickups)."
+    },
+    {
+      "id": 24,
+      "layer": "A",
+      "name": "Scene geography lock break",
+      "related": [
+        "D15",
+        "D4",
+        "D11"
+      ],
+      "severity_default": "should-fix",
+      "text": "Same continuous scene free-rolls place identity: interior vs exterior, wrong room (bedroom vs suite lobby), or incompatible geography across adjacent plates without a spoken place change. When the flip is inside one scene's own inventory, class 26 owns the mechanism (unanchored angle) - report the geography break here and the derivation defect there."
+    },
+    {
+      "id": 25,
+      "layer": "D",
+      "name": "Repeated image / under-rich cut",
+      "related": [
+        "D1",
+        "D5",
+        "D11",
+        "D3",
+        "D16"
+      ],
+      "severity_default": "block",
+      "text": "Cut puts the same image on screen more than once, or covers a bed with long holds instead of pictures. D16 is absolute: one image, one shot, per movie - no second use in a segment, no dialogue A/B return, no cross-segment re-establish, and byte-identical stills under different plate ids count as one image. Any repeat is a FAIL, not an advisory; the old >=2x-warn / <=3-narration / <=4-spread / >=5x-FAIL thresholds are withdrawn (they are what let the tips ride 197 images under 382 shots). Mechanical gate: scripts/validate_cut.py per segment AND on the master (cross-segment repeats only surface at master level). Related drag signals stay findings: holds >=5s, median hold >=8s (authored toward the 12s cap), >=80% identical hold_seconds (metronome). A repeat is always a harvest defect - the fix is more same-scene angles (D11), never a return or a longer hold. Monoculture is the same defect at harvest: one prompt template / all-medium same-framing inventory cuts into a slideshow even when every image differs (gate: scripts/validate_plate_variety.py); used inventory with zero wide/establishing or environment plate also FAILs. The legitimate supply of unique images is the derivation ladder (class 26 / R-P2), not more text rolls. A scene that genuinely exhausts it declares ladder_exhausted in the cut (>=6 operators tried, every in-range image already used) and only then trades the hold-p50 FAIL for a WARN; a declaration made while harvest sits idle, or used to author toward the 12s cap, is itself a finding."
+    },
+    {
+      "id": 26,
+      "layer": "D",
+      "name": "Room-family view chaos / unanchored angle",
+      "related": [
+        "D15",
+        "D11",
+        "D5",
+        "D16",
+        "R-P2",
+        "R-P8"
+      ],
+      "severity_default": "should-fix",
+      "text": "Bedroom / suite / single-room scenes ping-pong incompatible camera setups (wild FOV, conflicting furniture layout, day/night flip) instead of a locked room family of coherent angles. Subclass of geography lock focused on one-room coverage. Root cause is almost always an UNANCHORED angle: the second, third, nth image of a scene was produced by another text-to-image roll of the same sentence, so each roll re-invented the place - and the thinner the description, the more it invented (measured: three ch03 stills of one opening scene 139 degrees apart in hue, a third apart in exposure). D16 raised the volume of images a chapter needs, so this class is now the main risk to a compliant cut. R-P2/R-P8 answer it: one scene lock card (place, layout, light, time, cast, props with state, palette, invented[]), one anchor still built from it, and every further image DERIVED from that anchor under the closed operator vocabulary (wider, closer, insert, reverse, ots, orbit, empty, depth, hands) with the anchor as first reference image. Findings here: a plate with no derived_from/operator; a derivation missing the anchor from reference_images; a chain (derivation of a derivation); a derivation that introduced content absent from anchor and source text (that is a D10 claim, not camera work); a missing or partial lock card, or one whose invented[] hides unstated look decisions; operators rotated to fill slots rather than chosen per beat. Gate: scripts/validate_plate_derivation.py measures the delivered pixels against the anchor (illumination/palette per operator class, face geometry vs declared operator) because prompt text is a request, never a guarantee. Where the reviewer's eye and the drift numbers disagree, the eye wins and the thresholds become the recommendation."
+    },
+    {
+      "id": 27,
+      "layer": "F",
+      "name": "Foreign-chapter / wrong-package still",
+      "related": [
+        "validate_plate_provenance",
+        "D12",
+        "D15"
+      ],
+      "severity_default": "block",
+      "text": "Tip still does not belong to this chapter's package: still_path under another chapter's tree, source_unit_id chapter prefix mismatch, or — blunt ship-killer — PNG bytes identical to another chapter's same plate_id. Plate ids (plate_S10_1) are NOT globally unique across chapters; path + bytes must prove ownership. Instances: ch02 tip shipping ch01 stills under colliding ids (operator 2026-08-05)."
+    },
+    {
+      "id": 28,
+      "layer": "A",
+      "name": "Metaphor / idiom literalized as scenery",
+      "related": [
+        "D17",
+        "D10",
+        "D4",
+        "R-P1",
+        "R-P5"
+      ],
+      "severity_default": "block",
+      "text": "Figurative VO, finance slang, idiom, or internal sensation was harvested or cut as if it were a concrete visible spectacle — e.g. 'Moldovan pyramid scheme' → stone pyramid beside Manfred at the airport. Picture must hold established place/body (D4) unless VO asserts a concrete visible claim (D10). Never prompt GenerateImage from narration/dialog text that is not a D10 supplemental spectacle. Instances: ch02 plate_S29_1 under airport VO (operator 2026-08-05). Now partly mechanical: scenery harvest runs a figurative watchlist (simile, market/finance abstraction, interior sensation, period-thesis abstraction, software abstraction) over the staged phrase and demands a written figurative_defense for any hit, so a literalized metaphor should be refused at harvest rather than found in the render. A shipped plate staging a figurative phrase means either the defense is bogus (report the defense text) or the marking bypassed the gate."
+    },
+    {
+      "id": 29,
+      "layer": "D",
+      "name": "Picture off the words it quotes",
+      "related": [
+        "R-P11",
+        "D6",
+        "D9",
+        "D10"
+      ],
+      "severity_default": "should-fix",
+      "text": "A plate that stages quoted spoken words (narration_scenery / supplemental_spectacle) is on screen away from the moment those words are spoken - the warehouse appears before the narrator mentions any warehouse, or the spectacle lands a sentence late. Landing on the right unit is not landing on the right words: a scenic line can run twenty words and name its subject last. Mechanical: cut_timing.phrase_window maps the staged phrase onto the clip's measured speech and validate_cut FAILs a shot whose window misses it beyond tolerance, WARNs on a near miss. Remedy is at_offset_seconds placement (pre_roll is D9-legal only when a shot opens a unit), not a longer hold across the whole sentence. Judgment layer for the auditor: within tolerance a picture can still be late for the beat - report the listen, and if the estimate itself is what is wrong, the recommendation is forced alignment rather than a wider tolerance."
+    }
+  ]
+}

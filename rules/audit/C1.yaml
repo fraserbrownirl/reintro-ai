@@ -1,0 +1,14 @@
+id: C1
+title: Wrong topic / scene image
+statement: |
+  Plate under VO stages a different subject, place, or beat than the spoken claim (or unrelated inventory leftovers). Includes picture/script desync and chronological next-inventory dumps that ignore the spoken place.
+severity: block
+class: A
+related:
+- D3
+- D6
+- D10
+- D17
+instances:
+- cite: ''
+  note: airport VO with stone-pyramid plate from 'Moldovan pyramid scheme' (operator 2026-08-05)

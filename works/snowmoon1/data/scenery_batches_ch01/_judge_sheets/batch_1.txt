@@ -1,0 +1,178 @@
+# ch01 narration-scenery harvest — batch 1
+
+For each spoken unit below decide whether it authors a picture.
+Most do not: keep the bar at 'a camera could be pointed at this'.
+
+  photographable: Could a camera be pointed at this? Name the place / structure / light / crowd / prop-in-state / body-in-location it would frame.
+  literal: Is the noun doing literal work, or serving a figure of speech? Idiom, finance slang, market abstraction and internal sensation are D17 — those lines hold place, they do not author a picture.
+  scene_member: Does this belong to the scene already locked (feeds its anchor), or does it name a NEW place that needs its own lock card?
+
+Answer in YAML per harvested unit (skip the rest, silence = not stageable):
+
+  - n: <S number>
+    stages_phrase: "<literal substring of the sentence>"
+    scene: <scene lock id>
+    tests: {photographable: "…", literal: "…", scene_member: "…"}
+    why: "<intention — what the picture does for this line>"
+
+------------------------------------------------------------------------
+
+S135 [narration] Gladias checked the rubric on his hand device:
+
+S138 [narration] Content strongly promotes two or more of the following: personal development, scientific and technical education, kindness toward others, healthy family relationships, good conflict resolution practices, civic duty
+
+S139 [narration] Does not meet any Tier 4-5 criteria
+
+S140 [narration] 1 | 0%
+
+S141 [narration] Content weakly promotes one or more of the following: personal development, scientific and technical education, kindness toward others, healthy family relationships, good conflict resolution practices, civic duty
+
+S142 [narration] Does not meet any Tier 4-5 criteria
+
+S143 [narration] 2 | 10%
+
+S144 [narration] Content does not meet any Tier 4-5 criteria
+
+S145 [narration] 3 | 20%
+
+S146 [narration] Content weakly promotes one or more of the following: violence, lawless behavior, use of anti-recommended substances, gambling or risky investment, excessive display of wealth, poor conflict resolution practices, religious or ethnic hatred
+
+S147 [narration] 4 | 30%
+
+S148 [narration] Content strongly promotes two or more of the following: violence, lawless behavior, use of anti-recommended substances, gambling or risky investment, excessive display of wealth, poor conflict resolution practices, religious or ethnic hatred
+
+S149 [narration] 5 | 40%
+
+S150 [narration] Tax rates increased by 2.5x on proceeds from Veridian national Quadratic Funding and Graph Funding.
+
+S152 [narration] In Veridia, very few things are strictly banned.
+
+S153 [narration] If Dreadknot wanted to, they could have all their songs repeatedly shouting
+
+S154 [dialog] "Hail the Arctic Emperor"
+
+S155 [narration] and
+
+S156 [dialog] "we hope all government officials get painfully murdered"
+
+S157 [narration] over and over again, and they would never be shut down or go to jail.
+
+S158 [narration] But what Veridia does have is intricate systems of taxes and subsidies, maintained by a government-linked but decentralized collective called the Order of Steering.
+
+S159 [narration] One part of this collective, the Keepers, voted on tax rubrics that determined what the taxes are.
+
+S160 [narration] Another part, the Sentinels, audited individual businesses, each audit assigning a particular business a position on a particular rubric.
+
+S161 [narration] Gladias was an Acolyte: an Order member in training.
+
+S162 [narration] And today, Gladias's task was to evaluate Dreadknot's position on the tax rubric for social impact of public performances.
+
+S163 [dialog] THE SMOKE OF CITIES BURNING IN THE NIGHT
+
+S164 [dialog] WE LEAVE NO PLACE TO HIDE FOR ALL IN SIGHT
+
+S165 [narration] Gladias clicked
+
+S166 [dialog] "View relevant precedents"
+
+S167 [narration] , and scrolled through them.
+
+S168 [narration] He pressed a side button.
+
+S170 [dialog] "Emerald listening mode active"
+
+S172 [narration] He did not speak; instead, he simply let Emerald listen to Dreadknot sing.
+
+S173 [narration] But even after five minutes of listening, only a few relevant precedents showed up.
+
+S174 [narration] Gladias switched the mode to
+
+S175 [dialog] "analysis"
+
+S176 [narration] and kept it listening for another five minutes.
+
+S177 [narration] Emerald listed some conclusions that sounded reasonable, but Gladias could tell it was unreliable.
+
+S178 [narration] There was just not enough source data on this kind of music for the Emerald AI to give good answers, and ultimately, it was Gladias's job to figure out when to defer to Emerald and when to let his own instinct have more of a say.
+
+S179 [narration] Here, instinct it was.
+
+S180 [narration] Well, the song was definitely violent.
+
+S181 [narration] But on the other hand, over a century of Veridian civics lore made a distinction between advocating violence, and merely showcasing it for entertainment value.
+
+S182 [narration] Gladias could see and hear the audience dancing, cheering and enjoying the music.
+
+S183 [narration] They seemed to be having fun, not rising up in hatred against anyone.
+
+S184 [narration] But on the other other hand, Gladias knew that Sentinels in recent times paid less attention to that distinction than before, and seemed to value a softer and gentler society almost as an end in itself.
+
+S185 [narration] Gladias was not quite sure if this was what the Keepers who created that rubric intended, or if it was the right call for society.
+
+S186 [narration] In a few months, he would be a Sentinel in full standing, and would have more leeway to decide.
+
+S187 [narration] But for now, his freedom to decide was limited: the system was keeping score.
+
+S190 [narration] Ten percent of the time, any audit made by Acolytes would be repeated by Sentinels.
+
+S191 [narration] An Acolyte's score reflected how well that portion of their votes predicted the Sentinels' judgements.
+
+S192 [narration] Today, Gladias's score was ninety two.
+
+S193 [narration] If it stayed above ninety, he would get in and become a Sentinel - or, if he changed his mind, a Keeper.
+
+S194 [narration] But if his score dropped by even three points, his career would be on hold for at least another year.
+
+S195 [narration] The rest of the screen was filled with chat messages.
+
+S196 [narration] There were nine Acolytes assigned to this audit, split into three groups of three.
+
+S197 [narration] The other two members of his group could not agree.
+
+S198 [narration] One was insisting on Tier 3 - a sort of neutral judgement - and the other was harsher, demanding Tier 4.
+
+S200 [narration] The other two groups were probably thinking the same way.
+
+S201 [narration] If we simplify and say every other Acolyte was a coin-flip between Tier 3 and Tier 4, then by the binomial formula, the probability the other six would also be evenly split was six choose three - 20 - divided by 64, or about thirty-one percent.
+
+S202 [narration] Now if the other Acolytes' votes were not coin-flips ... eh, calculating that exactly is too hard, but it's definitely lower, let's just say twenty percent.
+
+S203 [narration] A twenty or thirty percent chance his vote would significantly affect Dreadknot's tax rate for the next year.
+
+S204 [narration] Oh great.
+
+S205 [narration] Actual responsibility.
+
+S207 [narration] The first song finished, and he heard them cheering.
+
+S208 [narration] He felt a burst of courage.
+
+S209 [narration] He would take the ten percent chance of a hit to his prediction score.
+
+S210 [narration] Without thinking further, he pressed Tier 3.
+
+S211 [narration] For a brief moment, he felt proud of his decision.
+
+S212 [dialog] "HEY EVERYONE, IT'S AN ORDER MEMBER!"
+
+S213 [narration] , someone behind him yelled.
+
+S214 [narration] Gladias's body froze in shock for a moment.
+
+S215 [narration] Before his mind could catch up, his eyes had already scanned the venue, and discovered the nearest exit.
+
+S216 [narration] He immediately understood what had happened.
+
+S217 [narration] The security of the Order, particularly preventing influence and bribery, rests on the privacy of its members.
+
+S218 [narration] Order members are strictly forbidden to reveal their assigned task.
+
+S219 [narration] To make sure that Order members take their privacy seriously, they were kept on their toes by a sort of deliberately engineered game.
+
+S220 [narration] Anyone can connect to the decentralized cryptographic network that manages the Order's operations, and send in a guess about what a particular Order member's assigned task is, along with a small deposit.
+
+S221 [narration] If their guess is correct, the Order member's salary is docked, and the discoverer gets half as a reward.
+
+S222 [narration] Before he could react any further, another man nearby, also wearing a privacy robe, broke and ran toward the fire exit on the right.
+
+S223 [narration] Everyone within ten meters took out their hand devices and pointed them at him, recording video.

@@ -1,0 +1,7 @@
+id: D8
+title: Accent hits reinforce
+statement: |
+  When the source names a sonic event (box rings, phone chirps, tram bells), author a timed hit under/with VO. Hits reinforce; they do not demote S31-class onset narration or rewrite R3. Hits sit ~12–18 dB under dialogue, above beds.
+severity: fail
+gates:
+- scripts/validate_cut.py

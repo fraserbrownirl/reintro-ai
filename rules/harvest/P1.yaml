@@ -1,0 +1,7 @@
+id: P1
+title: Description is the floor of harvest, not its extent
+statement: |
+  Every stageable description unit gets >=1 inventory shot - and description is the FLOOR of harvest, not its whole extent. In prose like this, classification hands the spoken buckets most of the visual writing: the concourse, the empty yard with the busy warehouse next door, the light on the canal are all narrated. Harvest that reads description only builds inventory from what is left over (stage directions, crumbs, attribution fragments) and then the cut parks leftovers under scenic VO - green gates, starved picture (operator 2026-08-06 scored a D16-clean ch02 tip sub-5 for exactly this). So spoken units are ALSO read for harvest, per line, by judgment, under P5.
+severity: fail
+gates:
+- scripts/build_plates.py

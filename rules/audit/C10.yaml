@@ -1,0 +1,8 @@
+id: C10
+title: Mixed-claim swallow
+statement: |
+  Visual + non-visual claims collapsed by majority vote instead of split at claim boundary.
+severity: should-fix
+class: B
+related:
+- R4

@@ -1,0 +1,9 @@
+id: C3
+title: Event plate under foreign VO
+statement: |
+  Unexplained event/gag parked under lines that do not speak it; or aftermath VO with no prior spoken event.
+severity: should-fix
+class: A
+related:
+- D12
+- D4

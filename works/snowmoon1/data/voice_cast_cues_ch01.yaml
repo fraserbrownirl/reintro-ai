@@ -1,0 +1,62 @@
+source: works/snowmoon1/movie/ch01_buckets_v1.yaml
+policy: Every accent_cue and voice_quality trait_cue MUST be acknowledged in the cast file (acknowledges_cues).
+  Language-mapped accents also require an expressible voice. other_cues are advisory.
+accent_cues: []
+trait_cues:
+- trait: voice_quality
+  unit_n: 16
+  unit_id: ch01_u0016
+  bucket: description
+  languages: []
+  quote: ', the boy shouted excitedly.'
+- trait: voice_quality
+  unit_n: 28
+  unit_id: ch01_u0028
+  bucket: narration
+  languages: []
+  quote: ', Gladias said to Emerald, out of habit whispering the sentence so softly that only his throat
+    muscles moved and no sound at all left his lips.'
+- trait: voice_quality
+  unit_n: 127
+  unit_id: ch01_u0127
+  bucket: narration
+  languages: []
+  quote: He soon got to the concert stage area, and was able to clearly hear the gnarly voice of Dreadknot's
+    lead singer.
+- trait: voice_quality
+  unit_n: 153
+  unit_id: ch01_u0153
+  bucket: narration
+  languages: []
+  quote: If Dreadknot wanted to, they could have all their songs repeatedly shouting
+- trait: voice_quality
+  unit_n: 213
+  unit_id: ch01_u0213
+  bucket: narration
+  languages: []
+  quote: ', someone behind him yelled.'
+- trait: voice_quality
+  unit_n: 274
+  unit_id: ch01_u0274
+  bucket: description
+  languages: []
+  quote: ', he shouted.'
+- trait: voice_quality
+  unit_n: 285
+  unit_id: ch01_u0285
+  bucket: narration
+  languages: []
+  quote: ', the younger boy, Zven, shouted.'
+- trait: voice_quality
+  unit_n: 293
+  unit_id: ch01_u0293
+  bucket: description
+  languages: []
+  quote: ', Zven shouted.'
+- trait: voice_quality
+  unit_n: 302
+  unit_id: ch01_u0302
+  bucket: description
+  languages: []
+  quote: ', she said softly.'
+other_cues: []

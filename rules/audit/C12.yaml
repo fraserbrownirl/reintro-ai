@@ -1,0 +1,12 @@
+id: C12
+title: Reason / class mismatch
+statement: |
+  Bucket might be right, but reason cites the wrong rule or named class (procedure not transferable).
+severity: doc-clarify
+class: B
+related:
+- R1
+- R2
+- R3
+- R4
+- R5

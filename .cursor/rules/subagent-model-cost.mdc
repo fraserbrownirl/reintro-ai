@@ -1,0 +1,29 @@
+---
+description: "Which models are free vs paid-API when dispatching background subagents (Task tool) for this workspace"
+globs:
+alwaysApply: true
+---
+
+# Subagent model cost (Cursor pricing, verified 2026-08-09)
+
+Cursor has two usage pools (see https://cursor.com/docs/models-and-pricing):
+
+- **Cursor Models pool** — generous included usage, not drawn from the paid
+  budget: **only `cursor-grok-4.5-medium` (Grok 4.5) and `composer-2.5-fast`
+  (Composer 2.5)**.
+- **Other Models pool** — billed at the provider's real API rate, drawn from
+  the limited monthly allowance ($20/$70/$400 depending on plan) then
+  pay-as-you-go: **every other model** — every Claude variant, every Gemini
+  variant, GPT, GLM, Kimi, etc.
+
+**"Not Claude" ≠ "free."** Gemini, GPT, and every third-party model burn the
+same paid pool Claude does. The only two models safe to use for
+cost-sensitive / high-volume unattended batch work (e.g. mass `GenerateImage`
+still-generation subagents) are `cursor-grok-4.5-medium` and
+`composer-2.5-fast`. Do not default to "any non-Anthropic model" as a
+cost-avoidance heuristic — check this list first.
+
+When the operator asks for "free" / "non-api" / "not burning my api" model
+selection for a Task subagent, pin `model:` to one of the two Cursor Models
+pool entries above — never leave it to guesswork or pick an arbitrary
+third-party model.

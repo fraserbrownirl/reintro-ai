@@ -1,0 +1,8 @@
+id: C9
+title: False dialog
+statement: |
+  Quote-wrapped third-person prose treated as character speech (or real speech missed, including quote-continuation closing halves parked in description).
+severity: block
+class: B
+related:
+- R1

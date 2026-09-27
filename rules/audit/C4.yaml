@@ -1,0 +1,8 @@
+id: C4
+title: Body-staging contradiction
+statement: |
+  VO body/prop configuration conflicts with the plate under that line (e.g. phone-to-ear vs inspecting device).
+severity: should-fix
+class: A
+related:
+- D14

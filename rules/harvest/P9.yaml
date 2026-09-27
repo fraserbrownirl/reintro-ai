@@ -1,0 +1,7 @@
+id: P9
+title: Consoles re-rendered from tip before ship
+statement: |
+  Review consoles (buckets + cut HTML) must be re-rendered from tip YAML before ship — stale HTML is FAIL
+severity: fail
+gates:
+- scripts/build_plates.py

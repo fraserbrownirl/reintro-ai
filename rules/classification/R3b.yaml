@@ -1,0 +1,15 @@
+id: R3b
+title: Orphan deixis / visual impression
+statement: |
+  If meaning hangs on here/this/that/the whole scene with no prior audio referent → description. Listener would ask “where is here?”
+severity: fail
+bucket: description
+class: orphan_deixis_visual_impression
+gates:
+- scripts/bucket_fidelity_check.py
+instances:
+- cite: ''
+  note: |
+    S5. After a scene break, new place/movement must be audio-established before dialog there (S107
+- cite: ''
+  note: ch04 flashback living-room S141)

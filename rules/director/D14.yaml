@@ -1,0 +1,16 @@
+id: D14
+title: VO body-staging lock
+statement: |
+  If spoken VO asserts a body/prop configuration (*holds the phone to his ear*), the plate under that line must show that configuration — not a conflicting one (looking down at the phone in both hands). Prop state is included (closed box while it rings). Same-scene multi-angle is fine; contradiction is not.
+severity: fail
+gates:
+- scripts/validate_cut.py
+instances:
+- cite: S40
+  note: ''
+- cite: S31
+  note: |
+    vs open-box plate (operator 2026-08-02). Performance is part of the lock: gaze and affect belong to the beat - no direct-to-camera address unless the source stages being addressed, and expression must not contradict the tone of the VO under it (a lens-smirk under grief narration is a D14 break)
+banned:
+- |
+  VO says to-the-ear / mid-action / sealed-ring while the plate shows a conflicting pose or open state (D14)

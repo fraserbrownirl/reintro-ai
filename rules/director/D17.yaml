@@ -1,0 +1,15 @@
+id: D17
+title: Figurative VO is not a staging brief
+statement: |
+  Idiom, metaphor, finance slang, and internal sensation in narration/dialog are not concrete visible claims. Do not harvest them as description plates and do not cut a still that literalizes the trope as scenery (*Moldovan pyramid scheme* → stone pyramid; *feels it in his guts* → abdominal insert). Under those lines, hold established place / body-in-location (D4) or a true D10 supplemental spectacle if the VO also names something visible. Chronological 'next inventory' under figurative VO is a D3 failure.
+severity: fail
+gates:
+- scripts/validate_cut.py
+instances:
+- cite: ''
+  note: |
+    ch02 airport S29 / plate_S29_1 (operator 2026-08-05). The boundary is enforced, not trusted: scenery harvest runs a watchlist over the staged phrase (simile frame, market/finance abstraction, interior sensation/cognition, period-thesis abstraction, software abstraction) and a hit must be answered with a written figurative_defense naming what is literally in frame, or the plate is refused. The watchlist decides nothing on its own - it forces the judge to argue - and D17 still means most figurative lines harvest NOTHING and hold place instead
+banned:
+- Literalizing metaphor, idiom, or finance slang as scenery (D17 / audit class 28)
+- |
+  A scenery plate whose staged phrase is figurative with no recorded figurative_defense (D17 / audit class 28)

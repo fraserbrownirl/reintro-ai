@@ -1,0 +1,233 @@
+package_id: snowmoon1_ch01_fresh_s273-342_cut_v1
+unit_range:
+- 273
+- 342
+plates: works/snowmoon1/movie/ch01_plates.yaml
+tts_manifest: works/snowmoon1/data/tts/ch01_fresh_v1_manifest.yaml
+buckets: works/snowmoon1/movie/ch01_buckets_v1.yaml
+scene_brief:
+- scene: s273-342
+  units:
+  - 273
+  - 342
+  intention: Inside, the family arrives in pieces and dinner gathers them at the table.
+notes: Each harvested picture is cut onto its sentence. Lines that name nothing visible keep the scene
+  already on screen.
+shots:
+- plate_id: plate_S286_2
+  from_spoken: 273
+  through_spoken: 273
+  at_offset_seconds: 0.0
+  hold_seconds: 1.618
+  why: the hug, closer keeps the room while these lines name nothing a camera can take
+- plate_id: plate_S277_1
+  from_spoken: 275
+  through_spoken: 278
+  at_offset_seconds: 0.0
+  hold_seconds: 7.04
+  why: the question is the two of them in the room, not the food yet
+- plate_id: plate_S276_1
+  from_spoken: 278
+  through_spoken: 281
+  at_offset_seconds: 2.573
+  hold_seconds: 9.074
+  why: ', she replied, and came out of her room to greet Gladias.'
+- plate_id: plate_S282_1
+  from_spoken: 281
+  through_spoken: 283
+  at_offset_seconds: 2.577
+  hold_seconds: 5.602
+  why: dinner starts on her device
+- plate_id: plate_S307_7
+  from_spoken: 283
+  through_spoken: 285
+  at_offset_seconds: 0.901
+  hold_seconds: 5.603
+  why: the room without them, empty keeps the room while these lines name nothing a camera can take
+- plate_id: plate_S286_1
+  from_spoken: 285
+  through_spoken: 286
+  at_offset_seconds: 2.317
+  hold_seconds: 5.633
+  why: Zven arrives
+- plate_id: plate_S287_1
+  from_spoken: 286
+  through_spoken: 287
+  at_offset_seconds: 5.333
+  hold_seconds: 11.5
+  why: Febric's silhouette is this prop pair
+- plate_id: plate_S286_3
+  from_spoken: 288
+  through_spoken: 294
+  at_offset_seconds: 0.0
+  hold_seconds: 8.948
+  why: Zven and Gladias, orbit keeps the room while these lines name nothing a camera can take
+- plate_id: plate_S297_1
+  from_spoken: 295
+  through_spoken: 295
+  at_offset_seconds: 0.0
+  hold_seconds: 7.683
+  why: Seila sighed.
+- plate_id: plate_S296_1
+  from_spoken: 295
+  through_spoken: 296
+  at_offset_seconds: 7.683
+  hold_seconds: 5.879
+  why: Lily enters looking down
+- plate_id: plate_S300_1
+  from_spoken: 298
+  through_spoken: 301
+  at_offset_seconds: 0.0
+  hold_seconds: 6.691
+  why: Seila turned, and put her arms around Lily.
+- plate_id: plate_S303_1
+  from_spoken: 301
+  through_spoken: 304
+  at_offset_seconds: 1.879
+  hold_seconds: 4.8
+  why: the refusal of the embrace
+- plate_id: plate_S304_1
+  from_spoken: 304
+  through_spoken: 305
+  at_offset_seconds: 0.67
+  hold_seconds: 3.83
+  why: she leaves them for the couch
+- plate_id: plate_S305_1
+  from_spoken: 305
+  through_spoken: 306
+  at_offset_seconds: 1.351
+  hold_seconds: 3.149
+  why: she lets Lily go and still orders her food
+- plate_id: plate_S307_2
+  from_spoken: 306
+  through_spoken: 306
+  at_offset_seconds: 1.04
+  hold_seconds: 0.446
+  why: 'the room around the table (wider): Gladias, Seila, Zven and Febric sat at the table and waited.'
+- plate_id: plate_S308_1
+  from_spoken: 306
+  through_spoken: 308
+  at_offset_seconds: 1.486
+  hold_seconds: 4.8
+  why: she is gone into the screen
+- plate_id: plate_S307_1
+  from_spoken: 308
+  through_spoken: 309
+  at_offset_seconds: 4.5
+  hold_seconds: 11.5
+  why: Gladias, Seila, Zven and Febric sat at the table and waited.
+- plate_id: plate_S311_1
+  from_spoken: 309
+  through_spoken: 309
+  at_offset_seconds: 3.822
+  hold_seconds: 5.75
+  why: Gladias sighed.
+- plate_id: plate_S307_3
+  from_spoken: 309
+  through_spoken: 310
+  at_offset_seconds: 9.572
+  hold_seconds: 5.75
+  why: the people waiting at the table, closer keeps the room while these lines name nothing a camera
+    can take
+- plate_id: plate_S304_2
+  from_spoken: 310
+  through_spoken: 310
+  at_offset_seconds: 4.989
+  hold_seconds: 3.334
+  why: Lily on the couch, wider keeps the room while these lines name nothing a camera can take
+- plate_id: plate_S314_1
+  from_spoken: 312
+  through_spoken: 316
+  at_offset_seconds: 0.0
+  hold_seconds: 10.399
+  why: Zven asks from the table; Vil is not pictured
+- plate_id: plate_S318_1
+  from_spoken: 318
+  through_spoken: 319
+  at_offset_seconds: 0.0
+  hold_seconds: 3.542
+  why: Zven at the table; the uncle he names is elsewhere
+- plate_id: plate_S322_1
+  from_spoken: 321
+  through_spoken: 324
+  at_offset_seconds: 0.0
+  hold_seconds: 7.825
+  why: Febric says it to the two adults who are sitting there
+- plate_id: plate_S325_1
+  from_spoken: 325
+  through_spoken: 325
+  at_offset_seconds: 0.0
+  hold_seconds: 4.928
+  why: dinner arrives
+- plate_id: plate_S326_1
+  from_spoken: 325
+  through_spoken: 326
+  at_offset_seconds: 4.928
+  hold_seconds: 4.8
+  why: the family meal is these boxes
+- plate_id: plate_S327_1
+  from_spoken: 326
+  through_spoken: 330
+  at_offset_seconds: 4.5
+  hold_seconds: 5.75
+  why: Gladias, Seila, Febric and Zven all started eating.
+- plate_id: plate_S307_4
+  from_spoken: 330
+  through_spoken: 330
+  at_offset_seconds: 1.965
+  hold_seconds: 5.75
+  why: across the table, ots keeps the room while these lines name nothing a camera can take
+- plate_id: plate_S332_1
+  from_spoken: 330
+  through_spoken: 330
+  at_offset_seconds: 7.715
+  hold_seconds: 5.75
+  why: Gladias and Seila both resumed eating.
+- plate_id: plate_S307_5
+  from_spoken: 330
+  through_spoken: 331
+  at_offset_seconds: 13.465
+  hold_seconds: 5.75
+  why: around the table, orbit keeps the room while these lines name nothing a camera can take
+- plate_id: plate_S304_3
+  from_spoken: 331
+  through_spoken: 331
+  at_offset_seconds: 4.38
+  hold_seconds: 2.195
+  why: Lily on the couch, closer keeps the room while these lines name nothing a camera can take
+- plate_id: plate_S333_1
+  from_spoken: 331
+  through_spoken: 333
+  at_offset_seconds: 6.575
+  hold_seconds: 11.5
+  why: she joins them
+- plate_id: plate_S335_1
+  from_spoken: 333
+  through_spoken: 336
+  at_offset_seconds: 5.114
+  hold_seconds: 7.762
+  why: the anonymous message arrives on the device in his hand
+- plate_id: plate_S337_1
+  from_spoken: 338
+  through_spoken: 338
+  at_offset_seconds: 0.0
+  hold_seconds: 5.75
+  why: From | Message | Time
+- plate_id: plate_S307_6
+  from_spoken: 338
+  through_spoken: 339
+  at_offset_seconds: 5.75
+  hold_seconds: 5.75
+  why: the table top, insert keeps the room while these lines name nothing a camera can take
+- plate_id: plate_S341_1
+  from_spoken: 339
+  through_spoken: 341
+  at_offset_seconds: 0.957
+  hold_seconds: 5.854
+  why: the header is the screen; the bounty talk under it is not staged
+- plate_id: plate_S340_1
+  from_spoken: 341
+  through_spoken: 342
+  at_offset_seconds: 4.5
+  hold_seconds: 9.352
+  why: From | Message | Time

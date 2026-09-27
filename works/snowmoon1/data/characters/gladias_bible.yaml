@@ -1,0 +1,131 @@
+character: gladias
+bible_version: v1
+source: works/snowmoon1/movie/ch01_buckets_v1.yaml
+harvested_by: name_gate + shared facet vocabulary (no per-character regex)
+name_gate: \bGladias\b
+generator_policy: cursor_generate_image
+gaps: []
+canon:
+- category: body_look
+  unit_n: 2
+  unit_id: ch01_u0002
+  bucket: narration
+  quote: Gladias was walking along a foot path, with tall trees towering on both sides.
+- category: body_look
+  unit_n: 23
+  unit_id: ch01_u0023
+  bucket: description
+  quote: As Gladias walked forward, the houses soon gave way to thick green shrubbery.
+- category: body_look
+  unit_n: 34
+  unit_id: ch01_u0034
+  bucket: description
+  quote: Gladias turned his face left once again, and took one last look at the natural world.
+- category: body_look
+  unit_n: 242
+  unit_id: ch01_u0242
+  bucket: narration
+  quote: The one on the bottom right was of Gladias's face.
+- category: props
+  unit_n: 22
+  unit_id: ch01_u0022
+  bucket: narration
+  quote: And playing into Gladias's ear this whole time, there was an audio program from Emerald, the
+    local AI running from Gladias's hand device, explaining the nuances of airborne virus transmission
+    and how to calculate how much a given change to a building's ventilation or density might affect total
+    city-wide cases in an epidemic.
+- category: props
+  unit_n: 325
+  unit_id: ch01_u0325
+  bucket: narration
+  quote: Gladias walked to the door, opened the door, and got a bag full of food boxes.
+- category: wardrobe
+  unit_n: 8
+  unit_id: ch01_u0008
+  bucket: narration
+  quote: Gladias instinctively checked his watch.
+- category: wardrobe
+  unit_n: 246
+  unit_id: ch01_u0246
+  bucket: narration
+  quote: Despite being slowed down by his shoes, which had high heels to raise his height to the same
+    level as other robe wearers and deliberately uneven soles to randomize his gait, Gladias managed to
+    quickly reach the exit.
+- category: wardrobe
+  unit_n: 250
+  unit_id: ch01_u0250
+  bucket: narration
+  quote: To his left, Gladias saw two other people, both wearing privacy robes.
+- category: wardrobe
+  unit_n: 29
+  unit_id: ch01_u0029
+  bucket: narration
+  quote: The silken cloth band tightly covering Gladias's neck picked it up perfectly.
+  added_by: named in the sentence; the facet list has no word for a throat band
+- category: wardrobe
+  unit_n: 115
+  unit_id: ch01_u0115
+  bucket: narration
+  quote: He could see a few of the attendees wearing the same signature Veridian Privacy Robe that he
+    was wearing.
+  added_by: 'coreference: he is Gladias; the name gate cannot see a pronoun'
+- category: wardrobe
+  unit_n: 116
+  unit_id: ch01_u0116
+  bucket: narration
+  quote: This was a loose-fitting dark purple dress that covered the full body from the hood covering
+    the wearer's head down to the ankles.
+  added_by: 'coreference: this robe is the one he is wearing'
+- category: wardrobe
+  unit_n: 117
+  unit_id: ch01_u0117
+  bucket: narration
+  quote: Below the ankles, privacy robe wearers all wore shoes of the same dark purple color.
+  added_by: 'coreference: he is one of the robe wearers'
+- category: wardrobe
+  unit_n: 125
+  unit_id: ch01_u0125
+  bucket: description
+  quote: He pulled on a strap on his privacy robe's front face cover, tightening a belt that separated
+    the area below his nose from the area above his nose.
+  added_by: 'coreference: he is Gladias'
+implied: []
+invented_locked:
+  provenance: agent_invented
+  not_stross_canon: true
+  age_range: adult; parent of Zven and Lily, with Seila. Febric calls him Uncle Glad. No age number in
+    the text.
+  face: not locked. A screenshot of his face exists and the robe leaves only the area above the nose theoretically
+    visible; neither is described. Do not invent features and treat them as his.
+  hair: unseen. The hood covers the head. Not described.
+  skin_tone: not locked. The robe exists so other people cannot tell who is inside. Do not assign a skin
+    tone.
+  height_build: loose robe hides the build. High heels raise him to the same height as other robe wearers;
+    his height without them is not given.
+  default_expression: 'unreadable in public: the face cover hides everything below the nose. No expression
+    is described.'
+  signature_silhouette: 'signature Veridian Privacy Robe: loose-fitting dark purple dress, hood from the
+    head to the ankles, dark purple shoes with high heels and deliberately uneven soles, face-cover strap
+    belted under the nose, silken cloth band tight on the neck, a watch, a hand device. The text never
+    shows him out of the robe, including at home, so no second set of clothes is locked.'
+look_summary: 'Gladias, adult parent of Zven and Lily. His public body is the signature Veridian Privacy
+  Robe: a loose-fitting dark purple dress, hood covering the head down to the ankles, dark purple shoes
+  with high heels and deliberately uneven soles, a face cover belted so the cloth separates below the
+  nose from above the nose, a silken cloth band tight on the neck, a watch, and a hand device. Face, hair,
+  and skin are not in the text and are not locked. Do not invent a portrait. Do not invent street clothes:
+  the text never shows him out of the robe.'
+next_steps:
+- Locks decided and labeled agent_invented. No reference image yet — do not generate a still from an unlabeled
+  face.
+provenance:
+  ref_root: null
+  reference_images: []
+  policy: Every reference_images entry must be traceable to this bible's canon harvest or invented_locked
+    (labeled). Face-match measurement is a later gate.
+display_name: Gladias
+embodiment: embodied
+canon_notes:
+- S2 and S23 match body_look only because the sentences say 'tall trees' and 'thick green shrubbery'.
+  Those words are the path, not his body.
+- S242 says a screenshot is of his face. It gives no feature.
+- S325 is a bag of food boxes, a beat prop, not a signature.

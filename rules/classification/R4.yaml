@@ -1,0 +1,7 @@
+id: R4
+title: Split mixed claims
+statement: |
+  One sentence with both visual and non-visual claims → split at claim boundary. No majority vote. Do not park an R4-splitable mix as R5 needs_review unless cut/TTS cite migration is staged (S224 parked with needs_review until cite-stable split).
+severity: fail
+gates:
+- scripts/bucket_fidelity_check.py

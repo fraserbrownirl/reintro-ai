@@ -1,0 +1,654 @@
+package_id: snowmoon1_ch01_fresh_s001-022_cut_v1
+cut: works/snowmoon1/movie/ch01_fresh_s001-022_cut_v1.yaml
+sound: null
+skill: .cursor/skills/illustrated-audiobook-cut
+unit_range:
+- 1
+- 22
+generator_stills: cursor_generate_image
+generator_tts: macos_say
+generator_sfx: null
+framing: works/snowmoon1/movie/ch01_framing.yaml
+prompt_source: description_and_judged_narration_scenery
+out: works/snowmoon1/out/video/ch01_fresh_s001-022_v1.mp4
+total_seconds: 90.727
+shot_count: 23
+inventory_plate_count: 231
+scene_brief:
+- scene: s001-022
+  units:
+  - 1
+  - 22
+  intention: Open on the footpath and let the drone interrupt the walk.
+shots:
+- plate_id: plate_S2_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S2_1.png
+  source_unit_n: 2
+  stages_phrase: Gladias was walking along a foot path, with tall trees towering on both sides.
+  why: establish the path before the houses and the drone
+  from_spoken: 1
+  through_spoken: 1
+  start: 0.0
+  seconds: 5.771
+  spans_spoken_units:
+  - 1
+  motion_preset: push
+  motion_requested: push
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: centre
+- plate_id: plate_S2_2
+  plate: works/snowmoon1/out/ch01/stills/plate_S2_2.png
+  source_unit_n: 2
+  stages_phrase: Gladias was walking along a foot path, with tall trees towering on both sides.
+  why: the tree corridor, wider keeps the room while these lines name nothing a camera can take
+  from_spoken: 2
+  through_spoken: 2
+  start: 5.771
+  seconds: 1.269
+  spans_spoken_units:
+  - 2
+  motion_preset: pull
+  motion_requested: pull
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: centre
+- plate_id: plate_S2_5
+  plate: works/snowmoon1/out/ch01/stills/plate_S2_5.png
+  source_unit_n: 2
+  stages_phrase: Gladias was walking along a foot path, with tall trees towering on both sides.
+  why: three-quarter along the path, orbit keeps the room while these lines name nothing a camera can
+    take
+  from_spoken: 2
+  through_spoken: 2
+  start: 7.04
+  seconds: 1.269
+  spans_spoken_units:
+  - 2
+  motion_preset: pan_r
+  motion_requested: pan_r
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: faces
+- plate_id: plate_S2_3
+  plate: works/snowmoon1/out/ch01/stills/plate_S2_3.png
+  source_unit_n: 2
+  stages_phrase: Gladias was walking along a foot path, with tall trees towering on both sides.
+  why: Gladias on the path, closer keeps the room while these lines name nothing a camera can take
+  from_spoken: 2
+  through_spoken: 2
+  start: 8.309
+  seconds: 1.268
+  spans_spoken_units:
+  - 2
+  motion_preset: pan_l
+  motion_requested: pan_l
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: centre
+- plate_id: plate_S2_6
+  plate: works/snowmoon1/out/ch01/stills/plate_S2_6.png
+  source_unit_n: 2
+  stages_phrase: Gladias was walking along a foot path, with tall trees towering on both sides.
+  why: foliage beside the path, insert keeps the room while these lines name nothing a camera can take
+  from_spoken: 2
+  through_spoken: 2
+  start: 9.577
+  seconds: 1.269
+  spans_spoken_units:
+  - 2
+  motion_preset: drift_up
+  motion_requested: drift_up
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: faces
+- plate_id: plate_S3_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S3_1.png
+  source_unit_n: 3
+  stages_phrase: A series of houses made out of large stone bricks lay behind the trees on both sides,
+    medieval in style but without any of the junk, dust on the ground, or other imperfections that a real
+    medieval structure would have had a thousand years earlier.
+  why: show the clean medieval-styled houses the path runs between
+  from_spoken: 2
+  through_spoken: 3
+  start: 10.846
+  seconds: 4.8
+  spans_spoken_units:
+  - 2
+  - 3
+  motion_preset: hold_breath
+  motion_requested: hold_breath
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: centre
+- plate_id: plate_S5_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S5_1.png
+  source_unit_n: 5
+  stages_phrase: Each house seemed to meld seamlessly into the scattered leaves, plants and trees that
+  why: Each house seemed to meld seamlessly into the scattered leaves, plants and trees that
+  from_spoken: 3
+  through_spoken: 3
+  start: 15.646
+  seconds: 10.553
+  spans_spoken_units:
+  - 3
+  motion_preset: hold_breath
+  motion_requested: push
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.0053
+    anchor: faces
+- plate_id: plate_S6_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S6_1.png
+  source_unit_n: 6
+  stages_phrase: He looked around, breathed in and briefly stopped to enjoy the nature, dense enough and
+    quiet enough
+  why: hold him still in the trees before the drone arrives
+  from_spoken: 6
+  through_spoken: 6
+  start: 26.199
+  seconds: 4.8
+  spans_spoken_units:
+  - 6
+  motion_preset: pull
+  motion_requested: pull
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: faces
+- plate_id: plate_S4_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S4_1.png
+  source_unit_n: 4
+  stages_phrase: A few of the houses featured small signs advertising clothing, flowers or food available
+  why: A few of the houses featured small signs advertising clothing, flowers or food available
+  from_spoken: 6
+  through_spoken: 6
+  start: 30.999
+  seconds: 7.866
+  spans_spoken_units:
+  - 6
+  motion_preset: pan_r
+  motion_requested: pan_r
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: centre
+- plate_id: plate_S7_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S7_1.png
+  source_unit_n: 7
+  stages_phrase: a small drone flew over his head
+  why: the drone is the event that breaks the quiet
+  from_spoken: 7
+  through_spoken: 8
+  start: 38.865
+  seconds: 5.171
+  spans_spoken_units:
+  - 7
+  - 8
+  motion_preset: pan_l
+  motion_requested: pan_l
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: faces
+- plate_id: plate_S8_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S8_1.png
+  source_unit_n: 8
+  stages_phrase: Gladias instinctively checked his watch
+  why: the green-checkmark watch is the prop the next lines depend on
+  from_spoken: 8
+  through_spoken: 10
+  start: 44.036
+  seconds: 2.475
+  spans_spoken_units:
+  - 8
+  - 10
+  motion_preset: hold_breath
+  motion_requested: drift_up
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.0
+    anchor: faces
+- plate_id: plate_S9_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S9_1.png
+  source_unit_n: 9
+  stages_phrase: Almost immediately, a green checkmark lit up.
+  why: Almost immediately, a green checkmark lit up.
+  from_spoken: 10
+  through_spoken: 10
+  start: 46.511
+  seconds: 1.058
+  spans_spoken_units:
+  - 10
+  motion_preset: hold_breath
+  motion_requested: hold_breath
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: centre
+- plate_id: plate_S10_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S10_1.png
+  source_unit_n: 10
+  stages_phrase: his watch had engaged
+  why: the watch is the picture; the authentication talk is not
+  from_spoken: 10
+  through_spoken: 10
+  start: 47.569
+  seconds: 5.679
+  spans_spoken_units:
+  - 10
+  motion_preset: push
+  motion_requested: push
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: centre
+- plate_id: plate_S12_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S12_1.png
+  source_unit_n: 12
+  stages_phrase: The drone flew off, and continued above a sidewalk branching off to the left.
+  why: The drone flew off, and continued above a sidewalk branching off to the left.
+  from_spoken: 10
+  through_spoken: 10
+  start: 53.248
+  seconds: 11.5
+  spans_spoken_units:
+  - 10
+  motion_preset: pull
+  motion_requested: pull
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: centre
+- plate_id: plate_S13_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S13_1.png
+  source_unit_n: 13
+  stages_phrase: 'For a moment, Gladias could briefly see its shape: a small ball, with feather-like'
+  why: 'For a moment, Gladias could briefly see its shape: a small ball, with feather-like'
+  from_spoken: 11
+  through_spoken: 11
+  start: 64.748
+  seconds: 1.023
+  spans_spoken_units:
+  - 11
+  motion_preset: pan_r
+  motion_requested: pan_r
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: centre
+- plate_id: plate_S17_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S17_1.png
+  source_unit_n: 17
+  stages_phrase: Gladias let his attention wander back to peacefully observing his surroundings.
+  why: Gladias let his attention wander back to peacefully observing his surroundings. keeps the room
+    while these lines name nothing a camera can take
+  from_spoken: 11
+  through_spoken: 11
+  start: 65.771
+  seconds: 1.024
+  spans_spoken_units:
+  - 11
+  motion_preset: hold_breath
+  motion_requested: pan_l
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.0
+    anchor: faces
+- plate_id: plate_S2_4
+  plate: works/snowmoon1/out/ch01/stills/plate_S2_4.png
+  source_unit_n: 2
+  stages_phrase: Gladias was walking along a foot path, with tall trees towering on both sides.
+  why: the path without him, empty keeps the room while these lines name nothing a camera can take
+  from_spoken: 11
+  through_spoken: 11
+  start: 66.795
+  seconds: 1.023
+  spans_spoken_units:
+  - 11
+  motion_preset: drift_up
+  motion_requested: drift_up
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: centre
+- plate_id: plate_S18_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S18_1.png
+  source_unit_n: 18
+  stages_phrase: The boy who had just caught the ball was part of a family with
+  why: The boy who had just caught the ball was part of a family with keeps the room while these lines
+    name nothing a camera can take
+  from_spoken: 11
+  through_spoken: 11
+  start: 67.818
+  seconds: 1.024
+  spans_spoken_units:
+  - 11
+  motion_preset: hold_breath
+  motion_requested: hold_breath
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: faces
+- plate_id: plate_S14_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S14_1.png
+  source_unit_n: 14
+  stages_phrase: And the very next moment, a young boy jumped up, and grabbed it with
+  why: And the very next moment, a young boy jumped up, and grabbed it with
+  from_spoken: 15
+  through_spoken: 15
+  start: 68.842
+  seconds: 0.662
+  spans_spoken_units:
+  - 15
+  motion_preset: hold_breath
+  motion_requested: push
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.0
+    anchor: faces
+- plate_id: plate_S19_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S19_1.png
+  source_unit_n: 19
+  stages_phrase: On another sidewalk branching off to the right, Gladias cou
+  why: On another sidewalk branching off to the right, Gladias cou keeps the room while these lines name
+    nothing a camera can take
+  from_spoken: 15
+  through_spoken: 15
+  start: 69.504
+  seconds: 0.661
+  spans_spoken_units:
+  - 15
+  motion_preset: pull
+  motion_requested: pull
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: centre
+- plate_id: plate_S22_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S22_1.png
+  source_unit_n: 22
+  stages_phrase: playing into Gladias's ear
+  why: the audio is in his ear, not a diagram of an epidemic
+  from_spoken: 22
+  through_spoken: 22
+  start: 70.165
+  seconds: 4.8
+  spans_spoken_units:
+  - 22
+  motion_preset: pan_r
+  motion_requested: pan_r
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: faces
+- plate_id: plate_S20_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S20_1.png
+  source_unit_n: 20
+  stages_phrase: As they approached a bench and seemed to stop, a couple that was already sitting on the
+    bench pre-emptively stood up
+  why: As they approached a bench and seemed to stop, a couple that was already sitting on the bench pre-emptively
+    stood up
+  from_spoken: 22
+  through_spoken: 22
+  start: 74.965
+  seconds: 11.5
+  spans_spoken_units:
+  - 22
+  motion_preset: hold_breath
+  motion_requested: pan_l
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.0
+    anchor: faces
+- plate_id: plate_S21_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S21_1.png
+  source_unit_n: 21
+  stages_phrase: The grandmother thanked them, and sat down with her child.
+  why: The grandmother thanked them, and sat down with her child.
+  from_spoken: 22
+  through_spoken: 22
+  start: 86.465
+  seconds: 4.262
+  spans_spoken_units:
+  - 22
+  motion_preset: hold_breath
+  motion_requested: drift_up
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.0
+    anchor: faces
+spine:
+- n: 1
+  id: ch01_u0001
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/01_S1_ch01_u0001_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.15
+  start: 0.0
+  audio_start: 0.0
+  seconds: 5.771
+  end: 5.771
+- n: 2
+  id: ch01_u0002
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/02_S2_ch01_u0002_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 5.771
+  audio_start: 5.771
+  seconds: 5.375
+  end: 11.146
+- n: 3
+  id: ch01_u0003
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/03_S3_ch01_u0003_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.42
+  start: 11.146
+  audio_start: 11.146
+  seconds: 15.053
+  end: 26.199
+- n: 6
+  id: ch01_u0006
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/04_S6_ch01_u0006_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.42
+  start: 26.199
+  audio_start: 26.199
+  seconds: 12.667
+  end: 38.865
+- n: 7
+  id: ch01_u0007
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/05_S7_ch01_u0007_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 38.865
+  audio_start: 38.865
+  seconds: 3.145
+  end: 42.011
+- n: 8
+  id: ch01_u0008
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/06_S8_ch01_u0008_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 42.011
+  audio_start: 42.011
+  seconds: 2.706
+  end: 44.717
+- n: 10
+  id: ch01_u0010
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/07_S10_ch01_u0010_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.42
+  start: 44.717
+  audio_start: 44.717
+  seconds: 20.032
+  end: 64.748
+- n: 11
+  id: ch01_u0011
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/08_S11_ch01_u0011_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 64.748
+  audio_start: 64.748
+  seconds: 4.094
+  end: 68.842
+- n: 15
+  id: ch01_u0015
+  bucket: dialog
+  speaker: drone_boy
+  audio: works/snowmoon1/audio/ch01/fresh_v1/09_S15_ch01_u0015_drone_boy.mp3
+  pre_roll: 0.0
+  pad: 0.1
+  start: 68.842
+  audio_start: 68.842
+  seconds: 1.323
+  end: 70.165
+- n: 22
+  id: ch01_u0022
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/10_S22_ch01_u0022_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.42
+  start: 70.165
+  audio_start: 70.165
+  seconds: 20.563
+  end: 90.727
+sound_beds: []
+sound_hits: []

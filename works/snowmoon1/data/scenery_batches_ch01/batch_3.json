@@ -1,0 +1,76 @@
+{
+ "chapter": 1,
+ "batch": 3,
+ "units": [
+  {
+   "n": 324,
+   "bucket": "narration",
+   "text": "A doorbell rang."
+  },
+  {
+   "n": 325,
+   "bucket": "narration",
+   "text": " Gladias walked to the door, opened the door, and got a bag full of food boxes."
+  },
+  {
+   "n": 326,
+   "bucket": "narration",
+   "text": " He set the bag on the table, and took out and gave each person the food box with their number on it."
+  },
+  {
+   "n": 328,
+   "bucket": "dialog",
+   "text": "\"Any plans once Vil is here?\""
+  },
+  {
+   "n": 330,
+   "bucket": "dialog",
+   "text": "\"I'm going to visit Freetown for a month or two, see Jahn, maybe figure out some blog post to write on the United Cities. I've spent so much time reading about their co-governance, actually looking forward to seeing more how it all connects to what's on the ground.\""
+  },
+  {
+   "n": 331,
+   "bucket": "dialog",
+   "text": "\"Nice! I'm going to go on some long walks in the forest and take a deep dive with the bot on the environment and biology rubrics. Still have four more audits to do before I can become a Sentinel!\""
+  },
+  {
+   "n": 333,
+   "bucket": "narration",
+   "text": " Quietly, Lily walked up to the table, and began to open her food box as well."
+  },
+  {
+   "n": 334,
+   "bucket": "narration",
+   "text": "At that moment, Gladias's hand device buzzed."
+  },
+  {
+   "n": 335,
+   "bucket": "narration",
+   "text": " He took it out."
+  },
+  {
+   "n": 336,
+   "bucket": "narration",
+   "text": " A single notification popped up."
+  },
+  {
+   "n": 338,
+   "bucket": "dialog",
+   "text": "Anonymous Rep score \u2265 200 Verified \u2713 | \u2192 | I saw you at the concert, I know that you are in the Order. | 60259"
+  },
+  {
+   "n": 339,
+   "bucket": "narration",
+   "text": "And a few ticks later, another:"
+  },
+  {
+   "n": 341,
+   "bucket": "dialog",
+   "text": "Anonymous Rep score \u2265 200 Verified \u2713 | \u2192 | Don't worry, I'm not intending to report you for the bounty."
+  },
+  {
+   "n": 342,
+   "bucket": "dialog",
+   "text": " But I do have a request that I would like to make. | 60266"
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+id: C20
+title: Sound grammar break
+statement: |
+  Missing place bed where location is established; source-named accent hit missing; hit used to replace onset narration; beds-only or hits-only overcorrection; explainer whooshes.
+severity: should-fix
+class: E
+related:
+- D7
+- D8

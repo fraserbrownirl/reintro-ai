@@ -1,0 +1,482 @@
+[
+  {
+    "span_index": 80,
+    "bucket": "narration",
+    "reason": "R3 picture-cannot-carry \u2014 the action decides what happens next; a still cannot assert it.",
+    "needs_review": false
+  },
+  {
+    "span_index": 81,
+    "bucket": "narration",
+    "reason": "R3 picture-cannot-carry \u2014 the action decides what happens next; a still cannot assert it.",
+    "needs_review": false
+  },
+  {
+    "span_index": 82,
+    "bucket": "description",
+    "reason": "R3 caption\u2260claim \u2014 device chrome the still shows; the rule it applies is spoken beside it.",
+    "needs_review": false
+  },
+  {
+    "span_index": 83,
+    "bucket": "description",
+    "reason": "R3 caption\u2260claim \u2014 device chrome the still shows; the rule it applies is spoken beside it.",
+    "needs_review": false
+  },
+  {
+    "span_index": 84,
+    "bucket": "description",
+    "reason": "R3 caption\u2260claim \u2014 device chrome the still shows; the rule it applies is spoken beside it.",
+    "needs_review": false
+  },
+  {
+    "span_index": 85,
+    "bucket": "description",
+    "reason": "R3 caption\u2260claim \u2014 device chrome the still shows; the rule it applies is spoken beside it.",
+    "needs_review": false
+  },
+  {
+    "span_index": 86,
+    "bucket": "description",
+    "reason": "R3 caption\u2260claim \u2014 device chrome the still shows; the rule it applies is spoken beside it.",
+    "needs_review": false
+  },
+  {
+    "span_index": 87,
+    "bucket": "narration",
+    "reason": "R3 world\u2260scene \u2014 how Veridia works; a still may show a symptom, the mechanism is spoken.",
+    "needs_review": false
+  },
+  {
+    "span_index": 88,
+    "bucket": "narration",
+    "reason": "R3 world\u2260scene \u2014 how Veridia works; a still may show a symptom, the mechanism is spoken.",
+    "needs_review": false
+  },
+  {
+    "span_index": 89,
+    "bucket": "narration",
+    "reason": "R3 world\u2260scene \u2014 how Veridia works; a still may show a symptom, the mechanism is spoken.",
+    "needs_review": false
+  },
+  {
+    "span_index": 90,
+    "bucket": "narration",
+    "reason": "R3 world\u2260scene \u2014 how Veridia works; a still may show a symptom, the mechanism is spoken.",
+    "needs_review": false
+  },
+  {
+    "span_index": 91,
+    "bucket": "narration",
+    "reason": "R3 interior cognition \u2014 the thought or judgment is the claim, not a gesture.",
+    "needs_review": false
+  },
+  {
+    "span_index": 92,
+    "bucket": "narration",
+    "reason": "R3 interior cognition \u2014 the thought or judgment is the claim, not a gesture.",
+    "needs_review": false
+  },
+  {
+    "span_index": 93,
+    "bucket": "narration",
+    "reason": "R3 interior cognition \u2014 the thought or judgment is the claim, not a gesture.",
+    "needs_review": false
+  },
+  {
+    "span_index": 94,
+    "bucket": "narration",
+    "reason": "R3 interior cognition \u2014 the thought or judgment is the claim, not a gesture.",
+    "needs_review": false
+  },
+  {
+    "span_index": 95,
+    "bucket": "narration",
+    "reason": "R3 interior cognition \u2014 the thought or judgment is the claim, not a gesture.",
+    "needs_review": false
+  },
+  {
+    "span_index": 96,
+    "bucket": "narration",
+    "reason": "R3 interior cognition \u2014 the thought or judgment is the claim, not a gesture.",
+    "needs_review": false
+  },
+  {
+    "span_index": 97,
+    "bucket": "narration",
+    "reason": "R3 interior cognition \u2014 the thought or judgment is the claim, not a gesture.",
+    "needs_review": false
+  },
+  {
+    "span_index": 98,
+    "bucket": "narration",
+    "reason": "R3 interior cognition \u2014 the thought or judgment is the claim, not a gesture.",
+    "needs_review": false
+  },
+  {
+    "span_index": 99,
+    "bucket": "narration",
+    "reason": "R3 interior cognition \u2014 the thought or judgment is the claim, not a gesture.",
+    "needs_review": false
+  },
+  {
+    "span_index": 100,
+    "bucket": "narration",
+    "reason": "R3 picture-cannot-carry \u2014 the action decides what happens next; a still cannot assert it.",
+    "needs_review": false
+  },
+  {
+    "span_index": 101,
+    "bucket": "narration",
+    "reason": "R3 picture-cannot-carry \u2014 the action decides what happens next; a still cannot assert it.",
+    "needs_review": false
+  },
+  {
+    "span_index": 102,
+    "bucket": "dialog",
+    "reason": "R1 in-world quoted speech.",
+    "needs_review": false
+  },
+  {
+    "span_index": 103,
+    "bucket": "description",
+    "reason": "R3a not_critical_to_reader_context \u2014 punctuation left when the quote was split.",
+    "needs_review": false
+  },
+  {
+    "span_index": 104,
+    "bucket": "narration",
+    "reason": "R3 interior cognition \u2014 the thought or judgment is the claim, not a gesture.",
+    "needs_review": false
+  },
+  {
+    "span_index": 105,
+    "bucket": "narration",
+    "reason": "R3 interior cognition \u2014 the thought or judgment is the claim, not a gesture.",
+    "needs_review": false
+  },
+  {
+    "span_index": 106,
+    "bucket": "narration",
+    "reason": "R3 interior cognition \u2014 the thought or judgment is the claim, not a gesture.",
+    "needs_review": false
+  },
+  {
+    "span_index": 107,
+    "bucket": "narration",
+    "reason": "R3b scene establishment \u2014 the cold listener needs this place before the next beat.",
+    "needs_review": false
+  },
+  {
+    "span_index": 108,
+    "bucket": "narration",
+    "reason": "R3 picture-cannot-carry \u2014 the action decides what happens next; a still cannot assert it.",
+    "needs_review": false
+  },
+  {
+    "span_index": 109,
+    "bucket": "narration",
+    "reason": "R3 picture-cannot-carry \u2014 the action decides what happens next; a still cannot assert it.",
+    "needs_review": false
+  },
+  {
+    "span_index": 110,
+    "bucket": "dialog",
+    "reason": "R1 in-world quoted speech.",
+    "needs_review": false
+  },
+  {
+    "span_index": 111,
+    "bucket": "description",
+    "reason": "R3 dialog_attribution_crumb \u2014 names the speaker beside the quote, not a separate claim.",
+    "needs_review": false
+  },
+  {
+    "span_index": 112,
+    "bucket": "narration",
+    "reason": "R3 world\u2260scene \u2014 how Veridia works; a still may show a symptom, the mechanism is spoken.",
+    "needs_review": false
+  },
+  {
+    "span_index": 113,
+    "bucket": "narration",
+    "reason": "R3b scene establishment \u2014 the cold listener needs this place before the next beat.",
+    "needs_review": false
+  },
+  {
+    "span_index": 114,
+    "bucket": "narration",
+    "reason": "R3 picture-cannot-carry \u2014 the action decides what happens next; a still cannot assert it.",
+    "needs_review": false
+  },
+  {
+    "span_index": 115,
+    "bucket": "narration",
+    "reason": "R3 world\u2260scene \u2014 how Veridia works; a still may show a symptom, the mechanism is spoken.",
+    "needs_review": false
+  },
+  {
+    "span_index": 116,
+    "bucket": "narration",
+    "reason": "R3 world\u2260scene \u2014 how Veridia works; a still may show a symptom, the mechanism is spoken.",
+    "needs_review": false
+  },
+  {
+    "span_index": 117,
+    "bucket": "description",
+    "reason": "R3 visual_interpretation \u2014 stageable place, crowd, or view; the plot claim is spoken beside it.",
+    "needs_review": false
+  },
+  {
+    "span_index": 118,
+    "bucket": "description",
+    "reason": "R3 visual_interpretation \u2014 stageable place, crowd, or view; the plot claim is spoken beside it.",
+    "needs_review": false
+  },
+  {
+    "span_index": 119,
+    "bucket": "description",
+    "reason": "R3 visual_interpretation \u2014 stageable place, crowd, or view; the plot claim is spoken beside it.",
+    "needs_review": false
+  },
+  {
+    "span_index": 120,
+    "bucket": "description",
+    "reason": "R3 visual_interpretation \u2014 stageable place, crowd, or view; the plot claim is spoken beside it.",
+    "needs_review": false
+  },
+  {
+    "span_index": 121,
+    "bucket": "description",
+    "reason": "R3 visual_interpretation \u2014 stageable place, crowd, or view; the plot claim is spoken beside it.",
+    "needs_review": false
+  },
+  {
+    "span_index": 122,
+    "bucket": "narration",
+    "reason": "R3b scene establishment \u2014 the cold listener needs this place before the next beat.",
+    "needs_review": false
+  },
+  {
+    "span_index": 123,
+    "bucket": "narration",
+    "reason": "R3 still-only carrier \u2014 an onset the still cannot assert (buzz, voice, cheer, footsteps, doorbell).",
+    "needs_review": false
+  },
+  {
+    "span_index": 124,
+    "bucket": "description",
+    "reason": "R3 visual_interpretation \u2014 stageable place, crowd, or view; the plot claim is spoken beside it.",
+    "needs_review": false
+  },
+  {
+    "span_index": 125,
+    "bucket": "narration",
+    "reason": "R3 picture-cannot-carry \u2014 the action decides what happens next; a still cannot assert it.",
+    "needs_review": false
+  },
+  {
+    "span_index": 126,
+    "bucket": "narration",
+    "reason": "R3 still-only carrier \u2014 an onset the still cannot assert (buzz, voice, cheer, footsteps, doorbell).",
+    "needs_review": false
+  },
+  {
+    "span_index": 127,
+    "bucket": "dialog",
+    "reason": "R1 in-world speech \u2014 Dreadknot's lyric is sung aloud; the segmenter left it unquoted.",
+    "needs_review": false
+  },
+  {
+    "span_index": 128,
+    "bucket": "dialog",
+    "reason": "R1 in-world speech \u2014 Dreadknot's lyric is sung aloud; the segmenter left it unquoted.",
+    "needs_review": false
+  },
+  {
+    "span_index": 129,
+    "bucket": "narration",
+    "reason": "R3 picture-cannot-carry \u2014 the action decides what happens next; a still cannot assert it.",
+    "needs_review": false
+  },
+  {
+    "span_index": 130,
+    "bucket": "narration",
+    "reason": "R3 picture-cannot-carry \u2014 the action decides what happens next; a still cannot assert it.",
+    "needs_review": false
+  },
+  {
+    "span_index": 131,
+    "bucket": "narration",
+    "reason": "R3 interior cognition \u2014 the thought or judgment is the claim, not a gesture.",
+    "needs_review": false
+  },
+  {
+    "span_index": 132,
+    "bucket": "narration",
+    "reason": "R3 interior cognition \u2014 the thought or judgment is the claim, not a gesture.",
+    "needs_review": false
+  },
+  {
+    "span_index": 133,
+    "bucket": "narration",
+    "reason": "R3 interior cognition \u2014 the thought or judgment is the claim, not a gesture.",
+    "needs_review": false
+  },
+  {
+    "span_index": 134,
+    "bucket": "narration",
+    "reason": "R3 picture-cannot-carry \u2014 the action decides what happens next; a still cannot assert it.",
+    "needs_review": false
+  },
+  {
+    "span_index": 135,
+    "bucket": "description",
+    "reason": "R3 caption\u2260claim \u2014 device chrome the still shows; the rule it applies is spoken beside it.",
+    "needs_review": false
+  },
+  {
+    "span_index": 136,
+    "bucket": "description",
+    "reason": "R3 caption\u2260claim \u2014 device chrome the still shows; the rule it applies is spoken beside it.",
+    "needs_review": false
+  },
+  {
+    "span_index": 137,
+    "bucket": "narration",
+    "reason": "R3 world\u2260scene \u2014 how Veridia works; a still may show a symptom, the mechanism is spoken.",
+    "needs_review": false
+  },
+  {
+    "span_index": 138,
+    "bucket": "narration",
+    "reason": "R3 world\u2260scene \u2014 how Veridia works; a still may show a symptom, the mechanism is spoken.",
+    "needs_review": false
+  },
+  {
+    "span_index": 139,
+    "bucket": "narration",
+    "reason": "R3 world\u2260scene \u2014 how Veridia works; a still may show a symptom, the mechanism is spoken.",
+    "needs_review": false
+  },
+  {
+    "span_index": 140,
+    "bucket": "narration",
+    "reason": "R3 world\u2260scene \u2014 how Veridia works; a still may show a symptom, the mechanism is spoken.",
+    "needs_review": false
+  },
+  {
+    "span_index": 141,
+    "bucket": "narration",
+    "reason": "R3 world\u2260scene \u2014 how Veridia works; a still may show a symptom, the mechanism is spoken.",
+    "needs_review": false
+  },
+  {
+    "span_index": 142,
+    "bucket": "narration",
+    "reason": "R3 world\u2260scene \u2014 how Veridia works; a still may show a symptom, the mechanism is spoken.",
+    "needs_review": false
+  },
+  {
+    "span_index": 143,
+    "bucket": "narration",
+    "reason": "R3 world\u2260scene \u2014 how Veridia works; a still may show a symptom, the mechanism is spoken.",
+    "needs_review": false
+  },
+  {
+    "span_index": 144,
+    "bucket": "narration",
+    "reason": "R3 world\u2260scene \u2014 how Veridia works; a still may show a symptom, the mechanism is spoken.",
+    "needs_review": false
+  },
+  {
+    "span_index": 145,
+    "bucket": "narration",
+    "reason": "R3 world\u2260scene \u2014 how Veridia works; a still may show a symptom, the mechanism is spoken.",
+    "needs_review": false
+  },
+  {
+    "span_index": 146,
+    "bucket": "narration",
+    "reason": "R3 world\u2260scene \u2014 how Veridia works; a still may show a symptom, the mechanism is spoken.",
+    "needs_review": false
+  },
+  {
+    "span_index": 147,
+    "bucket": "narration",
+    "reason": "R3 world\u2260scene \u2014 how Veridia works; a still may show a symptom, the mechanism is spoken.",
+    "needs_review": false
+  },
+  {
+    "span_index": 148,
+    "bucket": "narration",
+    "reason": "R3 world\u2260scene \u2014 how Veridia works; a still may show a symptom, the mechanism is spoken.",
+    "needs_review": false
+  },
+  {
+    "span_index": 149,
+    "bucket": "narration",
+    "reason": "R3 world\u2260scene \u2014 how Veridia works; a still may show a symptom, the mechanism is spoken.",
+    "needs_review": false
+  },
+  {
+    "span_index": 150,
+    "bucket": "description",
+    "reason": "R3 caption\u2260claim \u2014 device chrome the still shows; the rule it applies is spoken beside it.",
+    "needs_review": false
+  },
+  {
+    "span_index": 151,
+    "bucket": "narration",
+    "reason": "R3 world\u2260scene \u2014 how Veridia works; a still may show a symptom, the mechanism is spoken.",
+    "needs_review": false
+  },
+  {
+    "span_index": 152,
+    "bucket": "narration",
+    "reason": "R3 world\u2260scene \u2014 how Veridia works; a still may show a symptom, the mechanism is spoken.",
+    "needs_review": false
+  },
+  {
+    "span_index": 153,
+    "bucket": "dialog",
+    "reason": "R1 in-world quoted speech.",
+    "needs_review": false
+  },
+  {
+    "span_index": 154,
+    "bucket": "narration",
+    "reason": "R3 world\u2260scene \u2014 how Veridia works; a still may show a symptom, the mechanism is spoken.",
+    "needs_review": false
+  },
+  {
+    "span_index": 155,
+    "bucket": "dialog",
+    "reason": "R1 in-world quoted speech.",
+    "needs_review": false
+  },
+  {
+    "span_index": 156,
+    "bucket": "narration",
+    "reason": "R3 world\u2260scene \u2014 how Veridia works; a still may show a symptom, the mechanism is spoken.",
+    "needs_review": false
+  },
+  {
+    "span_index": 157,
+    "bucket": "narration",
+    "reason": "R3 world\u2260scene \u2014 how Veridia works; a still may show a symptom, the mechanism is spoken.",
+    "needs_review": false
+  },
+  {
+    "span_index": 158,
+    "bucket": "narration",
+    "reason": "R3 world\u2260scene \u2014 how Veridia works; a still may show a symptom, the mechanism is spoken.",
+    "needs_review": false
+  },
+  {
+    "span_index": 159,
+    "bucket": "narration",
+    "reason": "R3 world\u2260scene \u2014 how Veridia works; a still may show a symptom, the mechanism is spoken.",
+    "needs_review": false
+  }
+]

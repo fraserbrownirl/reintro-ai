@@ -1,0 +1,10 @@
+rule: R1
+why: >
+  Quoted in-world speech is dialog and must be spoken. Parking a whole quoted
+  span in description silences a character and no still can say it. Segmentation
+  emits a quote span as its own unit, so this is the shape the defect really
+  takes — a fixture mixing quote and attribution in one unit does not occur.
+gate: scripts/bucket_fidelity_check.py
+args: ["{case}/buckets.yaml"]
+verdict: fail
+matches: quoted speech parked in description

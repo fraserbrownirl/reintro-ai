@@ -1,0 +1,12 @@
+id: C8
+title: False narration
+statement: |
+  Stageable picture/caption/orphan deixis/performance-already-carries gloss kept as VO when R3/R3a/R3b should make it description. Includes keeping scene-transition blocking as the only carrier when destination/purpose needed audio.
+severity: block
+class: B
+related:
+- R3
+- R3a
+- R3b
+- dialog_attribution_crumb
+- atomic_unit

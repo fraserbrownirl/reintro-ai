@@ -1,0 +1,7 @@
+id: D7
+title: Place ambience
+statement: |
+  Continuous place beds may run under VO from established location / scene_brief — even when no sentence says “noise.” Beds sit ~18–20 dB under dialogue. Assembler never invents a bed.
+severity: fail
+gates:
+- scripts/validate_cut.py

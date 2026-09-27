@@ -1,0 +1,91 @@
+package_id: snowmoon1_ch01_fresh_s023-037_cut_v1
+unit_range:
+- 23
+- 37
+plates: works/snowmoon1/movie/ch01_plates.yaml
+tts_manifest: works/snowmoon1/data/tts/ch01_fresh_v1_manifest.yaml
+buckets: works/snowmoon1/movie/ch01_buckets_v1.yaml
+scene_brief:
+- scene: s023-037
+  units:
+  - 23
+  - 37
+  intention: Leave the trees, cross the sky bridge, and look down at the traffic.
+notes: Each harvested picture is cut onto its sentence. Lines that name nothing visible keep the scene
+  already on screen.
+shots:
+- plate_id: plate_S24_1
+  from_spoken: 25
+  through_spoken: 25
+  at_offset_seconds: 0.0
+  hold_seconds: 1.211
+  why: As soon as the shrubbery cleared, the foot path started gently curving upward.
+- plate_id: plate_S25_1
+  from_spoken: 25
+  through_spoken: 25
+  at_offset_seconds: 1.211
+  hold_seconds: 4.8
+  why: land the bridge and the traffic under it
+- plate_id: plate_S23_1
+  from_spoken: 25
+  through_spoken: 25
+  at_offset_seconds: 6.011
+  hold_seconds: 5.177
+  why: As Gladias walked forward, the houses soon gave way to thick green shrubbery.
+- plate_id: plate_S26_1
+  from_spoken: 27
+  through_spoken: 27
+  at_offset_seconds: 0.0
+  hold_seconds: 2.477
+  why: A chilly breeze blew into his face.
+- plate_id: plate_S30_1
+  from_spoken: 28
+  through_spoken: 28
+  at_offset_seconds: 0.0
+  hold_seconds: 2.116
+  why: He stopped in the middle of the sky bridge, turned to his left side, and looked forward.
+- plate_id: plate_S28_1
+  from_spoken: 28
+  through_spoken: 28
+  at_offset_seconds: 2.116
+  hold_seconds: 6.641
+  why: show the subvocal, not a spoken sentence
+- plate_id: plate_S29_1
+  from_spoken: 28
+  through_spoken: 29
+  at_offset_seconds: 8.757
+  hold_seconds: 4.8
+  why: the band is what picks the whisper up
+- plate_id: plate_S31_1
+  from_spoken: 29
+  through_spoken: 29
+  at_offset_seconds: 4.5
+  hold_seconds: 0.518
+  why: The busy road beneath him continued for about two kilometers, and then turned rightward.
+- plate_id: plate_S33_1
+  from_spoken: 35
+  through_spoken: 35
+  at_offset_seconds: 0.0
+  hold_seconds: 1.673
+  why: A few apartment buildings about fifteen storeys tall, decorated and shaped like over-sized medieval
+- plate_id: plate_S32_1
+  from_spoken: 35
+  through_spoken: 35
+  at_offset_seconds: 1.673
+  hold_seconds: 1.673
+  why: Beyond that point, he could see a mountain covered with trees. keeps the room while these lines
+    name nothing a camera can take
+- plate_id: plate_S36_1
+  from_spoken: 37
+  through_spoken: 37
+  at_offset_seconds: 0.0
+  hold_seconds: 1.999
+  why: his face to the right, where the road continued past the sky bridge with a much higher density
+    of buildings
+- plate_id: plate_S34_1
+  from_spoken: 37
+  through_spoken: 37
+  at_offset_seconds: 1.999
+  hold_seconds: 1.999
+  why: Gladias turned his face left once again, and took one last look at the natural world. keeps the
+    room while these lines name nothing a camera can take

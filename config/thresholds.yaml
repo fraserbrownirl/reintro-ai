@@ -1,0 +1,380 @@
+version: 1
+
+# Every number a gate judges by. Not implementation constants (buffer sizes,
+# detector input width, fps) — those stay where they are used.
+#
+# A threshold is a frozen judgment, so each one records what error it guards
+# against and where its value came from. `set_by: unrecorded` is deliberate and
+# honest: the value predates this file and nobody wrote down what set it, which
+# makes it the first candidate for calibration rather than a fact to defend.
+#
+# Modules read these through scripts/thresholds.py, so two gates cannot disagree
+# about the same limit. `scripts/validate_thresholds.py` proves the wiring.
+
+thresholds:
+
+  # --- classification -------------------------------------------------------
+
+  classification.max_needs_review_share:
+    value: 0.10
+    unit: share of units
+    rule: R5
+    guards: >
+      Parking judgment as needs_review instead of making it. Above this share the
+      chapter has not been classified, it has been deferred.
+    consumers: [scripts/bucket_fidelity_check.py]
+    set_by: unrecorded
+
+  classification.max_r5_default_share:
+    value: 0.20
+    unit: share of narration units
+    rule: R5
+    guards: >
+      Degenerate classification: R5 is the tie-break of last resort, so a chapter
+      whose narration is mostly R5-defaulted was swept, not judged.
+    consumers:
+      - scripts/bucket_fidelity_check.py
+      - scripts/blind_judge_check.py
+    set_by: unrecorded
+
+  blind_judge.sample_size:
+    value: 24
+    unit: units
+    guards: >
+      Too small a blind sample cannot distinguish a judged chapter from a swept
+      one; too large and the audit stops being cheap enough to run every build.
+    consumers: [scripts/blind_judge_check.py]
+    set_by: unrecorded
+
+  blind_judge.min_agreement:
+    value: 0.90
+    unit: share of sampled units
+    guards: >
+      A blind re-judge that disagrees with the shipped buckets more than this
+      means the buckets do not follow from R1–R5.
+    consumers: [scripts/blind_judge_check.py]
+    set_by: unrecorded
+
+  # --- framing (F1–F3) ------------------------------------------------------
+
+  framing.max_zoom:
+    value: 1.12
+    unit: scale factor
+    guards: >
+      Ken Burns push beyond the zoom the gate guaranteed faces survive. The cap
+      is part of the contract, so no motion preset can decapitate a subject.
+    consumers: [scripts/framing.py]
+    set_by: >
+      plate_19_S21 (the courier cropped above the nose) — the crop plus push
+      deleted 7.8% of frame height with nothing measuring what was in it.
+
+  framing.max_pan:
+    value: 0.08
+    unit: fraction of crop window
+    guards: Pan travel large enough to walk a staged subject out of the safe area.
+    consumers: [scripts/framing.py]
+    set_by: unrecorded
+
+  framing.face_margin:
+    value: 0.02
+    unit: fraction of crop height
+    guards: A head flush to the safe-area edge, which reads as a clipped subject.
+    consumers: [scripts/framing.py]
+    set_by: unrecorded
+
+  framing.staged_min_frac:
+    value: 0.05
+    unit: fraction of source height
+    guards: >
+      A background extra vetoing motion on the hero. Below this size a face is
+      crowd texture, and the contract protects staged subjects, not every face.
+    consumers: [scripts/framing.py]
+    set_by: unrecorded
+
+  framing.staged_min_rel:
+    value: 0.35
+    unit: fraction of largest face in plate
+    guards: Same as staged_min_frac, relative to the plate's own scale.
+    consumers: [scripts/framing.py]
+    set_by: unrecorded
+
+  # --- derivation (P2 / P8) -------------------------------------------------
+
+  derivation.face_size_ratio:
+    value: 1.25
+    unit: ratio to anchor
+    rule: P2
+    guards: >
+      An operator that claims to move the camera without moving it: `closer`
+      must actually enlarge the subject relative to the anchor.
+    consumers: [scripts/derivation.py]
+    set_by: unrecorded
+
+  derivation.min_close_face_frac:
+    value: 0.10
+    unit: fraction of frame height
+    rule: P2
+    guards: A close/insert derivation whose subject is still small in frame.
+    consumers: [scripts/derivation.py]
+    set_by: unrecorded
+
+  derivation.min_hue_saturation:
+    value: 25.0
+    unit: mean saturation (0–255)
+    rule: P2
+    guards: >
+      False palette-drift verdicts on near-grey frames, where hue is numerically
+      unstable and any comparison is noise.
+    consumers: [scripts/derivation.py]
+    set_by: unrecorded
+
+  derivation.min_ladder_operators:
+    value: 6
+    unit: operators tried
+    rule: D5
+    guards: >
+      `ladder_exhausted` claimed cheaply. A scene may only buy longer holds after
+      genuinely working the derivation vocabulary.
+    consumers: [scripts/validate_cut.py]
+    set_by: unrecorded
+
+  # --- inventory variety (D16 / class 25) -----------------------------------
+
+  variety.min_distinct_sizes:
+    value: 3
+    unit: composition classes per scene
+    rule: D16
+    guards: >
+      Monoculture: an inventory of same-template medium shots is under-rich even
+      when every plate id differs.
+    consumers: [scripts/validate_plate_variety.py]
+    set_by: unrecorded
+
+  variety.min_shots_for_mix:
+    value: 8
+    unit: shots
+    rule: D16
+    guards: >
+      Demanding a full size mix from a segment too short to carry one, which
+      would make the gate fire on correct work.
+    consumers: [scripts/validate_plate_variety.py]
+    set_by: unrecorded
+
+  variety.prompt_prefix_words:
+    value: 8
+    unit: leading words compared
+    rule: D16
+    guards: Template prompts that differ only after a shared opening clause.
+    consumers:
+      - scripts/validate_plate_variety.py
+      - scripts/author_directed_cut.py
+    set_by: unrecorded
+
+  variety.max_prefix_share:
+    value: 0.50
+    unit: share of prompts sharing a prefix
+    rule: D16
+    guards: >
+      One prompt template wearing many plate ids. This is the gate's limit; the
+      author aims lower (variety.author_prefix_share) so a late framing swap
+      cannot push a legitimate cut over it.
+    consumers: [scripts/validate_plate_variety.py]
+    set_by: unrecorded
+
+  variety.author_prefix_share:
+    value: 0.48
+    unit: share of prompts sharing a prefix
+    rule: D16
+    guards: >
+      Authoring right up to the gate. The margin below max_prefix_share was
+      previously an undocumented disagreement between author and gate.
+    consumers: [scripts/author_directed_cut.py]
+    set_by: reconciled 2026-08-06 (author 0.48 vs gate 0.50, neither recorded)
+
+  # --- cut grammar (D2 / D5 / D6 / D12) -------------------------------------
+
+  hold.max_seconds:
+    value: 12.0
+    unit: seconds
+    rule: D5
+    guards: >
+      A static plate becoming a slideshow. Split with a same-scene angle (D11)
+      before this expires — never raise the value for one cut.
+    consumers: [scripts/cut_timing.py]
+    set_by: operator 2026-08-02 (marathon stills are a process failure, not taste)
+
+  hold.soft_seconds:
+    value: 5.0
+    unit: seconds
+    rule: D5
+    guards: >
+      Authoring toward the emergency ceiling. Advisory band top: author 3–5s and
+      treat 12s as the ceiling it is.
+    consumers: [scripts/validate_cut.py, scripts/chapter_status.py]
+    set_by: unrecorded
+
+  hold.author_tight_cap:
+    value: 5.5
+    unit: seconds
+    rule: D5
+    guards: Author-side ceiling that keeps the median inside the 3–5s band.
+    consumers: [scripts/author_directed_cut.py]
+    set_by: unrecorded
+
+  hold.author_min:
+    value: 2.8
+    unit: seconds
+    rule: D2
+    guards: Cuts so fast the picture cannot be read.
+    consumers: [scripts/author_directed_cut.py, scripts/chapter_status.py]
+    set_by: unrecorded
+
+  hold.p50_fail:
+    value: 8.0
+    unit: seconds
+    rule: D5
+    guards: >
+      A median hold well above the authoring band, which means the cut was
+      written to the cap rather than to intention.
+    consumers: [scripts/validate_cut.py]
+    set_by: unrecorded
+
+  hold.uniform_share_fail:
+    value: 0.80
+    unit: share of shots sharing one hold
+    rule: D3
+    guards: >
+      A metronome edit — identical holds are a schedule, not direction.
+    consumers: [scripts/validate_cut.py]
+    set_by: unrecorded
+
+  pickup.max_pre_roll:
+    value: 2.5
+    unit: seconds
+    rule: D9
+    guards: Directed pickup silence stretched until it becomes a slideshow hold.
+    consumers: [scripts/cut_timing.py]
+    set_by: unrecorded
+
+  phrase.window_tolerance:
+    value: 1.5
+    unit: seconds
+    rule: P11
+    guards: >
+      A picture cut off the words it quotes. Wide enough that a correctly placed
+      shot never trips, narrow enough that one two sentences early does; the
+      phrase position is a proportional estimate, so some slack is required.
+    consumers: [scripts/cut_timing.py]
+    set_by: >
+      estimate-based, not measured — replacing it with forced alignment would
+      let the tolerance shrink to a frame or two.
+
+  phrase.min_words:
+    value: 4
+    unit: words
+    rule: P3
+    guards: >
+      A staged phrase too short to identify what was pictured, which makes the
+      literal-substring test pass on almost any noun.
+    consumers: [scripts/scenery.py]
+    set_by: unrecorded
+
+  d12.undefended_rate_fail:
+    value: 0.25
+    unit: share of shots
+    rule: D12
+    guards: >
+      Shipping a cut whose event plates mostly lack spoken backup, one WARN at a
+      time.
+    consumers: [scripts/validate_cut.py]
+    set_by: unrecorded
+
+  d12.identical_defense_fail:
+    value: 8
+    unit: shots sharing one defense string
+    rule: D12
+    guards: One defense pasted across a segment, which is a stamp, not a defense.
+    consumers: [scripts/validate_cut.py]
+    set_by: unrecorded
+
+  d12.source_disjoint_rate_fail:
+    value: 0.50
+    unit: share of shots
+    rule: D12
+    guards: >
+      Inventory rotation dressed as place continuity: most shots sitting far
+      from their plate's own source unit is fair-share scheduling under foreign
+      VO, not directed holds.
+    consumers: [scripts/validate_cut.py]
+    set_by: unrecorded
+
+  d4.place_hold_rate_fail:
+    value: 0.40
+    unit: share of shots
+    rule: D4
+    guards: Laundering thin inventory as place continuity.
+    consumers: [scripts/validate_cut.py]
+    set_by: unrecorded
+
+  why.stamp_family_fail:
+    value: 0.50
+    unit: share of shots matching known stamp phrasing
+    rule: D6
+    guards: >
+      A closed set of generated `why` phrases covering a segment. Heuristic by
+      construction: it can only recognise stamp vocabularies already shipped,
+      which is why judgment evidence, not this share, is the primary D6 gate.
+    consumers: [scripts/validate_cut.py]
+    set_by: >
+      widened three times (ch03 cut_v2, ch04 cut_v1, ch04 remade tip), each time
+      after a new paste family passed the previous set.
+
+  # --- TTS pacing (class 22) ------------------------------------------------
+
+  tts.max_atempo:
+    value: 1.15
+    unit: playback rate
+    guards: >
+      Audible chipmunking from rate-shifting a clip to fit a slot. The renderer
+      already refuses above this; the gate now agrees.
+    consumers:
+      - scripts/render_venice_tts.py
+      - scripts/validate_tts_pacing.py
+    set_by: >
+      reconciled 2026-08-06 — renderer capped 1.15 while the gate allowed 1.2,
+      so the gate could never fire on our own output. Tip manifests peak at
+      1.087, so the stricter value is what production already does.
+
+  tts.max_compound_stretch:
+    value: 1.25
+    unit: playback rate
+    guards: >
+      Stacked stretches (per-line plus per-slot) compounding into an audibly
+      rushed read even when each stage looks modest.
+    consumers:
+      - scripts/render_venice_tts.py
+      - scripts/validate_tts_pacing.py
+    set_by: audit v2 / class 22
+
+  # --- silence trimming (class 23) ------------------------------------------
+
+  pacing.silence_db:
+    value: -45
+    unit: dBFS
+    guards: Dead air at a clip's head or tail read as speech, opening VO seams.
+    consumers: [scripts/pacing.py]
+    set_by: unrecorded
+
+  pacing.lead_keep:
+    value: 0.04
+    unit: seconds
+    guards: Trimming so tight the first consonant is clipped.
+    consumers: [scripts/pacing.py]
+    set_by: unrecorded
+
+  pacing.tail_keep:
+    value: 0.08
+    unit: seconds
+    guards: Trimming a line's release, which makes joins sound abrupt.
+    consumers: [scripts/pacing.py]
+    set_by: unrecorded

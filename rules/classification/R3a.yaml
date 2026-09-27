@@ -1,0 +1,14 @@
+id: R3a
+title: Critical to reader context
+statement: |
+  Candidate fails if cold listener does not need it for plot/causation/character/thesis/foreshadow/world how-it-works → description.
+severity: fail
+bucket: description
+class: not_critical_to_reader_context
+gates:
+- scripts/bucket_fidelity_check.py
+instances:
+- cite: S5
+  note: ', S11–S13, S34'
+- cite: ''
+  note: ch04 S747. Do not use 3a to silence world-primary units (S53)

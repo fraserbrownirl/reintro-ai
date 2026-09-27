@@ -1,0 +1,10 @@
+id: D9
+title: Directed pickup
+statement: |
+  When attention enters a new place, a new scene (* * *), or a thesis/argument line, the cut may declare pre_roll_seconds before that spoken unit: picture and place bed continue; VO is silent; then speech starts. Taste lives in the cut — not an assembler default. Cap ≤2.5s. If you cannot name the structural reason in why, do not add it. Worked: S15 windmill after S9 scene break.
+severity: fail
+gates:
+- scripts/validate_cut.py
+banned:
+- |
+  Unmotivated silence between spoken lines (inventory advance / duration padding). Directed pre_roll_seconds under D9 is not this

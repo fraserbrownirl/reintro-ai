@@ -1,0 +1,212 @@
+version: 1
+
+# The chapter rail, in order — one record per stage.
+#
+# North star: a script goes in, a movie comes out, in one unattended pass. This
+# file is that pass, written down. It is the single source of the pipeline order;
+# `scripts/chapter_status.py` evaluates it against a chapter to say what a
+# one-shot run still owes and what the next command is. A stage that is not here
+# is not part of the build.
+#
+# The invariant that encodes the north star: **no stage may have actor: human**.
+# The moment one does, the pipeline is not one-shottable, and the fix is a rule,
+# gate, or script — never an instruction to the operator. `tests/test_rail.py`
+# enforces it.
+#
+# `{WORK}` on a `--chapter` command expands to ` --work <id>` for a workbook
+# and to nothing for Accelerando. Do not also rewrite that line's paths:
+# the script resolves them from the work root. Gate lines have no `{WORK}`;
+# `chapter_status` prefixes their data/movie/out/docs paths instead.
+#
+#   actor       who performs it. `script` = a command does it outright.
+#               `agent` = per-item judgment, still unattended (the agent runs
+#               the pass), written down as it goes. There is no third value:
+#               anything an operator would have to do is a missing gate.
+#   produces    artifacts (glob, {N} = chapter int, {NN} = zero-padded) that
+#               prove the stage ran. Missing → todo.
+#   depends_on  earlier stage ids. If any dependency's newest artifact is newer
+#               than this stage's oldest artifact, the stage is stale and must
+#               be re-derived — this is how "what do I have to redo" is answered
+#               without an agent guessing.
+#   command     how to run the stage. For `actor: agent` there is no command that
+#               can produce the output: a generator standing in for that
+#               judgment is a violation even when every gate passes.
+#   gate        must exit 0 before the next stage is trusted.
+
+stages:
+  - id: segment
+    title: Segment the chapter into citeable units
+    rules: [R1]
+    actor: script
+    produces: ["data/ch{NN}_segments.json"]
+    command: python3 scripts/segment_chapter.py --chapter {N}{WORK}
+
+  - id: classify
+    title: Judge every unit dialog / narration / description
+    rules: [R1, R2, R3, R4, R5]
+    depends_on: [segment]
+    produces:
+      - movie/ch{NN}_buckets_v1.yaml
+      - data/classify_batches_ch{NN}/_judge_sheets/batch_*.txt
+      - data/classify_batches_ch{NN}/batch_*_out.json
+    actor: agent
+    command: |
+      python3 scripts/prepare_classify_batches.py --chapter {N}{WORK}
+      # Then judge the sheets. One pass per sheet, in order, straight through:
+      # read data/classify_batches_ch{NN}/_judge_sheets/batch_K.txt, decide each
+      # unit under R1–R5, and write data/classify_batches_ch{NN}/batch_K_out.json
+      # — bucket plus a reason naming the deciding rule, for every unit.
+      # Then fold the judged batches into movie/ch{NN}_buckets_v1.yaml:
+      # python3 scripts/build_buckets.py --chapter {N}{WORK}
+      # This is the work, not a plan for the work: no keyword or regex
+      # classifier, and no checkpoint between sheets.
+    gate: python3 scripts/bucket_fidelity_check.py movie/ch{NN}_buckets_v1.yaml
+
+  - id: bibles
+    title: Character bibles + refs for every recurring character
+    rules: [P3]
+    depends_on: [classify]
+    actor: agent
+    produces: ["data/characters/*_bible.yaml"]
+    command: >-
+      python3 scripts/harvest_character_bible.py --chapter {N}{WORK} --character <name>
+      # one per named character the chapter puts on screen, landing in
+      # data/characters/<name>_bible.yaml. The harvest gathers the evidence and
+      # leaves agent_invented_pending fields; you decide each invented lock and
+      # label it agent_invented: true. A pending field left pending is not a bible.
+
+  - id: voice
+    title: Cast voices from the source's own characterization cues
+    rules: [P4]
+    depends_on: [classify]
+    actor: script
+    produces: ["data/voice_cast_cues_ch{NN}.yaml", "data/voice_cast.yaml"]
+    command: >-
+      python3 scripts/harvest_voice_cast.py --buckets movie/ch{NN}_buckets_v1.yaml
+      --out data/voice_cast_cues_ch{NN}.yaml
+    gate: python3 scripts/validate_voice_cast.py --cast data/voice_cast.yaml --cues data/voice_cast_cues_ch{NN}.yaml
+
+  - id: locks
+    title: One scene lock card per scene (place, light, cast, props, invented)
+    rules: [P8]
+    depends_on: [classify]
+    produces: ["movie/ch{NN}_scene_locks.yaml"]
+    actor: agent
+    command: >-
+      Author movie/ch{NN}_scene_locks.yaml by hand: one card per scene, every
+      gap the text leaves listed under invented[]. Written before the scene's
+      first image, because every later image is derived from it.
+
+  - id: scenery
+    title: Harvest spoken scenery from narration, judged line by line
+    rules: [P5, P10]
+    depends_on: [classify, locks]
+    produces:
+      - data/scenery_batches_ch{NN}/_judge_sheets/batch_*.txt
+      - data/scenery_batches_ch{NN}/judged.yaml
+    actor: agent
+    command: |
+      python3 scripts/build_plates.py --emit-scenery-sheets --chapter {N}{WORK}
+      # then answer the three stageability tests per line of every
+      # data/scenery_batches_ch{NN}/_judge_sheets/batch_*.txt sheet and write
+      # data/scenery_batches_ch{NN}/judged.yaml, then:
+      # python3 scripts/build_plates.py --scenery data/scenery_batches_ch{NN}/judged.yaml
+      #   --plates movie/ch{NN}_plates.yaml --locks movie/ch{NN}_scene_locks.yaml
+    gate: >-
+      python3 scripts/validate_scenery_harvest.py --plates movie/ch{NN}_plates.yaml
+      --buckets movie/ch{NN}_buckets_v1.yaml
+
+  - id: plates
+    title: Anchor per scene, then derivations off the anchor
+    rules: [P1, P2, P8, D16]
+    depends_on: [locks, scenery]
+    produces: ["movie/ch{NN}_plates.yaml"]
+    actor: agent
+    command: |
+      python3 scripts/build_plates.py --chapter {N}{WORK} --plates movie/ch{NN}_plates.yaml
+      --default-identity <protagonist>
+      # then author movie/ch{NN}_derivation_plan.yaml (which operator serves
+      # which beat, and why) and:
+      # python3 scripts/build_plates.py --derive --plan movie/ch{NN}_derivation_plan.yaml
+      #   --plates movie/ch{NN}_plates.yaml --locks movie/ch{NN}_scene_locks.yaml
+    gate: python3 scripts/validate_plate_variety.py --master movie/ch{NN}_master.yaml
+
+  - id: stills
+    title: Generate every plate's still (anchor as first reference)
+    rules: [P2, P7]
+    depends_on: [plates]
+    actor: agent
+    produces: ["out/ch{NN}/stills"]
+    command: |
+      # Long-haul stage: drive it through the shared queue, never an ad-hoc loop.
+      # Run this stage's foreman from a chat on a Cursor-pool model (Grok 4.5 /
+      # Composer / Auto) — an API-billed foreman burns paid tokens on every wake.
+      # Supervisor (keeps the machine awake and wakes the agent until done):
+      #   caffeinate -dims python3 scripts/build_supervisor.py --chapter {N}{WORK}
+      #   (arm a monitor on ^AGENT_BUILD_WAKE_ch{NN} and act on each wake's prompt;
+      #   if the supervisor terminal ever completes while stills are owed, restart
+      #   it and re-arm in the same turn — a dead heartbeat is a dead build)
+      # GenerateImage runs ONLY on Cursor-pool models — worker subagents pinned
+      # to cursor-grok-4.5-medium / composer-2.5-fast, or the foreman itself
+      # when it is on a Cursor-pool model and workers keep dying unbanked.
+      # Never on an API-billed model. Worker loop (~12 plates per lease):
+      #   python3 scripts/stills_queue.py --chapter {N}{WORK} next --claim <worker> --model <slug>
+      #   → GenerateImage(prompt verbatim, 16:9, reference_images) →
+      #   python3 scripts/stills_queue.py --chapter {N}{WORK} copy <asset.png> <plate_id>
+      #   — lands the still at out/ch{NN}/stills/<plate_id>.png per the plate record.
+      #   (two retries then `fail <plate_id> --model <slug>`; claims self-expire on
+      #   worker death; a plate one model refuses — moderation etc. — is re-served
+      #   to workers on models that have not refused it yet)
+    gate: python3 scripts/validate_plate_provenance.py --plates movie/ch{NN}_plates.yaml
+
+  - id: framing
+    title: Measure delivered pixels → crop window + zoom/pan budget
+    rules: [F1, F2, F3]
+    depends_on: [stills]
+    actor: script
+    produces: ["movie/ch{NN}_framing.yaml"]
+    command: >-
+      python3 scripts/validate_plates.py --plates movie/ch{NN}_plates.yaml --write
+    gate: >-
+      python3 scripts/validate_plate_derivation.py --plates movie/ch{NN}_plates.yaml
+      --locks movie/ch{NN}_scene_locks.yaml
+
+  - id: tts
+    title: Render VO for narration + dialog
+    rules: [P4]
+    depends_on: [classify, voice]
+    actor: script
+    produces: ["data/tts/ch{NN}_fresh_v1_manifest.yaml"]
+    command: python3 scripts/render_local_tts.py --chapter {N}{WORK}
+    gate: python3 scripts/validate_tts_pacing.py --master movie/ch{NN}_master.yaml
+
+  - id: cut
+    title: Direct a cut per segment (not a schedule)
+    rules: [D1, D5, D16, P11]
+    depends_on: [framing, tts]
+    produces: ["movie/ch{NN}_fresh_*_cut_v*.yaml"]
+    actor: agent
+    command: >-
+      Direct per .cursor/skills/illustrated-audiobook-cut, one
+      movie/ch{NN}_fresh_<span>_cut_v<n>.yaml per segment. author_directed_cut.py
+      is a scaffold, never the tip cut.
+    gate: python3 scripts/validate_cut.py --cut movie/ch{NN}_master.yaml
+
+  - id: master
+    title: Pin the segments and assemble
+    depends_on: [cut]
+    actor: script
+    produces:
+      - movie/ch{NN}_master.yaml
+      - out/video/ch{NN}_master.mp4
+    command: python3 scripts/assemble_master.py --master movie/ch{NN}_master.yaml
+
+  - id: audit
+    title: Audit the tip in a fresh session, unprompted
+    depends_on: [master]
+    produces: ["docs/audits/ch{NN}_*.md"]
+    actor: agent
+    command: >-
+      Fresh session in the audit role: .cursor/skills/production-audit on
+      movie/ch{NN}_master.yaml, writing docs/audits/ch{NN}_<YYYY-MM-DD>.md.
+      Its product is general skill/rule/gate edits, never a patch to this tip.

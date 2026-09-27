@@ -1,0 +1,422 @@
+package_id: snowmoon1_ch01_fresh_s108-122_cut_v1
+cut: works/snowmoon1/movie/ch01_fresh_s108-122_cut_v1.yaml
+sound: null
+skill: .cursor/skills/illustrated-audiobook-cut
+unit_range:
+- 108
+- 122
+generator_stills: cursor_generate_image
+generator_tts: macos_say
+generator_sfx: null
+framing: works/snowmoon1/movie/ch01_framing.yaml
+prompt_source: description_and_judged_narration_scenery
+out: works/snowmoon1/out/video/ch01_fresh_s108-122_v1.mp4
+total_seconds: 53.413
+shot_count: 13
+inventory_plate_count: 231
+scene_brief:
+- scene: s108-122
+  units:
+  - 108
+  - 122
+  intention: Enter through the barrier and put the purple robe on him before the field.
+shots:
+- plate_id: plate_S108_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S108_1.png
+  source_unit_n: 108
+  stages_phrase: 'an opening in the soundproof barrier: the entrance to the concert'
+  why: arrive at the gate
+  from_spoken: 108
+  through_spoken: 108
+  start: 0.0
+  seconds: 2.093
+  spans_spoken_units:
+  - 108
+  motion_preset: push
+  motion_requested: push
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: centre
+- plate_id: plate_S108_3
+  plate: works/snowmoon1/out/ch01/stills/plate_S108_3.png
+  source_unit_n: 108
+  stages_phrase: 'an opening in the soundproof barrier: the entrance to the concert'
+  why: the entrance before the crowd, empty keeps the room while these lines name nothing a camera can
+    take
+  from_spoken: 108
+  through_spoken: 108
+  start: 2.093
+  seconds: 2.093
+  spans_spoken_units:
+  - 108
+  motion_preset: pull
+  motion_requested: pull
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: centre
+- plate_id: plate_S108_2
+  plate: works/snowmoon1/out/ch01/stills/plate_S108_2.png
+  source_unit_n: 108
+  stages_phrase: 'an opening in the soundproof barrier: the entrance to the concert'
+  why: the opening in the barrier, wider keeps the room while these lines name nothing a camera can take
+  from_spoken: 108
+  through_spoken: 108
+  start: 4.186
+  seconds: 1.046
+  spans_spoken_units:
+  - 108
+  motion_preset: pan_r
+  motion_requested: pan_r
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: centre
+- plate_id: plate_S108_5
+  plate: works/snowmoon1/out/ch01/stills/plate_S108_5.png
+  source_unit_n: 108
+  stages_phrase: 'an opening in the soundproof barrier: the entrance to the concert'
+  why: the barrier edge at the opening, insert keeps the room while these lines name nothing a camera
+    can take
+  from_spoken: 108
+  through_spoken: 108
+  start: 5.232
+  seconds: 1.047
+  spans_spoken_units:
+  - 108
+  motion_preset: pan_l
+  motion_requested: pan_l
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: centre
+- plate_id: plate_S108_4
+  plate: works/snowmoon1/out/ch01/stills/plate_S108_4.png
+  source_unit_n: 108
+  stages_phrase: 'an opening in the soundproof barrier: the entrance to the concert'
+  why: the opening from the side, orbit keeps the room while these lines name nothing a camera can take
+  from_spoken: 108
+  through_spoken: 108
+  start: 6.279
+  seconds: 2.093
+  spans_spoken_units:
+  - 108
+  motion_preset: drift_up
+  motion_requested: drift_up
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: centre
+- plate_id: plate_S109_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S109_1.png
+  source_unit_n: 109
+  stages_phrase: Gladias held his hand device near a circle with a glowing green outline on the entrance
+    gate
+  why: the credential check is this gesture at the circle
+  from_spoken: 108
+  through_spoken: 109
+  start: 8.372
+  seconds: 4.8
+  spans_spoken_units:
+  - 108
+  - 109
+  motion_preset: hold_breath
+  motion_requested: hold_breath
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.0
+    anchor: faces
+- plate_id: plate_S110_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S110_1.png
+  source_unit_n: 110
+  stages_phrase: a machine embedded in the entrance gate verified it
+  why: the voice that says verified belongs to this machine
+  from_spoken: 109
+  through_spoken: 113
+  start: 13.172
+  seconds: 11.5
+  spans_spoken_units:
+  - 109
+  - 110
+  - 111
+  - 113
+  motion_preset: push
+  motion_requested: push
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.0899
+    anchor: faces
+- plate_id: plate_S114_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S114_1.png
+  source_unit_n: 114
+  stages_phrase: Gladias passed through the gate, and headed toward the main concert area
+  why: carry him through into the venue
+  from_spoken: 113
+  through_spoken: 115
+  start: 24.672
+  seconds: 9.743
+  spans_spoken_units:
+  - 113
+  - 114
+  - 115
+  motion_preset: pull
+  motion_requested: pull
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: faces
+- plate_id: plate_S115_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S115_1.png
+  source_unit_n: 115
+  stages_phrase: a few of the attendees wearing the same signature Veridian Privacy Robe that he was wearing
+  why: the robe becomes visible here, on him and on others
+  from_spoken: 115
+  through_spoken: 115
+  start: 34.415
+  seconds: 5.025
+  spans_spoken_units:
+  - 115
+  motion_preset: pan_r
+  motion_requested: pan_r
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: centre
+- plate_id: plate_S116_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S116_1.png
+  source_unit_n: 116
+  stages_phrase: a loose-fitting dark purple dress that covered the full body from the hood covering the
+    wearer's head down to the ankles
+  why: lock the robe's cut while he is still at the gate
+  from_spoken: 115
+  through_spoken: 116
+  start: 39.44
+  seconds: 6.075
+  spans_spoken_units:
+  - 115
+  - 116
+  motion_preset: pan_l
+  motion_requested: pan_l
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: faces
+- plate_id: plate_S118_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S118_1.png
+  source_unit_n: 118
+  stages_phrase: The other attendees were mostly wearing simple shirts, either plain colored
+  why: The other attendees were mostly wearing simple shirts, either plain colored
+  from_spoken: 116
+  through_spoken: 116
+  start: 45.515
+  seconds: 2.296
+  spans_spoken_units:
+  - 116
+  motion_preset: drift_up
+  motion_requested: drift_up
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: centre
+- plate_id: plate_S119_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S119_1.png
+  source_unit_n: 119
+  stages_phrase: Some were moving forward with clear intent and efficiency, just like Gladias.
+  why: Some were moving forward with clear intent and efficiency, just like Gladias.
+  from_spoken: 117
+  through_spoken: 117
+  start: 47.811
+  seconds: 0.845
+  spans_spoken_units:
+  - 117
+  motion_preset: hold_breath
+  motion_requested: hold_breath
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.0
+    anchor: faces
+- plate_id: plate_S117_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S117_1.png
+  source_unit_n: 117
+  stages_phrase: privacy robe wearers all wore shoes of the same dark purple color
+  why: the shoes are part of the robe uniform
+  from_spoken: 117
+  through_spoken: 117
+  start: 48.656
+  seconds: 4.757
+  spans_spoken_units:
+  - 117
+  motion_preset: push
+  motion_requested: push
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: centre
+spine:
+- n: 108
+  id: ch01_u0108
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/61_S108_ch01_u0108_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.42
+  start: 0.0
+  audio_start: 0.0
+  seconds: 8.672
+  end: 8.672
+- n: 109
+  id: ch01_u0109
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/62_S109_ch01_u0109_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 8.672
+  audio_start: 8.672
+  seconds: 5.603
+  end: 14.276
+- n: 110
+  id: ch01_u0110
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/63_S110_ch01_u0110_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.42
+  start: 14.276
+  audio_start: 14.276
+  seconds: 8.017
+  end: 22.292
+- n: 111
+  id: ch01_u0111
+  bucket: dialog
+  speaker: gate_machine
+  audio: works/snowmoon1/audio/ch01/fresh_v1/64_S111_ch01_u0111_gate_machine.mp3
+  pre_roll: 0.0
+  pad: 0.1
+  start: 22.292
+  audio_start: 22.292
+  seconds: 1.717
+  end: 24.009
+- n: 113
+  id: ch01_u0113
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/65_S113_ch01_u0113_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 24.009
+  audio_start: 24.009
+  seconds: 5.906
+  end: 29.915
+- n: 114
+  id: ch01_u0114
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/66_S114_ch01_u0114_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 29.915
+  audio_start: 29.915
+  seconds: 4.293
+  end: 34.208
+- n: 115
+  id: ch01_u0115
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/67_S115_ch01_u0115_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.42
+  start: 34.208
+  audio_start: 34.208
+  seconds: 6.333
+  end: 40.541
+- n: 116
+  id: ch01_u0116
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/68_S116_ch01_u0116_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.42
+  start: 40.541
+  audio_start: 40.541
+  seconds: 7.27
+  end: 47.811
+- n: 117
+  id: ch01_u0117
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/69_S117_ch01_u0117_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 47.811
+  audio_start: 47.811
+  seconds: 5.602
+  end: 53.413
+sound_beds: []
+sound_hits: []

@@ -1,0 +1,11 @@
+id: R3
+title: Picture-cannot-carry
+statement: |
+  Stills-only picture test. Caption≠claim (S17; ch04 S747 inventory naming). Still-only onset/vocal struggle → narration (S31, S619). Performance-already-carries + dialog attribution crumbs → description (S34, S67, S587; ch04 S148 sigh/pout). Interior cognition is narration, not a crumb (ch04 S403). World≠scene: world-primary → narration; when both, world wins audio (S53, S182). Cut D12 bridge + presupposed prior event (S46, S70).
+severity: fail
+bucket: narration|description
+class: visual_interpretation
+gates:
+- scripts/bucket_fidelity_check.py
+banned:
+- exact-phrase recovery

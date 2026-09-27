@@ -1,0 +1,7 @@
+id: P6
+title: Undefended event spectacle stays cut-optional
+statement: |
+  Event-spectacle plates that fail D12 self-explain test are harvest-OK / cut-optional — unused is the correct default until spoken backup exists
+severity: fail
+gates:
+- scripts/build_plates.py

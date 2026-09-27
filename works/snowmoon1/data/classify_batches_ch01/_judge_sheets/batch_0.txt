@@ -1,0 +1,242 @@
+# batch_0.json — 80 spans
+
+--- S1 kind=prose src:1
+Meldan, Veridia · 3724 Snowmoon 3
+
+--- S2 kind=prose src:2
+Gladias was walking along a foot path, with tall trees towering on both sides.
+
+--- S3 kind=prose src:2
+ A series of houses made out of large stone bricks lay behind the trees on both sides, medieval in style but without any of the junk, dust on the ground, or other imperfections that a real medieval structure would have had a thousand years earlier.
+
+--- S4 kind=prose src:2
+ A few of the houses featured small signs advertising clothing, flowers or food available for sale.
+
+--- S5 kind=prose src:2
+ Each house seemed to meld seamlessly into the scattered leaves, plants and trees that surrounded it.
+
+--- S6 kind=prose src:3
+He looked around, breathed in and briefly stopped to enjoy the nature, dense enough and quiet enough that he almost forgot that he was in the middle of the Kalimar district of Meldan, the capital city of Veridia.
+
+--- S7 kind=prose src:4
+Suddenly, a small drone flew over his head.
+
+--- S8 kind=prose src:4
+ Gladias instinctively checked his watch.
+
+--- S9 kind=prose src:4
+ Almost immediately, a green checkmark lit up.
+
+--- S10 kind=prose src:4
+ Even before he could fully process what had happened, his watch had engaged in a zero-knowledge authentication protocol, and received a cryptographic attestation verifying that the drone was a toy, and its navigation algorithm had a safety override that would prevent it from coming within five decimeters of a human without permission.
+
+--- S11 kind=prose src:4
+ His watch had learned that the drone was not a threat - and nothing else.
+
+--- S12 kind=prose src:5
+The drone flew off, and continued above a sidewalk branching off to the left.
+
+--- S13 kind=prose src:5
+ For a moment, Gladias could briefly see its shape: a small ball, with feather-like rotors on three sides.
+
+--- S14 kind=prose src:5
+ And the very next moment, a young boy jumped up, and grabbed it with his hand while it was still in the sky.
+
+--- S15 kind=dialog_quote src:6
+"Five points for me!"
+
+--- S16 kind=prose src:6
+, the boy shouted excitedly.
+
+--- S17 kind=prose src:7
+Gladias let his attention wander back to peacefully observing his surroundings.
+
+--- S18 kind=prose src:7
+ The boy who had just caught the ball was part of a family with four children, the younger two each riding a tricycle.
+
+--- S19 kind=prose src:8
+On another sidewalk branching off to the right, Gladias could see a grandmother with a small child.
+
+--- S20 kind=prose src:8
+ As they approached a bench and seemed to stop, a couple that was already sitting on the bench pre-emptively stood up to offer their seats.
+
+--- S21 kind=prose src:8
+ The grandmother thanked them, and sat down with her child.
+
+--- S22 kind=prose src:9
+And playing into Gladias's ear this whole time, there was an audio program from Emerald, the local AI running from Gladias's hand device, explaining the nuances of airborne virus transmission and how to calculate how much a given change to a building's ventilation or density might affect total city-wide cases in an epidemic.
+
+--- S23 kind=prose src:10
+As Gladias walked forward, the houses soon gave way to thick green shrubbery.
+
+--- S24 kind=prose src:10
+ As soon as the shrubbery cleared, the foot path started gently curving upward.
+
+--- S25 kind=prose src:10
+ Smoothly, and suddenly, the path transitioned into a sky bridge above a busy road, with many cars and autobuses and a few autonomous delivery vehicles passing beneath him.
+
+--- S26 kind=prose src:10
+ A chilly breeze blew into his face.
+
+--- S27 kind=dialog_quote src:11
+"Pause, I want to enjoy the view"
+
+--- S28 kind=prose src:11
+, Gladias said to Emerald, out of habit whispering the sentence so softly that only his throat muscles moved and no sound at all left his lips.
+
+--- S29 kind=prose src:11
+ The silken cloth band tightly covering Gladias's neck picked it up perfectly.
+
+--- S30 kind=prose src:12
+He stopped in the middle of the sky bridge, turned to his left side, and looked forward.
+
+--- S31 kind=prose src:12
+ The busy road beneath him continued for about two kilometers, and then turned rightward.
+
+--- S32 kind=prose src:12
+ Beyond that point, he could see a mountain covered with trees.
+
+--- S33 kind=prose src:12
+ A few apartment buildings about fifteen storeys tall, decorated and shaped like over-sized medieval castle towers though with far more windows on the sides, poked up high above the trees in several places on the lower half of the mountain slope.
+
+--- S34 kind=prose src:13
+Gladias turned his face left once again, and took one last look at the natural world.
+
+--- S35 kind=prose src:13
+ The nature in Veridia is beautiful, he thought.
+
+--- S36 kind=prose src:13
+ He then turned his face to the right, where the road continued past the sky bridge with a much higher density of buildings.
+
+--- S37 kind=prose src:13
+ Today, his job was to offer opinions on the human world.
+
+--- S38 kind=prose src:14
+Gladias began to walk forward once more, and stepped off the sky bridge.
+
+--- S39 kind=prose src:14
+ On the left side, there was now a row of five-storey apartment buildings, interspersed with walking paths and small shops selling various kinds of goods.
+
+--- S40 kind=prose src:14
+ Both the walking paths and the sidewalk were protected from the sun by tall green trees.
+
+--- S41 kind=prose src:15
+On the right side, there was now a tall soundproof barrier, painted with green and blue colors, barely visible behind another even thicker row of tall trees.
+
+--- S42 kind=prose src:16
+Shortly after he began walking beside the soundproof barrier, his hand device buzzed.
+
+--- S43 kind=prose src:17
+Vote on: Badra St #1103
+
+--- S44 kind=prose src:18
+Emerald AI summary: Five-storey apartment building.
+
+--- S45 kind=prose src:18
+ Blue-grey colored.
+
+--- S46 kind=prose src:19
+-5 0 5
+
+--- S47 kind=prose src:20
+Select
+
+--- S48 kind=prose src:21
+Gladias immediately knew what he was being asked to do.
+
+--- S49 kind=prose src:21
+ As a citizen of Veridia, he had been randomly selected by cryptographic sortition to vote on how much he liked the building.
+
+--- S50 kind=prose src:22
+The goal of the voting, Gladias remembered from the Veridian civics lessons of his youth, was to determine the public aesthetics tax - a major component of the composite land tax - that each building would have to pay.
+
+--- S51 kind=prose src:22
+ Developers paid a lot of attention to this.
+
+--- S52 kind=prose src:22
+ In Veridia, making buildings that the public found appealing was not just a chance to show off their craft - it was profitable.
+
+--- S53 kind=prose src:23
+Gladias looked at the building, the blue-grey colored Badra St #1103.
+
+--- S54 kind=prose src:23
+ The structure seemed in-character, not too different from the other buildings on the same street.
+
+--- S55 kind=prose src:23
+ The style was modern, but tasteful, nothing like the soulless rectangular concrete buildings that he was accustomed to seeing in pictures of places like Freetown.
+
+--- S56 kind=prose src:23
+ It had footpaths on both sides, and both footpaths were covered by trees - just like the other buildings nearby.
+
+--- S57 kind=prose src:24
+This was hard, Gladias realized.
+
+--- S58 kind=prose src:24
+ To get some inspiration, he waved his hand device, and took a look at the land tax rates that some of the other nearby buildings were paying.
+
+--- S59 kind=prose src:24
+ First, the building that he was supposed to vote on.
+
+--- S60 kind=prose src:25
+Badra St #1103
+
+--- S61 kind=prose src:26
+Base land tax: | 1.00%
+
+--- S62 kind=prose src:27
+Aesthetics tax: | 0.18%
+
+--- S63 kind=prose src:28
+Other rubric taxes: | 0.33%
+
+--- S64 kind=prose src:29
+Total land tax: | 1.51%
+
+--- S65 kind=prose src:30
+He then turned to his left, and zoomed his hand device in to point at the first few genuinely different buildings he could find: one building made with an architectural style mixing wood and stone, another with a garden on the roof, and a third, smaller but more luxurious looking, that was shaped like an octahedron, and had a beautifully arranged square garden along the perimeter of the territory with a maple tree brimming with red leaves at each corner.
+
+--- S66 kind=prose src:30
+ All three paid aesthetics taxes significantly lower than Badra St #1103, and one was even slightly negative.
+
+--- S67 kind=prose src:31
+He then zoomed in to another building that he could barely make out in the distance.
+
+--- S68 kind=prose src:31
+ At this distance, the trees thickly lining the streets cleverly covered it up, but his hand device easily locked on to it and downloaded both a close-up image and the tax percentages.
+
+--- S69 kind=prose src:32
+The building itself was a corporate headquarters for an aviation company.
+
+--- S70 kind=prose src:32
+ The company had had the bright idea to make their office look like an aeroplane.
+
+--- S71 kind=prose src:32
+ It was impressive architecture, he thought, but he would certainly demand some compensation if he had to walk by it every morning.
+
+--- S72 kind=prose src:33
+He checked its taxes.
+
+--- S73 kind=prose src:34
+Clearhill Ave #980
+
+--- S74 kind=prose src:35
+Base land tax: | 1.00%
+
+--- S75 kind=prose src:36
+Aesthetics tax: | 0.59%
+
+--- S76 kind=prose src:37
+Other rubric taxes: | 0.30%
+
+--- S77 kind=prose src:38
+Total land tax: | 1.89%
+
+--- S78 kind=prose src:39
+Well deserved, Gladias thought.
+
+--- S79 kind=prose src:39
+ Though he was glad that Veridia's institutions let people with tastes that were so different from his express themselves, even if they had to pay for the privilege.
+
+--- S80 kind=prose src:40
+Gladias's mind snapped back to his task.
+

@@ -1,0 +1,242 @@
+# batch_1.json — 80 spans
+
+--- S81 kind=prose src:40
+ He was voting on the blue and grey building right in front of him.
+
+--- S82 kind=prose src:40
+ He took a look at the interface again.
+
+--- S83 kind=prose src:41
+Vote on: Badra St #1103
+
+--- S84 kind=prose src:42
+Emerald AI summary: Five-storey apartment building.
+
+--- S85 kind=prose src:42
+ Blue-grey colored.
+
+--- S86 kind=prose src:43
+-5 0 5
+
+--- S87 kind=prose src:44
+Select
+
+--- S88 kind=prose src:45
+This was quadratic voting, he remembered.
+
+--- S89 kind=prose src:45
+ All his votes would be automatically shifted, stretched or squeezed so that the total average of the votes becomes zero, and the average of the squares of the votes becomes one.
+
+--- S90 kind=prose src:45
+ So there was no point in voting up on everything, down on everything, or overly extreme on everything.
+
+--- S91 kind=prose src:45
+ It was best, mathematically provably best, to vote not just the direction you felt right, but also with the strength you felt right - not more, not less.
+
+--- S92 kind=prose src:46
+Gladias's mind struggled.
+
+--- S93 kind=prose src:46
+ The aesthetics taxes given to each building seemed ... already fair?
+
+--- S94 kind=prose src:46
+ Maybe the aeroplane building was perhaps being treated a little too harshly.
+
+--- S95 kind=prose src:46
+ Allowing such a building to stand is not just a concession to people's freedom to do their own thing on their own land, it also brought genuine variety to Meldan.
+
+--- S96 kind=prose src:46
+ Maybe it's okay to have in what was already a corporate district.
+
+--- S97 kind=prose src:47
+Then he reminded himself that he was not voting on the aeroplane building, he was voting on Badra St #1103.
+
+--- S98 kind=prose src:48
+Right, he thought.
+
+--- S99 kind=prose src:48
+ What decision to make?
+
+--- S100 kind=prose src:48
+ Support or oppose?
+
+--- S101 kind=prose src:49
+After thinking for a moment, he finally decided by raw instinct, and pushed the slider only a slight amount toward the right.
+
+--- S102 kind=prose src:50
+He hit 
+
+--- S103 kind=dialog_quote src:50
+"Select"
+
+--- S104 kind=prose src:50
+.
+
+--- S105 kind=prose src:51
+That was just a warmup, he thought - a random fluke that he had been assigned an aesthetics vote as a Veridian citizen right before one of his more consequential votes as an Acolyte in the Order of Steering.
+
+--- S106 kind=prose src:51
+ That vote had been hard.
+
+--- S107 kind=prose src:51
+ The vote that he was about to do would be far more challenging - and there, the system would be keeping score.
+
+--- S108 kind=prose src:52
+He continued walking, and after a minute he arrived at an opening in the soundproof barrier: the entrance to the concert that he was attending.
+
+--- S109 kind=prose src:53
+Gladias held his hand device near a circle with a glowing green outline on the entrance gate.
+
+--- S110 kind=prose src:53
+ He waited briefly as his hand device produced a cryptographic proof, and then a machine embedded in the entrance gate verified it.
+
+--- S111 kind=dialog_quote src:54
+"Verified, welcome"
+
+--- S112 kind=prose src:54
+, the machine said.
+
+--- S113 kind=prose src:55
+The gate learned that someone holding a valid and unused credential had arrived - and nothing else.
+
+--- S114 kind=prose src:56
+Gladias passed through the gate, and headed toward the main concert area.
+
+--- S115 kind=prose src:57
+He could see a few of the attendees wearing the same signature Veridian Privacy Robe that he was wearing.
+
+--- S116 kind=prose src:57
+ This was a loose-fitting dark purple dress that covered the full body from the hood covering the wearer's head down to the ankles.
+
+--- S117 kind=prose src:57
+ Below the ankles, privacy robe wearers all wore shoes of the same dark purple color.
+
+--- S118 kind=prose src:58
+The other attendees were mostly wearing simple shirts, either plain colored or featuring slogans of their favorite bands.
+
+--- S119 kind=prose src:59
+Some were moving forward with clear intent and efficiency, just like Gladias.
+
+--- S120 kind=prose src:59
+ Others were dancing.
+
+--- S121 kind=prose src:59
+ Others were chatting with each other.
+
+--- S122 kind=prose src:59
+ And still others were walking forward calmly, simply trying to passively enjoy the show.
+
+--- S123 kind=prose src:60
+Gladias emerged into a large open field surrounded by a high soundproof barrier - the same barrier that Gladias saw before, but from the inside.
+
+--- S124 kind=prose src:61
+Gladias pushed through the crowd, as the noise became louder.
+
+--- S125 kind=prose src:61
+ He pulled on a strap on his privacy robe's front face cover, tightening a belt that separated the area below his nose from the area above his nose.
+
+--- S126 kind=prose src:61
+ The program on airborne virus transmission that he had been listening to only minutes earlier had primed him to take care to not get sick.
+
+--- S127 kind=prose src:62
+He soon got to the concert stage area, and was able to clearly hear the gnarly voice of Dreadknot's lead singer.
+
+--- S128 kind=prose src:63
+WE MEET THEM WITH OUR FURY IN OUR HEARTS
+
+--- S129 kind=prose src:64
+AND FLAY THEIR FLESH WITH SHINING STEEL AND DARTS
+
+--- S130 kind=prose src:65
+Gladias took out his hand device again.
+
+--- S131 kind=prose src:66
+Most people attending the concert were there to enjoy the music and hang out with their friends.
+
+--- S132 kind=prose src:66
+ For Gladias, this was certainly not his ideal entertainment - his preferred music was of a much softer and gentler variety - but he did not dislike it either.
+
+--- S133 kind=prose src:66
+ More than anything else, he found the concert interesting in an anthropological way, exploring the interests and emotions of people he would otherwise have little interaction with.
+
+--- S134 kind=prose src:67
+But ultimately, Gladias was at the concert for quite a different purpose.
+
+--- S135 kind=prose src:67
+ Gladias checked the rubric on his hand device:
+
+--- S136 kind=prose src:68
+Basic summary
+
+--- S137 kind=prose src:69
+Tier | Criteria | Tax rate
+
+--- S138 kind=prose src:70
+Content strongly promotes two or more of the following: personal development, scientific and technical education, kindness toward others, healthy family relationships, good conflict resolution practices, civic duty
+
+--- S139 kind=prose src:71
+Does not meet any Tier 4-5 criteria
+
+--- S140 kind=prose src:72
+1 | 0%
+
+--- S141 kind=prose src:73
+Content weakly promotes one or more of the following: personal development, scientific and technical education, kindness toward others, healthy family relationships, good conflict resolution practices, civic duty
+
+--- S142 kind=prose src:74
+Does not meet any Tier 4-5 criteria
+
+--- S143 kind=prose src:75
+2 | 10%
+
+--- S144 kind=prose src:76
+Content does not meet any Tier 4-5 criteria
+
+--- S145 kind=prose src:77
+3 | 20%
+
+--- S146 kind=prose src:78
+Content weakly promotes one or more of the following: violence, lawless behavior, use of anti-recommended substances, gambling or risky investment, excessive display of wealth, poor conflict resolution practices, religious or ethnic hatred
+
+--- S147 kind=prose src:79
+4 | 30%
+
+--- S148 kind=prose src:80
+Content strongly promotes two or more of the following: violence, lawless behavior, use of anti-recommended substances, gambling or risky investment, excessive display of wealth, poor conflict resolution practices, religious or ethnic hatred
+
+--- S149 kind=prose src:81
+5 | 40%
+
+--- S150 kind=prose src:82
+Tax rates increased by 2.5x on proceeds from Veridian national Quadratic Funding and Graph Funding.
+
+--- S151 kind=prose src:82
+ View relevant precedents Back
+
+--- S152 kind=prose src:83
+In Veridia, very few things are strictly banned.
+
+--- S153 kind=prose src:83
+ If Dreadknot wanted to, they could have all their songs repeatedly shouting 
+
+--- S154 kind=dialog_quote src:83
+"Hail the Arctic Emperor"
+
+--- S155 kind=prose src:83
+ and 
+
+--- S156 kind=dialog_quote src:83
+"we hope all government officials get painfully murdered"
+
+--- S157 kind=prose src:83
+ over and over again, and they would never be shut down or go to jail.
+
+--- S158 kind=prose src:83
+ But what Veridia does have is intricate systems of taxes and subsidies, maintained by a government-linked but decentralized collective called the Order of Steering.
+
+--- S159 kind=prose src:84
+One part of this collective, the Keepers, voted on tax rubrics that determined what the taxes are.
+
+--- S160 kind=prose src:84
+ Another part, the Sentinels, audited individual businesses, each audit assigning a particular business a position on a particular rubric.
+

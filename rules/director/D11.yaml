@@ -1,0 +1,7 @@
+id: D11
+title: Same-scene multi-angle
+statement: |
+  A picture change may be a different view of the same scene (wide → MCU → insert → reverse) without a new location or a new description unit. Multi-angle coverage is first-class inventory, the normal way to satisfy D5, and the only legal way to keep a long scene on screen — each angle is its own image, cut once, with its own intention in why (D3/D6/D16). Returning to an earlier angle is reuse, not coverage: harvest another angle instead. Multi-angle supply is produced by derivation, not by re-prompting the sentence: anchor once, then step the camera with the P2 operator vocabulary off that anchor.
+severity: fail
+gates:
+- scripts/validate_cut.py

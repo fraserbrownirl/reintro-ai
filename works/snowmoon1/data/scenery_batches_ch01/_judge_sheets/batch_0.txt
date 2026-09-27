@@ -1,0 +1,178 @@
+# ch01 narration-scenery harvest — batch 0
+
+For each spoken unit below decide whether it authors a picture.
+Most do not: keep the bar at 'a camera could be pointed at this'.
+
+  photographable: Could a camera be pointed at this? Name the place / structure / light / crowd / prop-in-state / body-in-location it would frame.
+  literal: Is the noun doing literal work, or serving a figure of speech? Idiom, finance slang, market abstraction and internal sensation are D17 — those lines hold place, they do not author a picture.
+  scene_member: Does this belong to the scene already locked (feeds its anchor), or does it name a NEW place that needs its own lock card?
+
+Answer in YAML per harvested unit (skip the rest, silence = not stageable):
+
+  - n: <S number>
+    stages_phrase: "<literal substring of the sentence>"
+    scene: <scene lock id>
+    tests: {photographable: "…", literal: "…", scene_member: "…"}
+    why: "<intention — what the picture does for this line>"
+
+------------------------------------------------------------------------
+
+S1 [narration] Meldan, Veridia · 3724 Snowmoon 3
+
+S2 [narration] Gladias was walking along a foot path, with tall trees towering on both sides.
+
+S3 [narration] A series of houses made out of large stone bricks lay behind the trees on both sides, medieval in style but without any of the junk, dust on the ground, or other imperfections that a real medieval structure would have had a thousand years earlier.
+
+S6 [narration] He looked around, breathed in and briefly stopped to enjoy the nature, dense enough and quiet enough that he almost forgot that he was in the middle of the Kalimar district of Meldan, the capital city of Veridia.
+
+S7 [narration] Suddenly, a small drone flew over his head.
+
+S8 [narration] Gladias instinctively checked his watch.
+
+S10 [narration] Even before he could fully process what had happened, his watch had engaged in a zero-knowledge authentication protocol, and received a cryptographic attestation verifying that the drone was a toy, and its navigation algorithm had a safety override that would prevent it from coming within five decimeters of a human without permission.
+
+S11 [narration] His watch had learned that the drone was not a threat - and nothing else.
+
+S15 [dialog] "Five points for me!"
+
+S22 [narration] And playing into Gladias's ear this whole time, there was an audio program from Emerald, the local AI running from Gladias's hand device, explaining the nuances of airborne virus transmission and how to calculate how much a given change to a building's ventilation or density might affect total city-wide cases in an epidemic.
+
+S25 [narration] Smoothly, and suddenly, the path transitioned into a sky bridge above a busy road, with many cars and autobuses and a few autonomous delivery vehicles passing beneath him.
+
+S27 [dialog] "Pause, I want to enjoy the view"
+
+S28 [narration] , Gladias said to Emerald, out of habit whispering the sentence so softly that only his throat muscles moved and no sound at all left his lips.
+
+S29 [narration] The silken cloth band tightly covering Gladias's neck picked it up perfectly.
+
+S35 [narration] The nature in Veridia is beautiful, he thought.
+
+S37 [narration] Today, his job was to offer opinions on the human world.
+
+S38 [narration] Gladias began to walk forward once more, and stepped off the sky bridge.
+
+S42 [narration] Shortly after he began walking beside the soundproof barrier, his hand device buzzed.
+
+S48 [narration] Gladias immediately knew what he was being asked to do.
+
+S49 [narration] As a citizen of Veridia, he had been randomly selected by cryptographic sortition to vote on how much he liked the building.
+
+S50 [narration] The goal of the voting, Gladias remembered from the Veridian civics lessons of his youth, was to determine the public aesthetics tax - a major component of the composite land tax - that each building would have to pay.
+
+S51 [narration] Developers paid a lot of attention to this.
+
+S52 [narration] In Veridia, making buildings that the public found appealing was not just a chance to show off their craft - it was profitable.
+
+S53 [narration] Gladias looked at the building, the blue-grey colored Badra St #1103.
+
+S54 [narration] The structure seemed in-character, not too different from the other buildings on the same street.
+
+S55 [narration] The style was modern, but tasteful, nothing like the soulless rectangular concrete buildings that he was accustomed to seeing in pictures of places like Freetown.
+
+S57 [narration] This was hard, Gladias realized.
+
+S58 [narration] To get some inspiration, he waved his hand device, and took a look at the land tax rates that some of the other nearby buildings were paying.
+
+S59 [narration] First, the building that he was supposed to vote on.
+
+S65 [narration] He then turned to his left, and zoomed his hand device in to point at the first few genuinely different buildings he could find: one building made with an architectural style mixing wood and stone, another with a garden on the roof, and a third, smaller but more luxurious looking, that was shaped like an octahedron, and had a beautifully arranged square garden along the perimeter of the territory with a maple tree brimming with red leaves at each corner.
+
+S66 [narration] All three paid aesthetics taxes significantly lower than Badra St #1103, and one was even slightly negative.
+
+S67 [narration] He then zoomed in to another building that he could barely make out in the distance.
+
+S68 [narration] At this distance, the trees thickly lining the streets cleverly covered it up, but his hand device easily locked on to it and downloaded both a close-up image and the tax percentages.
+
+S69 [narration] The building itself was a corporate headquarters for an aviation company.
+
+S71 [narration] It was impressive architecture, he thought, but he would certainly demand some compensation if he had to walk by it every morning.
+
+S72 [narration] He checked its taxes.
+
+S78 [narration] Well deserved, Gladias thought.
+
+S79 [narration] Though he was glad that Veridia's institutions let people with tastes that were so different from his express themselves, even if they had to pay for the privilege.
+
+S80 [narration] Gladias's mind snapped back to his task.
+
+S81 [narration] He was voting on the blue and grey building right in front of him.
+
+S82 [narration] He took a look at the interface again.
+
+S88 [narration] This was quadratic voting, he remembered.
+
+S89 [narration] All his votes would be automatically shifted, stretched or squeezed so that the total average of the votes becomes zero, and the average of the squares of the votes becomes one.
+
+S90 [narration] So there was no point in voting up on everything, down on everything, or overly extreme on everything.
+
+S91 [narration] It was best, mathematically provably best, to vote not just the direction you felt right, but also with the strength you felt right - not more, not less.
+
+S92 [narration] Gladias's mind struggled.
+
+S93 [narration] The aesthetics taxes given to each building seemed ... already fair?
+
+S94 [narration] Maybe the aeroplane building was perhaps being treated a little too harshly.
+
+S95 [narration] Allowing such a building to stand is not just a concession to people's freedom to do their own thing on their own land, it also brought genuine variety to Meldan.
+
+S96 [narration] Maybe it's okay to have in what was already a corporate district.
+
+S97 [narration] Then he reminded himself that he was not voting on the aeroplane building, he was voting on Badra St #1103.
+
+S98 [narration] Right, he thought.
+
+S99 [narration] What decision to make?
+
+S100 [narration] Support or oppose?
+
+S101 [narration] After thinking for a moment, he finally decided by raw instinct, and pushed the slider only a slight amount toward the right.
+
+S102 [narration] He hit
+
+S103 [dialog] "Select"
+
+S105 [narration] That was just a warmup, he thought - a random fluke that he had been assigned an aesthetics vote as a Veridian citizen right before one of his more consequential votes as an Acolyte in the Order of Steering.
+
+S106 [narration] That vote had been hard.
+
+S107 [narration] The vote that he was about to do would be far more challenging - and there, the system would be keeping score.
+
+S108 [narration] He continued walking, and after a minute he arrived at an opening in the soundproof barrier: the entrance to the concert that he was attending.
+
+S109 [narration] Gladias held his hand device near a circle with a glowing green outline on the entrance gate.
+
+S110 [narration] He waited briefly as his hand device produced a cryptographic proof, and then a machine embedded in the entrance gate verified it.
+
+S111 [dialog] "Verified, welcome"
+
+S113 [narration] The gate learned that someone holding a valid and unused credential had arrived - and nothing else.
+
+S114 [narration] Gladias passed through the gate, and headed toward the main concert area.
+
+S115 [narration] He could see a few of the attendees wearing the same signature Veridian Privacy Robe that he was wearing.
+
+S116 [narration] This was a loose-fitting dark purple dress that covered the full body from the hood covering the wearer's head down to the ankles.
+
+S117 [narration] Below the ankles, privacy robe wearers all wore shoes of the same dark purple color.
+
+S123 [narration] Gladias emerged into a large open field surrounded by a high soundproof barrier - the same barrier that Gladias saw before, but from the inside.
+
+S124 [narration] Gladias pushed through the crowd, as the noise became louder.
+
+S126 [narration] The program on airborne virus transmission that he had been listening to only minutes earlier had primed him to take care to not get sick.
+
+S127 [narration] He soon got to the concert stage area, and was able to clearly hear the gnarly voice of Dreadknot's lead singer.
+
+S128 [dialog] WE MEET THEM WITH OUR FURY IN OUR HEARTS
+
+S129 [dialog] AND FLAY THEIR FLESH WITH SHINING STEEL AND DARTS
+
+S130 [narration] Gladias took out his hand device again.
+
+S131 [narration] Most people attending the concert were there to enjoy the music and hang out with their friends.
+
+S132 [narration] For Gladias, this was certainly not his ideal entertainment - his preferred music was of a much softer and gentler variety - but he did not dislike it either.
+
+S133 [narration] More than anything else, he found the concert interesting in an anthropological way, exploring the interests and emotions of people he would otherwise have little interaction with.
+
+S134 [narration] But ultimately, Gladias was at the concert for quite a different purpose.

@@ -1,0 +1,41 @@
+package_id: snowmoon1_ch01_fresh_master
+chapter: 1
+out: works/snowmoon1/out/video/ch01_master.mp4
+version_out: works/snowmoon1/out/video/ch01_master_fresh_v1.mp4
+notes: >-
+  Tip is works/snowmoon1/out/video/ch01_master.mp4. fresh_v1: free TTS via
+  macOS say. Unpictured speech holds the same-scene picture. Do not copy
+  to ~/Downloads/.
+segments:
+- id: snowmoon1_ch01_fresh_s001-022
+  unit_range: [1, 22]
+  cut: works/snowmoon1/movie/ch01_fresh_s001-022_cut_v1.yaml
+  animatic: works/snowmoon1/out/video/ch01_fresh_s001-022_v1.mp4
+- id: snowmoon1_ch01_fresh_s023-037
+  unit_range: [23, 37]
+  cut: works/snowmoon1/movie/ch01_fresh_s023-037_cut_v1.yaml
+  animatic: works/snowmoon1/out/video/ch01_fresh_s023-037_v1.mp4
+- id: snowmoon1_ch01_fresh_s038-107
+  unit_range: [38, 107]
+  cut: works/snowmoon1/movie/ch01_fresh_s038-107_cut_v1.yaml
+  animatic: works/snowmoon1/out/video/ch01_fresh_s038-107_v1.mp4
+- id: snowmoon1_ch01_fresh_s108-122
+  unit_range: [108, 122]
+  cut: works/snowmoon1/movie/ch01_fresh_s108-122_cut_v1.yaml
+  animatic: works/snowmoon1/out/video/ch01_fresh_s108-122_v1.mp4
+- id: snowmoon1_ch01_fresh_s123-247
+  unit_range: [123, 247]
+  cut: works/snowmoon1/movie/ch01_fresh_s123-247_cut_v1.yaml
+  animatic: works/snowmoon1/out/video/ch01_fresh_s123-247_v1.mp4
+- id: snowmoon1_ch01_fresh_s248-269
+  unit_range: [248, 269]
+  cut: works/snowmoon1/movie/ch01_fresh_s248-269_cut_v1.yaml
+  animatic: works/snowmoon1/out/video/ch01_fresh_s248-269_v1.mp4
+- id: snowmoon1_ch01_fresh_s270-272
+  unit_range: [270, 272]
+  cut: works/snowmoon1/movie/ch01_fresh_s270-272_cut_v1.yaml
+  animatic: works/snowmoon1/out/video/ch01_fresh_s270-272_v1.mp4
+- id: snowmoon1_ch01_fresh_s273-342
+  unit_range: [273, 342]
+  cut: works/snowmoon1/movie/ch01_fresh_s273-342_cut_v1.yaml
+  animatic: works/snowmoon1/out/video/ch01_fresh_s273-342_v1.mp4

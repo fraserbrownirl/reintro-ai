@@ -1,0 +1,106 @@
+package_id: snowmoon1_ch01_fresh_s248-269_cut_v1
+unit_range:
+- 248
+- 269
+plates: works/snowmoon1/movie/ch01_plates.yaml
+tts_manifest: works/snowmoon1/data/tts/ch01_fresh_v1_manifest.yaml
+buckets: works/snowmoon1/movie/ch01_buckets_v1.yaml
+scene_brief:
+- scene: s248-269
+  units:
+  - 248
+  - 269
+  intention: The nearly empty bus, then the posters on its walls.
+notes: Each harvested picture is cut onto its sentence. Lines that name nothing visible keep the scene
+  already on screen.
+shots:
+- plate_id: plate_S248_1
+  from_spoken: 248
+  through_spoken: 250
+  at_offset_seconds: 0.0
+  hold_seconds: 6.729
+  why: he is off the field and on the bus
+- plate_id: plate_S249_1
+  from_spoken: 250
+  through_spoken: 250
+  at_offset_seconds: 0.083
+  hold_seconds: 2.152
+  why: the quiet after the crowd
+- plate_id: plate_S250_1
+  from_spoken: 250
+  through_spoken: 251
+  at_offset_seconds: 2.235
+  hold_seconds: 4.117
+  why: the other passengers in uniform
+- plate_id: plate_S252_1
+  from_spoken: 251
+  through_spoken: 253
+  at_offset_seconds: 0.907
+  hold_seconds: 4.24
+  why: To his right, he saw a teenager wearing ordinary clothes and a backpack, who
+- plate_id: plate_S253_1
+  from_spoken: 253
+  through_spoken: 254
+  at_offset_seconds: 0.928
+  hold_seconds: 4.8
+  why: turn from the passengers to the walls
+- plate_id: plate_S254_1
+  from_spoken: 254
+  through_spoken: 256
+  at_offset_seconds: 1.084
+  hold_seconds: 5.038
+  why: the first poster
+- plate_id: plate_S255_1
+  from_spoken: 256
+  through_spoken: 258
+  at_offset_seconds: 0.301
+  hold_seconds: 5.75
+  why: On the left side of the poster was a picture of a classroom with
+- plate_id: plate_S249_4
+  from_spoken: 258
+  through_spoken: 259
+  at_offset_seconds: 0.856
+  hold_seconds: 5.75
+  why: the far end of the bus, depth keeps the room while these lines name nothing a camera can take
+- plate_id: plate_S260_1
+  from_spoken: 259
+  through_spoken: 260
+  at_offset_seconds: 1.68
+  hold_seconds: 9.682
+  why: the poster he would have voted for
+- plate_id: plate_S262_1
+  from_spoken: 260
+  through_spoken: 261
+  at_offset_seconds: 5.53
+  hold_seconds: 5.75
+  why: On the left side of the advertisement, was the classic yellow and green colored
+- plate_id: plate_S249_5
+  from_spoken: 261
+  through_spoken: 263
+  at_offset_seconds: 5.232
+  hold_seconds: 5.75
+  why: an empty seat, insert keeps the room while these lines name nothing a camera can take
+- plate_id: plate_S266_1
+  from_spoken: 264
+  through_spoken: 265
+  at_offset_seconds: 0.0
+  hold_seconds: 2.875
+  why: Gladias smiled.
+- plate_id: plate_S249_6
+  from_spoken: 265
+  through_spoken: 265
+  at_offset_seconds: 1.976
+  hold_seconds: 2.875
+  why: the bus with no passengers, empty keeps the room while these lines name nothing a camera can take
+- plate_id: plate_S249_3
+  from_spoken: 265
+  through_spoken: 267
+  at_offset_seconds: 4.851
+  hold_seconds: 5.75
+  why: down the aisle, orbit keeps the room while these lines name nothing a camera can take
+- plate_id: plate_S249_2
+  from_spoken: 267
+  through_spoken: 269
+  at_offset_seconds: 4.628
+  hold_seconds: 9.701
+  why: the bus interior, wider keeps the room while these lines name nothing a camera can take

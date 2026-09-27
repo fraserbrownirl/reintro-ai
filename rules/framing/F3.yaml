@@ -1,0 +1,26 @@
+id: F3
+title: Motion budget
+statement: |
+  Zoom and pan are granted per plate by the gate, not picked freely by the
+  assembler. A tight composition gets less motion; a composition that cannot
+  satisfy F2 even with zero motion is a build failure and the plate is
+  regenerated with headroom.
+rationale: |
+  The assembler may only spend what was measured and granted. Letting a motion
+  preset choose its own push re-opens the crop that F2 just closed.
+notes: |
+  The grant is written to movie/ch0N_framing.yaml by validate_plates.py --write;
+  the assembler reads it and may not exceed it. Clearing a framing failure by
+  swapping in a foreign or prior-scene still is the same defect as shipping the
+  unsavable crop (C15) — regenerate, or harvest a same-scene angle.
+severity: fail
+gates:
+- scripts/validate_plates.py
+- scripts/framing.py::solve_framing
+thresholds:
+- framing.max_zoom
+- framing.max_pan
+related:
+- F1
+- F2
+- C15

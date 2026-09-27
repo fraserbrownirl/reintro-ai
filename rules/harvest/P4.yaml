@@ -1,0 +1,6 @@
+id: P4
+title: Only declared exclusions may lack coverage
+statement: Only declared exclusions may lack description coverage
+severity: fail
+gates:
+- scripts/build_plates.py

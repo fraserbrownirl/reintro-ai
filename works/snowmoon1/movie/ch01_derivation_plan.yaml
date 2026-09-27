@@ -1,0 +1,211 @@
+package_id: snowmoon1_ch01_derivation_plan_v1
+notes: >
+  One establishing anchor per scene. These operators only reframe that
+  anchor. A later sentence that puts a new body, building, or prop in frame
+  stays its own text roll, with the reason written on that plate.
+scenes:
+  - scene: sc_001_022
+    anchor: plate_S2_1
+    anchor_reason: >
+      The foot path between the tall trees is the place. Gladias is already
+      walking in it.
+    derivations:
+      - operator: wider
+        subject: the tree corridor
+        beat: 2
+        why: Pull back so the path and both rows of trees dominate the walk.
+      - operator: closer
+        subject: Gladias on the path
+        beat: 6
+        why: He stops and looks around; the same path, now on him.
+      - operator: empty
+        subject: the path without him
+        beat: 5
+        why: The houses meld into the leaves; the path can hold that line with nobody in it.
+      - operator: orbit
+        subject: three-quarter along the path
+        beat: 17
+        why: His attention goes back to the surroundings; step around the same walk.
+      - operator: insert
+        subject: foliage beside the path
+        beat: 2
+        why: The trees towering on both sides are already in the anchor.
+
+  - scene: sc_023_037
+    anchor: plate_S25_1
+    anchor_reason: >
+      The path becomes the sky bridge, with the road and its vehicles underneath.
+    derivations:
+      - operator: wider
+        subject: the bridge deck
+        beat: 25
+        why: More of the deck and the road it crosses.
+      - operator: depth
+        subject: traffic under the bridge
+        beat: 31
+        why: The cars, buses, and delivery vehicles are already beneath him.
+      - operator: closer
+        subject: Gladias on the bridge
+        beat: 30
+        why: He stops in the middle and looks; same deck, tighter on him.
+      - operator: empty
+        subject: the bridge without him
+        beat: 24
+        why: The cleared path rising onto the bridge, unpeopled.
+      - operator: orbit
+        subject: three-quarter along the deck
+        beat: 30
+        why: Step around the same stop in the middle, traffic still below.
+      - operator: insert
+        subject: a vehicle on the road below
+        beat: 25
+        why: The vehicles passing beneath are already in the anchor.
+
+  - scene: sc_038_107
+    anchor: plate_S41_1
+    anchor_reason: >
+      The tall soundproof barrier, painted green and blue, is the right-hand
+      wall of this street.
+    derivations:
+      - operator: wider
+        subject: the barrier along the street
+        beat: 41
+        why: The barrier runs down the street; pull back along it.
+      - operator: empty
+        subject: the barrier with no one
+        beat: 40
+        why: Trees shade the sidewalk; the barrier can stand without him.
+      - operator: insert
+        subject: green and blue paint
+        beat: 41
+        why: The paint is the barrier's stated color.
+      - operator: orbit
+        subject: three-quarter of the barrier
+        beat: 42
+        why: He comes alongside it; the wall stays the same wall.
+      - operator: depth
+        subject: the barrier receding
+        beat: 42
+        why: Follow the wall down the street he is about to walk.
+
+  - scene: sc_108_122
+    anchor: plate_S108_1
+    anchor_reason: >
+      The opening in the barrier is the concert entrance.
+    derivations:
+      - operator: wider
+        subject: the opening in the barrier
+        beat: 108
+        why: The gap and the wall around it.
+      - operator: empty
+        subject: the entrance before the crowd
+        beat: 108
+        why: The opening itself, before attendees fill it.
+      - operator: orbit
+        subject: the opening from the side
+        beat: 108
+        why: The same gap seen along the barrier.
+      - operator: insert
+        subject: the barrier edge at the opening
+        beat: 108
+        why: The cut edge of the wall he walks through.
+
+  - scene: sc_123_247
+    anchor: plate_S123_1
+    anchor_reason: >
+      The large open field inside the high barrier is the venue.
+    derivations:
+      - operator: wider
+        subject: the field and the barrier
+        beat: 123
+        why: The whole ring of the field.
+      - operator: empty
+        subject: the field with no one
+        beat: 123
+        why: The place before the crowd is the subject.
+      - operator: orbit
+        subject: three-quarter across the field
+        beat: 123
+        why: Step around the same open ground.
+      - operator: depth
+        subject: the barrier across the field
+        beat: 123
+        why: The far barrier is already the edge of this view.
+
+  - scene: sc_248_269
+    anchor: plate_S249_1
+    anchor_reason: >
+      The local autobus interior, nearly empty, is the place.
+    derivations:
+      - operator: wider
+        subject: the bus interior
+        beat: 249
+        why: More of the empty cabin.
+      - operator: orbit
+        subject: down the aisle
+        beat: 249
+        why: Turn along the same empty seats.
+      - operator: depth
+        subject: the far end of the bus
+        beat: 249
+        why: The cabin continues past the nearest seats.
+      - operator: insert
+        subject: an empty seat
+        beat: 249
+        why: Nearly empty means the seats are the picture.
+      - operator: empty
+        subject: the bus with no passengers
+        beat: 249
+        why: The same cabin with even the remaining passengers out of frame.
+
+  - scene: sc_270_272
+    anchor: plate_S271_1
+    anchor_reason: >
+      The short street ends at his house. The facade is the invented lock, used once.
+    derivations:
+      - operator: wider
+        subject: the street and the house
+        beat: 271
+        why: The walk and the house together.
+      - operator: closer
+        subject: the front of the house
+        beat: 272
+        why: The door is part of arriving; tighten on the front.
+      - operator: empty
+        subject: the house front
+        beat: 271
+        why: The facade with him out of frame.
+      - operator: orbit
+        subject: three-quarter of the facade
+        beat: 271
+        why: The same plain front, turned slightly.
+
+  - scene: sc_273_342
+    anchor: plate_S307_1
+    anchor_reason: >
+      Gladias, Seila, Zven, and Febric at the table is the room once dinner is underway.
+    derivations:
+      - operator: wider
+        subject: the room around the table
+        beat: 307
+        why: Pull back so the table sits in the room from the lock.
+      - operator: closer
+        subject: the people waiting at the table
+        beat: 307
+        why: They are waiting; the same seats, tighter.
+      - operator: ots
+        subject: across the table
+        beat: 307
+        why: Over a shoulder at the others, same seats.
+      - operator: orbit
+        subject: around the table
+        beat: 307
+        why: A short step around the same table.
+      - operator: insert
+        subject: the table top
+        beat: 307
+        why: The table they are sitting at is already in the anchor.
+      - operator: empty
+        subject: the room without them
+        beat: 307
+        why: The room's layout, people out of frame, so later angles share one room.

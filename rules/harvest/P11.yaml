@@ -1,0 +1,7 @@
+id: P11
+title: Cut the picture onto the words it quotes
+statement: |
+  A picture harvested from spoken words is cut ONTO those words. Landing on the right sentence is not landing on the right words: a scenic line can run twenty words and name its subject at the end. cut_timing.phrase_window maps the staged phrase's character span onto the clip's MEASURED speech duration; a shot whose window misses that estimate by more than PHRASE_WINDOW_TOLERANCE fails in validate_cut, and a near miss warns. Place it with at_offset_seconds - pre_roll is only legal where a shot opens a unit (D9). Description-sourced place coverage is not timed this way; it answers to D4/D12 instead.
+severity: fail
+gates:
+- scripts/build_plates.py

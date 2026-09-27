@@ -1,0 +1,7 @@
+id: D3
+title: Cut on intention
+statement: |
+  Change picture when subject, power, tone, named spectacle, or body-staging claim shifts — not when MIN_SHOT expires or the next unused plate is due.
+severity: fail
+gates:
+- scripts/validate_cut.py

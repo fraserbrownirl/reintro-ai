@@ -1,0 +1,29 @@
+id: D16
+title: One image, once, per movie (inventory richness)
+statement: |
+  A movie may not put the same image on screen twice. Every shot in a chapter master draws a still that appears nowhere else in that movie — not a second shot in the same segment, not a dialogue coverage return, not a later re-establish in another segment, not an A/B alternation. Image identity is the delivered pixels, not the plate id: two plate ids sharing a still_path or byte-identical stills are ONE image and may be cut once between them. There is no reuse budget to ride: the old ≥2x-warn / ≤3-narration / ≤4-spread / ≥5x-FAIL thresholds are withdrawn, because thresholds are what let the same stills recur chapter-wide (ch01–ch04 tips rode 197 images under 382 shots, 248 under 656). Consequence at harvest: distinct usable in-range stills must be >= the segment's shot count (~spoken_seconds / 4s authoring band, plus headroom for framing FAILs). A spoken bed the local harvest cannot cover with unique images is a HARVEST BLOCKER: harvest more same-scene angles (D11 multi-angle is the normal supply), never a return, never a longer hold to hide the shortfall, never foreign / prior-scene leftovers. Duration is covered by more pictures, not by re-showing one. Richness is compositional too, not just id-count: an inventory of same-template medium shots is monoculture even when every plate id differs — per scene, used plates span >=3 composition classes (wide/establishing, medium, close/insert, over-shoulder, environment-only) and every prompt states its shot size. Gates: scripts/validate_cut.py (per segment AND master recursion, by byte identity), scripts/validate_plate_variety.py.
+severity: fail
+gates:
+- scripts/validate_cut.py
+- scripts/validate_plate_variety.py
+instances:
+- cite: ''
+  note: suite S85–S104 plate_S106_* thrash
+- cite: ''
+  note: bedroom S253–S275
+- cite: ''
+  note: ch02 TGV S257–S332 (operator 2026-08-04)
+- cite: ''
+  note: ch03 one plate in 16/17 segments
+- cite: ''
+  note: |
+    operator 2026-08-06 — "the movie CANNOT utilise the same image twice." The supply of unique images is the derivation ladder (P2), not more text rolls: anchor once per scene, then wider/closer/insert/reverse/ots/orbit/empty/depth/hands off that anchor, each measured against it. When the ladder is genuinely spent, declare `ladder_exhausted` (D5) — never repeat an image
+banned:
+- |
+  Putting the same image on screen twice anywhere in a movie — second shot in a segment, dialogue coverage return, A/B alternation, cross-segment re-establish, or twin bytes / shared still_path under a different plate id (D16)
+- Thrashing the same 2–3 plates while unused same-scene inventory exists (D16)
+- Shipping a tip segment with zero in-range plates covering a long spoken bed (D16)
+- |
+  Covering a spoken bed with returns, A/B rotation, or longer holds because unique inventory is short — that is a harvest blocker, not a cut (D16)
+- |
+  Used inventory with zero wide/establishing or environment plate on a multi-shot tip segment (D16)

@@ -1,0 +1,34 @@
+package_id: snowmoon1_ch01_fresh_s270-272_cut_v1
+unit_range:
+- 270
+- 272
+plates: works/snowmoon1/movie/ch01_plates.yaml
+tts_manifest: works/snowmoon1/data/tts/ch01_fresh_v1_manifest.yaml
+buckets: works/snowmoon1/movie/ch01_buckets_v1.yaml
+scene_brief:
+- scene: s270-272
+  units:
+  - 270
+  - 272
+  intention: The short walk ends at the door.
+notes: Each harvested picture is cut onto its sentence. Lines that name nothing visible keep the scene
+  already on screen.
+shots:
+- plate_id: plate_S270_1
+  from_spoken: 270
+  through_spoken: 271
+  at_offset_seconds: 0.0
+  hold_seconds: 6.13
+  why: leave the bus
+- plate_id: plate_S271_1
+  from_spoken: 271
+  through_spoken: 272
+  at_offset_seconds: 1.972
+  hold_seconds: 2.904
+  why: the house, which the text barely describes, gets one establishing frame from its lock
+- plate_id: plate_S272_1
+  from_spoken: 272
+  through_spoken: 272
+  at_offset_seconds: 0.917
+  hold_seconds: 0.532
+  why: the cut into the house

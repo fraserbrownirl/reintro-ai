@@ -1,0 +1,7 @@
+id: R2
+title: Scene break
+statement: Typographic separator (* * *) → description (never spoken).
+severity: fail
+bucket: description
+gates:
+- scripts/bucket_fidelity_check.py

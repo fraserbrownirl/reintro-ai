@@ -1,0 +1,7 @@
+id: P7
+title: Prop chains declare locked scale, identity, state
+statement: |
+  Prop chains (handoff→inspect→open) declare locked scale, identity, and state; later plates must match (D13)
+severity: fail
+gates:
+- scripts/build_plates.py

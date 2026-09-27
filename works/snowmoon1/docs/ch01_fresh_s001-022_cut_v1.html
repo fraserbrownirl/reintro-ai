@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>Accelerando5 — cut console</title>
+<style>
+  :root {
+    --bg: #0f1115; --ink: #e8e6e1; --muted: #8b909a; --line: rgba(255,255,255,0.08);
+    --panel: #12151c; --accent: #8ab4f8; --why: #81c995;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font: 15px/1.55 ui-sans-serif, system-ui, sans-serif;
+    background: var(--bg); color: var(--ink);
+  }
+  .shell { display: flex; min-height: 100vh; width: 100%; }
+  .main {
+    flex: 1 1 auto; min-width: 16rem;
+    padding: 1.25rem 1rem 3rem; overflow-x: auto;
+  }
+  .splitter {
+    flex: 0 0 6px; cursor: col-resize; background: #1a1f2a;
+    border-left: 1px solid var(--line); border-right: 1px solid var(--line);
+    position: relative; z-index: 5; touch-action: none;
+  }
+  .splitter:hover, .splitter.dragging { background: #3b82f6; }
+  body.resizing { cursor: col-resize; user-select: none; }
+  header { margin: 0 0 1rem; }
+  h1 {
+    font: 600 1.3rem/1.25 ui-sans-serif, system-ui, sans-serif;
+    margin: 0 0 0.35rem; letter-spacing: -0.02em;
+  }
+  .lede { font-size: 0.86rem; color: var(--muted); margin: 0 0 0.75rem; }
+  .stats {
+    font-size: 0.76rem; color: var(--muted); margin: 0 0 1rem;
+    padding-bottom: 0.75rem; border-bottom: 1px solid var(--line);
+  }
+  .brief {
+    background: var(--panel); border: 1px solid var(--line);
+    border-radius: 8px; padding: 0.75rem 1rem; margin: 0 0 0.65rem;
+  }
+  .brief-h { font-size: 0.78rem; color: var(--accent); font-weight: 600; margin-bottom: 0.25rem; }
+  .brief-b { font-size: 0.9rem; color: #c5c8ce; }
+  .card {
+    background: #1a1d24; border: 1px solid #2a2f3a; border-radius: 10px;
+    padding: 1rem; margin: 1rem 0; max-width: 48rem;
+  }
+  .card img { width: 100%; height: auto; border-radius: 6px; background: #000; margin: 0.6rem 0; }
+  .card-head { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: baseline; }
+  .shot-n { color: var(--muted); font-size: 0.8rem; }
+  .plate-id { color: #fdd663; font-size: 0.9rem; }
+  .timing { color: var(--accent); font-size: 0.85rem; }
+  .spans { color: var(--muted); font-size: 0.8rem; }
+  .why-label { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin-top: 0.35rem; }
+  .why { color: var(--why); margin: 0.2rem 0 0.5rem; }
+  .phrase { color: #9aa0a6; font-size: 0.85rem; font-style: italic; margin: 0; }
+  .unused { color: var(--muted); font-size: 0.85rem; margin-top: 1.5rem; }
+  a { color: var(--accent); }
+  code { color: #fdd663; }
+
+  .rules-pane {
+    flex: 0 0 22rem; max-width: 40vw; background: var(--panel);
+    border-left: 1px solid var(--line); padding: 0;
+  }
+  .rules-sticky {
+    position: sticky; top: 0;
+    max-height: 100vh; overflow-y: auto;
+    padding: 1rem 1rem 2rem;
+  }
+  .rules-sticky h2 {
+    font: 600 0.95rem/1.3 ui-sans-serif, system-ui, sans-serif;
+    margin: 0 0 0.5rem; color: #f8fafc;
+  }
+  .rules-sticky h3 {
+    font: 600 0.78rem/1.3 ui-sans-serif, system-ui, sans-serif;
+    margin: 1rem 0 0.4rem; color: #cbd5e1; text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .form-line { font-size: 0.78rem; color: var(--muted); margin: 0 0 0.75rem; }
+  .skill-link { margin-top: 1rem; word-break: break-all; }
+  .bucket-row { display: flex; flex-direction: column; gap: 0.35rem; margin-bottom: 0.85rem; }
+  .bucket-chip {
+    font-size: 0.72rem; color: #cbd5e1; background: #1a1f2a;
+    border: 1px solid var(--line); border-radius: 6px; padding: 0.35rem 0.5rem;
+  }
+  .rules-list { list-style: none; margin: 0; padding: 0; }
+  .rule {
+    display: flex; gap: 0.55rem; margin: 0 0 0.75rem;
+    padding-bottom: 0.75rem; border-bottom: 1px solid var(--line);
+  }
+  .rule-n {
+    flex: 0 0 auto; font: 700 0.72rem/1 ui-sans-serif, system-ui, sans-serif;
+    color: #f8fafc; background: #334155; border-radius: 4px;
+    padding: 0.28rem 0.4rem; height: fit-content;
+  }
+  .rule-n.inline { display: inline-block; margin-right: 0.25rem; }
+  .rule-title { font: 600 0.82rem/1.3 ui-sans-serif, system-ui, sans-serif; margin-bottom: 0.2rem; }
+  .rule-text { font-size: 0.78rem; color: #cbd5e1; }
+  .banned { margin: 0; padding-left: 1.1rem; font-size: 0.75rem; color: #fca5a5; }
+  .plate-harvest { color: #94a3b8; }
+  @media (max-width: 900px) {
+    .shell { flex-direction: column; }
+    .rules-pane { flex: none; max-width: none; border-left: none; border-top: 1px solid var(--line); }
+    .rules-sticky { position: relative; max-height: none; }
+    .splitter { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="main">
+    <header>
+      <h1>Cut console · S1–S22</h1>
+      <p class="lede">
+        Left: directed shots + <em>why</em> + sound beds/hits. Right: director rules <strong>D1–D16</strong> (sticky).
+        Source cut: <code>works/snowmoon1/movie/ch01_fresh_s001-022_cut_v1.yaml</code>.
+        Stills inventory: <a href="ch01_units_1-37_stills.html">stills.html</a> ·
+        Classification: <a href="ch01_buckets_color.html">buckets</a>.
+      </p>
+      <p class="stats">23 directed shots · inventory 231 · 208 unused · 0 beds · 0 hits · VO 90.7s</p>
+    </header>
+    <h2 style="font-size:0.95rem;margin:0 0 0.5rem">Scene brief</h2>
+    <div class="brief"><div class="brief-h">Scene s001-022 · S1–S22</div><div class="brief-b">Open on the footpath and let the drone interrupt the walk.</div></div>
+    <h2 style="font-size:0.95rem;margin:1.25rem 0 0.25rem">Sound · place beds</h2>
+    <p class="unused">No beds authored.</p>
+    <h2 style="font-size:0.95rem;margin:1.25rem 0 0.25rem">Sound · accent hits</h2>
+    <p class="unused">No hits authored.</p>
+    <h2 style="font-size:0.95rem;margin:1.25rem 0 0.25rem">Shots</h2>
+    
+<article class="card" id="shot-00">
+  <div class="card-head">
+    <span class="shot-n">#00</span>
+    <code class="plate-id">plate_S2_1</code>
+    <span class="timing">0.00s · 5.77s hold</span>
+    <span class="spans">S1</span>
+  </div>
+  <img src="../works/snowmoon1/out/ch01/stills/plate_S2_1.png" alt="plate_S2_1" loading="lazy"/>
+  <div class="why-label">Why</div>
+  <p class="why">establish the path before the houses and the drone</p>
+  <p class="phrase">stages: &ldquo;Gladias was walking along a foot path, with tall trees towering on both sides.&rdquo;</p>
+</article>
+
+<article class="card" id="shot-01">
+  <div class="card-head">
+    <span class="shot-n">#01</span>
+    <code class="plate-id">plate_S2_2</code>
+    <span class="timing">5.77s · 1.27s hold</span>
+    <span class="spans">S2</span>
+  </div>
+  <img src="../works/snowmoon1/out/ch01/stills/plate_S2_2.png" alt="plate_S2_2" loading="lazy"/>
+  <div class="why-label">Why</div>
+  <p class="why">the tree corridor, wider keeps the room while these lines name nothing a camera can take</p>
+  <p class="phrase">stages: &ldquo;Gladias was walking along a foot path, with tall trees towering on both sides.&rdquo;</p>
+</article>
+
+<article class="card" id="shot-02">
+  <div class="card-head">
+    <span class="shot-n">#02</span>
+    <code class="plate-id">plate_S2_5</code>
+    <span class="timing">7.04s · 1.27s hold</span>
+    <span class="spans">S2</span>
+  </div>
+  <img src="../works/snowmoon1/out/ch01/stills/plate_S2_5.png" alt="plate_S2_5" loading="lazy"/>
+  <div class="why-label">Why</div>
+  <p class="why">three-quarter along the path, orbit keeps the room while these lines name nothing a camera can take</p>
+  <p class="phrase">stages: &ldquo;Gladias was walking along a foot path, with tall trees towering on both sides.&rdquo;</p>
+</article>
+
+<article class="card" id="shot-03">
+  <div class="card-head">
+    <span class="shot-n">#03</span>
+    <code class="plate-id">plate_S2_3</code>
+    <span class="timing">8.31s · 1.27s hold</span>
+    <span class="spans">S2</span>
+  </div>
+  <img src="../works/snowmoon1/out/ch01/stills/plate_S2_3.png" alt="plate_S2_3" loading="lazy"/>
+  <div class="why-label">Why</div>
+  <p class="why">Gladias on the path, closer keeps the room while these lines name nothing a camera can take</p>
+  <p class="phrase">stages: &ldquo;Gladias was walking along a foot path, with tall trees towering on both sides.&rdquo;</p>
+</article>
+
+<article class="card" id="shot-04">
+  <div class="card-head">
+    <span class="shot-n">#04</span>
+    <code class="plate-id">plate_S2_6</code>
+    <span class="timing">9.58s · 1.27s hold</span>
+    <span class="spans">S2</span>
+  </div>
+  <img src="../works/snowmoon1/out/ch01/stills/plate_S2_6.png" alt="plate_S2_6" loading="lazy"/>
+  <div class="why-label">Why</div>
+  <p class="why">foliage beside the path, insert keeps the room while these lines name nothing a camera can take</p>
+  <p class="phrase">stages: &ldquo;Gladias was walking along a foot path, with tall trees towering on both sides.&rdquo;</p>
+</article>
+
+<article class="card" id="shot-05">
+  <div class="card-head">
+    <span class="shot-n">#05</span>
+    <code class="plate-id">plate_S3_1</code>
+    <span class="timing">10.85s · 4.80s hold</span>
+    <span class="spans">S2, S3</span>
+  </div>
+  <img src="../works/snowmoon1/out/ch01/stills/plate_S3_1.png" alt="plate_S3_1" loading="lazy"/>
+  <div class="why-label">Why</div>
+  <p class="why">show the clean medieval-styled houses the path runs between</p>
+  <p class="phrase">stages: &ldquo;A series of houses made out of large stone bricks lay behind the trees on both sides, medieval in style but without any of the junk, dust on the ground, or other imperfections that a real medieval structure would have had a thousand years earlier.&rdquo;</p>
+</article>
+
+<article class="card" id="shot-06">
+  <div class="card-head">
+    <span class="shot-n">#06</span>
+    <code class="plate-id">plate_S5_1</code>
+    <span class="timing">15.65s · 10.55s hold</span>
+    <span class="spans">S3</span>
+  </div>
+  <img src="../works/snowmoon1/out/ch01/stills/plate_S5_1.png" alt="plate_S5_1" loading="lazy"/>
+  <div class="why-label">Why</div>
+  <p class="why">Each house seemed to meld seamlessly into the scattered leaves, plants and trees that</p>
+  <p class="phrase">stages: &ldquo;Each house seemed to meld seamlessly into the scattered leaves, plants and trees that&rdquo;</p>
+</article>
+
+<article class="card" id="shot-07">
+  <div class="card-head">
+    <span class="shot-n">#07</span>
+    <code class="plate-id">plate_S6_1</code>
+    <span class="timing">26.20s · 4.80s hold</span>
+    <span class="spans">S6</span>
+  </div>
+  <img src="../works/snowmoon1/out/ch01/stills/plate_S6_1.png" alt="plate_S6_1" loading="lazy"/>
+  <div class="why-label">Why</div>
+  <p class="why">hold him still in the trees before the drone arrives</p>
+  <p class="phrase">stages: &ldquo;He looked around, breathed in and briefly stopped to enjoy the nature, dense enough and quiet enough&rdquo;</p>
+</article>
+
+<article class="card" id="shot-08">
+  <div class="card-head">
+    <span class="shot-n">#08</span>
+    <code class="plate-id">plate_S4_1</code>
+    <span class="timing">31.00s · 7.87s hold</span>
+    <span class="spans">S6</span>
+  </div>
+  <img src="../works/snowmoon1/out/ch01/stills/plate_S4_1.png" alt="plate_S4_1" loading="lazy"/>
+  <div class="why-label">Why</div>
+  <p class="why">A few of the houses featured small signs advertising clothing, flowers or food available</p>
+  <p class="phrase">stages: &ldquo;A few of the houses featured small signs advertising clothing, flowers or food available&rdquo;</p>
+</article>
+
+<article class="card" id="shot-09">
+  <div class="card-head">
+    <span class="shot-n">#09</span>
+    <code class="plate-id">plate_S7_1</code>
+    <span class="timing">38.87s · 5.17s hold</span>
+    <span class="spans">S7, S8</span>
+  </div>
+  <img src="../works/snowmoon1/out/ch01/stills/plate_S7_1.png" alt="plate_S7_1" loading="lazy"/>
+  <div class="why-label">Why</div>
+  <p class="why">the drone is the event that breaks the quiet</p>
+  <p class="phrase">stages: &ldquo;a small drone flew over his head&rdquo;</p>
+</article>
+
+<article class="card" id="shot-10">
+  <div class="card-head">
+    <span class="shot-n">#10</span>
+    <code class="plate-id">plate_S8_1</code>
+    <span class="timing">44.04s · 2.48s hold</span>
+    <span class="spans">S8, S10</span>
+  </div>
+  <img src="../works/snowmoon1/out/ch01/stills/plate_S8_1.png" alt="plate_S8_1" loading="lazy"/>
+  <div class="why-label">Why</div>
+  <p class="why">the green-checkmark watch is the prop the next lines depend on</p>
+  <p class="phrase">stages: &ldquo;Gladias instinctively checked his watch&rdquo;</p>
+</article>
+
+<article class="card" id="shot-11">
+  <div class="card-head">
+    <span class="shot-n">#11</span>
+    <code class="plate-id">plate_S9_1</code>
+    <span class="timing">46.51s · 1.06s hold</span>
+    <span class="spans">S10</span>
+  </div>
+  <img src="../works/snowmoon1/out/ch01/stills/plate_S9_1.png" alt="plate_S9_1" loading="lazy"/>
+  <div class="why-label">Why</div>
+  <p class="why">Almost immediately, a green checkmark lit up.</p>
+  <p class="phrase">stages: &ldquo;Almost immediately, a green checkmark lit up.&rdquo;</p>
+</article>
+
+<article class="card" id="shot-12">
+  <div class="card-head">
+    <span class="shot-n">#12</span>
+    <code class="plate-id">plate_S10_1</code>
+    <span class="timing">47.57s · 5.68s hold</span>
+    <span class="spans">S10</span>
+  </div>
+  <img src="../works/snowmoon1/out/ch01/stills/plate_S10_1.png" alt="plate_S10_1" loading="lazy"/>
+  <div class="why-label">Why</div>
+  <p class="why">the watch is the picture; the authentication talk is not</p>
+  <p class="phrase">stages: &ldquo;his watch had engaged&rdquo;</p>
+</article>
+
+<article class="card" id="shot-13">
+  <div class="card-head">
+    <span class="shot-n">#13</span>
+    <code class="plate-id">plate_S12_1</code>
+    <span class="timing">53.25s · 11.50s hold</span>
+    <span class="spans">S10</span>
+  </div>
+  <img src="../works/snowmoon1/out/ch01/stills/plate_S12_1.png" alt="plate_S12_1" loading="lazy"/>
+  <div class="why-label">Why</div>
+  <p class="why">The drone flew off, and continued above a sidewalk branching off to the left.</p>
+  <p class="phrase">stages: &ldquo;The drone flew off, and continued above a sidewalk branching off to the left.&rdquo;</p>
+</article>
+
+<article class="card" id="shot-14">
+  <div class="card-head">
+    <span class="shot-n">#14</span>
+    <code class="plate-id">plate_S13_1</code>
+    <span class="timing">64.75s · 1.02s hold</span>
+    <span class="spans">S11</span>
+  </div>
+  <img src="../works/snowmoon1/out/ch01/stills/plate_S13_1.png" alt="plate_S13_1" loading="lazy"/>
+  <div class="why-label">Why</div>
+  <p class="why">For a moment, Gladias could briefly see its shape: a small ball, with feather-like</p>
+  <p class="phrase">stages: &ldquo;For a moment, Gladias could briefly see its shape: a small ball, with feather-like&rdquo;</p>
+</article>
+
+<article class="card" id="shot-15">
+  <div class="card-head">
+    <span class="shot-n">#15</span>
+    <code class="plate-id">plate_S17_1</code>
+    <span class="timing">65.77s · 1.02s hold</span>
+    <span class="spans">S11</span>
+  </div>
+  <img src="../works/snowmoon1/out/ch01/stills/plate_S17_1.png" alt="plate_S17_1" loading="lazy"/>
+  <div class="why-label">Why</div>
+  <p class="why">Gladias let his attention wander back to peacefully observing his surroundings. keeps the room while these lines name nothing a camera can take</p>
+  <p class="phrase">stages: &ldquo;Gladias let his attention wander back to peacefully observing his surroundings.&rdquo;</p>
+</article>
+
+<article class="card" id="shot-16">
+  <div class="card-head">
+    <span class="shot-n">#16</span>
+    <code class="plate-id">plate_S2_4</code>
+    <span class="timing">66.80s · 1.02s hold</span>
+    <span class="spans">S11</span>
+  </div>
+  <img src="../works/snowmoon1/out/ch01/stills/plate_S2_4.png" alt="plate_S2_4" loading="lazy"/>
+  <div class="why-label">Why</div>
+  <p class="why">the path without him, empty keeps the room while these lines name nothing a camera can take</p>
+  <p class="phrase">stages: &ldquo;Gladias was walking along a foot path, with tall trees towering on both sides.&rdquo;</p>
+</article>
+
+<article class="card" id="shot-17">
+  <div class="card-head">
+    <span class="shot-n">#17</span>
+    <code class="plate-id">plate_S18_1</code>
+    <span class="timing">67.82s · 1.02s hold</span>
+    <span class="spans">S11</span>
+  </div>
+  <img src="../works/snowmoon1/out/ch01/stills/plate_S18_1.png" alt="plate_S18_1" loading="lazy"/>
+  <div class="why-label">Why</div>
+  <p class="why">The boy who had just caught the ball was part of a family with keeps the room while these lines name nothing a camera can take</p>
+  <p class="phrase">stages: &ldquo;The boy who had just caught the ball was part of a family with&rdquo;</p>
+</article>
+
+<article class="card" id="shot-18">
+  <div class="card-head">
+    <span class="shot-n">#18</span>
+    <code class="plate-id">plate_S14_1</code>
+    <span class="timing">68.84s · 0.66s hold</span>
+    <span class="spans">S15</span>
+  </div>
+  <img src="../works/snowmoon1/out/ch01/stills/plate_S14_1.png" alt="plate_S14_1" loading="lazy"/>
+  <div class="why-label">Why</div>
+  <p class="why">And the very next moment, a young boy jumped up, and grabbed it with</p>
+  <p class="phrase">stages: &ldquo;And the very next moment, a young boy jumped up, and grabbed it with&rdquo;</p>
+</article>
+
+<article class="card" id="shot-19">
+  <div class="card-head">
+    <span class="shot-n">#19</span>
+    <code class="plate-id">plate_S19_1</code>
+    <span class="timing">69.50s · 0.66s hold</span>
+    <span class="spans">S15</span>
+  </div>
+  <img src="../works/snowmoon1/out/ch01/stills/plate_S19_1.png" alt="plate_S19_1" loading="lazy"/>
+  <div class="why-label">Why</div>
+  <p class="why">On another sidewalk branching off to the right, Gladias cou keeps the room while these lines name nothing a camera can take</p>
+  <p class="phrase">stages: &ldquo;On another sidewalk branching off to the right, Gladias cou&rdquo;</p>
+</article>
+
+<article class="card" id="shot-20">
+  <div class="card-head">
+    <span class="shot-n">#20</span>
+    <code class="plate-id">plate_S22_1</code>
+    <span class="timing">70.17s · 4.80s hold</span>
+    <span class="spans">S22</span>
+  </div>
+  <img src="../works/snowmoon1/out/ch01/stills/plate_S22_1.png" alt="plate_S22_1" loading="lazy"/>
+  <div class="why-label">Why</div>
+  <p class="why">the audio is in his ear, not a diagram of an epidemic</p>
+  <p class="phrase">stages: &ldquo;playing into Gladias&#x27;s ear&rdquo;</p>
+</article>
+
+<article class="card" id="shot-21">
+  <div class="card-head">
+    <span class="shot-n">#21</span>
+    <code class="plate-id">plate_S20_1</code>
+    <span class="timing">74.97s · 11.50s hold</span>
+    <span class="spans">S22</span>
+  </div>
+  <img src="../works/snowmoon1/out/ch01/stills/plate_S20_1.png" alt="plate_S20_1" loading="lazy"/>
+  <div class="why-label">Why</div>
+  <p class="why">As they approached a bench and seemed to stop, a couple that was already sitting on the bench pre-emptively stood up</p>
+  <p class="phrase">stages: &ldquo;As they approached a bench and seemed to stop, a couple that was already sitting on the bench pre-emptively stood up&rdquo;</p>
+</article>
+
+<article class="card" id="shot-22">
+  <div class="card-head">
+    <span class="shot-n">#22</span>
+    <code class="plate-id">plate_S21_1</code>
+    <span class="timing">86.47s · 4.26s hold</span>
+    <span class="spans">S22</span>
+  </div>
+  <img src="../works/snowmoon1/out/ch01/stills/plate_S21_1.png" alt="plate_S21_1" loading="lazy"/>
+  <div class="why-label">Why</div>
+  <p class="why">The grandmother thanked them, and sat down with her child.</p>
+  <p class="phrase">stages: &ldquo;The grandmother thanked them, and sat down with her child.&rdquo;</p>
+</article>
+
+    <p class="unused"><strong>Unused inventory</strong> (OK by D1): <code>plate_S25_1</code>, <code>plate_S28_1</code>, <code>plate_S29_1</code>, <code>plate_S38_1</code>, <code>plate_S42_1</code>, <code>plate_S53_1</code>, <code>plate_S54_1</code>, <code>plate_S58_1</code>, <code>plate_S65_1</code>, <code>plate_S67_1</code>, <code>plate_S68_1</code>, <code>plate_S81_1</code>, <code>plate_S101_1</code>, <code>plate_S108_1</code>, <code>plate_S109_1</code>, <code>plate_S110_1</code>, <code>plate_S114_1</code>, <code>plate_S115_1</code>, <code>plate_S116_1</code>, <code>plate_S117_1</code>, <code>plate_S123_1</code>, <code>plate_S124_1</code>, <code>plate_S127_1</code>, <code>plate_S135_1</code>, <code>plate_S168_1</code>, <code>plate_S172_1</code>, <code>plate_S182_1</code>, <code>plate_S207_1</code>, <code>plate_S210_1</code>, <code>plate_S214_1</code>, <code>plate_S215_1</code>, <code>plate_S222_1</code>, <code>plate_S223_1</code>, <code>plate_S227_1</code>, <code>plate_S236_1</code>, <code>plate_S238_1</code>, <code>plate_S241_1</code>, <code>plate_S242_1</code>, <code>plate_S243_1</code>, <code>plate_S244_1</code>, <code>plate_S246_1</code>, <code>plate_S247_1</code>, <code>plate_S248_1</code>, <code>plate_S249_1</code>, <code>plate_S250_1</code>, <code>plate_S253_1</code>, <code>plate_S254_1</code>, <code>plate_S260_1</code>, <code>plate_S270_1</code>, <code>plate_S271_1</code>, <code>plate_S272_1</code>, <code>plate_S282_1</code>, <code>plate_S286_1</code>, <code>plate_S287_1</code>, <code>plate_S296_1</code>, <code>plate_S303_1</code>, <code>plate_S304_1</code>, <code>plate_S305_1</code>, <code>plate_S308_1</code>, <code>plate_S325_1</code>, <code>plate_S326_1</code>, <code>plate_S333_1</code>, <code>plate_S335_1</code>, <code>plate_S23_1</code>, <code>plate_S24_1</code>, <code>plate_S26_1</code>, <code>plate_S30_1</code>, <code>plate_S31_1</code>, <code>plate_S32_1</code>, <code>plate_S33_1</code>, <code>plate_S34_1</code>, <code>plate_S36_1</code>, <code>plate_S39_1</code>, <code>plate_S40_1</code>, <code>plate_S41_1</code>, <code>plate_S43_1</code>, <code>plate_S44_1</code>, <code>plate_S45_1</code>, <code>plate_S46_1</code>, <code>plate_S47_1</code>, <code>plate_S56_1</code>, <code>plate_S60_1</code>, <code>plate_S61_1</code>, <code>plate_S62_1</code>, <code>plate_S63_1</code>, <code>plate_S64_1</code>, <code>plate_S70_1</code>, <code>plate_S73_1</code>, <code>plate_S74_1</code>, <code>plate_S75_1</code>, <code>plate_S76_1</code>, <code>plate_S77_1</code>, <code>plate_S83_1</code>, <code>plate_S84_1</code>, <code>plate_S85_1</code>, <code>plate_S86_1</code>, <code>plate_S87_1</code>, <code>plate_S118_1</code>, <code>plate_S119_1</code>, <code>plate_S120_1</code>, <code>plate_S121_1</code>, <code>plate_S122_1</code>, <code>plate_S125_1</code>, <code>plate_S136_1</code>, <code>plate_S137_1</code>, <code>plate_S151_1</code>, <code>plate_S169_1</code>, <code>plate_S188_1</code>, <code>plate_S189_1</code>, <code>plate_S199_1</code>, <code>plate_S206_1</code>, <code>plate_S232_1</code>, <code>plate_S235_1</code>, <code>plate_S252_1</code>, <code>plate_S255_1</code>, <code>plate_S262_1</code>, <code>plate_S266_1</code>, <code>plate_S276_1</code>, <code>plate_S297_1</code>, <code>plate_S300_1</code>, <code>plate_S307_1</code>, <code>plate_S311_1</code>, <code>plate_S327_1</code>, <code>plate_S332_1</code>, <code>plate_S337_1</code>, <code>plate_S340_1</code>, <code>plate_S25_2</code>, <code>plate_S25_3</code>, <code>plate_S25_4</code>, <code>plate_S25_5</code>, <code>plate_S25_6</code>, <code>plate_S25_7</code>, <code>plate_S41_2</code>, <code>plate_S41_3</code>, <code>plate_S41_4</code>, <code>plate_S41_5</code>, <code>plate_S41_6</code>, <code>plate_S108_2</code>, <code>plate_S108_3</code>, <code>plate_S108_4</code>, <code>plate_S108_5</code>, <code>plate_S123_2</code>, <code>plate_S123_3</code>, <code>plate_S123_4</code>, <code>plate_S123_5</code>, <code>plate_S249_2</code>, <code>plate_S249_3</code>, <code>plate_S249_4</code>, <code>plate_S249_5</code>, <code>plate_S249_6</code>, <code>plate_S271_2</code>, <code>plate_S271_3</code>, <code>plate_S271_4</code>, <code>plate_S271_5</code>, <code>plate_S307_2</code>, <code>plate_S307_3</code>, <code>plate_S307_4</code>, <code>plate_S307_5</code>, <code>plate_S307_6</code>, <code>plate_S307_7</code>, <code>plate_S130_1</code>, <code>plate_S131_1</code>, <code>plate_S146_1</code>, <code>plate_S167_1</code>, <code>plate_S174_1</code>, <code>plate_S183_1</code>, <code>plate_S195_1</code>, <code>plate_S226_1</code>, <code>plate_S341_1</code>, <code>plate_S124_2</code>, <code>plate_S124_3</code>, <code>plate_S182_2</code>, <code>plate_S182_3</code>, <code>plate_S214_2</code>, <code>plate_S214_3</code>, <code>plate_S222_2</code>, <code>plate_S222_3</code>, <code>plate_S227_2</code>, <code>plate_S227_3</code>, <code>plate_S238_2</code>, <code>plate_S238_3</code>, <code>plate_S247_2</code>, <code>plate_S247_3</code>, <code>plate_S286_2</code>, <code>plate_S286_3</code>, <code>plate_S304_2</code>, <code>plate_S304_3</code>, <code>plate_S49_1</code>, <code>plate_S52_1</code>, <code>plate_S91_1</code>, <code>plate_S94_1</code>, <code>plate_S97_1</code>, <code>plate_S277_1</code>, <code>plate_S314_1</code>, <code>plate_S318_1</code>, <code>plate_S322_1</code>, <code>plate_S123_6</code>, <code>plate_S123_7</code>, <code>plate_S123_8</code>, <code>plate_S131_2</code>, <code>plate_S131_3</code>, <code>plate_S131_4</code>, <code>plate_S146_2</code>, <code>plate_S146_3</code>, <code>plate_S146_4</code>, <code>plate_S195_2</code>, <code>plate_S195_3</code>, <code>plate_S195_4</code></p>
+  </div>
+  <div class="splitter" id="splitter" role="separator" aria-orientation="vertical" aria-label="Resize panes"></div>
+  
+    <aside class="rules-pane" aria-label="Director rules">
+      <div class="rules-sticky">
+        <h2>Director rules</h2>
+        <p class="form-line">Illustrated audiobook. Plates are inventory. The cut is taste. Assembler never invents an edit.
+</p>
+        <div class="bucket-row"><div class="bucket-chip">Plates (R-P) — harvest from description + supplemental spectacle; many available</div><div class="bucket-chip">Cut YAML — which plate when, and why</div><div class="bucket-chip">Sound YAML — place beds + source-named accent hits under VO</div><div class="bucket-chip">Assembler — dissolves / Ken Burns / mix / mux only</div></div>
+        <ol class="rules-list">
+          <li class="rule" id="rule-D1"><div class="rule-n">D1</div><div class="rule-body"><div class="rule-title">Inventory, not shot list</div><div class="rule-text">Harvest many plates; the cut selects. Unused inventory is fine — never force every plate on screen. Starving a long VO stretch of picture changes is also a failure. Skipping a VO-named distinctive spectacle because regenerating a plate is inconvenient is lazy process — fail. Gates: scripts/validate_cut.py.</div></div></li><li class="rule" id="rule-D2"><div class="rule-n">D2</div><div class="rule-body"><div class="rule-title">Spoken bed is the runtime</div><div class="rule-text">Picture track rides continuous narration/dialog VO. Do not insert silence to advance inventory or pad to a target duration — that is a slideshow. Directed pickup silence before a spoken unit is allowed under D9. Gates: scripts/validate_cut.py.</div></div></li><li class="rule" id="rule-D3"><div class="rule-n">D3</div><div class="rule-body"><div class="rule-title">Cut on intention</div><div class="rule-text">Change picture when subject, power, tone, named spectacle, or body-staging claim shifts — not when MIN_SHOT expires or the next unused plate is due. Gates: scripts/validate_cut.py.</div></div></li><li class="rule" id="rule-D4"><div class="rule-n">D4</div><div class="rule-body"><div class="rule-title">Place scenery spans time</div><div class="rule-text">Place / atmosphere / body-in-location plates may cover spoken lines after their source unit **while the continuous scene stays in that place-family**. Do not pin scenery to a sentence index. A spoken unit that authors no picture — nothing was harvested from it — holds that place too: a same-scene plate may cover it past the two-unit slack, and a further angle of a picture already shown on its own words may sit entirely on that stretch. The 12s cap still applies, so a long unpictured run is split across unused same-scene images. A plate from another place stays illegal. The picture&#x27;s own words still get a shot (P11). This does **not** license floating an unexplained event spectacle under foreign VO — see D12 — and does **not** license pulling an earlier place&#x27;s plate forward under a later place (airport under hotel VO, clinic under TGV, tourist Edinburgh street under apartment / Franklin Collective / night-Aineko VO). Onset-event plates (stand-and-walk start, drain-and-go) are **not** place beds for later foreign VO. Prop scale/identity/state across those spans is locked by D13. Prefer the most recent unused same-scene plate; never rotate an older place-family back in after a later place has been established. **Bridging stills** (out-of-scene leftovers under later VO because inventory is thin) are a harvest blocker, not D4 — tip masters must not pin them. Stamping `place_hold` + identical `d12_defense` on a plurality of shots to clear D12 / zero-inventory gates is gate-optimizing, not D4 (ch04 free-TTS tip). Gates: scripts/validate_cut.py.</div></div></li><li class="rule" id="rule-D5"><div class="rule-n">D5</div><div class="rule-body"><div class="rule-title">Hard hold cap (static plate)</div><div class="rule-text">No single static plate may remain on screen longer than MAX_HOLD_SECONDS (12.0s in scripts/cut_timing.py) — emergency ceiling only. Author typical holds in the **3–5s** range; validate_cut WARNs at ≥5s and FAILs when median hold ≥8s. Prefer a second unused same-scene angle (D11) before extending. Mechanical angle cycling with the **same why** under long VO is fair-share (banned), not intention (D3). Slideshow (every sentence) remains banned. A segment whose median hold sits near the 12s cap was authored to the cap — redo it. Instances: suite ping-pong S90–S104 (operator 2026-08-02); ch02 v3 p50≈6s still read as drag (operator 2026-08-04); ch04 free-TTS p50=10.5s rode under an 11s floor (operator audit 2026-08-06). Thin scenes can deadlock D5 against D16 (no image twice, but nothing left to cut to). The single exit is a declared `ladder_exhausted:` block in the cut — scene plus the derivation operators tried (&gt;=6 of the nine) — and it only stands when the cut is already using every in-range image it has; validate_cut then downgrades the hold-p50 FAIL to a WARN. A declaration is an admission the harvest ran out, so those long holds get the motion the plate was granted. It is not a licence to author to the cap, and it never licenses repeating an image.</div></div></li><li class="rule" id="rule-D6"><div class="rule-n">D6</div><div class="rule-body"><div class="rule-title">Every cut needs a why</div><div class="rule-text">Each shot in the cut YAML carries a one-line why. If you cannot say why, drop the cut. Gates: scripts/validate_cut.py.</div></div></li><li class="rule" id="rule-D7"><div class="rule-n">D7</div><div class="rule-body"><div class="rule-title">Place ambience</div><div class="rule-text">Continuous place beds may run under VO from established location / scene_brief — even when no sentence says “noise.” Beds sit ~18–20 dB under dialogue. Assembler never invents a bed. Gates: scripts/validate_cut.py.</div></div></li><li class="rule" id="rule-D8"><div class="rule-n">D8</div><div class="rule-body"><div class="rule-title">Accent hits reinforce</div><div class="rule-text">When the source names a sonic event (box rings, phone chirps, tram bells), author a timed hit under/with VO. Hits reinforce; they do not demote S31-class onset narration or rewrite R3. Hits sit ~12–18 dB under dialogue, above beds. Gates: scripts/validate_cut.py.</div></div></li><li class="rule" id="rule-D9"><div class="rule-n">D9</div><div class="rule-body"><div class="rule-title">Directed pickup</div><div class="rule-text">When attention enters a new place, a new scene (* * *), or a thesis/argument line, the cut may declare pre_roll_seconds before that spoken unit: picture and place bed continue; VO is silent; then speech starts. Taste lives in the cut — not an assembler default. Cap ≤2.5s. If you cannot name the structural reason in why, do not add it. Worked: S15 windmill after S9 scene break. Gates: scripts/validate_cut.py.</div></div></li><li class="rule" id="rule-D10"><div class="rule-n">D10</div><div class="rule-body"><div class="rule-title">VO-named spectacle needs picture</div><div class="rule-text">When spoken VO asserts a concrete *visible* event, surface, or distinctive gear/macabre claim the listener is invited to imagine (HUD kitsch, streetlight camera wink, bush jacket with sixty-four sewn clusters, dead kittens mailed to him), the cut must show a plate that stages that *distinctive* claim — not a generic stand-in. Author a supplemental plate if needed. Verify the still actually reads the claim before shipping. Metaphor, idiom, finance slang, and internal sensation are not D10 spectacles — see D17. Gates: scripts/validate_cut.py. Instances: S53 kitsch; S88 jacket clusters; S104 kitten-mail (operator 2026-08-02). The same principle covers narrated PLACE, not only named events: prose that describes the room, the yard, the weather or the crowd earns a picture of it (harvest class P5b narration_scenery), cut onto the words it quotes (P11). Starving scenic VO of picture while description leftovers hold the screen is the defect D10 exists to prevent, at scene scale.</div></div></li><li class="rule" id="rule-D11"><div class="rule-n">D11</div><div class="rule-body"><div class="rule-title">Same-scene multi-angle</div><div class="rule-text">A picture change may be a different view of the same scene (wide → MCU → insert → reverse) without a new location or a new description unit. Multi-angle coverage is first-class inventory, the normal way to satisfy D5, and the only legal way to keep a long scene on screen — each angle is its own image, cut once, with its own intention in why (D3/D6/D16). Returning to an earlier angle is reuse, not coverage: harvest another angle instead. Multi-angle supply is produced by derivation, not by re-prompting the sentence: anchor once, then step the camera with the P2 operator vocabulary off that anchor. Gates: scripts/validate_cut.py.</div></div></li><li class="rule" id="rule-D12"><div class="rule-n">D12</div><div class="rule-body"><div class="rule-title">Event plate needs spoken backup</div><div class="rule-text">Inverse of D10. If a plate’s load-bearing content is an event that does not read from the still alone, concurrent spoken VO must name or clearly imply that event — or the plate stays unused. If spoken VO presupposes a prior physical event (*It hits the water*), that prior event must already be in earlier audio. After spoken onset of aftermath, cut off the mid-event plate (do not hold the throw under splash VO). Place/atmosphere hold-through (D4) never licenses a plate whose source geography contradicts the spoken span (clinic/Rome suite under TGV buffet VO). It does license a same-scene plate under units that author no picture. Out-of-range source plates under foreign place are defects to clear, not WARN-and-ship. D5 alt-splits must stay same room-family (D15). Gates: scripts/validate_cut.py. Instances: S46 roller-blader; S70 throw before S71 splash; S70 plate must leave at S71 (operator 2026-08-02); ch02 S258–S332 clinic/Rome under Channel Tunnel (operator 2026-08-04).</div></div></li><li class="rule" id="rule-D13"><div class="rule-n">D13</div><div class="rule-body"><div class="rule-title">Prop scale / identity / state continuity</div><div class="rule-text">The same diegetic prop across plates (handoff box → inspection box → opened phone) must keep recognizable scale, identity, and temporal state (sealed → ringing → opened). A supermarket disposable-phone box cannot become a branded retail carton or shoebox; an opened-box plate cannot cover *the box rings*. Tip cuts must not reference missing regen plates. When regenerating, match the locked size/state from the first approved plate in the chain. Gates: scripts/validate_cut.py. Instances: S21/S29/S31/S32 (operator 2026-08-02).</div></div></li><li class="rule" id="rule-D14"><div class="rule-n">D14</div><div class="rule-body"><div class="rule-title">VO body-staging lock</div><div class="rule-text">If spoken VO asserts a body/prop configuration (*holds the phone to his ear*), the plate under that line must show that configuration — not a conflicting one (looking down at the phone in both hands). Prop state is included (closed box while it rings). Same-scene multi-angle is fine; contradiction is not. Gates: scripts/validate_cut.py. Instances: S40; S31 vs open-box plate (operator 2026-08-02). Performance is part of the lock: gaze and affect belong to the beat - no direct-to-camera address unless the source stages being addressed, and expression must not contradict the tone of the VO under it (a lens-smirk under grief narration is a D14 break).</div></div></li><li class="rule" id="rule-D15"><div class="rule-n">D15</div><div class="rule-body"><div class="rule-title">Recurring non-human + place geography lock</div><div class="rule-text">Recurring creatures / iconic props that appear in ≥2 plates (Aineko, etc.) need a canonical reference image under refs/&lt;name&gt;/ used on every GenerateImage call — same discipline as Manfred. Named humans in the plate source (Amber, Pierre, …) likewise pull refs/&lt;name&gt;/ — never a silent wrong-chapter default (ch04 Manfred refs on Amber habitat plates). Do not free-roll a new cat each suite beat. Established places keep geography AND interior/exterior identity: once a continuous scene is in the hotel suite / bedroom / bathroom, adjacent plates must stay in that room family unless spoken VO moves location. No silent inside↔outside flips. Bedroom/suite coverage is a locked room family of coherent angles (FOV, furniture layout, time-of-day), not a random hotel collage. Diegetic media-on-screen stays in established place (Barney on Amber&#x27;s viewport — not a desert dinosaur). Gates: scripts/validate_cut.py. Instances: Aineko + suite (S106); bedroom chaos (operator 2026-08-04); ch04 Amber refs / Barney viewport (audit 2026-08-06). The lock is written, not remembered: the scene lock card (P8) states place, layout, light, time of day, cast, prop state and palette, and every image of the scene either IS the anchor built from it or a measured derivation of that anchor (P2).</div></div></li><li class="rule" id="rule-D16"><div class="rule-n">D16</div><div class="rule-body"><div class="rule-title">One image, once, per movie (inventory richness)</div><div class="rule-text">A movie may not put the same image on screen twice. Every shot in a chapter master draws a still that appears nowhere else in that movie — not a second shot in the same segment, not a dialogue coverage return, not a later re-establish in another segment, not an A/B alternation. Image identity is the delivered pixels, not the plate id: two plate ids sharing a still_path or byte-identical stills are ONE image and may be cut once between them. There is no reuse budget to ride: the old ≥2x-warn / ≤3-narration / ≤4-spread / ≥5x-FAIL thresholds are withdrawn, because thresholds are what let the same stills recur chapter-wide (ch01–ch04 tips rode 197 images under 382 shots, 248 under 656). Consequence at harvest: distinct usable in-range stills must be &gt;= the segment&#x27;s shot count (~spoken_seconds / 4s authoring band, plus headroom for framing FAILs). A spoken bed the local harvest cannot cover with unique images is a HARVEST BLOCKER: harvest more same-scene angles (D11 multi-angle is the normal supply), never a return, never a longer hold to hide the shortfall, never foreign / prior-scene leftovers. Duration is covered by more pictures, not by re-showing one. Richness is compositional too, not just id-count: an inventory of same-template medium shots is monoculture even when every plate id differs — per scene, used plates span &gt;=3 composition classes (wide/establishing, medium, close/insert, over-shoulder, environment-only) and every prompt states its shot size. Gates: scripts/validate_cut.py (per segment AND master recursion, by byte identity), scripts/validate_plate_variety.py. Instances: suite S85–S104 plate_S106_* thrash; bedroom S253–S275; ch02 TGV S257–S332 (operator 2026-08-04); ch03 one plate in 16/17 segments; operator 2026-08-06 — &quot;the movie CANNOT utilise the same image twice.&quot; The supply of unique images is the derivation ladder (P2), not more text rolls: anchor once per scene, then wider/closer/insert/reverse/ots/orbit/empty/depth/hands off that anchor, each measured against it. When the ladder is genuinely spent, declare `ladder_exhausted` (D5) — never repeat an image.</div></div></li><li class="rule" id="rule-D17"><div class="rule-n">D17</div><div class="rule-body"><div class="rule-title">Figurative VO is not a staging brief</div><div class="rule-text">Idiom, metaphor, finance slang, and internal sensation in narration/dialog are not concrete visible claims. Do not harvest them as description plates and do not cut a still that literalizes the trope as scenery (*Moldovan pyramid scheme* → stone pyramid; *feels it in his guts* → abdominal insert). Under those lines, hold established place / body-in-location (D4) or a true D10 supplemental spectacle if the VO also names something visible. Chronological &#x27;next inventory&#x27; under figurative VO is a D3 failure. Gates: scripts/validate_cut.py. Instances: ch02 airport S29 / plate_S29_1 (operator 2026-08-05). The boundary is enforced, not trusted: scenery harvest runs a watchlist over the staged phrase (simile frame, market/finance abstraction, interior sensation/cognition, period-thesis abstraction, software abstraction) and a hit must be answered with a written figurative_defense naming what is literally in frame, or the plate is refused. The watchlist decides nothing on its own - it forces the judge to argue - and D17 still means most figurative lines harvest NOTHING and hold place instead.</div></div></li>
+        </ol>
+        <h3>Banned</h3>
+        <ul class="banned"><li>Any static plate hold longer than MAX_HOLD_SECONDS (D5)</li><li>Unmotivated silence between spoken lines (inventory advance / duration padding). Directed pre_roll_seconds under D9 is not this</li><li>Harvesting narration/dialog text as a description plate prompt (unless marked inventory_kind: supplemental_spectacle for a concrete D10 claim)</li><li>Hearing a named visual spectacle in VO with no matching plate (D10)</li><li>Generic stand-in plate that fails to stage the distinctive VO claim (D10)</li><li>A derivation that introduces an object, person, or place absent from both its anchor and the scene&#x27;s source text (that is a new claim, D10/P5, dressed as camera work)</li><li>Showing an unexplained event spectacle with no spoken backup (D12)</li><li>Onset/aftermath VO whose presupposed prior event was never spoken (D12)</li><li>Holding a mid-event plate under aftermath VO after spoken onset (D12)</li><li>Prop scale / identity / state drift for the same object across adjacent plates (D13)</li><li>Tip cut referencing a plate_id that is not in inventory (D13)</li><li>VO says to-the-ear / mid-action / sealed-ring while the plate shows a conflicting pose or open state (D14)</li><li>Free-rolling a new Aineko (or other recurring non-human) each plate (D15)</li><li>Free-rolling established place geography across suite/hotel plates (D15)</li><li>Silent interior↔exterior or wrong-room flips inside one continuous scene (D15)</li><li>Bedroom/suite FOV and furniture layout free-roll (D15 / audit class 26)</li><li>Putting the same image on screen twice anywhere in a movie — second shot in a segment, dialogue coverage return, A/B alternation, cross-segment re-establish, or twin bytes / shared still_path under a different plate id (D16)</li><li>Thrashing the same 2–3 plates while unused same-scene inventory exists (D16)</li><li>Shipping a tip segment with zero in-range plates covering a long spoken bed (D16)</li><li>Covering a spoken bed with returns, A/B rotation, or longer holds because unique inventory is short — that is a harvest blocker, not a cut (D16)</li><li>Used inventory with zero wide/establishing or environment plate on a multi-shot tip segment (D16)</li><li>Literalizing metaphor, idiom, or finance slang as scenery (D17 / audit class 28)</li><li>A scenery plate whose staged phrase is figurative with no recorded figurative_defense (D17 / audit class 28)</li><li>Fair-share / LRU / pack N plates into T seconds</li><li>Chronological / forward-only / next-inventory tip cuts whose why admits the algorithm (D1∩D3)</li><li>Forcing every inventory plate on screen</li><li>Cutting on every sentence boundary by default</li><li>Parking one still under a long VO stretch when another angle of the same scene would serve</li><li>Using a near-miss / gag action plate as generic coverage under foreign VO</li><li>Shipping a still whose bytes match another chapter&#x27;s same plate_id, or whose still_path escapes out/ch0N/stills/ (audit class 27)</li><li>Mechanical multi-angle ping-pong with identical why under long VO (D5∩D3)</li><li>Using an onset-event plate as place coverage under later foreign VO (D4∩D12)</li><li>Rotating an earlier place-family plate under VO after a later place is established (D4∩D12∩D15)</li><li>Bridging stills: out-of-scene leftovers under later VO because inventory is thin (D4∩D16) — harvest blocker, never tip-pin</li><li>Numbered unique whys that still share a bridging/under-hold/in-scene-plate stem (D1∩D3 scaffold evasion)</li><li>Labeling authored_by: judgment on a scaffold-majority cut (D1∩D3)</li><li>D5 alt-splitting with out-of-range / foreign-geography plates when the spoken place differs (D12∩D15∩D16)</li><li>Authoring tip cuts to the 12s hold cap as a target (D5∩D16)</li><li>Authoring median holds above ~5s when unused same-scene inventory exists (D5∩D16)</li><li>Clearing a framing FAIL by swapping a foreign / prior-scene plate into the tip cut (class 15)</li><li>Rotating multi-template why stamps that evade single-stem ≥50% detection (D1∩D3 / class 16)</li><li>Inventing a new closed why-stamp vocabulary after a prior stamp set was banned (D1∩D3 / class 16)</li><li>Shipping a tip cut whose undefended D12 rate is high while validate_cut is green (D4∩D12)</li><li>Cycling in-range inventory under foreign VO so out-of-segment D12 stays 0% while source-disjoint rate is majority (D4∩D12 / class 1∩16)</li><li>Authoring nearly every shot to one identical hold_seconds under the p50≥8 gate (D5∩D16 / class 25)</li><li>Shipping review HTML whose buckets/shots lag the tip YAML (console freshness)</li><li>Assembler inventing an edit when no cut YAML is provided</li><li>One-off still swaps with no why and no cut revision</li><li>Explainer whooshes / UI pops as audiobook grammar</li><li>Assembler inventing ambience or SFX cues</li><li>Hits that replace spoken onset narration (still-only R3)</li><li>Assembler inventing pre-roll / breath at scene breaks without a cut field</li><li>Re-rolling a fresh text-to-image call for a second angle of a scene that already has an anchor (each roll re-invents the room; derive from the anchor — P2)</li><li>Deriving from a derivation (drift compounds; the anchor is the only parent)</li><li>Two derivations sharing one anchor and one operator with no distinct subject (near-duplicate images)</li><li>Generating any image of a scene before its lock card exists, or leaving unstated look decisions out of `invented` (silent invention — P8)</li><li>Declaring `ladder_exhausted` while in-range harvest sits unused, or to justify authoring toward the 12s cap</li><li>Keyword / regex sweeping narration for &#x27;scenery&#x27; words instead of judging each spoken line on sheets (the generatable substitute for judgment - same violation class as ch02&#x27;s regex classifier)</li><li>inventory_kind: narration_scenery stamped without its evidence (phrase quoted from the sentence, three answered stageability tests, an existing committed harvest_sheet, a locked scene)</li><li>Giving an unpeopled scenery plate a protagonist face ref or a waist-up framing because the harvest default said so (the quoted words decide who is in frame)</li><li>Cutting a scenery plate away from the words it quotes when at_offset_seconds could put it on them (P11)</li><li>Reading only `description` units at harvest and then covering scenic narration with leftovers (P1)</li></ul>
+        <h3>Plate harvest (inventory)</h3>
+        <ul class="banned plate-harvest"><li><span class="rule-n inline">R-P1</span> <b>Description is the floor of harvest, not its extent</b> Every stageable description unit gets &gt;=1 inventory shot - and description is the FLOOR of harvest, not its whole extent. In prose like this, classification hands the spoken buckets most of the visual writing: the concourse, the empty yard with the busy warehouse next door, the light on the canal are all narrated. Harvest that reads description only builds inventory from what is left over (stage directions, crumbs, attribution fragments) and then the cut parks leftovers under scenic VO - green gates, starved picture (operator 2026-08-06 scored a D16-clean ch02 tip sub-5 for exactly this). So spoken units are ALSO read for harvest, per line, by judgment, under P5. Gates: scripts/build_plates.py.</li><li><span class="rule-n inline">R-P2</span> <b>Derive every later image from the scene anchor</b> Every image after a scene&#x27;s first is DERIVED from that scene&#x27;s anchor, not re-rolled from the text. One anchor per scene (the single text-to-image roll, composed from the scene lock card, P8); every further image is generated with the anchor still as its first reference image plus an operator from the closed vocabulary — wider, closer, insert, reverse, ots, orbit, empty, depth, hands (scripts/derivation.py). An operator may only move the camera or the attention: a derivation may not introduce an object, person, or place absent from both the anchor and the scene&#x27;s source text — that would be a new claim (D10/P5), not an angle. Derive from the anchor only, never from another derivation (drift compounds along a chain). Repeat an operator on one anchor only for a different declared `subject`, else the two images are near-duplicates. Why this replaces free re-rolls: D16 needs one image per shot, and an independent text roll of the same sentence re-invents the room — the thinner the description, the more the generator invents (ch03 S3/S4/S5 of one scene measured 139° apart in hue and a third apart in exposure). Write records with build_plates.py --derive; gate with scripts/validate_plate_derivation.py, which MEASURES the delivered pixels against the anchor (illumination/palette continuity per operator class, face geometry consistent with the operator declared) because prompt text is a request, never a guarantee.</li><li><span class="rule-n inline">R-P3</span> <b>Staged phrase is a literal substring</b> For description harvest, stages_phrase must be a literal substring of the source unit Gates: scripts/build_plates.py.</li><li><span class="rule-n inline">R-P4</span> <b>Only declared exclusions may lack coverage</b> Only declared exclusions may lack description coverage Gates: scripts/build_plates.py.</li><li><span class="rule-n inline">R-P5</span> <b>Two judged legitimacy classes for spoken units</b> Spoken units may author pictures in exactly two judged classes, both marked and both evidenced. (a) inventory_kind: supplemental_spectacle - a concrete visible EVENT the VO names (D10). (b) inventory_kind: narration_scenery - narrated PLACE / light / weather / crowd / structure / prop-in-state / body-in-location that a camera could be pointed at. Legitimacy is a per-line judgment recorded against three tests: photographable (name what the frame would hold), literal (the noun does literal work, not figure of speech), scene_member (belongs to a locked scene, or names a NEW place that needs its own lock card). The judgment is made on committed judge sheets (data/scenery_batches_ch0N/_judge_sheets/, emitted by build_plates.py --emit-scenery-sheets, ingested by --scenery) - the same provenance discipline as classification batches, because &#x27;which narration is scenery&#x27; is judgment and a keyword sweep over street|room|sky is the banned generatable substitute. Every scenery plate carries: stages_phrase quoted LITERALLY from the spoken sentence (P3), the three answers, its harvest_sheet, its scene, and a figurative_defense whenever the phrase trips the D17 watchlist (idiom, simile, market abstraction, interior sensation). Who is in frame follows the quoted words - an unpeopled scenery plate takes no face ref and no protagonist default. Because the plate&#x27;s source unit IS the unit being spoken, it needs no D12 defense; it instead owes phrase-accurate placement (P11). Never prompt from figurative narration (D17). Gates: scripts/build_plates.py.</li><li><span class="rule-n inline">R-P6</span> <b>Undefended event spectacle stays cut-optional</b> Event-spectacle plates that fail D12 self-explain test are harvest-OK / cut-optional — unused is the correct default until spoken backup exists Gates: scripts/build_plates.py.</li><li><span class="rule-n inline">R-P7</span> <b>Prop chains declare locked scale, identity, state</b> Prop chains (handoff→inspect→open) declare locked scale, identity, and state; later plates must match (D13) Gates: scripts/build_plates.py.</li><li><span class="rule-n inline">R-P8</span> <b>One scene lock card per scene</b> A scene&#x27;s look is harvested ONCE into a scene lock card (movie/ch0N_scene_locks.yaml: id, units, place, interior_exterior, layout, light, time_of_day, cast, props with state, palette, invented) before any image of it exists; every unstated look decision is listed under `invented`, same discipline as the character bibles — one labelled invention per scene, not forty silent ones. The lock card is the written form of the D15 place lock and the source of every derivation prompt&#x27;s place clause. Recurring non-humans use refs/&lt;name&gt;/canonical.* on every generate call; derivations additionally carry the anchor still. Gate: scripts/validate_plate_derivation.py (missing or partial lock card is FAIL).</li><li><span class="rule-n inline">R-P9</span> <b>Consoles re-rendered from tip before ship</b> Review consoles (buckets + cut HTML) must be re-rendered from tip YAML before ship — stale HTML is FAIL Gates: scripts/build_plates.py.</li><li><span class="rule-n inline">R-P10</span> <b>Live buckets decide harvest legality</b> Live buckets decide harvest legality: a plate whose source_unit is currently narration/dialog is illegal unless it carries a judged legitimacy class - inventory_kind: narration_scenery (with quoted phrase, three answered stageability tests and an existing harvest_sheet) or supplemental_spectacle (concrete D10 event). Reclassify or purge otherwise; do not ship stale description labels on spoken units, and do not stamp a legitimacy class the sheets do not support - validate_cut checks the phrase is really quoted and the sheet really exists, validate_scenery_harvest.py checks the rest. Gates: scripts/build_plates.py.</li><li><span class="rule-n inline">R-P11</span> <b>Cut the picture onto the words it quotes</b> A picture harvested from spoken words is cut ONTO those words. Landing on the right sentence is not landing on the right words: a scenic line can run twenty words and name its subject at the end. cut_timing.phrase_window maps the staged phrase&#x27;s character span onto the clip&#x27;s MEASURED speech duration; a shot whose window misses that estimate by more than PHRASE_WINDOW_TOLERANCE fails in validate_cut, and a near miss warns. Place it with at_offset_seconds - pre_roll is only legal where a shot opens a unit (D9). Description-sourced place coverage is not timed this way; it answers to D4/D12 instead. Gates: scripts/build_plates.py.</li></ul>
+        <p class="form-line skill-link">Skill: <code>.cursor/skills/illustrated-audiobook-cut/SKILL.md</code></p>
+      </div>
+    </aside>
+    
+</div>
+<script>
+(function () {
+  const shell = document.querySelector(".shell");
+  const pane = document.querySelector(".rules-pane");
+  const splitter = document.getElementById("splitter");
+  if (!shell || !pane || !splitter) return;
+  const KEY = "a5-cut-rules-pane-px";
+  const saved = localStorage.getItem(KEY);
+  if (saved) pane.style.flex = "0 0 " + saved + "px";
+  let dragging = false;
+  splitter.addEventListener("pointerdown", (e) => {
+    dragging = true;
+    splitter.classList.add("dragging");
+    document.body.classList.add("resizing");
+    splitter.setPointerCapture(e.pointerId);
+  });
+  splitter.addEventListener("pointermove", (e) => {
+    if (!dragging) return;
+    const rect = shell.getBoundingClientRect();
+    const px = Math.min(Math.max(rect.right - e.clientX, 220), rect.width * 0.55);
+    pane.style.flex = "0 0 " + px + "px";
+  });
+  function endDrag(e) {
+    if (!dragging) return;
+    dragging = false;
+    splitter.classList.remove("dragging");
+    document.body.classList.remove("resizing");
+    const w = pane.getBoundingClientRect().width;
+    localStorage.setItem(KEY, String(Math.round(w)));
+  }
+  splitter.addEventListener("pointerup", endDrag);
+  splitter.addEventListener("pointercancel", endDrag);
+})();
+</script>
+</body>
+</html>

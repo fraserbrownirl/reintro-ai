@@ -1,0 +1,40 @@
+character: dreadknot
+bible_version: v1
+source: works/snowmoon1/movie/ch01_buckets_v1.yaml
+harvested_by: name_gate + shared facet vocabulary (no per-character regex)
+name_gate: \bDreadknot\b
+generator_policy: cursor_generate_image
+gaps: []
+canon:
+- category: voice_manner
+  unit_n: 127
+  unit_id: ch01_u0127
+  bucket: narration
+  quote: He soon got to the concert stage area, and was able to clearly hear the gnarly voice of Dreadknot's
+    lead singer.
+implied: []
+invented_locked:
+  provenance: agent_invented
+  not_stross_canon: true
+  age_range: not described
+  face: No portrait. The text gives a gnarly voice, not a body.
+  hair: not described
+  skin_tone: not described
+  height_build: not described
+  default_expression: not described
+  signature_silhouette: A gnarly voice from the concert stage. No body is described.
+look_summary: Voice only. Dreadknot's lead singer has a gnarly voice and is heard from the concert stage.
+  Do not generate a portrait.
+next_steps:
+- Locks decided and labeled agent_invented. No reference image yet — do not generate a still from an unlabeled
+  face.
+provenance:
+  ref_root: null
+  reference_images: []
+  policy: Every reference_images entry must be traceable to this bible's canon harvest or invented_locked
+    (labeled). Face-match measurement is a later gate.
+display_name: Dreadknot
+embodiment: voice_only
+canon_notes:
+- The lead singer is heard, not seen. Lyrics and the hypothetical shouted slogans are the band's words.
+  Do not generate a portrait.

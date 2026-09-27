@@ -1,0 +1,817 @@
+notes: snowmoon1 ch01 narration scenery, judged from the four committed sheets. Silence on a spoken line
+  means it does not author a picture.
+harvest:
+- n: 2
+  stages_phrase: Gladias was walking along a foot path, with tall trees towering on both sides.
+  scene: sc_001_022
+  framing_class: Wide establishing shot, grounded location light
+  tests:
+    photographable: a man walking a path between tall trees
+    literal: the path and the trees are the place he is in
+    scene_member: opens the Kalimar footpath
+  why: establish the path before the houses and the drone
+- n: 3
+  stages_phrase: A series of houses made out of large stone bricks lay behind the trees on both sides,
+    medieval in style but without any of the junk, dust on the ground, or other imperfections that a real
+    medieval structure would have had a thousand years earlier.
+  scene: sc_001_022
+  framing_class: Environment only, unpeopled place, grounded location light
+  tests:
+    photographable: clean stone-brick houses behind trees
+    literal: the houses, bricks, and lack of dust are the buildings as they stand
+    scene_member: the houses of the same footpath
+  why: show the clean medieval-styled houses the path runs between
+- n: 6
+  stages_phrase: He looked around, breathed in and briefly stopped to enjoy the nature, dense enough and
+    quiet enough
+  scene: sc_001_022
+  framing_class: Medium mid-shot waist-up, grounded location light
+  tests:
+    photographable: Gladias stopped on the path among dense trees
+    literal: looking around and stopping are his body in the place; the phrase stops before the thought
+    scene_member: same footpath, the Kalimar pause
+  why: hold him still in the trees before the drone arrives
+- n: 7
+  stages_phrase: a small drone flew over his head
+  scene: sc_001_022
+  framing_class: Medium mid-shot waist-up, grounded location light
+  tests:
+    photographable: a small drone passing above Gladias
+    literal: the drone is a physical toy in the air
+    scene_member: the footpath, left sidewalk side of the walk
+  why: the drone is the event that breaks the quiet
+- n: 8
+  stages_phrase: Gladias instinctively checked his watch
+  scene: sc_001_022
+  framing_class: Close-up insert, tight detail, grounded location light
+  tests:
+    photographable: his watch at his wrist as he checks it
+    literal: the watch is the object on his wrist
+    scene_member: same footpath beat as the drone
+  why: the green-checkmark watch is the prop the next lines depend on
+- n: 25
+  stages_phrase: the path transitioned into a sky bridge above a busy road, with many cars and autobuses
+    and a few autonomous delivery vehicles passing beneath him
+  scene: sc_023_037
+  framing_class: Wide establishing shot, grounded location light
+  tests:
+    photographable: a sky bridge over a road of cars, buses, and delivery vehicles
+    literal: the bridge, road, and vehicles are the place
+    scene_member: the sky-bridge scene
+  why: land the bridge and the traffic under it
+- n: 28
+  stages_phrase: whispering the sentence so softly that only his throat muscles moved and no sound at
+    all left his lips
+  scene: sc_023_037
+  framing_class: Close-up insert, tight detail, grounded location light
+  tests:
+    photographable: his throat and closed lips, no speech coming out
+    literal: the whisper and the still throat are the physical act
+    scene_member: on the bridge, the line to Emerald
+  why: show the subvocal, not a spoken sentence
+- n: 29
+  stages_phrase: The silken cloth band tightly covering Gladias's neck
+  scene: sc_023_037
+  framing_class: Close-up insert, tight detail, grounded location light
+  tests:
+    photographable: the silken band tight on his neck
+    literal: the band is a garment on his neck
+    scene_member: same bridge beat
+  why: the band is what picks the whisper up
+- n: 38
+  stages_phrase: stepped off the sky bridge
+  scene: sc_038_107
+  framing_class: Wide establishing shot, grounded location light
+  tests:
+    photographable: Gladias leaving the bridge onto the street
+    literal: stepping off the bridge is the walk
+    scene_member: first beat of the barrier street
+  why: cross from the bridge into the street he will vote on
+- n: 42
+  stages_phrase: walking beside the soundproof barrier
+  scene: sc_038_107
+  framing_class: Wide establishing shot, grounded location light
+  tests:
+    photographable: him walking along the tall barrier
+    literal: the barrier is the wall on his right
+    scene_member: the barrier street
+  why: put the barrier in frame as he starts the vote walk
+- n: 53
+  stages_phrase: 'Gladias looked at the building, the blue-grey colored Badra St #1103'
+  scene: sc_038_107
+  framing_class: Wide establishing shot, grounded location light
+  tests:
+    photographable: the blue-grey five-storey building in front of him
+    literal: the building and its color are what he is looking at
+    scene_member: Badra St on the barrier street
+  why: the building the vote is about
+- n: 54
+  stages_phrase: not too different from the other buildings on the same street
+  scene: sc_038_107
+  framing_class: Wide establishing shot, grounded location light
+  tests:
+    photographable: the row of similar buildings along the street
+    literal: the other buildings are the street he is on
+    scene_member: same street as Badra St
+  why: show that Badra St matches its neighbors
+- n: 58
+  stages_phrase: he waved his hand device, and took a look at the land tax rates that some of the other
+    nearby buildings were paying
+  scene: sc_038_107
+  framing_class: Medium mid-shot waist-up, grounded location light
+  tests:
+    photographable: Gladias waving the hand device toward nearby buildings
+    literal: the wave and the nearby buildings are physical; the rates are what is on the device
+    scene_member: the same street, the comparison beat
+  why: turn him from Badra St toward the other buildings
+- n: 65
+  stages_phrase: one building made with an architectural style mixing wood and stone, another with a garden
+    on the roof, and a third, smaller but more luxurious looking, that was shaped like an octahedron,
+    and had a beautifully arranged square garden along the perimeter of the territory with a maple tree
+    brimming with red leaves at each corner
+  scene: sc_038_107
+  framing_class: Wide establishing shot, grounded location light
+  tests:
+    photographable: 'three buildings: wood and stone, a roof garden, an octahedron with a square garden
+      and red maples'
+    literal: shaped like an octahedron is the building's geometry, not a comparison to something else
+    scene_member: the buildings to his left on this street
+  why: these are the different buildings he frames against Badra St
+  figurative_defense: The word like is the octahedron's literal shape. The frame is those three buildings
+    and the red maples, not a figure of speech.
+- n: 67
+  stages_phrase: zoomed in to another building that he could barely make out in the distance
+  scene: sc_038_107
+  framing_class: Medium mid-shot waist-up, grounded location light
+  tests:
+    photographable: the hand device aimed at a far building
+    literal: zooming at a distant building is what he does
+    scene_member: same street, looking farther down it
+  why: send the look down the street to the building the trees hide
+- n: 68
+  stages_phrase: the trees thickly lining the streets cleverly covered it up
+  scene: sc_038_107
+  framing_class: Wide establishing shot, grounded location light
+  tests:
+    photographable: street trees hiding a distant building
+    literal: the trees covering the building are the street as he sees it
+    scene_member: the same street's tree line
+  why: the trees are why he needs the device to see the building
+- n: 81
+  stages_phrase: the blue and grey building right in front of him
+  scene: sc_038_107
+  framing_class: Wide establishing shot, grounded location light
+  tests:
+    photographable: the blue-grey building filling the view in front of him
+    literal: that building is Badra St, physically in front of him
+    scene_member: back to Badra St on this street
+  why: return the frame to the building he is actually voting on
+- n: 101
+  stages_phrase: pushed the slider only a slight amount toward the right
+  scene: sc_038_107
+  framing_class: Close-up insert, tight detail, grounded location light
+  tests:
+    photographable: a finger pushing a slider slightly right
+    literal: the slider is the control on the device
+    scene_member: the vote on this street
+  why: the decision is a small push, and the picture is that push
+- n: 108
+  stages_phrase: 'an opening in the soundproof barrier: the entrance to the concert'
+  scene: sc_108_122
+  framing_class: Wide establishing shot, grounded location light
+  tests:
+    photographable: a gap in the barrier that is the concert entrance
+    literal: the opening and the entrance are the gate he arrives at
+    scene_member: the concert entrance scene
+  why: arrive at the gate
+- n: 109
+  stages_phrase: Gladias held his hand device near a circle with a glowing green outline on the entrance
+    gate
+  scene: sc_108_122
+  framing_class: Medium mid-shot waist-up, grounded location light
+  tests:
+    photographable: the device held up to a green circle on the gate
+    literal: the circle and the gate are the entrance hardware
+    scene_member: the entrance gate
+  why: the credential check is this gesture at the circle
+- n: 110
+  stages_phrase: a machine embedded in the entrance gate verified it
+  scene: sc_108_122
+  framing_class: Medium mid-shot waist-up, grounded location light
+  tests:
+    photographable: the machine set into the gate
+    literal: the machine is a physical part of the gate
+    scene_member: the same gate
+  why: the voice that says verified belongs to this machine
+- n: 114
+  stages_phrase: Gladias passed through the gate, and headed toward the main concert area
+  scene: sc_108_122
+  framing_class: Medium mid-shot waist-up, grounded location light
+  tests:
+    photographable: him walking through the gate into the crowd beyond
+    literal: passing through the gate is the walk
+    scene_member: from the gate toward the field
+  why: carry him through into the venue
+- n: 115
+  stages_phrase: a few of the attendees wearing the same signature Veridian Privacy Robe that he was wearing
+  scene: sc_108_122
+  framing_class: Wide establishing shot, grounded location light
+  tests:
+    photographable: several people in the same full-body robe as Gladias
+    literal: the robes are the clothes on the attendees and on him
+    scene_member: the crowd inside the entrance
+  why: the robe becomes visible here, on him and on others
+- n: 116
+  stages_phrase: a loose-fitting dark purple dress that covered the full body from the hood covering the
+    wearer's head down to the ankles
+  scene: sc_108_122
+  framing_class: Medium mid-shot waist-up, grounded location light
+  tests:
+    photographable: the dark purple robe, hood to ankles
+    literal: the dress, hood, and length are the garment
+    scene_member: the robes just named in this entrance
+  why: lock the robe's cut while he is still at the gate
+- n: 117
+  stages_phrase: privacy robe wearers all wore shoes of the same dark purple color
+  scene: sc_108_122
+  framing_class: Close-up insert, tight detail, grounded location light
+  tests:
+    photographable: dark purple shoes below the robe hems
+    literal: the shoes are what they wear
+    scene_member: the same entrance crowd
+  why: the shoes are part of the robe uniform
+- n: 123
+  stages_phrase: a large open field surrounded by a high soundproof barrier
+  scene: sc_123_247
+  framing_class: Wide establishing shot, grounded location light
+  tests:
+    photographable: an open field with the barrier around it
+    literal: the field and the barrier are the venue
+    scene_member: the concert field, inside the barrier
+  why: establish the field
+- n: 124
+  stages_phrase: Gladias pushed through the crowd, as the noise became louder
+  scene: sc_123_247
+  framing_class: Medium mid-shot waist-up, grounded location light
+  tests:
+    photographable: him moving through a thickening crowd
+    literal: the crowd is the people around him
+    scene_member: the field
+  why: the crowd is the way to the stage
+- n: 127
+  stages_phrase: He soon got to the concert stage area
+  scene: sc_123_247
+  framing_class: Wide establishing shot, grounded location light
+  tests:
+    photographable: the stage area at the end of his walk through the crowd
+    literal: the stage area is a place in the field
+    scene_member: the field's stage
+  why: arrive at the stage without inventing a face for the singer
+- n: 135
+  stages_phrase: Gladias checked the rubric on his hand device
+  scene: sc_123_247
+  framing_class: Medium mid-shot waist-up, grounded location light
+  tests:
+    photographable: him looking at the hand device
+    literal: the device is in his hands
+    scene_member: at the stage, the audit
+  why: the rubric is on the device he is holding, not a separate place
+- n: 168
+  stages_phrase: He pressed a side button
+  scene: sc_123_247
+  framing_class: Close-up insert, tight detail, grounded location light
+  tests:
+    photographable: a finger on the side button of the device
+    literal: the button is hardware
+    scene_member: the same device at the stage
+  why: the press is what starts Emerald listening
+- n: 172
+  stages_phrase: he simply let Emerald listen to Dreadknot sing
+  scene: sc_123_247
+  framing_class: Medium mid-shot waist-up, grounded location light
+  tests:
+    photographable: him silent, device toward the stage area
+    literal: listening is the device held up while the stage is heard
+    scene_member: the stage area
+  why: he does not speak; the picture is him letting the device listen
+- n: 182
+  stages_phrase: the audience dancing, cheering and enjoying the music
+  scene: sc_123_247
+  framing_class: Wide establishing shot, grounded location light
+  tests:
+    photographable: the crowd dancing
+    literal: dancing and cheering are what the audience is doing
+    scene_member: the field crowd
+  why: the fun he is weighing against the violent lyrics
+- n: 207
+  stages_phrase: The first song finished, and he heard them cheering
+  scene: sc_123_247
+  framing_class: Wide establishing shot, grounded location light
+  tests:
+    photographable: the crowd cheering as the song ends
+    literal: the cheer is the crowd at the end of the song
+    scene_member: the same field
+  why: the cheer is the beat before he presses Tier 3
+- n: 210
+  stages_phrase: he pressed Tier 3
+  scene: sc_123_247
+  framing_class: Close-up insert, tight detail, grounded location light
+  tests:
+    photographable: his finger pressing the Tier 3 control
+    literal: Tier 3 is the control he presses
+    scene_member: the audit on the device, still in the field
+  why: the vote is this press
+- n: 214
+  stages_phrase: Gladias's body froze in shock for a moment
+  scene: sc_123_247
+  framing_class: Medium mid-shot waist-up, grounded location light
+  tests:
+    photographable: him stopped cold in the crowd
+    literal: his body freezing is the visible reaction
+    scene_member: the field, the moment after the yell
+  why: the shout stops him
+- n: 215
+  stages_phrase: his eyes had already scanned the venue, and discovered the nearest exit
+  scene: sc_123_247
+  framing_class: Wide establishing shot, grounded location light
+  tests:
+    photographable: his eyes moving across the field toward an exit
+    literal: the venue and the exit are places he looks at; the phrase leaves out the mind
+    scene_member: the field
+  why: he is already looking for the way out
+- n: 222
+  stages_phrase: another man nearby, also wearing a privacy robe, broke and ran toward the fire exit on
+    the right
+  scene: sc_123_247
+  framing_class: Wide establishing shot, grounded location light
+  tests:
+    photographable: a robed man running to the fire exit on the right
+    literal: the man, the robe, and the fire exit are in the field
+    scene_member: the field, right side
+  why: the decoy is the run everyone watches
+- n: 223
+  stages_phrase: Everyone within ten meters took out their hand devices and pointed them at him, recording
+    video
+  scene: sc_123_247
+  framing_class: Medium mid-shot waist-up, grounded location light
+  tests:
+    photographable: a ring of hand devices aimed at the running man
+    literal: the devices and the pointing are the crowd's action
+    scene_member: around the decoy in the field
+  why: the recording is the threat the decoy draws
+- n: 227
+  stages_phrase: a large burly man, pointing a hand device straight at his face
+  scene: sc_123_247
+  framing_class: Medium mid-shot waist-up, grounded location light
+  tests:
+    photographable: a large man aiming a hand device at Gladias's face
+    literal: the man and the device are in front of him
+    scene_member: the field, in Gladias's way
+  why: the man blocking the run
+- n: 236
+  stages_phrase: Gladias snatched the man's hand device from his arm, and suddenly turned around
+  scene: sc_123_247
+  framing_class: Medium mid-shot waist-up, grounded location light
+  tests:
+    photographable: Gladias pulling the device off the man's arm and turning
+    literal: the snatch and the turn are the action
+    scene_member: the same confrontation
+  why: the theft of the device is the escape
+- n: 238
+  stages_phrase: He began to run
+  scene: sc_123_247
+  framing_class: Medium mid-shot waist-up, grounded location light
+  tests:
+    photographable: Gladias running
+    literal: running is the escape
+    scene_member: across the field toward an exit
+  why: he is moving
+- n: 241
+  stages_phrase: briefly showed screenshots of some photos and videos
+  scene: sc_123_247
+  framing_class: Close-up insert, tight detail, grounded location light
+  tests:
+    photographable: the snatched device screen showing photo and video thumbnails
+    literal: the screenshots are on the screen
+    scene_member: in his hand as he runs
+  why: the device shows what it deleted
+- n: 242
+  stages_phrase: The one on the bottom right was of Gladias's face
+  scene: sc_123_247
+  framing_class: Close-up insert, tight detail, grounded location light
+  tests:
+    photographable: a thumbnail of a face in the bottom-right of the screen
+    literal: the screenshot is a picture on the device; the sentence gives no feature of the face
+    scene_member: the same screen
+  why: one thumbnail is him, and that is all the sentence shows
+- n: 243
+  stages_phrase: The screen turned black
+  scene: sc_123_247
+  framing_class: Close-up insert, tight detail, grounded location light
+  tests:
+    photographable: the device screen gone black
+    literal: the screen going black is the device
+    scene_member: still in his hand
+  why: the evidence is gone
+- n: 244
+  stages_phrase: Gladias threw the hand device up into the air
+  scene: sc_123_247
+  framing_class: Medium mid-shot waist-up, grounded location light
+  tests:
+    photographable: the device in the air above him
+    literal: throwing the device is the action; the hope is not in this phrase
+    scene_member: the field, mid-run
+  why: he buys the chase by giving the device back to the air
+- n: 246
+  stages_phrase: his shoes, which had high heels to raise his height to the same level as other robe wearers
+    and deliberately uneven soles
+  scene: sc_123_247
+  framing_class: Close-up insert, tight detail, grounded location light
+  tests:
+    photographable: dark purple shoes with high heels and uneven soles, mid-stride
+    literal: the heels and the uneven soles are the shoes
+    scene_member: the run to the exit
+  why: the shoes are why the run is awkward, and they are part of the robe
+- n: 247
+  stages_phrase: Distracted by the rest of the commotion, the crowd seemed not to notice
+  scene: sc_123_247
+  framing_class: Wide establishing shot, grounded location light
+  tests:
+    photographable: the crowd looking at the commotion, not at him
+    literal: the crowd and the commotion are the field around the decoy
+    scene_member: the field as he reaches the exit
+  why: he gets out because the crowd is on the decoy
+- n: 248
+  stages_phrase: hopped onto a local autobus
+  scene: sc_248_269
+  framing_class: Wide establishing shot, grounded location light
+  tests:
+    photographable: Gladias boarding a local bus
+    literal: the autobus is the vehicle
+    scene_member: opens the bus scene
+  why: he is off the field and on the bus
+- n: 249
+  stages_phrase: The autobus was nearly empty
+  scene: sc_248_269
+  framing_class: Environment only, unpeopled place, grounded location light
+  tests:
+    photographable: a nearly empty bus interior
+    literal: empty seats are the bus
+    scene_member: the bus
+  why: the quiet after the crowd
+- n: 250
+  stages_phrase: two other people, both wearing privacy robes
+  scene: sc_248_269
+  framing_class: Medium mid-shot waist-up, grounded location light
+  tests:
+    photographable: two robed figures seated to his left
+    literal: the robes are what he sees; he cannot read who is inside
+    scene_member: the bus, his left
+  why: the other passengers in uniform
+- n: 253
+  stages_phrase: the advertisements on the inside walls of the autobus
+  scene: sc_248_269
+  framing_class: Medium mid-shot waist-up, grounded location light
+  tests:
+    photographable: posters on the inner walls of the bus
+    literal: the advertisements are physical posters
+    scene_member: the bus interior
+  why: turn from the passengers to the walls
+- n: 254
+  stages_phrase: a poster reminding Veridians of the importance of lifelong learning
+  scene: sc_248_269
+  framing_class: Wide establishing shot, grounded location light
+  tests:
+    photographable: the learning poster on the wall
+    literal: the poster is an object on the wall; the reminder is what it is for
+    scene_member: the bus wall
+  why: the first poster
+- n: 260
+  stages_phrase: The second advertisement was for Hydrafill, a brand selling water and various kinds of
+    drinks
+  scene: sc_248_269
+  framing_class: Wide establishing shot, grounded location light
+  tests:
+    photographable: the Hydrafill poster beside the first
+    literal: the advertisement is the second poster
+    scene_member: the same bus wall
+  why: the poster he would have voted for
+- n: 270
+  stages_phrase: Gladias stepped off the autobus
+  scene: sc_270_272
+  framing_class: Medium mid-shot waist-up, grounded location light
+  tests:
+    photographable: him stepping down from the bus onto a street
+    literal: stepping off is the arrival
+    scene_member: the street outside his house
+  why: leave the bus
+- n: 271
+  stages_phrase: a short walk along a street, he arrived at his house
+  scene: sc_270_272
+  framing_class: Wide establishing shot, grounded location light
+  tests:
+    photographable: a short street ending at his front door
+    literal: the street and the house are where he arrives
+    scene_member: the approach to the house
+  why: the house, which the text barely describes, gets one establishing frame from its lock
+- n: 272
+  stages_phrase: He opened the door
+  scene: sc_270_272
+  framing_class: Medium mid-shot waist-up, grounded location light
+  tests:
+    photographable: his hand on the opening front door
+    literal: the door is the house entrance
+    scene_member: the threshold of the approach
+  why: the cut into the house
+- n: 282
+  stages_phrase: Seila took out her hand device, and began to place the order
+  scene: sc_273_342
+  framing_class: Medium mid-shot waist-up, grounded location light
+  tests:
+    photographable: Seila with her hand device, ordering
+    literal: the device and the order are what she does
+    scene_member: the house, just inside
+  why: dinner starts on her device
+- n: 286
+  stages_phrase: Zven jumped down the stairs three steps at a time, and ran up to hug Gladias, who obliged
+  scene: sc_273_342
+  framing_class: Medium mid-shot waist-up, grounded location light
+  tests:
+    photographable: a boy jumping the stairs and hugging Gladias
+    literal: the stairs, the jump, and the hug are the action
+    scene_member: the house stairs into the room
+  why: Zven arrives
+- n: 287
+  stages_phrase: Febric, walked down more slowly, carrying his hand device in one hand, attached by a
+    cable to a larger compute box in the other
+  scene: sc_273_342
+  framing_class: Medium mid-shot waist-up, grounded location light
+  tests:
+    photographable: a teenage boy coming down the stairs with a device cabled to a compute box
+    literal: the device, cable, and box are what he carries
+    scene_member: the same stairs
+  why: Febric's silhouette is this prop pair
+- n: 296
+  stages_phrase: The bathroom door opened, and Lily slowly walked out, her eyes looking to the ground
+  scene: sc_273_342
+  framing_class: Medium mid-shot waist-up, grounded location light
+  tests:
+    photographable: a girl coming out of the bathroom, eyes down
+    literal: the door and the walk are literal
+    scene_member: the bathroom door on the house room
+  why: Lily enters looking down
+- n: 303
+  stages_phrase: Lily turned her face further away from Seila and the family
+  scene: sc_273_342
+  framing_class: Medium mid-shot waist-up, grounded location light
+  tests:
+    photographable: Lily's face turned away from the others
+    literal: turning her face away is the gesture
+    scene_member: the house room
+  why: the refusal of the embrace
+- n: 304
+  stages_phrase: She ran forward, and sat down on the couch
+  scene: sc_273_342
+  framing_class: Medium mid-shot waist-up, grounded location light
+  tests:
+    photographable: Lily running to the couch and sitting
+    literal: the couch is the furniture
+    scene_member: the house room
+  why: she leaves them for the couch
+- n: 305
+  stages_phrase: Seila sighed, and ordered Lily the number eight
+  scene: sc_273_342
+  framing_class: Medium mid-shot waist-up, grounded location light
+  tests:
+    photographable: Seila sighing, device still in hand
+    literal: the sigh is her body; the order is the device
+    scene_member: the house, after the embrace
+  why: she lets Lily go and still orders her food
+- n: 308
+  stages_phrase: On the couch, Lily took out her hand device, and began intently watching and quickly
+    tapping on the screen
+  scene: sc_273_342
+  framing_class: Medium mid-shot waist-up, grounded location light
+  tests:
+    photographable: Lily on the couch, tapping a hand device
+    literal: the couch, the device, and the tapping are visible; the game is not identifiable
+    scene_member: the couch in the house
+  why: she is gone into the screen
+- n: 325
+  stages_phrase: Gladias walked to the door, opened the door, and got a bag full of food boxes
+  scene: sc_273_342
+  framing_class: Medium mid-shot waist-up, grounded location light
+  tests:
+    photographable: him at the open door with a bag of food boxes
+    literal: the door, the bag, and the boxes are the delivery
+    scene_member: the house door
+  why: dinner arrives
+- n: 326
+  stages_phrase: He set the bag on the table, and took out and gave each person the food box with their
+    number on it
+  scene: sc_273_342
+  framing_class: Medium mid-shot waist-up, grounded location light
+  tests:
+    photographable: food boxes coming out of the bag onto the table
+    literal: the bag, table, and numbered boxes are the meal
+    scene_member: the table
+  why: the family meal is these boxes
+- n: 333
+  stages_phrase: Lily walked up to the table, and began to open her food box
+  scene: sc_273_342
+  framing_class: Medium mid-shot waist-up, grounded location light
+  tests:
+    photographable: Lily leaving the couch and opening a box at the table
+    literal: the walk and the box are literal
+    scene_member: from the couch to the table
+  why: she joins them
+- n: 335
+  stages_phrase: He took it out
+  scene: sc_273_342
+  framing_class: Close-up insert, tight detail, grounded location light
+  tests:
+    photographable: Gladias drawing the hand device out at the table
+    literal: taking the device out is the action; the sentence is four words and names that action
+    scene_member: at the table, end of dinner
+  why: the anonymous message arrives on the device in his hand
+- n: 10
+  stages_phrase: his watch had engaged
+  scene: sc_001_022
+  framing_class: Close-up insert, tight detail, grounded location light
+  tests:
+    photographable: the watch on his wrist as it reacts
+    literal: the watch is the object; the phrase stops before the protocol
+    scene_member: the same footpath, just after the drone
+  why: the watch is the picture; the authentication talk is not
+- n: 22
+  stages_phrase: playing into Gladias's ear
+  scene: sc_001_022
+  framing_class: Medium mid-shot waist-up, grounded location light
+  tests:
+    photographable: Gladias on the path with sound at his ear
+    literal: the ear and the playing are bodily; the phrase stops before the lecture
+    scene_member: still the footpath, leaving it
+  why: the audio is in his ear, not a diagram of an epidemic
+- n: 130
+  stages_phrase: Gladias took out his hand device again
+  scene: sc_123_247
+  framing_class: Close-up insert, tight detail, grounded location light
+  tests:
+    photographable: the hand device coming out in the crowd
+    literal: taking the device out is the action
+    scene_member: at the concert, after he reaches the stage
+  why: the device returns; the song he just heard is not staged
+- n: 131
+  stages_phrase: enjoy the music and hang out with their friends
+  scene: sc_123_247
+  framing_class: Wide establishing shot, grounded location light
+  tests:
+    photographable: concert-goers together in the field
+    literal: the people, the music, and the friends are the crowd as it stands
+    scene_member: the same open field
+  why: the audience is there for the music, which is the place around him
+- n: 146
+  stages_phrase: Content weakly promotes one or more of the following
+  scene: sc_123_247
+  framing_class: Close-up insert, tight detail, grounded location light
+  tests:
+    photographable: the rubric row on the hand device
+    literal: the words are the row on the screen he is reading
+    scene_member: the device already open in the field
+  why: the screen shows the tier row; the listed acts are not performed
+- n: 167
+  stages_phrase: and scrolled through them
+  scene: sc_123_247
+  framing_class: Close-up insert, tight detail, grounded location light
+  tests:
+    photographable: a thumb scrolling the device
+    literal: scrolling is the gesture
+    scene_member: the same device, precedents on it
+  why: the scroll is the picture; the slogans he did not click are not
+- n: 174
+  stages_phrase: Gladias switched the mode
+  scene: sc_123_247
+  framing_class: Close-up insert, tight detail, grounded location light
+  tests:
+    photographable: his hand changing the device mode
+    literal: switching the mode is the action
+    scene_member: still the device at the concert
+  why: the mode change is a hand on the device
+- n: 183
+  stages_phrase: They seemed to be having fun
+  scene: sc_123_247
+  framing_class: Wide establishing shot, grounded location light
+  tests:
+    photographable: the audience enjoying themselves
+    literal: the people having fun are the crowd; the phrase stops before the hatred he does not see
+    scene_member: the same field and the same crowd
+  why: show the crowd as it is, not the uprising he decides is absent
+- n: 195
+  stages_phrase: The rest of the screen was filled with chat messages
+  scene: sc_123_247
+  framing_class: Close-up insert, tight detail, grounded location light
+  tests:
+    photographable: the device screen full of a chat
+    literal: the screen and the messages are what he is looking at
+    scene_member: the device in the field
+  why: the chat fills the screen; the argument in it is not acted out
+- n: 226
+  stages_phrase: Gladias turned around, intending to run
+  scene: sc_123_247
+  framing_class: Medium mid-shot waist-up, grounded location light
+  tests:
+    photographable: Gladias turning in the crowd
+    literal: the turn is his body; the intention is not a second picture
+    scene_member: the field, just before he runs
+  why: the body turning is the shot
+  figurative_defense: The word intending names a plan. The frame is only Gladias turning.
+- n: 341
+  stages_phrase: Anonymous Rep score ≥ 200 Verified
+  scene: sc_273_342
+  framing_class: Close-up insert, tight detail, grounded location light
+  tests:
+    photographable: the message header on the device at the table
+    literal: the header is the chrome on the screen
+    scene_member: the device at the dinner table
+  why: the header is the screen; the bounty talk under it is not staged
+- n: 49
+  stages_phrase: vote on how much he liked the building
+  scene: sc_038_107
+  framing_class: Medium mid-shot waist-up, grounded location light
+  tests:
+    photographable: Gladias on the shaded street, device in hand, facing the blue-grey building
+    literal: the building is what the vote is about; sortition is not drawn
+    scene_member: Badra St on the barrier street
+  why: he is in front of the building the vote is about
+- n: 52
+  stages_phrase: making buildings that the public found appealing
+  scene: sc_038_107
+  framing_class: Wide establishing shot, grounded location light
+  tests:
+    photographable: the row of finished buildings along the street
+    literal: the buildings are standing there; profit is not a picture
+    scene_member: the same barrier street
+  why: the street of buildings is what the sentence puts in front of him
+- n: 91
+  stages_phrase: to vote not just the direction
+  scene: sc_038_107
+  framing_class: Close-up insert, tight detail, grounded location light
+  tests:
+    photographable: the vote slider on the hand device
+    literal: the direction of a vote is the slider; the proof is not drawn
+    scene_member: the device already open on Badra
+  why: the slider is the vote; the formula stays off the picture
+- n: 94
+  stages_phrase: the aeroplane building was perhaps being treated
+  scene: sc_038_107
+  framing_class: Wide establishing shot, grounded location light
+  tests:
+    photographable: the distant aviation headquarters shaped like an aeroplane
+    literal: the building is the one he is judging; harsh treatment is not staged
+    scene_member: Clearhill Ave behind the trees, same walk
+  why: the aeroplane headquarters is down the street; nothing is done to it
+- n: 97
+  stages_phrase: 'he was voting on Badra St #1103'
+  scene: sc_038_107
+  framing_class: Medium mid-shot waist-up, grounded location light
+  tests:
+    photographable: the blue-grey Badra building he turns back to
+    literal: Badra is the building in front of him
+    scene_member: Badra St, the vote already open
+  why: he corrects himself onto Badra, and Badra is the building in frame
+- n: 277
+  stages_phrase: what do we want for dinner
+  scene: sc_273_342
+  framing_class: Medium mid-shot waist-up, grounded location light
+  tests:
+    photographable: Seila and Gladias in the room as she asks about dinner
+    literal: dinner is the meal they are about to order
+    scene_member: the house, before the truck arrives
+  why: the question is the two of them in the room, not the food yet
+- n: 314
+  stages_phrase: Are we still going to stay
+  scene: sc_273_342
+  framing_class: Medium mid-shot waist-up, grounded location light
+  tests:
+    photographable: Zven at the table asking
+    literal: the question is spoken at the table; Uncle Vil is not in the house
+    scene_member: the dinner table
+  why: Zven asks from the table; Vil is not pictured
+- n: 318
+  stages_phrase: Yay, I love Uncle Vil!
+  scene: sc_273_342
+  framing_class: Medium mid-shot waist-up, grounded location light
+  tests:
+    photographable: Zven at the table, pleased
+    literal: the pleasure is his; Vil is still not in the room
+    scene_member: the same table
+  why: Zven at the table; the uncle he names is elsewhere
+- n: 322
+  stages_phrase: I love you both too
+  scene: sc_273_342
+  framing_class: Medium mid-shot waist-up, grounded location light
+  tests:
+    photographable: Febric facing Gladias and Seila at the table
+    literal: both of them are in the room with him
+    scene_member: the dinner table
+  why: Febric says it to the two adults who are sitting there

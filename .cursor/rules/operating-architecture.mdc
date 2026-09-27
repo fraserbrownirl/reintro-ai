@@ -1,0 +1,85 @@
+---
+description: >-
+  North star (script in → movie out, one pass) and operating architecture —
+  build builds, audit verifies and compounds the build skill; never mix roles.
+alwaysApply: true
+---
+
+# North star — one script in, one movie out, one pass
+
+**The product is an unattended run: source text → audited illustrated
+audiobook, no operator in the loop.** Everything else in this repo is
+instrumentation pointed at that.
+
+The *Accelerando* chapters are **training runs**, not deliverables. A chapter's
+value is what it taught the stack, so the score that matters is not how good
+that chapter looked — it is **how much steering it needed**. Judge every session
+by that:
+
+| | Counts as progress | Counts as zero |
+|---|---|---|
+| Run | Completed unattended; defects came back as rule/gate/skill edits | Came out well because someone corrected it mid-run |
+| Fix | A rule, gate, threshold, or skill edit that would catch this on **any** script | A patched cell in this chapter's YAML |
+| Brief | Short, because the rail told the agent where it stood | Long, because the agent had to be told |
+
+Corollaries an agent should act on without being asked:
+
+1. **A brief is a bug.** Needing to be told which stages are done, what the cut
+   owes, or which command is next is a defect in `config/rail.yaml` or
+   `scripts/chapter_status.py`. Fix it there — a longer prompt buys one run, a
+   fixed rail buys every run. Start any chapter task with
+   `python3 scripts/chapter_status.py N`.
+2. **Never block on the operator.** Their review is asynchronous and arrives as
+   a rule edit. A run that pauses for approval has already failed the target.
+3. **Judgment stays judged.** One-shot means the *agent* decides per item and
+   writes the decision down, not that a generator fabricates decision-shaped
+   output. Automating judgment away is not progress toward one-shot; it is the
+   failure the one-shot target exists to expose.
+4. **Every intervention is a finding.** Each time a human had to step in, name
+   the missing rule or gate before the run is called done.
+
+Distance to one-shot is the metric. It only goes down if lessons land in the
+rail, the registry, the thresholds, or the gates — never in a chapter's output.
+
+# Operating architecture (read this before acting)
+
+**Build builds. Audit verifies — and the audit's main job is improving the build
+skill from its findings, until the build one-shots.** Never mix roles in one
+session.
+
+| Role | Does | Never does |
+|---|---|---|
+| **Build** | Pipeline start→finish, all mechanical gates green. No pauses, no rejudging own output, no operator-blocking steps. Operator review is async; feedback re-enters as rule edits. | Pauses for approval; rejudges its own output; asks the operator mid-run |
+| **Audit** | Verifies finished output. **Primary deliverable: GENERAL edits** to the build skill / rules / gates encoding what it learned. Findings without a skill update are evidence without a product. | Patches build output; regenerates media; files findings without a rule/skill/gate edit; becomes the build mid-audit |
+
+## Hard rules
+
+1. **Judgment is not generatable.** Where a skill demands per-item judgment, a generator producing judgment-shaped output is a violation even if gates pass.
+2. **Gates are the floor, not the goal.** The operator's score is the real gate; optimizing the gate's check instead of the product is banned.
+3. **Parameterize, never fork.** Extend existing stage scripts with arguments.
+4. **Fix the class, not the cell.** Repair the procedure, re-derive outputs.
+5. **Skill edits stay general.** Class-level, transferable; widen before adding; no anecdotes-as-rules or instance-tuned thresholds.
+6. **Gates-green is not done.** A build completes by triggering the audit on its own tip — a fresh session in the audit role, unprompted, every build. The tip is operator-ready only after that pass; its findings become skill edits before (or alongside) the operator ever watching. Handing the operator an unaudited tip is an incomplete build, not a finished one.
+
+## Where everything lives (this repo)
+
+- **The rail (executable):** `config/rail.yaml` — stage order, artifacts,
+  commands, gates, and which stages are judgment. `python3
+  scripts/chapter_status.py N` evaluates it against a chapter and prints the
+  next command. The *why* behind each stage stays in `AGENTS.md`.
+- **Every rule (R1–R5, D1–D17, R-P1–P11, audit classes 1–29):** one record under
+  `rules/`. Edit the record, then `python3 scripts/compile_rules.py --write`.
+  `docs/*_catalog.json` are **compiled artifacts** — hand-editing one is a drift
+  FAIL, not a fix. Normative statements live in the registry; judgment guidance
+  (taste, worked examples) stays in the skills.
+- **Every threshold a gate judges by:** `config/thresholds.yaml`, each with what
+  it guards and where its value came from. Gates read it through
+  `scripts/thresholds.py`, so two gates cannot disagree about one limit.
+- **Executable examples:** `cases/<rule>/<case>/` run by `python3 -m pytest
+  tests/` — no novel text, no API key, no rendered media. A rule change ships
+  with a case that fails before it and passes after.
+- **Gates:** `scripts/validate_*.py`, `scripts/bucket_fidelity_check.py`,
+  `scripts/blind_judge_check.py` (audit instrument). Explicit tip paths
+  always; PASS/FAIL/CRASH; WARN lines are work items.
+- **Tips:** `movie/ch0N_master.yaml` pins are authoritative; deliverables
+  under `out/video/` only; commit in phase slices.

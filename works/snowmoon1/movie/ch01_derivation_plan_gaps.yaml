@@ -1,0 +1,57 @@
+package_id: snowmoon1_ch01_derivation_plan_gaps
+notes: Extra angles of pictures already in the scene, so long spoken stretches have distinct frames without a new claim.
+scenes:
+  - scene: sc_123_247
+    anchor: plate_S124_1
+    anchor_reason: He is pushing through the concert crowd. The field anchor does not contain the crowd.
+    derivations:
+      - {operator: wider, subject: the crowd around him, beat: 124, why: More of the people he is pushing through.}
+      - {operator: closer, subject: Gladias in the crowd, beat: 124, why: The push is on him.}
+  - scene: sc_123_247
+    anchor: plate_S182_1
+    anchor_reason: The audience dancing is a later moment than the empty field.
+    derivations:
+      - {operator: wider, subject: the dancing audience, beat: 182, why: The field full of people.}
+      - {operator: orbit, subject: the dancers, beat: 182, why: A second read of the same dancing.}
+  - scene: sc_123_247
+    anchor: plate_S214_1
+    anchor_reason: His body freezing is a new body state.
+    derivations:
+      - {operator: closer, subject: Gladias frozen, beat: 214, why: The freeze is on his body.}
+      - {operator: orbit, subject: Gladias frozen, beat: 214, why: The same freeze from the side.}
+  - scene: sc_123_247
+    anchor: plate_S222_1
+    anchor_reason: The decoy breaking for the fire exit is a different body.
+    derivations:
+      - {operator: wider, subject: the decoy running, beat: 222, why: The run and the exit.}
+      - {operator: orbit, subject: the decoy, beat: 222, why: The same run from the side.}
+  - scene: sc_123_247
+    anchor: plate_S227_1
+    anchor_reason: The burly man with a device in Gladias's face is a new confrontation.
+    derivations:
+      - {operator: closer, subject: the burly man, beat: 227, why: The device pointed at the face.}
+      - {operator: ots, subject: past Gladias at the man, beat: 227, why: The confrontation from Gladias's shoulder.}
+  - scene: sc_123_247
+    anchor: plate_S238_1
+    anchor_reason: Gladias running is a new action.
+    derivations:
+      - {operator: wider, subject: Gladias running, beat: 238, why: The run across the field.}
+      - {operator: orbit, subject: Gladias running, beat: 238, why: The same run from the side.}
+  - scene: sc_123_247
+    anchor: plate_S247_1
+    anchor_reason: The crowd on the commotion is the field after the snatch.
+    derivations:
+      - {operator: wider, subject: the distracted crowd, beat: 247, why: The commotion they are watching.}
+      - {operator: orbit, subject: the crowd, beat: 247, why: Around the same commotion.}
+  - scene: sc_273_342
+    anchor: plate_S286_1
+    anchor_reason: Zven jumping the stairs to hug him is not the seated table.
+    derivations:
+      - {operator: closer, subject: the hug, beat: 286, why: The hug is the beat.}
+      - {operator: orbit, subject: Zven and Gladias, beat: 286, why: The same hug from the side.}
+  - scene: sc_273_342
+    anchor: plate_S304_1
+    anchor_reason: Lily on the couch is a different seat from the table.
+    derivations:
+      - {operator: wider, subject: Lily on the couch, beat: 304, why: The couch in the room.}
+      - {operator: closer, subject: Lily on the couch, beat: 304, why: She has just sat.}

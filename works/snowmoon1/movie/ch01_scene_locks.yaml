@@ -1,0 +1,350 @@
+# snowmoon1 chapter 1 scene locks.
+# No * * * breaks in the source. Scenes are place changes on one daytime
+# outing, 3724 Snowmoon 3. Unit ranges are inclusive and cover S1–S342.
+# Colors and objects the text never names are listed under invented and
+# repeated in palette only so later stills share one look.
+
+scenes:
+
+- id: sc_001_022
+  units: [1, 22]
+  place: >
+    Foot path in the Kalimar district of Meldan, capital of Veridia. Tall
+    trees on both sides. Houses of large stone bricks behind the trees,
+    medieval in style, without junk, dust, or the wear of a real medieval
+    building. A few houses have small signs for clothing, flowers, or food.
+    Houses meld into scattered leaves, plants, and trees. A sidewalk branches
+    left; another branches right.
+  interior_exterior: exterior
+  layout: >
+    Path receding between trees and stone houses. Left sidewalk: a toy drone
+    over the path, then a young boy jumping to catch it, with a family of
+    four children, the younger two on tricycles. Right sidewalk: a bench, a
+    couple who stand to give it up, a grandmother and a small child who sit.
+    Gladias on the foot path. Emerald is an audio program in his ear, not a
+    body.
+  light: >
+    Daytime of the same walk. The sun is named only later, where the trees
+    shade the sidewalk (S40). No sky or shadow is described on this path.
+  time_of_day: daytime
+  cast:
+    - gladias
+    - drone_boy
+  props:
+    - name: toy drone
+      state: small ball with feather-like rotors on three sides; flies over Gladias, then left; his watch shows a green checkmark and learns only that it is a toy
+    - name: watch
+      state: on Gladias's wrist; green checkmark after the zero-knowledge check
+    - name: hand device
+      state: in use as Emerald's earpiece; the virus-transmission program is playing
+    - name: tricycles
+      state: ridden by the two younger children of a four-child family
+    - name: bench
+      state: couple stand and offer it; grandmother sits with a small child
+    - name: shop signs
+      state: small signs on a few houses for clothing, flowers, or food
+  palette: >
+    Pale stone bricks, green foliage, a small green checkmark. Sign colors
+    are not given.
+  invented:
+    - "Stone color (the text says large stone bricks, not a hue). Locked as pale stone."
+    - "Leaf green on this path (green is named for the shrubbery at S23, used here so the path and the shrubbery are one outing)."
+    - "Sky, weather, and clock hour. Daytime is the same walk as S40, not a separate invention."
+    - "Gladias's clothes. The privacy robe is not named until the concert. The watch is on. The neck band is not named until the bridge."
+    - "The footpath boy's face, hair, and clothes. One beat; not Zven."
+    - "Faces and clothes of the family, the grandmother, the child, and the couple."
+    - "Sign lettering beyond the words clothing, flowers, and food."
+
+- id: sc_023_037
+  units: [23, 37]
+  place: >
+    The foot path leaves the houses for thick green shrubbery, curves gently
+    upward, and becomes a sky bridge over a busy road. Cars, autobuses, and
+    a few autonomous delivery vehicles pass beneath. The road runs about two
+    kilometers and turns right. Beyond it, a mountain covered with trees.
+    Apartment buildings about fifteen storeys tall, shaped like oversized
+    medieval castle towers but with far more windows, stand on the lower
+    slope. To the right the road continues into a much higher density of
+    buildings.
+  interior_exterior: exterior
+  layout: >
+    Gladias stops in the middle of the bridge. Left and forward: the long
+    road, the rightward bend, the wooded mountain, the castle-tower
+    apartments. Right: the denser buildings. He is wearing the silken neck
+    band. He subvocalizes to Emerald and the program pauses.
+  light: >
+    A chilly breeze in his face. Daytime of the same walk. No sun angle or
+    sky color is described on the bridge.
+  time_of_day: daytime
+  cast:
+    - gladias
+  props:
+    - name: silken neck band
+      state: tight on Gladias's neck; picks up the subvocal line to Emerald
+    - name: hand device
+      state: Emerald paused while he looks
+    - name: traffic under the bridge
+      state: cars, autobuses, a few autonomous delivery vehicles
+  palette: >
+    Thick green shrubbery, trees on the mountain, the road and the towers.
+    Tower and vehicle colors are not given.
+  invented:
+    - "Bridge deck, railings, and height. The text says sky bridge and nothing about its build. Locked as a plain pedestrian deck with a simple rail."
+    - "Sky color and sun angle."
+    - "Colors of the cars, autobuses, delivery vehicles, and castle-tower apartments."
+    - "Gladias's clothes besides the neck band. The robe is still not named."
+
+- id: sc_038_107
+  units: [38, 107]
+  place: >
+    Street just off the sky bridge. Left: a row of five-storey apartment
+    buildings, walking paths, and small shops. Paths and sidewalk shaded by
+    tall green trees. Right: a tall soundproof barrier painted green and
+    blue, barely visible behind a thicker row of tall trees. He votes on
+    Badra St #1103, a five-storey blue-grey apartment building, modern and
+    tasteful, with tree-covered footpaths on both sides. Nearby he frames a
+    wood-and-stone building, a building with a roof garden, and a smaller
+    octahedron with a square garden and a red-leafed maple at each corner.
+    Far off, trees hide an aviation headquarters built to look like an
+    aeroplane, Clearhill Ave #980.
+  interior_exterior: exterior
+  layout: >
+    Gladias walking beside the barrier, hand device up. Badra St #1103 is
+    the building in front of him. The three comparison buildings are to his
+    left, nearer and visibly different. The aeroplane building is distant,
+    locked onto by the device rather than clearly seen.
+  light: Daytime. Tall green trees protect the paths and the sidewalk from the sun.
+  time_of_day: daytime
+  cast:
+    - gladias
+  props:
+    - name: hand device
+      state: >
+        buzzes with the Badra St vote card (Emerald summary, slider from -5
+        to 5, Select). He waves it at other buildings, zooms, and reads tax
+        tables. He pushes the slider slightly right and hits Select.
+    - name: soundproof barrier
+      state: tall, painted green and blue, behind a thicker row of trees, on his right
+    - name: Badra St #1103
+      state: five-storey, blue-grey, the building he is voting on, directly in front of him
+    - name: comparison buildings
+      state: wood and stone; a roof garden; an octahedron with a square perimeter garden and four red maples
+    - name: aeroplane headquarters
+      state: distant, Clearhill Ave #980, shaped like an aeroplane, mostly hidden by street trees
+  palette: >
+    Green trees, green and blue barrier, blue-grey Badra building, red maple
+    leaves, wood and stone. The aeroplane building's colors are not given.
+  invented:
+    - "Shop goods beyond various kinds of goods."
+    - "Aeroplane building colors, and the octahedron's material and color beyond its shape and garden."
+    - "Gladias's clothes. The robe is still not named."
+    - "Exact street width and how far left the three comparison buildings sit. They are the first different buildings he finds to his left."
+
+- id: sc_108_122
+  units: [108, 122]
+  place: >
+    An opening in the soundproof barrier, the concert entrance. A gate with
+    a circle outlined in glowing green. Past it, attendees. Some wear the
+    same signature Veridian Privacy Robe Gladias is wearing: a loose dark
+    purple dress, hood from the head to the ankles, dark purple shoes. Others
+    wear simple shirts, plain or with band slogans. Some walk with intent,
+    some dance, some chat, some walk calmly.
+  interior_exterior: exterior
+  layout: >
+    Barrier opening, then the gate, then the crowd he walks through toward
+    the field. The machine is embedded in the gate. Gladias holds his hand
+    device near the green circle.
+  light: >
+    Daytime of the same walk, at an opening in the barrier. No separate
+    entrance lighting is described.
+  time_of_day: daytime
+  cast:
+    - gladias
+  props:
+    - name: entrance gate
+      state: circle with a glowing green outline; a machine embedded in it says verified and learns nothing else
+    - name: hand device
+      state: held near the circle; produces a cryptographic proof
+    - name: privacy robes
+      state: on Gladias and on a few attendees; loose dark purple, hood to the ankles, matching dark purple shoes
+    - name: shirts
+      state: on the other attendees; simple, plain or with band slogans
+  palette: >
+    Green glow on the gate circle, dark purple robes and shoes, the green
+    and blue barrier he has been walking beside. Shirt colors are not given.
+  invented:
+    - "Gate build beyond the green circle and the embedded machine."
+    - "Whether the passage between gate and field is roofed."
+    - "Shirt colors and the words on the slogans."
+    - "Faces of the shirt-wearers. Robe-wearers are covered; that is the point of the robe."
+    - "Face-cover strap. He tightens it in the field, not at this gate."
+
+- id: sc_123_247
+  units: [123, 247]
+  place: >
+    A large open field inside the same high soundproof barrier, seen from
+    the inside. Concert stage area. Crowd dancing, cheering, holding up
+    hand devices. A fire exit on the right. Gladias in the robe, face cover
+    belted so the cloth separates below the nose from above the nose, shoes
+    with high heels and deliberately uneven soles.
+  interior_exterior: exterior
+  layout: >
+    Open field ringed by the barrier. Stage area where Dreadknot is heard,
+    not described as a built object. Gladias in the crowd. Someone yells
+    from behind him. A robed decoy runs to the fire exit on the right while
+    people within ten meters film him. A large burly man stands in front of
+    Gladias with a hand device aimed at his face. Gladias snatches that
+    device, throws it in the air, and runs to an exit. The exit he reaches
+    is not said to be the fire exit.
+  light: >
+    Open field on the same daytime walk. No stage lights, spots, or night
+    are described.
+  time_of_day: daytime
+  cast:
+    - gladias
+    - dreadknot
+  props:
+    - name: privacy robe
+      state: >
+        on Gladias; hood up; he tightens the front face-cover strap under
+        the nose; dark purple shoes with high heels and uneven soles
+    - name: hand device
+      state: >
+        shows the performance-tax rubric, then precedents, an Emerald
+        listening popup, a prediction-score chart, and the Tier 3 control
+        he presses
+    - name: burly man's hand device
+      state: >
+        pointed at Gladias's face, then snatched; deletes four files, shows
+        screenshots including one of Gladias's face, goes black, and is
+        thrown into the air
+    - name: fire exit
+      state: on the right; the decoy in a privacy robe runs toward it
+    - name: recording devices
+      state: hand devices pointed at the running decoy by everyone within ten meters
+  palette: >
+    Dark purple robes, daytime field, the barrier around it. The barrier's
+    green and blue paint was described from the outside.
+  invented:
+    - "Ground of the field. Locked as short grass so the open field stays one surface."
+    - "Stage build. Locked as a low platform at the far side. No lighting rig, because none is described."
+    - "Inside face of the barrier. The green and blue paint is the outside."
+    - "Dreadknot's body. Gnarly voice only; no portrait."
+    - "The yeller's body. Someone behind him; no portrait."
+    - "The burly man's face and clothes beyond large and burly."
+    - "The decoy's face. He is in a privacy robe."
+    - "The exit Gladias reaches. It is not identified with the fire exit on the right."
+    - "Features in the screenshot of Gladias's face. The text names the screenshot and no feature."
+    - "No evening and no concert lighting. Daylight is the outing."
+
+- id: sc_248_269
+  units: [248, 269]
+  place: >
+    Interior of a local autobus, nearly empty. Advertisements on the inside
+    walls. To Gladias's left, two people in privacy robes, age and gender
+    unreadable. To his right, a teenager in ordinary clothes with a backpack,
+    apparently coming home from school.
+  interior_exterior: interior
+  layout: >
+    Gladias seated. Robe-wearers on his left, the teenager on his right.
+    Two posters on the walls in front of the passengers: lifelong learning
+    on the left of its poster, Hydrafill on the left of its poster.
+  light: >
+    Bus interior in daytime. No window, lamp, or sky is described.
+  time_of_day: daytime
+  cast:
+    - gladias
+  props:
+    - name: learning poster
+      state: >
+        left side a classroom picture of a child, a middle-aged woman, and
+        a much older man reading textbooks together; right side the text
+        that school lasts until age 20
+    - name: Hydrafill poster
+      state: >
+        left side the classic yellow and green Hydrafill bottle; right side
+        the claim that the drinks are free of poisons and anti-recommended
+        substances
+    - name: teenager's backpack
+      state: worn with ordinary clothes
+  palette: >
+    Yellow and green Hydrafill bottle, dark purple robes. The bus interior
+    itself has no named colors.
+  invented:
+    - "Seat color, floor, poles, and window light. Locked as a plain daytime bus interior, pale walls, dark seats, windows showing street daylight."
+    - "The teenager's face and the cut of the ordinary clothes."
+    - "The two robe-wearers. Bodies stay hidden; the text says he cannot tell age or gender."
+    - "Poster scale and typeface."
+
+- id: sc_270_272
+  units: [270, 272]
+  place: >
+    He steps off the autobus, walks a short way along a street, and arrives
+    at his house. He opens the door.
+  interior_exterior: exterior
+  layout: >
+    Bus stop behind him, a short residential street, the front door of his
+    house in front of him. No neighbor, garden, or storey-count is given.
+  light: Daytime of the same outing. No sun or sky is described on this street.
+  time_of_day: daytime
+  cast:
+    - gladias
+  props:
+    - name: front door
+      state: closed, then opened by Gladias
+  palette: >
+    A plain residential street in the same daytime. No color is named.
+  invented:
+    - "The entire house front. Locked as a plain two-storey house, light walls, one front door. Not the medieval stone shop-houses of Kalimar; the text never says his house looks like those."
+    - "The street besides that it is a street he walks along. Locked with the same green trees as the rest of the daytime city, which this sentence does not name."
+    - "He is still in the privacy robe. No sentence has him change clothes."
+
+- id: sc_273_342
+  units: [273, 342]
+  place: >
+    Inside Gladias and Seila's house. Seila comes out of her room. Stairs.
+    A bathroom door. A couch. A table. The front door and a doorbell. They
+    eat there. Hreda is out at after-school number theory. Uncle Vil and
+    Aunt Daia are not here.
+  interior_exterior: interior
+  layout: >
+    One ground-floor room holding the front door, the table, and the couch.
+    Stairs come down into it. A bathroom door opens onto it. Seila's room
+    opens onto it. Lily goes from Seila's arms to the couch, then later to
+    the table. Gladias answers the doorbell and brings the food to the table.
+    That these share one room is inferred from those walks, not from a
+    described floor plan.
+  light: >
+    Interior during daytime. No window, lamp, or bulb is described.
+  time_of_day: daytime
+  cast:
+    - gladias
+    - seila
+    - zven
+    - febric
+    - lily
+  props:
+    - name: Seila's hand device
+      state: she orders from the Dzego food truck; later she orders Lily the number eight
+    - name: Febric's hand device and compute box
+      state: device in one hand, cable to a larger compute box in the other, as he comes down the stairs
+    - name: Lily's hand device
+      state: on the couch; she watches and taps a game
+    - name: Gladias's hand device
+      state: buzzes at the table; two messages from an anonymous verified sender
+    - name: food boxes
+      state: a bag at the door, then boxes on the table, each with its number
+    - name: doorbell and front door
+      state: rings; Gladias opens the door and takes the bag
+    - name: couch, table, stairs, bathroom door
+      state: Lily on the couch; the others wait and then eat at the table; Zven jumps three stairs at a time
+  palette: >
+    No interior color is in the text. Locked invented room: off-white walls,
+    a light wood table, a grey couch, daylight from windows.
+  invented:
+    - "That the door, table, couch, stairs, bathroom, and Seila's room share one ground-floor room. Inferred from people walking between them."
+    - "Wall color, table wood, couch grey, and windows. None of these are in the text. They are locked so the room does not change between stills."
+    - "Seila, Zven, Febric, and Lily's clothes and faces, per their bibles. Faces are invented there. Do not put Seila in a privacy robe."
+    - "Gladias stays in the privacy robe, hood and face cover included. No sentence removes it at home."
+    - "Hreda, Uncle Vil, and Aunt Daia are not in the room. Do not show them."
+    - "The game on Lily's screen and the food in the boxes. Neither is described."

@@ -1,0 +1,7 @@
+id: D2
+title: Spoken bed is the runtime
+statement: |
+  Picture track rides continuous narration/dialog VO. Do not insert silence to advance inventory or pad to a target duration — that is a slideshow. Directed pickup silence before a spoken unit is allowed under D9.
+severity: fail
+gates:
+- scripts/validate_cut.py

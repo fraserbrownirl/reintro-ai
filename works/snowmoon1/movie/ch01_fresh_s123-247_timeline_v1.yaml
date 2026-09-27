@@ -1,0 +1,2931 @@
+package_id: snowmoon1_ch01_fresh_s123-247_cut_v1
+cut: works/snowmoon1/movie/ch01_fresh_s123-247_cut_v1.yaml
+sound: null
+skill: .cursor/skills/illustrated-audiobook-cut
+unit_range:
+- 123
+- 247
+generator_stills: cursor_generate_image
+generator_tts: macos_say
+generator_sfx: null
+framing: works/snowmoon1/movie/ch01_framing.yaml
+prompt_source: description_and_judged_narration_scenery
+out: works/snowmoon1/out/video/ch01_fresh_s123-247_v1.mp4
+total_seconds: 599.131
+shot_count: 71
+inventory_plate_count: 231
+scene_brief:
+- scene: s123-247
+  units:
+  - 123
+  - 247
+  intention: The concert is the crowd, the device, and the run. Lyrics and the tax argument stay off the
+    picture.
+shots:
+- plate_id: plate_S123_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S123_1.png
+  source_unit_n: 123
+  stages_phrase: a large open field surrounded by a high soundproof barrier
+  why: establish the field
+  from_spoken: 123
+  through_spoken: 123
+  start: 0.0
+  seconds: 9.108
+  spans_spoken_units:
+  - 123
+  motion_preset: push
+  motion_requested: push
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: centre
+- plate_id: plate_S124_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S124_1.png
+  source_unit_n: 124
+  stages_phrase: Gladias pushed through the crowd, as the noise became louder
+  why: the crowd is the way to the stage
+  from_spoken: 123
+  through_spoken: 126
+  start: 9.108
+  seconds: 4.8
+  spans_spoken_units:
+  - 123
+  - 124
+  - 126
+  motion_preset: hold_breath
+  motion_requested: pull
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.0
+    anchor: faces
+- plate_id: plate_S125_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S125_1.png
+  source_unit_n: 125
+  stages_phrase: He pulled on a strap on his privacy robe's front face cover, tightening a
+  why: He pulled on a strap on his privacy robe's front face cover, tightening a
+  from_spoken: 126
+  through_spoken: 126
+  start: 13.908
+  seconds: 7.324
+  spans_spoken_units:
+  - 126
+  motion_preset: hold_breath
+  motion_requested: pan_r
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.0
+    anchor: faces
+- plate_id: plate_S127_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S127_1.png
+  source_unit_n: 127
+  stages_phrase: He soon got to the concert stage area
+  why: arrive at the stage without inventing a face for the singer
+  from_spoken: 126
+  through_spoken: 129
+  start: 21.232
+  seconds: 11.5
+  spans_spoken_units:
+  - 126
+  - 127
+  - 128
+  - 129
+  motion_preset: pan_l
+  motion_requested: pan_l
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: centre
+- plate_id: plate_S130_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S130_1.png
+  source_unit_n: 130
+  stages_phrase: Gladias took out his hand device again
+  why: the device returns; the song he just heard is not staged
+  from_spoken: 129
+  through_spoken: 131
+  start: 32.732
+  seconds: 5.728
+  spans_spoken_units:
+  - 129
+  - 130
+  - 131
+  motion_preset: hold_breath
+  motion_requested: drift_up
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.0
+    anchor: faces
+- plate_id: plate_S131_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S131_1.png
+  source_unit_n: 131
+  stages_phrase: enjoy the music and hang out with their friends
+  why: the audience is there for the music, which is the place around him
+  from_spoken: 131
+  through_spoken: 132
+  start: 38.46
+  seconds: 5.75
+  spans_spoken_units:
+  - 131
+  - 132
+  motion_preset: hold_breath
+  motion_requested: hold_breath
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: centre
+- plate_id: plate_S247_3
+  plate: works/snowmoon1/out/ch01/stills/plate_S247_3.png
+  source_unit_n: 247
+  stages_phrase: Distracted by the rest of the commotion, the crowd seemed not to notice
+  why: the crowd, orbit keeps the room while these lines name nothing a camera can take
+  from_spoken: 132
+  through_spoken: 132
+  start: 44.21
+  seconds: 5.75
+  spans_spoken_units:
+  - 132
+  motion_preset: push
+  motion_requested: push
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: faces
+- plate_id: plate_S123_2
+  plate: works/snowmoon1/out/ch01/stills/plate_S123_2.png
+  source_unit_n: 123
+  stages_phrase: a large open field surrounded by a high soundproof barrier
+  why: the field and the barrier, wider keeps the room while these lines name nothing a camera can take
+  from_spoken: 132
+  through_spoken: 133
+  start: 49.96
+  seconds: 11.5
+  spans_spoken_units:
+  - 132
+  - 133
+  motion_preset: pull
+  motion_requested: pull
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: centre
+- plate_id: plate_S123_3
+  plate: works/snowmoon1/out/ch01/stills/plate_S123_3.png
+  source_unit_n: 123
+  stages_phrase: a large open field surrounded by a high soundproof barrier
+  why: the field with no one, empty keeps the room while these lines name nothing a camera can take
+  from_spoken: 133
+  through_spoken: 133
+  start: 61.46
+  seconds: 2.239
+  spans_spoken_units:
+  - 133
+  motion_preset: pan_r
+  motion_requested: pan_r
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: faces
+- plate_id: plate_S136_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S136_1.png
+  source_unit_n: 136
+  stages_phrase: Basic summary
+  why: Basic summary
+  from_spoken: 134
+  through_spoken: 134
+  start: 63.699
+  seconds: 4.419
+  spans_spoken_units:
+  - 134
+  motion_preset: hold_breath
+  motion_requested: pan_l
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.0
+    anchor: faces
+- plate_id: plate_S135_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S135_1.png
+  source_unit_n: 135
+  stages_phrase: Gladias checked the rubric on his hand device
+  why: the rubric is on the device he is holding, not a separate place
+  from_spoken: 134
+  through_spoken: 138
+  start: 68.118
+  seconds: 5.75
+  spans_spoken_units:
+  - 134
+  - 135
+  - 138
+  motion_preset: hold_breath
+  motion_requested: drift_up
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.0213
+    anchor: faces
+- plate_id: plate_S169_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S169_1.png
+  source_unit_n: 169
+  stages_phrase: 'A small popup appeared on the top right:'
+  why: 'A small popup appeared on the top right: keeps the room while these lines name nothing a camera
+    can take'
+  from_spoken: 138
+  through_spoken: 138
+  start: 73.868
+  seconds: 5.75
+  spans_spoken_units:
+  - 138
+  motion_preset: hold_breath
+  motion_requested: hold_breath
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: centre
+- plate_id: plate_S137_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S137_1.png
+  source_unit_n: 137
+  stages_phrase: Tier | Criteria | Tax rate
+  why: Tier | Criteria | Tax rate
+  from_spoken: 138
+  through_spoken: 140
+  start: 79.618
+  seconds: 11.5
+  spans_spoken_units:
+  - 138
+  - 139
+  - 140
+  motion_preset: hold_breath
+  motion_requested: push
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.0
+    anchor: faces
+- plate_id: plate_S123_4
+  plate: works/snowmoon1/out/ch01/stills/plate_S123_4.png
+  source_unit_n: 123
+  stages_phrase: a large open field surrounded by a high soundproof barrier
+  why: three-quarter across the field, orbit keeps the room while these lines name nothing a camera can
+    take
+  from_spoken: 140
+  through_spoken: 141
+  start: 91.118
+  seconds: 11.5
+  spans_spoken_units:
+  - 140
+  - 141
+  motion_preset: pull
+  motion_requested: pull
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: centre
+- plate_id: plate_S123_5
+  plate: works/snowmoon1/out/ch01/stills/plate_S123_5.png
+  source_unit_n: 123
+  stages_phrase: a large open field surrounded by a high soundproof barrier
+  why: the barrier across the field, depth keeps the room while these lines name nothing a camera can
+    take
+  from_spoken: 141
+  through_spoken: 143
+  start: 102.618
+  seconds: 7.785
+  spans_spoken_units:
+  - 141
+  - 142
+  - 143
+  motion_preset: pan_r
+  motion_requested: pan_r
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: faces
+- plate_id: plate_S146_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S146_1.png
+  source_unit_n: 146
+  stages_phrase: Content weakly promotes one or more of the following
+  why: the screen shows the tier row; the listed acts are not performed
+  from_spoken: 144
+  through_spoken: 146
+  start: 110.403
+  seconds: 11.5
+  spans_spoken_units:
+  - 144
+  - 145
+  - 146
+  motion_preset: hold_breath
+  motion_requested: pan_l
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.0
+    anchor: faces
+- plate_id: plate_S146_2
+  plate: works/snowmoon1/out/ch01/stills/plate_S146_2.png
+  source_unit_n: 146
+  stages_phrase: Content weakly promotes one or more of the following
+  why: the hand device in the crowd, wider keeps the room while these lines name nothing a camera can
+    take
+  from_spoken: 146
+  through_spoken: 147
+  start: 121.903
+  seconds: 11.5
+  spans_spoken_units:
+  - 146
+  - 147
+  motion_preset: drift_up
+  motion_requested: drift_up
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.0821
+    anchor: faces
+- plate_id: plate_S123_6
+  plate: works/snowmoon1/out/ch01/stills/plate_S123_6.png
+  source_unit_n: 123
+  stages_phrase: a large open field surrounded by a high soundproof barrier
+  why: the open field grass, closer keeps the room while these lines name nothing a camera can take
+  from_spoken: 147
+  through_spoken: 148
+  start: 133.403
+  seconds: 11.5
+  spans_spoken_units:
+  - 147
+  - 148
+  motion_preset: hold_breath
+  motion_requested: hold_breath
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.0487
+    anchor: faces
+- plate_id: plate_S123_7
+  plate: works/snowmoon1/out/ch01/stills/plate_S123_7.png
+  source_unit_n: 123
+  stages_phrase: a large open field surrounded by a high soundproof barrier
+  why: the grass underfoot, insert keeps the room while these lines name nothing a camera can take
+  from_spoken: 148
+  through_spoken: 148
+  start: 144.903
+  seconds: 5.025
+  spans_spoken_units:
+  - 148
+  motion_preset: hold_breath
+  motion_requested: push
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.0
+    anchor: faces
+- plate_id: plate_S151_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S151_1.png
+  source_unit_n: 151
+  stages_phrase: View relevant precedents Back
+  why: View relevant precedents Back
+  from_spoken: 149
+  through_spoken: 152
+  start: 149.928
+  seconds: 11.5
+  spans_spoken_units:
+  - 149
+  - 150
+  - 152
+  motion_preset: pull
+  motion_requested: pull
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: faces
+- plate_id: plate_S123_8
+  plate: works/snowmoon1/out/ch01/stills/plate_S123_8.png
+  source_unit_n: 123
+  stages_phrase: a large open field surrounded by a high soundproof barrier
+  why: the field ahead of him, ots keeps the room while these lines name nothing a camera can take
+  from_spoken: 152
+  through_spoken: 156
+  start: 161.428
+  seconds: 11.5
+  spans_spoken_units:
+  - 152
+  - 153
+  - 154
+  - 155
+  - 156
+  motion_preset: pan_r
+  motion_requested: pan_r
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: centre
+- plate_id: plate_S124_2
+  plate: works/snowmoon1/out/ch01/stills/plate_S124_2.png
+  source_unit_n: 124
+  stages_phrase: Gladias pushed through the crowd, as the noise became louder
+  why: the crowd around him, wider keeps the room while these lines name nothing a camera can take
+  from_spoken: 156
+  through_spoken: 158
+  start: 172.928
+  seconds: 11.5
+  spans_spoken_units:
+  - 156
+  - 157
+  - 158
+  motion_preset: pan_l
+  motion_requested: pan_l
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: faces
+- plate_id: plate_S124_3
+  plate: works/snowmoon1/out/ch01/stills/plate_S124_3.png
+  source_unit_n: 124
+  stages_phrase: Gladias pushed through the crowd, as the noise became louder
+  why: Gladias in the crowd, closer keeps the room while these lines name nothing a camera can take
+  from_spoken: 158
+  through_spoken: 160
+  start: 184.428
+  seconds: 11.5
+  spans_spoken_units:
+  - 158
+  - 159
+  - 160
+  motion_preset: drift_up
+  motion_requested: drift_up
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: faces
+- plate_id: plate_S131_2
+  plate: works/snowmoon1/out/ch01/stills/plate_S131_2.png
+  source_unit_n: 131
+  stages_phrase: enjoy the music and hang out with their friends
+  why: the crowd in the field, wider keeps the room while these lines name nothing a camera can take
+  from_spoken: 160
+  through_spoken: 161
+  start: 195.928
+  seconds: 11.5
+  spans_spoken_units:
+  - 160
+  - 161
+  motion_preset: hold_breath
+  motion_requested: hold_breath
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: centre
+- plate_id: plate_S131_3
+  plate: works/snowmoon1/out/ch01/stills/plate_S131_3.png
+  source_unit_n: 131
+  stages_phrase: enjoy the music and hang out with their friends
+  why: the crowd, orbit keeps the room while these lines name nothing a camera can take
+  from_spoken: 161
+  through_spoken: 163
+  start: 207.428
+  seconds: 11.5
+  spans_spoken_units:
+  - 161
+  - 162
+  - 163
+  motion_preset: push
+  motion_requested: push
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: faces
+- plate_id: plate_S131_4
+  plate: works/snowmoon1/out/ch01/stills/plate_S131_4.png
+  source_unit_n: 131
+  stages_phrase: enjoy the music and hang out with their friends
+  why: the field beside the crowd, empty keeps the room while these lines name nothing a camera can take
+  from_spoken: 163
+  through_spoken: 164
+  start: 218.928
+  seconds: 3.376
+  spans_spoken_units:
+  - 163
+  - 164
+  motion_preset: pull
+  motion_requested: pull
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: faces
+- plate_id: plate_S167_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S167_1.png
+  source_unit_n: 167
+  stages_phrase: and scrolled through them
+  why: the scroll is the picture; the slogans he did not click are not
+  from_spoken: 165
+  through_spoken: 168
+  start: 222.304
+  seconds: 6.295
+  spans_spoken_units:
+  - 165
+  - 166
+  - 167
+  - 168
+  motion_preset: pan_r
+  motion_requested: pan_r
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: centre
+- plate_id: plate_S168_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S168_1.png
+  source_unit_n: 168
+  stages_phrase: He pressed a side button
+  why: the press is what starts Emerald listening
+  from_spoken: 170
+  through_spoken: 170
+  start: 228.599
+  seconds: 1.932
+  spans_spoken_units:
+  - 170
+  motion_preset: hold_breath
+  motion_requested: pan_l
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.0
+    anchor: faces
+- plate_id: plate_S172_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S172_1.png
+  source_unit_n: 172
+  stages_phrase: he simply let Emerald listen to Dreadknot sing
+  why: he does not speak; the picture is him letting the device listen
+  from_spoken: 172
+  through_spoken: 173
+  start: 230.531
+  seconds: 10.232
+  spans_spoken_units:
+  - 172
+  - 173
+  motion_preset: hold_breath
+  motion_requested: drift_up
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.0108
+    anchor: faces
+- plate_id: plate_S174_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S174_1.png
+  source_unit_n: 174
+  stages_phrase: Gladias switched the mode
+  why: the mode change is a hand on the device
+  from_spoken: 173
+  through_spoken: 177
+  start: 240.763
+  seconds: 11.5
+  spans_spoken_units:
+  - 173
+  - 174
+  - 175
+  - 176
+  - 177
+  motion_preset: hold_breath
+  motion_requested: hold_breath
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.0
+    anchor: faces
+- plate_id: plate_S146_3
+  plate: works/snowmoon1/out/ch01/stills/plate_S146_3.png
+  source_unit_n: 146
+  stages_phrase: Content weakly promotes one or more of the following
+  why: the device screen, closer keeps the room while these lines name nothing a camera can take
+  from_spoken: 177
+  through_spoken: 178
+  start: 252.263
+  seconds: 11.5
+  spans_spoken_units:
+  - 177
+  - 178
+  motion_preset: hold_breath
+  motion_requested: push
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.0
+    anchor: faces
+- plate_id: plate_S146_4
+  plate: works/snowmoon1/out/ch01/stills/plate_S146_4.png
+  source_unit_n: 146
+  stages_phrase: Content weakly promotes one or more of the following
+  why: the thumb on the device, insert keeps the room while these lines name nothing a camera can take
+  from_spoken: 178
+  through_spoken: 181
+  start: 263.763
+  seconds: 11.5
+  spans_spoken_units:
+  - 178
+  - 179
+  - 180
+  - 181
+  motion_preset: hold_breath
+  motion_requested: pull
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.0
+    anchor: faces
+- plate_id: plate_S182_2
+  plate: works/snowmoon1/out/ch01/stills/plate_S182_2.png
+  source_unit_n: 182
+  stages_phrase: the audience dancing, cheering and enjoying the music
+  why: the dancing audience, wider keeps the room while these lines name nothing a camera can take
+  from_spoken: 181
+  through_spoken: 181
+  start: 275.263
+  seconds: 1.787
+  spans_spoken_units:
+  - 181
+  motion_preset: pan_r
+  motion_requested: pan_r
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: centre
+- plate_id: plate_S182_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S182_1.png
+  source_unit_n: 182
+  stages_phrase: the audience dancing, cheering and enjoying the music
+  why: the fun he is weighing against the violent lyrics
+  from_spoken: 181
+  through_spoken: 183
+  start: 277.05
+  seconds: 11.5
+  spans_spoken_units:
+  - 181
+  - 182
+  - 183
+  motion_preset: pan_l
+  motion_requested: pan_l
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: centre
+- plate_id: plate_S183_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S183_1.png
+  source_unit_n: 183
+  stages_phrase: They seemed to be having fun
+  why: show the crowd as it is, not the uprising he decides is absent
+  from_spoken: 183
+  through_spoken: 184
+  start: 288.55
+  seconds: 11.5
+  spans_spoken_units:
+  - 183
+  - 184
+  motion_preset: drift_up
+  motion_requested: drift_up
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: centre
+- plate_id: plate_S182_3
+  plate: works/snowmoon1/out/ch01/stills/plate_S182_3.png
+  source_unit_n: 182
+  stages_phrase: the audience dancing, cheering and enjoying the music
+  why: the dancers, orbit keeps the room while these lines name nothing a camera can take
+  from_spoken: 184
+  through_spoken: 185
+  start: 300.05
+  seconds: 11.5
+  spans_spoken_units:
+  - 184
+  - 185
+  motion_preset: hold_breath
+  motion_requested: hold_breath
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: faces
+- plate_id: plate_S195_2
+  plate: works/snowmoon1/out/ch01/stills/plate_S195_2.png
+  source_unit_n: 195
+  stages_phrase: The rest of the screen was filled with chat messages
+  why: the device among the crowd, wider keeps the room while these lines name nothing a camera can take
+  from_spoken: 185
+  through_spoken: 185
+  start: 311.55
+  seconds: 1.326
+  spans_spoken_units:
+  - 185
+  motion_preset: push
+  motion_requested: push
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: faces
+- plate_id: plate_S188_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S188_1.png
+  source_unit_n: 188
+  stages_phrase: Gladias looked down at his hand device.
+  why: Gladias looked down at his hand device.
+  from_spoken: 186
+  through_spoken: 187
+  start: 312.876
+  seconds: 11.5
+  spans_spoken_units:
+  - 186
+  - 187
+  motion_preset: hold_breath
+  motion_requested: pull
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.0
+    anchor: faces
+- plate_id: plate_S189_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S189_1.png
+  source_unit_n: 189
+  stages_phrase: Prediction score 50 60 70 80 90 100 3722 3723 3724 92
+  why: Prediction score 50 60 70 80 90 100 3722 3723 3724 92
+  from_spoken: 187
+  through_spoken: 192
+  start: 324.376
+  seconds: 11.5
+  spans_spoken_units:
+  - 187
+  - 190
+  - 191
+  - 192
+  motion_preset: pan_r
+  motion_requested: pan_r
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: centre
+- plate_id: plate_S195_3
+  plate: works/snowmoon1/out/ch01/stills/plate_S195_3.png
+  source_unit_n: 195
+  stages_phrase: The rest of the screen was filled with chat messages
+  why: the device, orbit keeps the room while these lines name nothing a camera can take
+  from_spoken: 192
+  through_spoken: 193
+  start: 335.876
+  seconds: 9.659
+  spans_spoken_units:
+  - 192
+  - 193
+  motion_preset: pan_l
+  motion_requested: pan_l
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.0306
+    anchor: faces
+- plate_id: plate_S195_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S195_1.png
+  source_unit_n: 195
+  stages_phrase: The rest of the screen was filled with chat messages
+  why: the chat fills the screen; the argument in it is not acted out
+  from_spoken: 193
+  through_spoken: 196
+  start: 345.535
+  seconds: 11.5
+  spans_spoken_units:
+  - 193
+  - 194
+  - 195
+  - 196
+  motion_preset: drift_up
+  motion_requested: drift_up
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: centre
+- plate_id: plate_S195_4
+  plate: works/snowmoon1/out/ch01/stills/plate_S195_4.png
+  source_unit_n: 195
+  stages_phrase: The rest of the screen was filled with chat messages
+  why: the message screen, closer keeps the room while these lines name nothing a camera can take
+  from_spoken: 196
+  through_spoken: 196
+  start: 357.035
+  seconds: 3.573
+  spans_spoken_units:
+  - 196
+  motion_preset: hold_breath
+  motion_requested: hold_breath
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.0582
+    anchor: faces
+- plate_id: plate_S199_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S199_1.png
+  source_unit_n: 199
+  stages_phrase: Gladias sighed.
+  why: Gladias sighed.
+  from_spoken: 197
+  through_spoken: 200
+  start: 360.608
+  seconds: 11.5
+  spans_spoken_units:
+  - 197
+  - 198
+  - 200
+  motion_preset: push
+  motion_requested: push
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: faces
+- plate_id: plate_S214_2
+  plate: works/snowmoon1/out/ch01/stills/plate_S214_2.png
+  source_unit_n: 214
+  stages_phrase: Gladias's body froze in shock for a moment
+  why: Gladias frozen, closer keeps the room while these lines name nothing a camera can take
+  from_spoken: 200
+  through_spoken: 201
+  start: 372.108
+  seconds: 11.5
+  spans_spoken_units:
+  - 200
+  - 201
+  motion_preset: hold_breath
+  motion_requested: pull
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.0
+    anchor: faces
+- plate_id: plate_S214_3
+  plate: works/snowmoon1/out/ch01/stills/plate_S214_3.png
+  source_unit_n: 214
+  stages_phrase: Gladias's body froze in shock for a moment
+  why: Gladias frozen, orbit keeps the room while these lines name nothing a camera can take
+  from_spoken: 201
+  through_spoken: 202
+  start: 383.608
+  seconds: 11.5
+  spans_spoken_units:
+  - 201
+  - 202
+  motion_preset: hold_breath
+  motion_requested: pan_r
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.0
+    anchor: faces
+- plate_id: plate_S222_2
+  plate: works/snowmoon1/out/ch01/stills/plate_S222_2.png
+  source_unit_n: 222
+  stages_phrase: another man nearby, also wearing a privacy robe, broke and ran toward the fire exit on
+    the right
+  why: the decoy running, wider keeps the room while these lines name nothing a camera can take
+  from_spoken: 202
+  through_spoken: 203
+  start: 395.108
+  seconds: 11.5
+  spans_spoken_units:
+  - 202
+  - 203
+  motion_preset: pan_l
+  motion_requested: pan_l
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: faces
+- plate_id: plate_S222_3
+  plate: works/snowmoon1/out/ch01/stills/plate_S222_3.png
+  source_unit_n: 222
+  stages_phrase: another man nearby, also wearing a privacy robe, broke and ran toward the fire exit on
+    the right
+  why: the decoy, orbit keeps the room while these lines name nothing a camera can take
+  from_spoken: 203
+  through_spoken: 203
+  start: 406.608
+  seconds: 2.367
+  spans_spoken_units:
+  - 203
+  motion_preset: drift_up
+  motion_requested: drift_up
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.006
+    anchor: faces
+- plate_id: plate_S206_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S206_1.png
+  source_unit_n: 206
+  stages_phrase: Gladias looked around once more at the crowd.
+  why: Gladias looked around once more at the crowd.
+  from_spoken: 204
+  through_spoken: 205
+  start: 408.975
+  seconds: 2.783
+  spans_spoken_units:
+  - 204
+  - 205
+  motion_preset: hold_breath
+  motion_requested: hold_breath
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: centre
+- plate_id: plate_S207_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S207_1.png
+  source_unit_n: 207
+  stages_phrase: The first song finished, and he heard them cheering
+  why: the cheer is the beat before he presses Tier 3
+  from_spoken: 205
+  through_spoken: 208
+  start: 411.758
+  seconds: 4.8
+  spans_spoken_units:
+  - 205
+  - 207
+  - 208
+  motion_preset: push
+  motion_requested: push
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: centre
+- plate_id: plate_S210_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S210_1.png
+  source_unit_n: 210
+  stages_phrase: he pressed Tier 3
+  why: the vote is this press
+  from_spoken: 208
+  through_spoken: 212
+  start: 416.558
+  seconds: 11.5
+  spans_spoken_units:
+  - 208
+  - 209
+  - 210
+  - 211
+  - 212
+  motion_preset: hold_breath
+  motion_requested: pull
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.0
+    anchor: faces
+- plate_id: plate_S214_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S214_1.png
+  source_unit_n: 214
+  stages_phrase: Gladias's body froze in shock for a moment
+  why: the shout stops him
+  from_spoken: 212
+  through_spoken: 215
+  start: 428.058
+  seconds: 8.548
+  spans_spoken_units:
+  - 212
+  - 213
+  - 214
+  - 215
+  motion_preset: hold_breath
+  motion_requested: pan_r
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.0
+    anchor: faces
+- plate_id: plate_S215_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S215_1.png
+  source_unit_n: 215
+  stages_phrase: his eyes had already scanned the venue, and discovered the nearest exit
+  why: he is already looking for the way out
+  from_spoken: 215
+  through_spoken: 217
+  start: 436.606
+  seconds: 11.5
+  spans_spoken_units:
+  - 215
+  - 216
+  - 217
+  motion_preset: pan_l
+  motion_requested: pan_l
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: centre
+- plate_id: plate_S227_2
+  plate: works/snowmoon1/out/ch01/stills/plate_S227_2.png
+  source_unit_n: 227
+  stages_phrase: a large burly man, pointing a hand device straight at his face
+  why: the burly man, closer keeps the room while these lines name nothing a camera can take
+  from_spoken: 217
+  through_spoken: 219
+  start: 448.106
+  seconds: 11.5
+  spans_spoken_units:
+  - 217
+  - 218
+  - 219
+  motion_preset: hold_breath
+  motion_requested: drift_up
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.0087
+    anchor: faces
+- plate_id: plate_S227_3
+  plate: works/snowmoon1/out/ch01/stills/plate_S227_3.png
+  source_unit_n: 227
+  stages_phrase: a large burly man, pointing a hand device straight at his face
+  why: past Gladias at the man, ots keeps the room while these lines name nothing a camera can take
+  from_spoken: 219
+  through_spoken: 220
+  start: 459.606
+  seconds: 11.5
+  spans_spoken_units:
+  - 219
+  - 220
+  motion_preset: hold_breath
+  motion_requested: hold_breath
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: faces
+- plate_id: plate_S238_2
+  plate: works/snowmoon1/out/ch01/stills/plate_S238_2.png
+  source_unit_n: 238
+  stages_phrase: He began to run
+  why: Gladias running, wider keeps the room while these lines name nothing a camera can take
+  from_spoken: 220
+  through_spoken: 221
+  start: 471.106
+  seconds: 8.286
+  spans_spoken_units:
+  - 220
+  - 221
+  motion_preset: hold_breath
+  motion_requested: push
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.0
+    anchor: faces
+- plate_id: plate_S222_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S222_1.png
+  source_unit_n: 222
+  stages_phrase: another man nearby, also wearing a privacy robe, broke and ran toward the fire exit on
+    the right
+  why: the decoy is the run everyone watches
+  from_spoken: 221
+  through_spoken: 222
+  start: 479.392
+  seconds: 11.5
+  spans_spoken_units:
+  - 221
+  - 222
+  motion_preset: pull
+  motion_requested: pull
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: centre
+- plate_id: plate_S223_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S223_1.png
+  source_unit_n: 223
+  stages_phrase: Everyone within ten meters took out their hand devices and pointed them at him, recording
+    video
+  why: the recording is the threat the decoy draws
+  from_spoken: 222
+  through_spoken: 224
+  start: 490.892
+  seconds: 11.5
+  spans_spoken_units:
+  - 222
+  - 223
+  - 224
+  motion_preset: pan_r
+  motion_requested: pan_r
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: centre
+- plate_id: plate_S238_3
+  plate: works/snowmoon1/out/ch01/stills/plate_S238_3.png
+  source_unit_n: 238
+  stages_phrase: He began to run
+  why: Gladias running, orbit keeps the room while these lines name nothing a camera can take
+  from_spoken: 224
+  through_spoken: 224
+  start: 502.392
+  seconds: 1.635
+  spans_spoken_units:
+  - 224
+  motion_preset: pan_l
+  motion_requested: pan_l
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: faces
+- plate_id: plate_S226_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S226_1.png
+  source_unit_n: 226
+  stages_phrase: Gladias turned around, intending to run
+  why: the body turning is the shot
+  from_spoken: 224
+  through_spoken: 227
+  start: 504.027
+  seconds: 11.5
+  spans_spoken_units:
+  - 224
+  - 225
+  - 226
+  - 227
+  motion_preset: hold_breath
+  motion_requested: drift_up
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.0
+    anchor: faces
+- plate_id: plate_S227_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S227_1.png
+  source_unit_n: 227
+  stages_phrase: a large burly man, pointing a hand device straight at his face
+  why: the man blocking the run
+  from_spoken: 227
+  through_spoken: 230
+  start: 515.527
+  seconds: 11.5
+  spans_spoken_units:
+  - 227
+  - 228
+  - 229
+  - 230
+  motion_preset: hold_breath
+  motion_requested: hold_breath
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.0
+    anchor: faces
+- plate_id: plate_S232_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S232_1.png
+  source_unit_n: 232
+  stages_phrase: Gladias looked toward the right.
+  why: Gladias looked toward the right.
+  from_spoken: 230
+  through_spoken: 231
+  start: 527.027
+  seconds: 11.5
+  spans_spoken_units:
+  - 230
+  - 231
+  motion_preset: hold_breath
+  motion_requested: push
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.0
+    anchor: faces
+- plate_id: plate_S247_2
+  plate: works/snowmoon1/out/ch01/stills/plate_S247_2.png
+  source_unit_n: 247
+  stages_phrase: Distracted by the rest of the commotion, the crowd seemed not to notice
+  why: the distracted crowd, wider keeps the room while these lines name nothing a camera can take
+  from_spoken: 231
+  through_spoken: 233
+  start: 538.527
+  seconds: 7.343
+  spans_spoken_units:
+  - 231
+  - 233
+  motion_preset: pull
+  motion_requested: pull
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: centre
+- plate_id: plate_S236_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S236_1.png
+  source_unit_n: 236
+  stages_phrase: Gladias snatched the man's hand device from his arm, and suddenly turned around
+  why: the theft of the device is the escape
+  from_spoken: 236
+  through_spoken: 236
+  start: 545.87
+  seconds: 5.5
+  spans_spoken_units:
+  - 236
+  motion_preset: pan_r
+  motion_requested: pan_r
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.0893
+    anchor: faces
+- plate_id: plate_S235_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S235_1.png
+  source_unit_n: 235
+  stages_phrase: The man, confused, looked to where Gladias was looking.
+  why: The man, confused, looked to where Gladias was looking.
+  from_spoken: 236
+  through_spoken: 237
+  start: 551.37
+  seconds: 5.576
+  spans_spoken_units:
+  - 236
+  - 237
+  motion_preset: pan_l
+  motion_requested: pan_l
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: centre
+- plate_id: plate_S238_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S238_1.png
+  source_unit_n: 238
+  stages_phrase: He began to run
+  why: he is moving
+  from_spoken: 237
+  through_spoken: 240
+  start: 556.946
+  seconds: 4.8
+  spans_spoken_units:
+  - 237
+  - 238
+  - 239
+  - 240
+  motion_preset: hold_breath
+  motion_requested: drift_up
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.0969
+    anchor: faces
+- plate_id: plate_S241_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S241_1.png
+  source_unit_n: 241
+  stages_phrase: briefly showed screenshots of some photos and videos
+  why: the device shows what it deleted
+  from_spoken: 240
+  through_spoken: 242
+  start: 561.746
+  seconds: 6.417
+  spans_spoken_units:
+  - 240
+  - 241
+  - 242
+  motion_preset: hold_breath
+  motion_requested: hold_breath
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.0
+    anchor: faces
+- plate_id: plate_S242_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S242_1.png
+  source_unit_n: 242
+  stages_phrase: The one on the bottom right was of Gladias's face
+  why: one thumbnail is him, and that is all the sentence shows
+  from_spoken: 242
+  through_spoken: 243
+  start: 568.163
+  seconds: 3.301
+  spans_spoken_units:
+  - 242
+  - 243
+  motion_preset: hold_breath
+  motion_requested: push
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.0
+    anchor: faces
+- plate_id: plate_S243_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S243_1.png
+  source_unit_n: 243
+  stages_phrase: The screen turned black
+  why: the evidence is gone
+  from_spoken: 243
+  through_spoken: 244
+  start: 571.464
+  seconds: 3.314
+  spans_spoken_units:
+  - 243
+  - 244
+  motion_preset: hold_breath
+  motion_requested: pull
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.0
+    anchor: faces
+- plate_id: plate_S244_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S244_1.png
+  source_unit_n: 244
+  stages_phrase: Gladias threw the hand device up into the air
+  why: he buys the chase by giving the device back to the air
+  from_spoken: 244
+  through_spoken: 244
+  start: 574.778
+  seconds: 1.622
+  spans_spoken_units:
+  - 244
+  motion_preset: pan_r
+  motion_requested: pan_r
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: centre
+- plate_id: plate_S246_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S246_1.png
+  source_unit_n: 246
+  stages_phrase: his shoes, which had high heels to raise his height to the same level as other robe wearers
+    and deliberately uneven soles
+  why: the shoes are why the run is awkward, and they are part of the robe
+  from_spoken: 244
+  through_spoken: 246
+  start: 576.4
+  seconds: 11.5
+  spans_spoken_units:
+  - 244
+  - 245
+  - 246
+  motion_preset: pan_l
+  motion_requested: pan_l
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: centre
+- plate_id: plate_S247_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S247_1.png
+  source_unit_n: 247
+  stages_phrase: Distracted by the rest of the commotion, the crowd seemed not to notice
+  why: he gets out because the crowd is on the decoy
+  from_spoken: 246
+  through_spoken: 247
+  start: 587.9
+  seconds: 11.231
+  spans_spoken_units:
+  - 246
+  - 247
+  motion_preset: drift_up
+  motion_requested: drift_up
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: centre
+spine:
+- n: 123
+  id: ch01_u0123
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/70_S123_ch01_u0123_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.42
+  start: 0.0
+  audio_start: 0.0
+  seconds: 9.408
+  end: 9.408
+- n: 124
+  id: ch01_u0124
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/71_S124_ch01_u0124_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 9.408
+  audio_start: 9.408
+  seconds: 3.992
+  end: 13.4
+- n: 126
+  id: ch01_u0126
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/72_S126_ch01_u0126_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.42
+  start: 13.4
+  audio_start: 13.4
+  seconds: 8.132
+  end: 21.532
+- n: 127
+  id: ch01_u0127
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/73_S127_ch01_u0127_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.42
+  start: 21.532
+  audio_start: 21.532
+  seconds: 6.958
+  end: 28.491
+- n: 128
+  id: ch01_u0128
+  bucket: dialog
+  speaker: dreadknot
+  audio: works/snowmoon1/audio/ch01/fresh_v1/74_S128_ch01_u0128_dreadknot.mp3
+  pre_roll: 0.0
+  pad: 0.15
+  start: 28.491
+  audio_start: 28.491
+  seconds: 2.543
+  end: 31.034
+- n: 129
+  id: ch01_u0129
+  bucket: dialog
+  speaker: dreadknot
+  audio: works/snowmoon1/audio/ch01/fresh_v1/75_S129_ch01_u0129_dreadknot.mp3
+  pre_roll: 0.0
+  pad: 0.15
+  start: 31.034
+  audio_start: 31.034
+  seconds: 2.926
+  end: 33.96
+- n: 130
+  id: ch01_u0130
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/76_S130_ch01_u0130_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 33.96
+  audio_start: 33.96
+  seconds: 2.841
+  end: 36.801
+- n: 131
+  id: ch01_u0131
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/77_S131_ch01_u0131_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 36.801
+  audio_start: 36.801
+  seconds: 5.43
+  end: 42.231
+- n: 132
+  id: ch01_u0132
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/78_S132_ch01_u0132_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.42
+  start: 42.231
+  audio_start: 42.231
+  seconds: 10.613
+  end: 52.844
+- n: 133
+  id: ch01_u0133
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/79_S133_ch01_u0133_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.42
+  start: 52.844
+  audio_start: 52.844
+  seconds: 10.855
+  end: 63.699
+- n: 134
+  id: ch01_u0134
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/80_S134_ch01_u0134_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 63.699
+  audio_start: 63.699
+  seconds: 4.718
+  end: 68.418
+- n: 135
+  id: ch01_u0135
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/81_S135_ch01_u0135_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 68.418
+  audio_start: 68.418
+  seconds: 3.122
+  end: 71.539
+- n: 138
+  id: ch01_u0138
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/82_S138_ch01_u0138_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.15
+  start: 71.539
+  audio_start: 71.539
+  seconds: 14.866
+  end: 86.405
+- n: 139
+  id: ch01_u0139
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/83_S139_ch01_u0139_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.15
+  start: 86.405
+  audio_start: 86.405
+  seconds: 2.843
+  end: 89.248
+- n: 140
+  id: ch01_u0140
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/84_S140_ch01_u0140_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.15
+  start: 89.248
+  audio_start: 89.248
+  seconds: 1.916
+  end: 91.164
+- n: 141
+  id: ch01_u0141
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/85_S141_ch01_u0141_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.15
+  start: 91.164
+  audio_start: 91.164
+  seconds: 14.68
+  end: 105.845
+- n: 142
+  id: ch01_u0142
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/86_S142_ch01_u0142_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.15
+  start: 105.845
+  audio_start: 105.845
+  seconds: 2.843
+  end: 108.688
+- n: 143
+  id: ch01_u0143
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/87_S143_ch01_u0143_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.15
+  start: 108.688
+  audio_start: 108.688
+  seconds: 1.715
+  end: 110.403
+- n: 144
+  id: ch01_u0144
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/88_S144_ch01_u0144_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.15
+  start: 110.403
+  audio_start: 110.403
+  seconds: 3.303
+  end: 113.706
+- n: 145
+  id: ch01_u0145
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/89_S145_ch01_u0145_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.15
+  start: 113.706
+  audio_start: 113.706
+  seconds: 1.945
+  end: 115.65
+- n: 146
+  id: ch01_u0146
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/90_S146_ch01_u0146_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.15
+  start: 115.65
+  audio_start: 115.65
+  seconds: 16.05
+  end: 131.701
+- n: 147
+  id: ch01_u0147
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/91_S147_ch01_u0147_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.15
+  start: 131.701
+  audio_start: 131.701
+  seconds: 1.991
+  end: 133.692
+- n: 148
+  id: ch01_u0148
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/92_S148_ch01_u0148_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.15
+  start: 133.692
+  audio_start: 133.692
+  seconds: 16.236
+  end: 149.928
+- n: 149
+  id: ch01_u0149
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/93_S149_ch01_u0149_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.15
+  start: 149.928
+  audio_start: 149.928
+  seconds: 2.212
+  end: 152.139
+- n: 150
+  id: ch01_u0150
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/94_S150_ch01_u0150_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 152.139
+  audio_start: 152.139
+  seconds: 7.617
+  end: 159.756
+- n: 152
+  id: ch01_u0152
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/95_S152_ch01_u0152_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 159.756
+  audio_start: 159.756
+  seconds: 3.615
+  end: 163.372
+- n: 153
+  id: ch01_u0153
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/96_S153_ch01_u0153_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.15
+  start: 163.372
+  audio_start: 163.372
+  seconds: 4.505
+  end: 167.877
+- n: 154
+  id: ch01_u0154
+  bucket: dialog
+  speaker: dreadknot
+  audio: works/snowmoon1/audio/ch01/fresh_v1/97_S154_ch01_u0154_dreadknot.mp3
+  pre_roll: 0.0
+  pad: 0.1
+  start: 167.877
+  audio_start: 167.877
+  seconds: 1.844
+  end: 169.721
+- n: 155
+  id: ch01_u0155
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/98_S155_ch01_u0155_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.15
+  start: 169.721
+  audio_start: 169.721
+  seconds: 0.662
+  end: 170.383
+- n: 156
+  id: ch01_u0156
+  bucket: dialog
+  speaker: dreadknot
+  audio: works/snowmoon1/audio/ch01/fresh_v1/99_S156_ch01_u0156_dreadknot.mp3
+  pre_roll: 0.0
+  pad: 0.15
+  start: 170.383
+  audio_start: 170.383
+  seconds: 3.672
+  end: 174.055
+- n: 157
+  id: ch01_u0157
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/100_S157_ch01_u0157_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 174.055
+  audio_start: 174.055
+  seconds: 4.447
+  end: 178.502
+- n: 158
+  id: ch01_u0158
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/101_S158_ch01_u0158_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.42
+  start: 178.502
+  audio_start: 178.502
+  seconds: 9.957
+  end: 188.459
+- n: 159
+  id: ch01_u0159
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/102_S159_ch01_u0159_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 188.459
+  audio_start: 188.459
+  seconds: 6.621
+  end: 195.08
+- n: 160
+  id: ch01_u0160
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/103_S160_ch01_u0160_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.42
+  start: 195.08
+  audio_start: 195.08
+  seconds: 9.362
+  end: 204.442
+- n: 161
+  id: ch01_u0161
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/104_S161_ch01_u0161_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 204.442
+  audio_start: 204.442
+  seconds: 3.949
+  end: 208.391
+- n: 162
+  id: ch01_u0162
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/105_S162_ch01_u0162_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.42
+  start: 208.391
+  audio_start: 208.391
+  seconds: 8.52
+  end: 216.911
+- n: 163
+  id: ch01_u0163
+  bucket: dialog
+  speaker: dreadknot
+  audio: works/snowmoon1/audio/ch01/fresh_v1/106_S163_ch01_u0163_dreadknot.mp3
+  pre_roll: 0.0
+  pad: 0.15
+  start: 216.911
+  audio_start: 216.911
+  seconds: 2.444
+  end: 219.355
+- n: 164
+  id: ch01_u0164
+  bucket: dialog
+  speaker: dreadknot
+  audio: works/snowmoon1/audio/ch01/fresh_v1/107_S164_ch01_u0164_dreadknot.mp3
+  pre_roll: 0.0
+  pad: 0.15
+  start: 219.355
+  audio_start: 219.355
+  seconds: 2.949
+  end: 222.304
+- n: 165
+  id: ch01_u0165
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/108_S165_ch01_u0165_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.15
+  start: 222.304
+  audio_start: 222.304
+  seconds: 1.186
+  end: 223.49
+- n: 166
+  id: ch01_u0166
+  bucket: dialog
+  speaker: hand_device
+  audio: works/snowmoon1/audio/ch01/fresh_v1/109_S166_ch01_u0166_hand_device.mp3
+  pre_roll: 0.0
+  pad: 0.1
+  start: 223.49
+  audio_start: 223.49
+  seconds: 1.875
+  end: 225.366
+- n: 167
+  id: ch01_u0167
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/110_S167_ch01_u0167_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 225.366
+  audio_start: 225.366
+  seconds: 1.456
+  end: 226.822
+- n: 168
+  id: ch01_u0168
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/111_S168_ch01_u0168_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 226.822
+  audio_start: 226.822
+  seconds: 1.777
+  end: 228.599
+- n: 170
+  id: ch01_u0170
+  bucket: dialog
+  speaker: emerald
+  audio: works/snowmoon1/audio/ch01/fresh_v1/112_S170_ch01_u0170_emerald.mp3
+  pre_roll: 0.0
+  pad: 0.1
+  start: 228.599
+  audio_start: 228.599
+  seconds: 1.932
+  end: 230.531
+- n: 172
+  id: ch01_u0172
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/113_S172_ch01_u0172_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 230.531
+  audio_start: 230.531
+  seconds: 5.089
+  end: 235.62
+- n: 173
+  id: ch01_u0173
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/114_S173_ch01_u0173_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 235.62
+  audio_start: 235.62
+  seconds: 5.443
+  end: 241.063
+- n: 174
+  id: ch01_u0174
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/115_S174_ch01_u0174_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.15
+  start: 241.063
+  audio_start: 241.063
+  seconds: 1.813
+  end: 242.876
+- n: 175
+  id: ch01_u0175
+  bucket: dialog
+  speaker: hand_device
+  audio: works/snowmoon1/audio/ch01/fresh_v1/116_S175_ch01_u0175_hand_device.mp3
+  pre_roll: 0.0
+  pad: 0.1
+  start: 242.876
+  audio_start: 242.876
+  seconds: 0.987
+  end: 243.863
+- n: 176
+  id: ch01_u0176
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/117_S176_ch01_u0176_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 243.863
+  audio_start: 243.863
+  seconds: 3.029
+  end: 246.892
+- n: 177
+  id: ch01_u0177
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/118_S177_ch01_u0177_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 246.892
+  audio_start: 246.892
+  seconds: 6.192
+  end: 253.084
+- n: 178
+  id: ch01_u0178
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/119_S178_ch01_u0178_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.42
+  start: 253.084
+  audio_start: 253.084
+  seconds: 14.074
+  end: 267.158
+- n: 179
+  id: ch01_u0179
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/120_S179_ch01_u0179_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 267.158
+  audio_start: 267.158
+  seconds: 2.06
+  end: 269.218
+- n: 180
+  id: ch01_u0180
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/121_S180_ch01_u0180_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 269.218
+  audio_start: 269.218
+  seconds: 2.922
+  end: 272.14
+- n: 181
+  id: ch01_u0181
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/122_S181_ch01_u0181_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.42
+  start: 272.14
+  audio_start: 272.14
+  seconds: 10.31
+  end: 282.45
+- n: 182
+  id: ch01_u0182
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/123_S182_ch01_u0182_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 282.45
+  audio_start: 282.45
+  seconds: 5.061
+  end: 287.512
+- n: 183
+  id: ch01_u0183
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/124_S183_ch01_u0183_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 287.512
+  audio_start: 287.512
+  seconds: 4.63
+  end: 292.142
+- n: 184
+  id: ch01_u0184
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/125_S184_ch01_u0184_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.42
+  start: 292.142
+  audio_start: 292.142
+  seconds: 12.533
+  end: 304.674
+- n: 185
+  id: ch01_u0185
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/126_S185_ch01_u0185_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.42
+  start: 304.674
+  audio_start: 304.674
+  seconds: 8.202
+  end: 312.876
+- n: 186
+  id: ch01_u0186
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/127_S186_ch01_u0186_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.42
+  start: 312.876
+  audio_start: 312.876
+  seconds: 6.102
+  end: 318.978
+- n: 187
+  id: ch01_u0187
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/128_S187_ch01_u0187_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 318.978
+  audio_start: 318.978
+  seconds: 5.403
+  end: 324.381
+- n: 190
+  id: ch01_u0190
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/129_S190_ch01_u0190_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 324.381
+  audio_start: 324.381
+  seconds: 5.536
+  end: 329.918
+- n: 191
+  id: ch01_u0191
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/130_S191_ch01_u0191_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 329.918
+  audio_start: 329.918
+  seconds: 5.866
+  end: 335.784
+- n: 192
+  id: ch01_u0192
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/131_S192_ch01_u0192_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 335.784
+  audio_start: 335.784
+  seconds: 3.163
+  end: 338.947
+- n: 193
+  id: ch01_u0193
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/132_S193_ch01_u0193_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.42
+  start: 338.947
+  audio_start: 338.947
+  seconds: 7.167
+  end: 346.113
+- n: 194
+  id: ch01_u0194
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/133_S194_ch01_u0194_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.42
+  start: 346.113
+  audio_start: 346.113
+  seconds: 6.421
+  end: 352.535
+- n: 195
+  id: ch01_u0195
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/134_S195_ch01_u0195_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 352.535
+  audio_start: 352.535
+  seconds: 3.207
+  end: 355.741
+- n: 196
+  id: ch01_u0196
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/135_S196_ch01_u0196_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 355.741
+  audio_start: 355.741
+  seconds: 4.867
+  end: 360.608
+- n: 197
+  id: ch01_u0197
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/136_S197_ch01_u0197_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 360.608
+  audio_start: 360.608
+  seconds: 3.107
+  end: 363.715
+- n: 198
+  id: ch01_u0198
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/137_S198_ch01_u0198_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.42
+  start: 363.715
+  audio_start: 363.715
+  seconds: 7.347
+  end: 371.062
+- n: 200
+  id: ch01_u0200
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/138_S200_ch01_u0200_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 371.062
+  audio_start: 371.062
+  seconds: 3.508
+  end: 374.57
+- n: 201
+  id: ch01_u0201
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/139_S201_ch01_u0201_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.42
+  start: 374.57
+  audio_start: 374.57
+  seconds: 17.227
+  end: 391.797
+- n: 202
+  id: ch01_u0202
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/140_S202_ch01_u0202_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.42
+  start: 391.797
+  audio_start: 391.797
+  seconds: 10.636
+  end: 402.433
+- n: 203
+  id: ch01_u0203
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/141_S203_ch01_u0203_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.42
+  start: 402.433
+  audio_start: 402.433
+  seconds: 6.542
+  end: 408.975
+- n: 204
+  id: ch01_u0204
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/142_S204_ch01_u0204_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 408.975
+  audio_start: 408.975
+  seconds: 1.033
+  end: 410.009
+- n: 205
+  id: ch01_u0205
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/143_S205_ch01_u0205_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 410.009
+  audio_start: 410.009
+  seconds: 2.049
+  end: 412.058
+- n: 207
+  id: ch01_u0207
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/144_S207_ch01_u0207_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 412.058
+  audio_start: 412.058
+  seconds: 3.268
+  end: 415.326
+- n: 208
+  id: ch01_u0208
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/145_S208_ch01_u0208_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 415.326
+  audio_start: 415.326
+  seconds: 1.924
+  end: 417.25
+- n: 209
+  id: ch01_u0209
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/146_S209_ch01_u0209_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 417.25
+  audio_start: 417.25
+  seconds: 4.039
+  end: 421.289
+- n: 210
+  id: ch01_u0210
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/147_S210_ch01_u0210_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 421.289
+  audio_start: 421.289
+  seconds: 3.011
+  end: 424.3
+- n: 211
+  id: ch01_u0211
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/148_S211_ch01_u0211_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 424.3
+  audio_start: 424.3
+  seconds: 3.488
+  end: 427.788
+- n: 212
+  id: ch01_u0212
+  bucket: dialog
+  speaker: concert_yeller
+  audio: works/snowmoon1/audio/ch01/fresh_v1/149_S212_ch01_u0212_concert_yeller.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 427.788
+  audio_start: 427.788
+  seconds: 2.496
+  end: 430.284
+- n: 213
+  id: ch01_u0213
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/150_S213_ch01_u0213_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 430.284
+  audio_start: 430.284
+  seconds: 1.822
+  end: 432.106
+- n: 214
+  id: ch01_u0214
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/151_S214_ch01_u0214_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 432.106
+  audio_start: 432.106
+  seconds: 3.167
+  end: 435.274
+- n: 215
+  id: ch01_u0215
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/152_S215_ch01_u0215_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.42
+  start: 435.274
+  audio_start: 435.274
+  seconds: 6.59
+  end: 441.864
+- n: 216
+  id: ch01_u0216
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/153_S216_ch01_u0216_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 441.864
+  audio_start: 441.864
+  seconds: 2.861
+  end: 444.725
+- n: 217
+  id: ch01_u0217
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/154_S217_ch01_u0217_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 444.725
+  audio_start: 444.725
+  seconds: 7.508
+  end: 452.233
+- n: 218
+  id: ch01_u0218
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/155_S218_ch01_u0218_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 452.233
+  audio_start: 452.233
+  seconds: 4.146
+  end: 456.379
+- n: 219
+  id: ch01_u0219
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/156_S219_ch01_u0219_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.42
+  start: 456.379
+  audio_start: 456.379
+  seconds: 8.162
+  end: 464.541
+- n: 220
+  id: ch01_u0220
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/157_S220_ch01_u0220_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.42
+  start: 464.541
+  audio_start: 464.541
+  seconds: 12.709
+  end: 477.25
+- n: 221
+  id: ch01_u0221
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/158_S221_ch01_u0221_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.42
+  start: 477.25
+  audio_start: 477.25
+  seconds: 6.869
+  end: 484.119
+- n: 222
+  id: ch01_u0222
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/159_S222_ch01_u0222_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.42
+  start: 484.119
+  audio_start: 484.119
+  seconds: 8.994
+  end: 493.113
+- n: 223
+  id: ch01_u0223
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/160_S223_ch01_u0223_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 493.113
+  audio_start: 493.113
+  seconds: 6.154
+  end: 499.268
+- n: 224
+  id: ch01_u0224
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/161_S224_ch01_u0224_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 499.268
+  audio_start: 499.268
+  seconds: 4.782
+  end: 504.05
+- n: 225
+  id: ch01_u0225
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/162_S225_ch01_u0225_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 504.05
+  audio_start: 504.05
+  seconds: 6.977
+  end: 511.027
+- n: 226
+  id: ch01_u0226
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/163_S226_ch01_u0226_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 511.027
+  audio_start: 511.027
+  seconds: 3.07
+  end: 514.097
+- n: 227
+  id: ch01_u0227
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/164_S227_ch01_u0227_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.42
+  start: 514.097
+  audio_start: 514.097
+  seconds: 7.925
+  end: 522.022
+- n: 228
+  id: ch01_u0228
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/165_S228_ch01_u0228_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 522.022
+  audio_start: 522.022
+  seconds: 1.466
+  end: 523.488
+- n: 229
+  id: ch01_u0229
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/166_S229_ch01_u0229_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 523.488
+  audio_start: 523.488
+  seconds: 2.747
+  end: 526.234
+- n: 230
+  id: ch01_u0230
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/167_S230_ch01_u0230_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 526.234
+  audio_start: 526.234
+  seconds: 5.036
+  end: 531.271
+- n: 231
+  id: ch01_u0231
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/168_S231_ch01_u0231_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.42
+  start: 531.271
+  audio_start: 531.271
+  seconds: 11.28
+  end: 542.55
+- n: 233
+  id: ch01_u0233
+  bucket: dialog
+  speaker: gladias
+  audio: works/snowmoon1/audio/ch01/fresh_v1/169_S233_ch01_u0233_gladias.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 542.55
+  audio_start: 542.55
+  seconds: 3.32
+  end: 545.87
+- n: 236
+  id: ch01_u0236
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/170_S236_ch01_u0236_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 545.87
+  audio_start: 545.87
+  seconds: 6.258
+  end: 552.128
+- n: 237
+  id: ch01_u0237
+  bucket: dialog
+  speaker: gladias
+  audio: works/snowmoon1/audio/ch01/fresh_v1/171_S237_ch01_u0237_gladias.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 552.128
+  audio_start: 552.128
+  seconds: 5.119
+  end: 557.246
+- n: 238
+  id: ch01_u0238
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/172_S238_ch01_u0238_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 557.246
+  audio_start: 557.246
+  seconds: 1.433
+  end: 558.68
+- n: 239
+  id: ch01_u0239
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/173_S239_ch01_u0239_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.15
+  start: 558.68
+  audio_start: 558.68
+  seconds: 2.965
+  end: 561.645
+- n: 240
+  id: ch01_u0240
+  bucket: dialog
+  speaker: hand_device
+  audio: works/snowmoon1/audio/ch01/fresh_v1/174_S240_ch01_u0240_hand_device.mp3
+  pre_roll: 0.0
+  pad: 0.1
+  start: 561.645
+  audio_start: 561.645
+  seconds: 1.674
+  end: 563.319
+- n: 241
+  id: ch01_u0241
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/175_S241_ch01_u0241_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 563.319
+  audio_start: 563.319
+  seconds: 3.645
+  end: 566.964
+- n: 242
+  id: ch01_u0242
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/176_S242_ch01_u0242_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 566.964
+  audio_start: 566.964
+  seconds: 3.314
+  end: 570.278
+- n: 243
+  id: ch01_u0243
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/177_S243_ch01_u0243_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 570.278
+  audio_start: 570.278
+  seconds: 1.622
+  end: 571.9
+- n: 244
+  id: ch01_u0244
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/178_S244_ch01_u0244_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.42
+  start: 571.9
+  audio_start: 571.9
+  seconds: 7.805
+  end: 579.705
+- n: 245
+  id: ch01_u0245
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/179_S245_ch01_u0245_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 579.705
+  audio_start: 579.705
+  seconds: 1.594
+  end: 581.3
+- n: 246
+  id: ch01_u0246
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/180_S246_ch01_u0246_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.42
+  start: 581.3
+  audio_start: 581.3
+  seconds: 13.249
+  end: 594.549
+- n: 247
+  id: ch01_u0247
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/181_S247_ch01_u0247_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 594.549
+  audio_start: 594.549
+  seconds: 4.582
+  end: 599.131
+sound_beds: []
+sound_hits: []

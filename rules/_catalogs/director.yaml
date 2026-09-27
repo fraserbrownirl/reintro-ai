@@ -1,0 +1,74 @@
+form: |
+  Illustrated audiobook. Plates are inventory. The cut is taste. Assembler never invents an edit.
+skill: .cursor/skills/illustrated-audiobook-cut/SKILL.md
+layers:
+- id: inventory
+  label: Plates (R-P) — harvest from description + supplemental spectacle; many available
+- id: cut
+  label: Cut YAML — which plate when, and why
+- id: sound
+  label: Sound YAML — place beds + source-named accent hits under VO
+- id: executor
+  label: Assembler — dissolves / Ken Burns / mix / mux only
+banned:
+- Fair-share / LRU / pack N plates into T seconds
+- |
+  Chronological / forward-only / next-inventory tip cuts whose why admits the algorithm (D1∩D3)
+- Forcing every inventory plate on screen
+- Cutting on every sentence boundary by default
+- |
+  Parking one still under a long VO stretch when another angle of the same scene would serve
+- Using a near-miss / gag action plate as generic coverage under foreign VO
+- |
+  Shipping a still whose bytes match another chapter's same plate_id, or whose still_path escapes out/ch0N/stills/ (audit class 27)
+- Mechanical multi-angle ping-pong with identical why under long VO (D5∩D3)
+- Using an onset-event plate as place coverage under later foreign VO (D4∩D12)
+- |
+  Rotating an earlier place-family plate under VO after a later place is established (D4∩D12∩D15)
+- |
+  Bridging stills: out-of-scene leftovers under later VO because inventory is thin (D4∩D16) — harvest blocker, never tip-pin
+- |
+  Numbered unique whys that still share a bridging/under-hold/in-scene-plate stem (D1∩D3 scaffold evasion)
+- 'Labeling authored_by: judgment on a scaffold-majority cut (D1∩D3)'
+- |
+  D5 alt-splitting with out-of-range / foreign-geography plates when the spoken place differs (D12∩D15∩D16)
+- Authoring tip cuts to the 12s hold cap as a target (D5∩D16)
+- Authoring median holds above ~5s when unused same-scene inventory exists (D5∩D16)
+- |
+  Clearing a framing FAIL by swapping a foreign / prior-scene plate into the tip cut (class 15)
+- |
+  Rotating multi-template why stamps that evade single-stem ≥50% detection (D1∩D3 / class 16)
+- |
+  Inventing a new closed why-stamp vocabulary after a prior stamp set was banned (D1∩D3 / class 16)
+- |
+  Shipping a tip cut whose undefended D12 rate is high while validate_cut is green (D4∩D12)
+- |
+  Cycling in-range inventory under foreign VO so out-of-segment D12 stays 0% while source-disjoint rate is majority (D4∩D12 / class 1∩16)
+- |
+  Authoring nearly every shot to one identical hold_seconds under the p50≥8 gate (D5∩D16 / class 25)
+- Shipping review HTML whose buckets/shots lag the tip YAML (console freshness)
+- Assembler inventing an edit when no cut YAML is provided
+- One-off still swaps with no why and no cut revision
+- Explainer whooshes / UI pops as audiobook grammar
+- Assembler inventing ambience or SFX cues
+- Hits that replace spoken onset narration (still-only R3)
+- Assembler inventing pre-roll / breath at scene breaks without a cut field
+- |
+  Re-rolling a fresh text-to-image call for a second angle of a scene that already has an anchor (each roll re-invents the room; derive from the anchor — P2)
+- Deriving from a derivation (drift compounds; the anchor is the only parent)
+- |
+  Two derivations sharing one anchor and one operator with no distinct subject (near-duplicate images)
+- |
+  Generating any image of a scene before its lock card exists, or leaving unstated look decisions out of `invented` (silent invention — P8)
+- |
+  Declaring `ladder_exhausted` while in-range harvest sits unused, or to justify authoring toward the 12s cap
+- |
+  Keyword / regex sweeping narration for 'scenery' words instead of judging each spoken line on sheets (the generatable substitute for judgment - same violation class as ch02's regex classifier)
+- |
+  inventory_kind: narration_scenery stamped without its evidence (phrase quoted from the sentence, three answered stageability tests, an existing committed harvest_sheet, a locked scene)
+- |
+  Giving an unpeopled scenery plate a protagonist face ref or a waist-up framing because the harvest default said so (the quoted words decide who is in frame)
+- |
+  Cutting a scenery plate away from the words it quotes when at_offset_seconds could put it on them (P11)
+- |
+  Reading only `description` units at harvest and then covering scenic narration with leftovers (P1)

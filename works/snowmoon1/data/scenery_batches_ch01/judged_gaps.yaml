@@ -1,0 +1,102 @@
+notes: gap-filling scenery, judged with the chapter
+harvest:
+- n: 10
+  stages_phrase: his watch had engaged
+  scene: sc_001_022
+  framing_class: Close-up insert, tight detail, grounded location light
+  tests:
+    photographable: the watch on his wrist as it reacts
+    literal: the watch is the object; the phrase stops before the protocol
+    scene_member: the same footpath, just after the drone
+  why: the watch is the picture; the authentication talk is not
+- n: 22
+  stages_phrase: playing into Gladias's ear
+  scene: sc_001_022
+  framing_class: Medium mid-shot waist-up, grounded location light
+  tests:
+    photographable: Gladias on the path with sound at his ear
+    literal: the ear and the playing are bodily; the phrase stops before the lecture
+    scene_member: still the footpath, leaving it
+  why: the audio is in his ear, not a diagram of an epidemic
+- n: 130
+  stages_phrase: Gladias took out his hand device again
+  scene: sc_123_247
+  framing_class: Close-up insert, tight detail, grounded location light
+  tests:
+    photographable: the hand device coming out in the crowd
+    literal: taking the device out is the action
+    scene_member: at the concert, after he reaches the stage
+  why: the device returns; the song he just heard is not staged
+- n: 131
+  stages_phrase: enjoy the music and hang out with their friends
+  scene: sc_123_247
+  framing_class: Wide establishing shot, grounded location light
+  tests:
+    photographable: concert-goers together in the field
+    literal: the people, the music, and the friends are the crowd as it stands
+    scene_member: the same open field
+  why: the audience is there for the music, which is the place around him
+- n: 146
+  stages_phrase: Content weakly promotes one or more of the following
+  scene: sc_123_247
+  framing_class: Close-up insert, tight detail, grounded location light
+  tests:
+    photographable: the rubric row on the hand device
+    literal: the words are the row on the screen he is reading
+    scene_member: the device already open in the field
+  why: the screen shows the tier row; the listed acts are not performed
+- n: 167
+  stages_phrase: and scrolled through them
+  scene: sc_123_247
+  framing_class: Close-up insert, tight detail, grounded location light
+  tests:
+    photographable: a thumb scrolling the device
+    literal: scrolling is the gesture
+    scene_member: the same device, precedents on it
+  why: the scroll is the picture; the slogans he did not click are not
+- n: 174
+  stages_phrase: Gladias switched the mode
+  scene: sc_123_247
+  framing_class: Close-up insert, tight detail, grounded location light
+  tests:
+    photographable: his hand changing the device mode
+    literal: switching the mode is the action
+    scene_member: still the device at the concert
+  why: the mode change is a hand on the device
+- n: 183
+  stages_phrase: They seemed to be having fun
+  scene: sc_123_247
+  framing_class: Wide establishing shot, grounded location light
+  tests:
+    photographable: the audience enjoying themselves
+    literal: the people having fun are the crowd; the phrase stops before the hatred he does not see
+    scene_member: the same field and the same crowd
+  why: show the crowd as it is, not the uprising he decides is absent
+- n: 195
+  stages_phrase: The rest of the screen was filled with chat messages
+  scene: sc_123_247
+  framing_class: Close-up insert, tight detail, grounded location light
+  tests:
+    photographable: the device screen full of a chat
+    literal: the screen and the messages are what he is looking at
+    scene_member: the device in the field
+  why: the chat fills the screen; the argument in it is not acted out
+- n: 226
+  stages_phrase: Gladias turned around, intending to run
+  scene: sc_123_247
+  framing_class: Medium mid-shot waist-up, grounded location light
+  tests:
+    photographable: Gladias turning in the crowd
+    literal: the turn is his body; the intention is not a second picture
+    scene_member: the field, just before he runs
+  why: the body turning is the shot
+  figurative_defense: The word intending names a plan. The frame is only Gladias turning.
+- n: 341
+  stages_phrase: Anonymous Rep score ≥ 200 Verified
+  scene: sc_273_342
+  framing_class: Close-up insert, tight detail, grounded location light
+  tests:
+    photographable: the message header on the device at the table
+    literal: the header is the chrome on the screen
+    scene_member: the device at the dinner table
+  why: the header is the screen; the bounty talk under it is not staged

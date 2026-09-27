@@ -1,0 +1,9 @@
+id: C14
+title: stages_phrase fidelity
+statement: |
+  Plate claims a phrase that is not a literal substring of its source unit, or stages the wrong clause of a mixed unit.
+severity: should-fix
+class: C
+related:
+- R-P3
+- R-P4

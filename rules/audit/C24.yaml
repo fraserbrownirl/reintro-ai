@@ -1,0 +1,10 @@
+id: C24
+title: Scene geography lock break
+statement: |
+  Same continuous scene free-rolls place identity: interior vs exterior, wrong room (bedroom vs suite lobby), or incompatible geography across adjacent plates without a spoken place change. When the flip is inside one scene's own inventory, class 26 owns the mechanism (unanchored angle) - report the geography break here and the derivation defect there.
+severity: should-fix
+class: A
+related:
+- D15
+- D4
+- D11

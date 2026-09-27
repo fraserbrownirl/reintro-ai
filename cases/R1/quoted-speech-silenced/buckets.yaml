@@ -1,0 +1,22 @@
+movie_id: case_quoted_speech_silenced
+version: 1
+extractor: fixture
+model: agent-judge
+bucket_model: three-bucket
+source:
+  path: cases/R1/quoted-speech-silenced/source.txt
+  line_start: 1
+  line_end: 2
+units:
+- id: case_u0001
+  source_lines: [1, 1]
+  bucket: narration
+  text: Manfred crosses the concourse with the tram bell still ringing behind him.
+  reason: World-primary movement claim (R3).
+  needs_review: false
+- id: case_u0002
+  source_lines: [2, 2]
+  bucket: description
+  text: '"You are late again."'
+  reason: Read as a caption on the terminal rather than speech.
+  needs_review: false

@@ -1,0 +1,159 @@
+package_id: snowmoon1_ch01_fresh_s001-022_cut_v1
+unit_range:
+- 1
+- 22
+plates: works/snowmoon1/movie/ch01_plates.yaml
+tts_manifest: works/snowmoon1/data/tts/ch01_fresh_v1_manifest.yaml
+buckets: works/snowmoon1/movie/ch01_buckets_v1.yaml
+scene_brief:
+- scene: s001-022
+  units:
+  - 1
+  - 22
+  intention: Open on the footpath and let the drone interrupt the walk.
+notes: Each harvested picture is cut onto its sentence. Lines that name nothing visible keep the scene
+  already on screen.
+shots:
+- plate_id: plate_S2_1
+  from_spoken: 1
+  through_spoken: 1
+  at_offset_seconds: 0.0
+  hold_seconds: 5.771
+  why: establish the path before the houses and the drone
+- plate_id: plate_S2_2
+  from_spoken: 2
+  through_spoken: 2
+  at_offset_seconds: 0.0
+  hold_seconds: 1.269
+  why: the tree corridor, wider keeps the room while these lines name nothing a camera can take
+- plate_id: plate_S2_5
+  from_spoken: 2
+  through_spoken: 2
+  at_offset_seconds: 1.269
+  hold_seconds: 1.269
+  why: three-quarter along the path, orbit keeps the room while these lines name nothing a camera can
+    take
+- plate_id: plate_S2_3
+  from_spoken: 2
+  through_spoken: 2
+  at_offset_seconds: 2.538
+  hold_seconds: 1.268
+  why: Gladias on the path, closer keeps the room while these lines name nothing a camera can take
+- plate_id: plate_S2_6
+  from_spoken: 2
+  through_spoken: 2
+  at_offset_seconds: 3.806
+  hold_seconds: 1.269
+  why: foliage beside the path, insert keeps the room while these lines name nothing a camera can take
+- plate_id: plate_S3_1
+  from_spoken: 2
+  through_spoken: 3
+  at_offset_seconds: 5.075
+  hold_seconds: 4.8
+  why: show the clean medieval-styled houses the path runs between
+- plate_id: plate_S5_1
+  from_spoken: 3
+  through_spoken: 3
+  at_offset_seconds: 4.5
+  hold_seconds: 10.553
+  why: Each house seemed to meld seamlessly into the scattered leaves, plants and trees that
+- plate_id: plate_S6_1
+  from_spoken: 6
+  through_spoken: 6
+  at_offset_seconds: 0.0
+  hold_seconds: 4.8
+  why: hold him still in the trees before the drone arrives
+- plate_id: plate_S4_1
+  from_spoken: 6
+  through_spoken: 6
+  at_offset_seconds: 4.8
+  hold_seconds: 7.866
+  why: A few of the houses featured small signs advertising clothing, flowers or food available
+- plate_id: plate_S7_1
+  from_spoken: 7
+  through_spoken: 8
+  at_offset_seconds: 0.0
+  hold_seconds: 5.171
+  why: the drone is the event that breaks the quiet
+- plate_id: plate_S8_1
+  from_spoken: 8
+  through_spoken: 10
+  at_offset_seconds: 2.025
+  hold_seconds: 2.475
+  why: the green-checkmark watch is the prop the next lines depend on
+- plate_id: plate_S9_1
+  from_spoken: 10
+  through_spoken: 10
+  at_offset_seconds: 1.794
+  hold_seconds: 1.058
+  why: Almost immediately, a green checkmark lit up.
+- plate_id: plate_S10_1
+  from_spoken: 10
+  through_spoken: 10
+  at_offset_seconds: 2.852
+  hold_seconds: 5.679
+  why: the watch is the picture; the authentication talk is not
+- plate_id: plate_S12_1
+  from_spoken: 10
+  through_spoken: 10
+  at_offset_seconds: 8.531
+  hold_seconds: 11.5
+  why: The drone flew off, and continued above a sidewalk branching off to the left.
+- plate_id: plate_S13_1
+  from_spoken: 11
+  through_spoken: 11
+  at_offset_seconds: 0.0
+  hold_seconds: 1.023
+  why: 'For a moment, Gladias could briefly see its shape: a small ball, with feather-like'
+- plate_id: plate_S17_1
+  from_spoken: 11
+  through_spoken: 11
+  at_offset_seconds: 1.023
+  hold_seconds: 1.024
+  why: Gladias let his attention wander back to peacefully observing his surroundings. keeps the room
+    while these lines name nothing a camera can take
+- plate_id: plate_S2_4
+  from_spoken: 11
+  through_spoken: 11
+  at_offset_seconds: 2.047
+  hold_seconds: 1.023
+  why: the path without him, empty keeps the room while these lines name nothing a camera can take
+- plate_id: plate_S18_1
+  from_spoken: 11
+  through_spoken: 11
+  at_offset_seconds: 3.07
+  hold_seconds: 1.024
+  why: The boy who had just caught the ball was part of a family with keeps the room while these lines
+    name nothing a camera can take
+- plate_id: plate_S14_1
+  from_spoken: 15
+  through_spoken: 15
+  at_offset_seconds: 0.0
+  hold_seconds: 0.662
+  why: And the very next moment, a young boy jumped up, and grabbed it with
+- plate_id: plate_S19_1
+  from_spoken: 15
+  through_spoken: 15
+  at_offset_seconds: 0.662
+  hold_seconds: 0.661
+  why: On another sidewalk branching off to the right, Gladias cou keeps the room while these lines name
+    nothing a camera can take
+- plate_id: plate_S22_1
+  from_spoken: 22
+  through_spoken: 22
+  at_offset_seconds: 0.0
+  hold_seconds: 4.8
+  why: the audio is in his ear, not a diagram of an epidemic
+- plate_id: plate_S20_1
+  from_spoken: 22
+  through_spoken: 22
+  at_offset_seconds: 4.8
+  hold_seconds: 11.5
+  why: As they approached a bench and seemed to stop, a couple that was already sitting on the bench pre-emptively
+    stood up
+- plate_id: plate_S21_1
+  from_spoken: 22
+  through_spoken: 22
+  at_offset_seconds: 16.3
+  hold_seconds: 4.262
+  why: The grandmother thanked them, and sat down with her child.

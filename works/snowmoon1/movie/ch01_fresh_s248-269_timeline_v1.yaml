@@ -1,0 +1,571 @@
+package_id: snowmoon1_ch01_fresh_s248-269_cut_v1
+cut: works/snowmoon1/movie/ch01_fresh_s248-269_cut_v1.yaml
+sound: null
+skill: .cursor/skills/illustrated-audiobook-cut
+unit_range:
+- 248
+- 269
+generator_stills: cursor_generate_image
+generator_tts: macos_say
+generator_sfx: null
+framing: works/snowmoon1/movie/ch01_framing.yaml
+prompt_source: description_and_judged_narration_scenery
+out: works/snowmoon1/out/video/ch01_fresh_s248-269_v1.mp4
+total_seconds: 80.959
+shot_count: 15
+inventory_plate_count: 231
+scene_brief:
+- scene: s248-269
+  units:
+  - 248
+  - 269
+  intention: The nearly empty bus, then the posters on its walls.
+shots:
+- plate_id: plate_S248_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S248_1.png
+  source_unit_n: 248
+  stages_phrase: hopped onto a local autobus
+  why: he is off the field and on the bus
+  from_spoken: 248
+  through_spoken: 250
+  start: 0.0
+  seconds: 6.729
+  spans_spoken_units:
+  - 248
+  - 249
+  - 250
+  motion_preset: push
+  motion_requested: push
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: faces
+- plate_id: plate_S249_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S249_1.png
+  source_unit_n: 249
+  stages_phrase: The autobus was nearly empty
+  why: the quiet after the crowd
+  from_spoken: 250
+  through_spoken: 250
+  start: 6.729
+  seconds: 2.152
+  spans_spoken_units:
+  - 250
+  motion_preset: pull
+  motion_requested: pull
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: faces
+- plate_id: plate_S250_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S250_1.png
+  source_unit_n: 250
+  stages_phrase: two other people, both wearing privacy robes
+  why: the other passengers in uniform
+  from_spoken: 250
+  through_spoken: 251
+  start: 8.881
+  seconds: 4.117
+  spans_spoken_units:
+  - 250
+  - 251
+  motion_preset: pan_r
+  motion_requested: pan_r
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: faces
+- plate_id: plate_S252_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S252_1.png
+  source_unit_n: 252
+  stages_phrase: To his right, he saw a teenager wearing ordinary clothes and a backpack, who
+  why: To his right, he saw a teenager wearing ordinary clothes and a backpack, who
+  from_spoken: 251
+  through_spoken: 253
+  start: 12.998
+  seconds: 4.24
+  spans_spoken_units:
+  - 251
+  - 253
+  motion_preset: pan_l
+  motion_requested: pan_l
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: centre
+- plate_id: plate_S253_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S253_1.png
+  source_unit_n: 253
+  stages_phrase: the advertisements on the inside walls of the autobus
+  why: turn from the passengers to the walls
+  from_spoken: 253
+  through_spoken: 254
+  start: 17.238
+  seconds: 4.8
+  spans_spoken_units:
+  - 253
+  - 254
+  motion_preset: drift_up
+  motion_requested: drift_up
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: faces
+- plate_id: plate_S254_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S254_1.png
+  source_unit_n: 254
+  stages_phrase: a poster reminding Veridians of the importance of lifelong learning
+  why: the first poster
+  from_spoken: 254
+  through_spoken: 256
+  start: 22.038
+  seconds: 5.038
+  spans_spoken_units:
+  - 254
+  - 256
+  motion_preset: hold_breath
+  motion_requested: hold_breath
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: faces
+- plate_id: plate_S255_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S255_1.png
+  source_unit_n: 255
+  stages_phrase: On the left side of the poster was a picture of a classroom with
+  why: On the left side of the poster was a picture of a classroom with
+  from_spoken: 256
+  through_spoken: 258
+  start: 27.076
+  seconds: 5.75
+  spans_spoken_units:
+  - 256
+  - 257
+  - 258
+  motion_preset: push
+  motion_requested: push
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: faces
+- plate_id: plate_S249_4
+  plate: works/snowmoon1/out/ch01/stills/plate_S249_4.png
+  source_unit_n: 249
+  stages_phrase: The autobus was nearly empty
+  why: the far end of the bus, depth keeps the room while these lines name nothing a camera can take
+  from_spoken: 258
+  through_spoken: 259
+  start: 32.826
+  seconds: 5.75
+  spans_spoken_units:
+  - 258
+  - 259
+  motion_preset: pull
+  motion_requested: pull
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: faces
+- plate_id: plate_S260_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S260_1.png
+  source_unit_n: 260
+  stages_phrase: The second advertisement was for Hydrafill, a brand selling water and various kinds of
+    drinks
+  why: the poster he would have voted for
+  from_spoken: 259
+  through_spoken: 260
+  start: 38.576
+  seconds: 9.682
+  spans_spoken_units:
+  - 259
+  - 260
+  motion_preset: pan_r
+  motion_requested: pan_r
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: faces
+- plate_id: plate_S262_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S262_1.png
+  source_unit_n: 262
+  stages_phrase: On the left side of the advertisement, was the classic yellow and green colored
+  why: On the left side of the advertisement, was the classic yellow and green colored
+  from_spoken: 260
+  through_spoken: 261
+  start: 48.258
+  seconds: 5.75
+  spans_spoken_units:
+  - 260
+  - 261
+  motion_preset: pan_l
+  motion_requested: pan_l
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: centre
+- plate_id: plate_S249_5
+  plate: works/snowmoon1/out/ch01/stills/plate_S249_5.png
+  source_unit_n: 249
+  stages_phrase: The autobus was nearly empty
+  why: an empty seat, insert keeps the room while these lines name nothing a camera can take
+  from_spoken: 261
+  through_spoken: 263
+  start: 54.008
+  seconds: 5.75
+  spans_spoken_units:
+  - 261
+  - 263
+  motion_preset: drift_up
+  motion_requested: drift_up
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: centre
+- plate_id: plate_S266_1
+  plate: works/snowmoon1/out/ch01/stills/plate_S266_1.png
+  source_unit_n: 266
+  stages_phrase: Gladias smiled.
+  why: Gladias smiled.
+  from_spoken: 264
+  through_spoken: 265
+  start: 59.758
+  seconds: 2.875
+  spans_spoken_units:
+  - 264
+  - 265
+  motion_preset: hold_breath
+  motion_requested: hold_breath
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: faces
+- plate_id: plate_S249_6
+  plate: works/snowmoon1/out/ch01/stills/plate_S249_6.png
+  source_unit_n: 249
+  stages_phrase: The autobus was nearly empty
+  why: the bus with no passengers, empty keeps the room while these lines name nothing a camera can take
+  from_spoken: 265
+  through_spoken: 265
+  start: 62.633
+  seconds: 2.875
+  spans_spoken_units:
+  - 265
+  motion_preset: push
+  motion_requested: push
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: centre
+- plate_id: plate_S249_3
+  plate: works/snowmoon1/out/ch01/stills/plate_S249_3.png
+  source_unit_n: 249
+  stages_phrase: The autobus was nearly empty
+  why: down the aisle, orbit keeps the room while these lines name nothing a camera can take
+  from_spoken: 265
+  through_spoken: 267
+  start: 65.508
+  seconds: 5.75
+  spans_spoken_units:
+  - 265
+  - 267
+  motion_preset: pull
+  motion_requested: pull
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: faces
+- plate_id: plate_S249_2
+  plate: works/snowmoon1/out/ch01/stills/plate_S249_2.png
+  source_unit_n: 249
+  stages_phrase: The autobus was nearly empty
+  why: the bus interior, wider keeps the room while these lines name nothing a camera can take
+  from_spoken: 267
+  through_spoken: 269
+  start: 71.258
+  seconds: 9.701
+  spans_spoken_units:
+  - 267
+  - 268
+  - 269
+  motion_preset: pan_r
+  motion_requested: pan_r
+  pre_roll_seconds: null
+  framing:
+    crop:
+    - 0
+    - 0
+    - 1280
+    - 720
+    max_zoom: 1.12
+    anchor: faces
+spine:
+- n: 248
+  id: ch01_u0248
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/182_S248_ch01_u0248_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 0.0
+  audio_start: 0.0
+  seconds: 4.381
+  end: 4.381
+- n: 249
+  id: ch01_u0249
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/183_S249_ch01_u0249_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 4.381
+  audio_start: 4.381
+  seconds: 2.265
+  end: 6.646
+- n: 250
+  id: ch01_u0250
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/184_S250_ch01_u0250_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 6.646
+  audio_start: 6.646
+  seconds: 5.446
+  end: 12.091
+- n: 251
+  id: ch01_u0251
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/185_S251_ch01_u0251_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 12.091
+  audio_start: 12.091
+  seconds: 4.218
+  end: 16.31
+- n: 253
+  id: ch01_u0253
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/186_S253_ch01_u0253_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 16.31
+  audio_start: 16.31
+  seconds: 4.644
+  end: 20.954
+- n: 254
+  id: ch01_u0254
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/187_S254_ch01_u0254_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 20.954
+  audio_start: 20.954
+  seconds: 5.82
+  end: 26.775
+- n: 256
+  id: ch01_u0256
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/188_S256_ch01_u0256_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 26.775
+  audio_start: 26.775
+  seconds: 2.924
+  end: 29.699
+- n: 257
+  id: ch01_u0257
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/189_S257_ch01_u0257_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 29.699
+  audio_start: 29.699
+  seconds: 2.271
+  end: 31.97
+- n: 258
+  id: ch01_u0258
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/190_S258_ch01_u0258_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 31.97
+  audio_start: 31.97
+  seconds: 4.926
+  end: 36.896
+- n: 259
+  id: ch01_u0259
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/191_S259_ch01_u0259_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 36.896
+  audio_start: 36.896
+  seconds: 5.832
+  end: 42.728
+- n: 260
+  id: ch01_u0260
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/192_S260_ch01_u0260_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 42.728
+  audio_start: 42.728
+  seconds: 6.048
+  end: 48.776
+- n: 261
+  id: ch01_u0261
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/193_S261_ch01_u0261_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.42
+  start: 48.776
+  audio_start: 48.776
+  seconds: 7.669
+  end: 56.445
+- n: 263
+  id: ch01_u0263
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/194_S263_ch01_u0263_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 56.445
+  audio_start: 56.445
+  seconds: 3.313
+  end: 59.758
+- n: 264
+  id: ch01_u0264
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/195_S264_ch01_u0264_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.15
+  start: 59.758
+  audio_start: 59.758
+  seconds: 0.9
+  end: 60.657
+- n: 265
+  id: ch01_u0265
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/196_S265_ch01_u0265_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 60.657
+  audio_start: 60.657
+  seconds: 5.973
+  end: 66.63
+- n: 267
+  id: ch01_u0267
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/197_S267_ch01_u0267_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.42
+  start: 66.63
+  audio_start: 66.63
+  seconds: 7.193
+  end: 73.823
+- n: 268
+  id: ch01_u0268
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/198_S268_ch01_u0268_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.42
+  start: 73.823
+  audio_start: 73.823
+  seconds: 5.194
+  end: 79.018
+- n: 269
+  id: ch01_u0269
+  bucket: narration
+  speaker: narrator
+  audio: works/snowmoon1/audio/ch01/fresh_v1/199_S269_ch01_u0269_narrator.mp3
+  pre_roll: 0.0
+  pad: 0.26
+  start: 79.018
+  audio_start: 79.018
+  seconds: 1.941
+  end: 80.959
+sound_beds: []
+sound_hits: []

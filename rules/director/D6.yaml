@@ -1,0 +1,7 @@
+id: D6
+title: Every cut needs a why
+statement: Each shot in the cut YAML carries a one-line why. If you cannot say why, drop the
+  cut.
+severity: fail
+gates:
+- scripts/validate_cut.py

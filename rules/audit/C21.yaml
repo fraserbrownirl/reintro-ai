@@ -1,0 +1,10 @@
+id: C21
+title: Layer desync
+statement: |
+  Spoken unit lacks TTS; cut references missing/unknown plate; sound anchors outside spoken bed; master pin points at stale segment animatic; review HTML lagging YAML version. Includes plate still_path escaping the chapter package root (see class 27).
+severity: block
+class: F
+related:
+- D13
+- validate_review_consoles
+- validate_plate_provenance

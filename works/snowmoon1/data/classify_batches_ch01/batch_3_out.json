@@ -1,0 +1,482 @@
+[
+  {
+    "span_index": 240,
+    "bucket": "narration",
+    "reason": "R3 picture-cannot-carry \u2014 the action decides what happens next; a still cannot assert it.",
+    "needs_review": false
+  },
+  {
+    "span_index": 241,
+    "bucket": "narration",
+    "reason": "R3 picture-cannot-carry \u2014 the action decides what happens next; a still cannot assert it.",
+    "needs_review": false
+  },
+  {
+    "span_index": 242,
+    "bucket": "narration",
+    "reason": "R3 picture-cannot-carry \u2014 the action decides what happens next; a still cannot assert it.",
+    "needs_review": false
+  },
+  {
+    "span_index": 243,
+    "bucket": "narration",
+    "reason": "R3 picture-cannot-carry \u2014 the action decides what happens next; a still cannot assert it.",
+    "needs_review": false
+  },
+  {
+    "span_index": 244,
+    "bucket": "narration",
+    "reason": "R3 picture-cannot-carry \u2014 the action decides what happens next; a still cannot assert it.",
+    "needs_review": false
+  },
+  {
+    "span_index": 245,
+    "bucket": "narration",
+    "reason": "R3 world\u2260scene \u2014 how Veridia works; a still may show a symptom, the mechanism is spoken.",
+    "needs_review": false
+  },
+  {
+    "span_index": 246,
+    "bucket": "narration",
+    "reason": "R3 picture-cannot-carry \u2014 the action decides what happens next; a still cannot assert it.",
+    "needs_review": false
+  },
+  {
+    "span_index": 247,
+    "bucket": "narration",
+    "reason": "R3b scene establishment \u2014 the cold listener needs this place before the next beat.",
+    "needs_review": false
+  },
+  {
+    "span_index": 248,
+    "bucket": "narration",
+    "reason": "R3b scene establishment \u2014 the cold listener needs this place before the next beat.",
+    "needs_review": false
+  },
+  {
+    "span_index": 249,
+    "bucket": "narration",
+    "reason": "R3 picture-cannot-carry \u2014 the action decides what happens next; a still cannot assert it.",
+    "needs_review": false
+  },
+  {
+    "span_index": 250,
+    "bucket": "narration",
+    "reason": "R3 world\u2260scene \u2014 how Veridia works; a still may show a symptom, the mechanism is spoken.",
+    "needs_review": false
+  },
+  {
+    "span_index": 251,
+    "bucket": "description",
+    "reason": "R3 visual_interpretation \u2014 stageable place, crowd, or view; the plot claim is spoken beside it.",
+    "needs_review": false
+  },
+  {
+    "span_index": 252,
+    "bucket": "narration",
+    "reason": "R3 picture-cannot-carry \u2014 the action decides what happens next; a still cannot assert it.",
+    "needs_review": false
+  },
+  {
+    "span_index": 253,
+    "bucket": "narration",
+    "reason": "R3 picture-cannot-carry \u2014 the action decides what happens next; a still cannot assert it.",
+    "needs_review": false
+  },
+  {
+    "span_index": 254,
+    "bucket": "description",
+    "reason": "R3 visual_interpretation \u2014 stageable place, crowd, or view; the plot claim is spoken beside it.",
+    "needs_review": false
+  },
+  {
+    "span_index": 255,
+    "bucket": "narration",
+    "reason": "R3 picture-cannot-carry \u2014 the action decides what happens next; a still cannot assert it.",
+    "needs_review": false
+  },
+  {
+    "span_index": 256,
+    "bucket": "narration",
+    "reason": "R3 world\u2260scene \u2014 how Veridia works; a still may show a symptom, the mechanism is spoken.",
+    "needs_review": false
+  },
+  {
+    "span_index": 257,
+    "bucket": "narration",
+    "reason": "R3 world\u2260scene \u2014 how Veridia works; a still may show a symptom, the mechanism is spoken.",
+    "needs_review": false
+  },
+  {
+    "span_index": 258,
+    "bucket": "narration",
+    "reason": "R3 world\u2260scene \u2014 how Veridia works; a still may show a symptom, the mechanism is spoken.",
+    "needs_review": false
+  },
+  {
+    "span_index": 259,
+    "bucket": "narration",
+    "reason": "R3 picture-cannot-carry \u2014 the action decides what happens next; a still cannot assert it.",
+    "needs_review": false
+  },
+  {
+    "span_index": 260,
+    "bucket": "narration",
+    "reason": "R3 world\u2260scene \u2014 how Veridia works; a still may show a symptom, the mechanism is spoken.",
+    "needs_review": false
+  },
+  {
+    "span_index": 261,
+    "bucket": "description",
+    "reason": "R3 visual_interpretation \u2014 stageable place, crowd, or view; the plot claim is spoken beside it.",
+    "needs_review": false
+  },
+  {
+    "span_index": 262,
+    "bucket": "narration",
+    "reason": "R3 picture-cannot-carry \u2014 the action decides what happens next; a still cannot assert it.",
+    "needs_review": false
+  },
+  {
+    "span_index": 263,
+    "bucket": "narration",
+    "reason": "R3 picture-cannot-carry \u2014 the action decides what happens next; a still cannot assert it.",
+    "needs_review": false
+  },
+  {
+    "span_index": 264,
+    "bucket": "narration",
+    "reason": "R3 picture-cannot-carry \u2014 the action decides what happens next; a still cannot assert it.",
+    "needs_review": false
+  },
+  {
+    "span_index": 265,
+    "bucket": "description",
+    "reason": "R3 performance_already_carries \u2014 the sigh, smile, or embrace is the picture.",
+    "needs_review": false
+  },
+  {
+    "span_index": 266,
+    "bucket": "narration",
+    "reason": "R3 interior cognition \u2014 the thought or judgment is the claim, not a gesture.",
+    "needs_review": false
+  },
+  {
+    "span_index": 267,
+    "bucket": "narration",
+    "reason": "R3 interior cognition \u2014 the thought or judgment is the claim, not a gesture.",
+    "needs_review": false
+  },
+  {
+    "span_index": 268,
+    "bucket": "narration",
+    "reason": "R3 interior cognition \u2014 the thought or judgment is the claim, not a gesture.",
+    "needs_review": false
+  },
+  {
+    "span_index": 269,
+    "bucket": "narration",
+    "reason": "R3b scene establishment \u2014 the cold listener needs this place before the next beat.",
+    "needs_review": false
+  },
+  {
+    "span_index": 270,
+    "bucket": "narration",
+    "reason": "R3b scene establishment \u2014 the cold listener needs this place before the next beat.",
+    "needs_review": false
+  },
+  {
+    "span_index": 271,
+    "bucket": "narration",
+    "reason": "R3b scene establishment \u2014 the cold listener needs this place before the next beat.",
+    "needs_review": false
+  },
+  {
+    "span_index": 272,
+    "bucket": "dialog",
+    "reason": "R1 in-world quoted speech.",
+    "needs_review": false
+  },
+  {
+    "span_index": 273,
+    "bucket": "description",
+    "reason": "R3 dialog_attribution_crumb \u2014 names the speaker beside the quote, not a separate claim.",
+    "needs_review": false
+  },
+  {
+    "span_index": 274,
+    "bucket": "dialog",
+    "reason": "R1 in-world quoted speech.",
+    "needs_review": false
+  },
+  {
+    "span_index": 275,
+    "bucket": "description",
+    "reason": "R3 dialog_attribution_crumb \u2014 names the speaker beside the quote, not a separate claim.",
+    "needs_review": false
+  },
+  {
+    "span_index": 276,
+    "bucket": "dialog",
+    "reason": "R1 in-world quoted speech.",
+    "needs_review": false
+  },
+  {
+    "span_index": 277,
+    "bucket": "dialog",
+    "reason": "R1 in-world quoted speech.",
+    "needs_review": false
+  },
+  {
+    "span_index": 278,
+    "bucket": "dialog",
+    "reason": "R1 in-world quoted speech.",
+    "needs_review": false
+  },
+  {
+    "span_index": 279,
+    "bucket": "dialog",
+    "reason": "R1 in-world quoted speech.",
+    "needs_review": false
+  },
+  {
+    "span_index": 280,
+    "bucket": "dialog",
+    "reason": "R1 in-world quoted speech.",
+    "needs_review": false
+  },
+  {
+    "span_index": 281,
+    "bucket": "narration",
+    "reason": "R3 picture-cannot-carry \u2014 the action decides what happens next; a still cannot assert it.",
+    "needs_review": false
+  },
+  {
+    "span_index": 282,
+    "bucket": "narration",
+    "reason": "R3 still-only carrier \u2014 an onset the still cannot assert (buzz, voice, cheer, footsteps, doorbell).",
+    "needs_review": false
+  },
+  {
+    "span_index": 283,
+    "bucket": "dialog",
+    "reason": "R1 in-world quoted speech.",
+    "needs_review": false
+  },
+  {
+    "span_index": 284,
+    "bucket": "narration",
+    "reason": "R3 picture-cannot-carry \u2014 the action decides what happens next; a still cannot assert it.",
+    "needs_review": false
+  },
+  {
+    "span_index": 285,
+    "bucket": "narration",
+    "reason": "R3 picture-cannot-carry \u2014 the action decides what happens next; a still cannot assert it.",
+    "needs_review": false
+  },
+  {
+    "span_index": 286,
+    "bucket": "narration",
+    "reason": "R3 picture-cannot-carry \u2014 the action decides what happens next; a still cannot assert it.",
+    "needs_review": false
+  },
+  {
+    "span_index": 287,
+    "bucket": "dialog",
+    "reason": "R1 in-world quoted speech.",
+    "needs_review": false
+  },
+  {
+    "span_index": 288,
+    "bucket": "description",
+    "reason": "R3 dialog_attribution_crumb \u2014 names the speaker beside the quote, not a separate claim.",
+    "needs_review": false
+  },
+  {
+    "span_index": 289,
+    "bucket": "dialog",
+    "reason": "R1 in-world quoted speech.",
+    "needs_review": false
+  },
+  {
+    "span_index": 290,
+    "bucket": "description",
+    "reason": "R3 dialog_attribution_crumb \u2014 names the speaker beside the quote, not a separate claim.",
+    "needs_review": false
+  },
+  {
+    "span_index": 291,
+    "bucket": "dialog",
+    "reason": "R1 in-world quoted speech.",
+    "needs_review": false
+  },
+  {
+    "span_index": 292,
+    "bucket": "description",
+    "reason": "R3 dialog_attribution_crumb \u2014 names the speaker beside the quote, not a separate claim.",
+    "needs_review": false
+  },
+  {
+    "span_index": 293,
+    "bucket": "dialog",
+    "reason": "R1 in-world quoted speech.",
+    "needs_review": false
+  },
+  {
+    "span_index": 294,
+    "bucket": "dialog",
+    "reason": "R1 in-world quoted speech.",
+    "needs_review": false
+  },
+  {
+    "span_index": 295,
+    "bucket": "narration",
+    "reason": "R3 picture-cannot-carry \u2014 the action decides what happens next; a still cannot assert it.",
+    "needs_review": false
+  },
+  {
+    "span_index": 296,
+    "bucket": "description",
+    "reason": "R3 performance_already_carries \u2014 the sigh, smile, or embrace is the picture.",
+    "needs_review": false
+  },
+  {
+    "span_index": 297,
+    "bucket": "dialog",
+    "reason": "R1 in-world quoted speech.",
+    "needs_review": false
+  },
+  {
+    "span_index": 298,
+    "bucket": "dialog",
+    "reason": "R1 in-world quoted speech.",
+    "needs_review": false
+  },
+  {
+    "span_index": 299,
+    "bucket": "description",
+    "reason": "R3 performance_already_carries \u2014 the sigh, smile, or embrace is the picture.",
+    "needs_review": false
+  },
+  {
+    "span_index": 300,
+    "bucket": "dialog",
+    "reason": "R1 in-world quoted speech.",
+    "needs_review": false
+  },
+  {
+    "span_index": 301,
+    "bucket": "description",
+    "reason": "R3 dialog_attribution_crumb \u2014 softly beside the quote, not a separate claim.",
+    "needs_review": false
+  },
+  {
+    "span_index": 302,
+    "bucket": "narration",
+    "reason": "R3 picture-cannot-carry \u2014 the action decides what happens next; a still cannot assert it.",
+    "needs_review": false
+  },
+  {
+    "span_index": 303,
+    "bucket": "narration",
+    "reason": "R3 picture-cannot-carry \u2014 the action decides what happens next; a still cannot assert it.",
+    "needs_review": false
+  },
+  {
+    "span_index": 304,
+    "bucket": "narration",
+    "reason": "R3 picture-cannot-carry \u2014 the action decides what happens next; a still cannot assert it.",
+    "needs_review": false
+  },
+  {
+    "span_index": 305,
+    "bucket": "narration",
+    "reason": "R3 picture-cannot-carry \u2014 the action decides what happens next; a still cannot assert it.",
+    "needs_review": false
+  },
+  {
+    "span_index": 306,
+    "bucket": "description",
+    "reason": "R3 visual_interpretation \u2014 stageable place, crowd, or view; the plot claim is spoken beside it.",
+    "needs_review": false
+  },
+  {
+    "span_index": 307,
+    "bucket": "narration",
+    "reason": "R3 picture-cannot-carry \u2014 the action decides what happens next; a still cannot assert it.",
+    "needs_review": false
+  },
+  {
+    "span_index": 308,
+    "bucket": "narration",
+    "reason": "R3 world\u2260scene \u2014 how Veridia works; a still may show a symptom, the mechanism is spoken.",
+    "needs_review": false
+  },
+  {
+    "span_index": 309,
+    "bucket": "narration",
+    "reason": "R3 world\u2260scene \u2014 how Veridia works; a still may show a symptom, the mechanism is spoken.",
+    "needs_review": false
+  },
+  {
+    "span_index": 310,
+    "bucket": "description",
+    "reason": "R3 performance_already_carries \u2014 the sigh, smile, or embrace is the picture.",
+    "needs_review": false
+  },
+  {
+    "span_index": 311,
+    "bucket": "narration",
+    "reason": "R3 interior cognition \u2014 the thought or judgment is the claim, not a gesture.",
+    "needs_review": false
+  },
+  {
+    "span_index": 312,
+    "bucket": "narration",
+    "reason": "R3 interior cognition \u2014 the thought or judgment is the claim, not a gesture.",
+    "needs_review": false
+  },
+  {
+    "span_index": 313,
+    "bucket": "dialog",
+    "reason": "R1 in-world quoted speech.",
+    "needs_review": false
+  },
+  {
+    "span_index": 314,
+    "bucket": "description",
+    "reason": "R3 dialog_attribution_crumb \u2014 names the speaker beside the quote, not a separate claim.",
+    "needs_review": false
+  },
+  {
+    "span_index": 315,
+    "bucket": "dialog",
+    "reason": "R1 in-world quoted speech.",
+    "needs_review": false
+  },
+  {
+    "span_index": 316,
+    "bucket": "description",
+    "reason": "R3 dialog_attribution_crumb \u2014 names the speaker beside the quote, not a separate claim.",
+    "needs_review": false
+  },
+  {
+    "span_index": 317,
+    "bucket": "dialog",
+    "reason": "R1 in-world quoted speech.",
+    "needs_review": false
+  },
+  {
+    "span_index": 318,
+    "bucket": "dialog",
+    "reason": "R1 in-world quoted speech.",
+    "needs_review": false
+  },
+  {
+    "span_index": 319,
+    "bucket": "description",
+    "reason": "R3 dialog_attribution_crumb \u2014 names the speaker beside the quote, not a separate claim.",
+    "needs_review": false
+  }
+]

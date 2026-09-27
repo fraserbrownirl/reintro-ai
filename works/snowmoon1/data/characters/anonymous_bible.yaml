@@ -1,0 +1,34 @@
+character: anonymous
+display_name: anonymous sender
+bible_version: v1
+embodiment: voice_only
+source: works/snowmoon1/movie/ch01_buckets_v1.yaml
+harvested_by: 'agent: no body in the text, so the name gate correctly refused a face'
+generator_policy: do_not_generate_a_portrait
+canon:
+- category: voice_manner
+  unit_n: 338
+  unit_id: ch01_u0338
+  bucket: dialog
+  quote: Anonymous Rep score ≥ 200 Verified ✓ | → | I saw you at the concert, I know that you are in the
+    Order.
+  added_by: written message; same sender on the two following units; no body
+implied: []
+invented_locked:
+  provenance: agent_invented
+  not_stross_canon: true
+  age_range: not a body
+  face: No portrait.
+  hair: not a body
+  skin_tone: not a body
+  height_build: not a body
+  default_expression: not a body
+  signature_silhouette: Text on the hand device. Not a body.
+look_summary: Voice only. A written sender with a reputation score, no body. Do not generate a portrait.
+gaps: []
+next_steps:
+- No reference image. Do not generate a portrait.
+provenance:
+  ref_root: null
+  reference_images: []
+  policy: No portrait.

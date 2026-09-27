@@ -1,0 +1,406 @@
+{
+ "chapter": 1,
+ "batch": 2,
+ "units": [
+  {
+   "n": 224,
+   "bucket": "narration",
+   "text": " Gladias immediately understood what had happened here too: a decoy."
+  },
+  {
+   "n": 225,
+   "bucket": "narration",
+   "text": " Some member of the public altruistically diverting attention to himself, to give Gladias a chance to escape."
+  },
+  {
+   "n": 226,
+   "bucket": "narration",
+   "text": "Gladias turned around, intending to run."
+  },
+  {
+   "n": 227,
+   "bucket": "narration",
+   "text": " But before he could take a step, he saw right in front of him a large burly man, pointing a hand device straight at his face."
+  },
+  {
+   "n": 228,
+   "bucket": "narration",
+   "text": "Gladias froze."
+  },
+  {
+   "n": 229,
+   "bucket": "narration",
+   "text": " At first, he thought that he was done for."
+  },
+  {
+   "n": 230,
+   "bucket": "narration",
+   "text": " His mind raced through the possibilities, looking for any possible way out."
+  },
+  {
+   "n": 231,
+   "bucket": "narration",
+   "text": " Finally, Gladias the thoughtful philosopher gave way to a different Gladias, more imaginative and mischievous - a Gladias that had not been awake since recess in middle school."
+  },
+  {
+   "n": 233,
+   "bucket": "dialog",
+   "text": "\"Wait, is that a new screed from the Arctic Emperor?\""
+  },
+  {
+   "n": 236,
+   "bucket": "narration",
+   "text": " At that moment, Gladias snatched the man's hand device from his arm, and suddenly turned around."
+  },
+  {
+   "n": 237,
+   "bucket": "dialog",
+   "text": "\"Delete all audio, images and video from the last longhour. Reboot.\""
+  },
+  {
+   "n": 238,
+   "bucket": "narration",
+   "text": "He began to run."
+  },
+  {
+   "n": 239,
+   "bucket": "narration",
+   "text": " A few ticks later, the device responded, "
+  },
+  {
+   "n": 240,
+   "bucket": "dialog",
+   "text": "\"4 files deleted\""
+  },
+  {
+   "n": 241,
+   "bucket": "narration",
+   "text": ", and briefly showed screenshots of some photos and videos."
+  },
+  {
+   "n": 242,
+   "bucket": "narration",
+   "text": " The one on the bottom right was of Gladias's face."
+  },
+  {
+   "n": 243,
+   "bucket": "narration",
+   "text": " The screen turned black."
+  },
+  {
+   "n": 244,
+   "bucket": "narration",
+   "text": "Gladias threw the hand device up into the air, hoping that his pursuer would choose not losing his device over chasing him."
+  },
+  {
+   "n": 245,
+   "bucket": "narration",
+   "text": " He continued running."
+  },
+  {
+   "n": 246,
+   "bucket": "narration",
+   "text": "Despite being slowed down by his shoes, which had high heels to raise his height to the same level as other robe wearers and deliberately uneven soles to randomize his gait, Gladias managed to quickly reach the exit."
+  },
+  {
+   "n": 247,
+   "bucket": "narration",
+   "text": " Distracted by the rest of the commotion, the crowd seemed not to notice."
+  },
+  {
+   "n": 248,
+   "bucket": "narration",
+   "text": "He exited the concert venue, and hopped onto a local autobus."
+  },
+  {
+   "n": 249,
+   "bucket": "narration",
+   "text": "The autobus was nearly empty."
+  },
+  {
+   "n": 250,
+   "bucket": "narration",
+   "text": " To his left, Gladias saw two other people, both wearing privacy robes."
+  },
+  {
+   "n": 251,
+   "bucket": "narration",
+   "text": " Were they male, female, young or old, he could not tell."
+  },
+  {
+   "n": 253,
+   "bucket": "narration",
+   "text": "His eyes wandered to the advertisements on the inside walls of the autobus."
+  },
+  {
+   "n": 254,
+   "bucket": "narration",
+   "text": "The first advertisement was a poster reminding Veridians of the importance of lifelong learning."
+  },
+  {
+   "n": 256,
+   "bucket": "narration",
+   "text": " On the right side of the poster was the text:"
+  },
+  {
+   "n": 257,
+   "bucket": "narration",
+   "text": "School lasts until age 20."
+  },
+  {
+   "n": 258,
+   "bucket": "narration",
+   "text": " Education is every Veridian's responsibility and duty for a lifetime."
+  },
+  {
+   "n": 259,
+   "bucket": "narration",
+   "text": "Learn about Veridian Graph Funding-subsidized education programs for all ages today."
+  },
+  {
+   "n": 260,
+   "bucket": "narration",
+   "text": "The second advertisement was for Hydrafill, a brand selling water and various kinds of drinks."
+  },
+  {
+   "n": 261,
+   "bucket": "narration",
+   "text": " Nudged gently by Veridian Steering taxes, they had over the last twenty years become almost completely sugar free."
+  },
+  {
+   "n": 263,
+   "bucket": "narration",
+   "text": " On the right side of the advertisement was the text:"
+  },
+  {
+   "n": 264,
+   "bucket": "narration",
+   "text": "Hydrafill"
+  },
+  {
+   "n": 265,
+   "bucket": "narration",
+   "text": "Our drinks are proudly free of over 2,000 known poisons and anti-recommended substances."
+  },
+  {
+   "n": 267,
+   "bucket": "narration",
+   "text": "He wished that it had been the Hydrafill advertisement that he had been selected to vote on, and not the blue and grey building."
+  },
+  {
+   "n": 268,
+   "bucket": "narration",
+   "text": " He would have slid the slider almost all the way to the right for this one, he knew."
+  },
+  {
+   "n": 269,
+   "bucket": "narration",
+   "text": "We need more fun in the world."
+  },
+  {
+   "n": 270,
+   "bucket": "narration",
+   "text": "Fifteen minutes later, Gladias stepped off the autobus."
+  },
+  {
+   "n": 271,
+   "bucket": "narration",
+   "text": " After a short walk along a street, he arrived at his house."
+  },
+  {
+   "n": 272,
+   "bucket": "narration",
+   "text": " He opened the door."
+  },
+  {
+   "n": 273,
+   "bucket": "dialog",
+   "text": "\"Are you home, Seila?\""
+  },
+  {
+   "n": 275,
+   "bucket": "dialog",
+   "text": "\"Was just writing up my blog post\""
+  },
+  {
+   "n": 277,
+   "bucket": "dialog",
+   "text": "\"So, what do we want for dinner?\""
+  },
+  {
+   "n": 278,
+   "bucket": "dialog",
+   "text": "\"Well, the Dzego food truck is coming in seven minutes, how about we have that again?\""
+  },
+  {
+   "n": 279,
+   "bucket": "dialog",
+   "text": "\"Sure! I assume the number ten for you again?\""
+  },
+  {
+   "n": 280,
+   "bucket": "dialog",
+   "text": "\"Yep!\""
+  },
+  {
+   "n": 281,
+   "bucket": "dialog",
+   "text": "\"Okay, I'll have the number thirteen this time.\""
+  },
+  {
+   "n": 282,
+   "bucket": "narration",
+   "text": "Seila took out her hand device, and began to place the order."
+  },
+  {
+   "n": 283,
+   "bucket": "narration",
+   "text": "They heard loud footsteps coming down the stairs."
+  },
+  {
+   "n": 284,
+   "bucket": "dialog",
+   "text": "\"Dad is home!\""
+  },
+  {
+   "n": 285,
+   "bucket": "narration",
+   "text": ", the younger boy, Zven, shouted."
+  },
+  {
+   "n": 286,
+   "bucket": "narration",
+   "text": " Zven jumped down the stairs three steps at a time, and ran up to hug Gladias, who obliged."
+  },
+  {
+   "n": 287,
+   "bucket": "narration",
+   "text": "The older teenage boy, Febric, walked down more slowly, carrying his hand device in one hand, attached by a cable to a larger compute box in the other."
+  },
+  {
+   "n": 288,
+   "bucket": "dialog",
+   "text": "\"We're ordering from the Dzego food truck. What do you guys want?\""
+  },
+  {
+   "n": 290,
+   "bucket": "dialog",
+   "text": "\"Number four!\""
+  },
+  {
+   "n": 292,
+   "bucket": "dialog",
+   "text": "\"Number five, I win!\""
+  },
+  {
+   "n": 294,
+   "bucket": "dialog",
+   "text": "\"What about Lily and Hreda?\""
+  },
+  {
+   "n": 295,
+   "bucket": "dialog",
+   "text": "\"Lily's in the bathroom. Hreda will be back from after-school number theory in a longhour. Come on, you know she always gets the number nine.\""
+  },
+  {
+   "n": 296,
+   "bucket": "narration",
+   "text": "The bathroom door opened, and Lily slowly walked out, her eyes looking to the ground."
+  },
+  {
+   "n": 298,
+   "bucket": "dialog",
+   "text": "\"What happened?\""
+  },
+  {
+   "n": 299,
+   "bucket": "dialog",
+   "text": "\"Sixty percent on the history exam. Whatever...\""
+  },
+  {
+   "n": 301,
+   "bucket": "dialog",
+   "text": "\"It's okay to not be good at everything\""
+  },
+  {
+   "n": 303,
+   "bucket": "narration",
+   "text": "Lily turned her face further away from Seila and the family."
+  },
+  {
+   "n": 304,
+   "bucket": "narration",
+   "text": " She ran forward, and sat down on the couch."
+  },
+  {
+   "n": 305,
+   "bucket": "narration",
+   "text": "Seila sighed, and ordered Lily the number eight."
+  },
+  {
+   "n": 306,
+   "bucket": "narration",
+   "text": "Seila clicked order."
+  },
+  {
+   "n": 308,
+   "bucket": "narration",
+   "text": "On the couch, Lily took out her hand device, and began intently watching and quickly tapping on the screen, devoting all her attention to some game that Gladias and Seila could never make out."
+  },
+  {
+   "n": 309,
+   "bucket": "narration",
+   "text": "This was Gladias and Seila's fourth last dinner with the kids - of whom Zven and Lily were theirs, and Febric and Hreda were from their co-family, Uncle Vil and Aunt Daia."
+  },
+  {
+   "n": 310,
+   "bucket": "narration",
+   "text": " In four days, Uncle Vil and Aunt Daia were going to come and pick all four kids up, and take care of them for the next half of the year."
+  },
+  {
+   "n": 312,
+   "bucket": "narration",
+   "text": " He would miss the kids."
+  },
+  {
+   "n": 313,
+   "bucket": "narration",
+   "text": " But at the same time, he was looking forward to the six months of freedom."
+  },
+  {
+   "n": 314,
+   "bucket": "dialog",
+   "text": "\"Are we still going to stay with Uncle Vil for six months?\""
+  },
+  {
+   "n": 316,
+   "bucket": "dialog",
+   "text": "\"Of course!\""
+  },
+  {
+   "n": 318,
+   "bucket": "dialog",
+   "text": "\"Yay, I love Uncle Vil!\""
+  },
+  {
+   "n": 319,
+   "bucket": "dialog",
+   "text": "\"For me Vil is Dad!\""
+  },
+  {
+   "n": 321,
+   "bucket": "narration",
+   "text": " He thought for a moment longer. "
+  },
+  {
+   "n": 322,
+   "bucket": "dialog",
+   "text": "\"Uncle Glad and Aunt Seila, I love you both too!\""
+  },
+  {
+   "n": 323,
+   "bucket": "dialog",
+   "text": "\"And I love you.\""
+  }
+ ]
+}

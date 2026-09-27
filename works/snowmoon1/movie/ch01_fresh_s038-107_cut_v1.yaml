@@ -1,0 +1,292 @@
+package_id: snowmoon1_ch01_fresh_s038-107_cut_v1
+unit_range:
+- 38
+- 107
+plates: works/snowmoon1/movie/ch01_plates.yaml
+tts_manifest: works/snowmoon1/data/tts/ch01_fresh_v1_manifest.yaml
+buckets: works/snowmoon1/movie/ch01_buckets_v1.yaml
+scene_brief:
+- scene: s038-107
+  units:
+  - 38
+  - 107
+  intention: Walk the barrier street and cast the Badra vote on the device. The civics lesson stays on
+    the street and the slider.
+notes: Each harvested picture is cut onto its sentence. Lines that name nothing visible keep the scene
+  already on screen.
+shots:
+- plate_id: plate_S39_1
+  from_spoken: 38
+  through_spoken: 38
+  at_offset_seconds: 0.0
+  hold_seconds: 2.539
+  why: the left side, there was now a row of five-storey apartment buildings, interspersed with walking
+    paths and small shops selling variou
+- plate_id: plate_S38_1
+  from_spoken: 38
+  through_spoken: 38
+  at_offset_seconds: 2.539
+  hold_seconds: 2.263
+  why: cross from the bridge into the street he will vote on
+- plate_id: plate_S41_1
+  from_spoken: 42
+  through_spoken: 42
+  at_offset_seconds: 0.0
+  hold_seconds: 1.138
+  why: On the right side, there was now a tall soundproof barrier, painted with green
+- plate_id: plate_S42_1
+  from_spoken: 42
+  through_spoken: 42
+  at_offset_seconds: 1.138
+  hold_seconds: 4.438
+  why: put the barrier in frame as he starts the vote walk
+- plate_id: plate_S46_1
+  from_spoken: 48
+  through_spoken: 48
+  at_offset_seconds: 0.0
+  hold_seconds: 3.444
+  why: -5 0 5
+- plate_id: plate_S47_1
+  from_spoken: 49
+  through_spoken: 49
+  at_offset_seconds: 0.0
+  hold_seconds: 4.952
+  why: Select
+- plate_id: plate_S49_1
+  from_spoken: 49
+  through_spoken: 50
+  at_offset_seconds: 4.952
+  hold_seconds: 5.75
+  why: he is in front of the building the vote is about
+- plate_id: plate_S41_6
+  from_spoken: 50
+  through_spoken: 50
+  at_offset_seconds: 2.619
+  hold_seconds: 5.75
+  why: the barrier receding, depth keeps the room while these lines name nothing a camera can take
+- plate_id: plate_S43_1
+  from_spoken: 50
+  through_spoken: 50
+  at_offset_seconds: 8.369
+  hold_seconds: 2.223
+  why: 'Vote on: Badra St #1103 keeps the room while these lines name nothing a camera can take'
+- plate_id: plate_S52_1
+  from_spoken: 50
+  through_spoken: 52
+  at_offset_seconds: 10.592
+  hold_seconds: 11.5
+  why: the street of buildings is what the sentence puts in front of him
+- plate_id: plate_S53_1
+  from_spoken: 52
+  through_spoken: 53
+  at_offset_seconds: 5.255
+  hold_seconds: 7.652
+  why: the building the vote is about
+- plate_id: plate_S54_1
+  from_spoken: 53
+  through_spoken: 55
+  at_offset_seconds: 4.5
+  hold_seconds: 7.369
+  why: show that Badra St matches its neighbors
+- plate_id: plate_S56_1
+  from_spoken: 55
+  through_spoken: 55
+  at_offset_seconds: 0.863
+  hold_seconds: 5.75
+  why: It had footpaths on both sides, and both footpaths were covered by trees -
+- plate_id: plate_S40_1
+  from_spoken: 55
+  through_spoken: 57
+  at_offset_seconds: 6.613
+  hold_seconds: 5.75
+  why: Both the walking paths and the sidewalk were protected from the sun by tall green trees. keeps
+    the room while these lines name nothing a camera can take
+- plate_id: plate_S58_1
+  from_spoken: 57
+  through_spoken: 58
+  at_offset_seconds: 2.447
+  hold_seconds: 6.319
+  why: turn him from Badra St toward the other buildings
+- plate_id: plate_S60_1
+  from_spoken: 58
+  through_spoken: 59
+  at_offset_seconds: 5.956
+  hold_seconds: 3.181
+  why: 'Badra St #1103'
+- plate_id: plate_S61_1
+  from_spoken: 59
+  through_spoken: 65
+  at_offset_seconds: 0.504
+  hold_seconds: 3.534
+  why: 'Base land tax: | 1.00%'
+- plate_id: plate_S65_1
+  from_spoken: 65
+  through_spoken: 65
+  at_offset_seconds: 0.504
+  hold_seconds: 11.5
+  why: these are the different buildings he frames against Badra St
+- plate_id: plate_S63_1
+  from_spoken: 65
+  through_spoken: 65
+  at_offset_seconds: 12.004
+  hold_seconds: 11.5
+  why: 'Other rubric taxes: | 0.33%'
+- plate_id: plate_S64_1
+  from_spoken: 65
+  through_spoken: 66
+  at_offset_seconds: 23.504
+  hold_seconds: 5.75
+  why: 'Total land tax: | 1.51%'
+- plate_id: plate_S45_1
+  from_spoken: 66
+  through_spoken: 66
+  at_offset_seconds: 2.19
+  hold_seconds: 5.75
+  why: Blue-grey colored. keeps the room while these lines name nothing a camera can take
+- plate_id: plate_S67_1
+  from_spoken: 66
+  through_spoken: 68
+  at_offset_seconds: 7.94
+  hold_seconds: 5.045
+  why: send the look down the street to the building the trees hide
+- plate_id: plate_S68_1
+  from_spoken: 68
+  through_spoken: 68
+  at_offset_seconds: 0.314
+  hold_seconds: 5.266
+  why: the trees are why he needs the device to see the building
+- plate_id: plate_S70_1
+  from_spoken: 68
+  through_spoken: 69
+  at_offset_seconds: 5.58
+  hold_seconds: 10.36
+  why: The company had had the bright idea to make their office look like an aeroplane.
+- plate_id: plate_S73_1
+  from_spoken: 71
+  through_spoken: 71
+  at_offset_seconds: 0.0
+  hold_seconds: 8.252
+  why: 'Clearhill Ave #980'
+- plate_id: plate_S74_1
+  from_spoken: 72
+  through_spoken: 72
+  at_offset_seconds: 0.0
+  hold_seconds: 1.694
+  why: 'Base land tax: | 1.00%'
+- plate_id: plate_S76_1
+  from_spoken: 78
+  through_spoken: 79
+  at_offset_seconds: 0.0
+  hold_seconds: 3.605
+  why: 'Other rubric taxes: | 0.30%'
+- plate_id: plate_S77_1
+  from_spoken: 79
+  through_spoken: 79
+  at_offset_seconds: 1.184
+  hold_seconds: 5.75
+  why: 'Total land tax: | 1.89%'
+- plate_id: plate_S62_1
+  from_spoken: 79
+  through_spoken: 80
+  at_offset_seconds: 6.934
+  hold_seconds: 5.75
+  why: 'Aesthetics tax: | 0.18% keeps the room while these lines name nothing a camera can take'
+- plate_id: plate_S83_1
+  from_spoken: 81
+  through_spoken: 81
+  at_offset_seconds: 0.0
+  hold_seconds: 0.63
+  why: 'Vote on: Badra St #1103'
+- plate_id: plate_S81_1
+  from_spoken: 81
+  through_spoken: 82
+  at_offset_seconds: 0.63
+  hold_seconds: 4.8
+  why: return the frame to the building he is actually voting on
+- plate_id: plate_S84_1
+  from_spoken: 82
+  through_spoken: 82
+  at_offset_seconds: 1.559
+  hold_seconds: 0.987
+  why: 'Emerald AI summary: Five-storey apartment building.'
+- plate_id: plate_S86_1
+  from_spoken: 88
+  through_spoken: 89
+  at_offset_seconds: 0.0
+  hold_seconds: 4.535
+  why: -5 0 5
+- plate_id: plate_S87_1
+  from_spoken: 89
+  through_spoken: 89
+  at_offset_seconds: 1.469
+  hold_seconds: 5.75
+  why: Select
+- plate_id: plate_S75_1
+  from_spoken: 89
+  through_spoken: 90
+  at_offset_seconds: 7.219
+  hold_seconds: 5.75
+  why: 'Aesthetics tax: | 0.59% keeps the room while these lines name nothing a camera can take'
+- plate_id: plate_S41_4
+  from_spoken: 90
+  through_spoken: 90
+  at_offset_seconds: 2.75
+  hold_seconds: 4.121
+  why: green and blue paint, insert keeps the room while these lines name nothing a camera can take
+- plate_id: plate_S91_1
+  from_spoken: 91
+  through_spoken: 91
+  at_offset_seconds: 0.0
+  hold_seconds: 10.662
+  why: the slider is the vote; the formula stays off the picture
+- plate_id: plate_S94_1
+  from_spoken: 92
+  through_spoken: 95
+  at_offset_seconds: 0.0
+  hold_seconds: 11.5
+  why: the aeroplane headquarters is down the street; nothing is done to it
+- plate_id: plate_S44_1
+  from_spoken: 95
+  through_spoken: 95
+  at_offset_seconds: 0.405
+  hold_seconds: 5.836
+  why: 'Emerald AI summary: Five-storey apartment building. keeps the room while these lines name nothing
+    a camera can take'
+- plate_id: plate_S41_5
+  from_spoken: 95
+  through_spoken: 96
+  at_offset_seconds: 6.241
+  hold_seconds: 5.837
+  why: three-quarter of the barrier, orbit keeps the room while these lines name nothing a camera can
+    take
+- plate_id: plate_S97_1
+  from_spoken: 96
+  through_spoken: 99
+  at_offset_seconds: 2.239
+  hold_seconds: 11.873
+  why: he corrects himself onto Badra, and Badra is the building in frame
+- plate_id: plate_S101_1
+  from_spoken: 99
+  through_spoken: 102
+  at_offset_seconds: 0.549
+  hold_seconds: 11.5
+  why: the decision is a small push, and the picture is that push
+- plate_id: plate_S41_2
+  from_spoken: 102
+  through_spoken: 105
+  at_offset_seconds: 0.625
+  hold_seconds: 5.75
+  why: the barrier along the street, wider keeps the room while these lines name nothing a camera can
+    take
+- plate_id: plate_S85_1
+  from_spoken: 105
+  through_spoken: 105
+  at_offset_seconds: 4.811
+  hold_seconds: 5.75
+  why: Blue-grey colored. keeps the room while these lines name nothing a camera can take
+- plate_id: plate_S41_3
+  from_spoken: 105
+  through_spoken: 107
+  at_offset_seconds: 10.561
+  hold_seconds: 10.068
+  why: the barrier with no one, empty keeps the room while these lines name nothing a camera can take

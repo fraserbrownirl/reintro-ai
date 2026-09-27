@@ -1,0 +1,8 @@
+id: C6
+title: Recurring non-human identity break
+statement: |
+  Iconic creature/prop (e.g. Aineko) free-rolls look between plates instead of locked refs. Includes wrong-chapter face refs on GenerateImage (e.g. Manfred refs on Amber habitat plates) when the source names another character — harvest must pull refs/<name>/ for every named subject.
+severity: should-fix
+class: A
+related:
+- D15

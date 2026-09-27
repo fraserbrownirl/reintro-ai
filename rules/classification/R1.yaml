@@ -1,0 +1,8 @@
+id: R1
+title: Quoted in-world speech
+statement: |
+  Quoted character/AI/phone speech → dialog (incl. quote-continuation closing halves). Third-person VO wrongly quote-wrapped stays prose.
+severity: fail
+bucket: dialog
+gates:
+- scripts/bucket_fidelity_check.py

@@ -1,0 +1,22 @@
+id: D10
+title: VO-named spectacle needs picture
+statement: |
+  When spoken VO asserts a concrete *visible* event, surface, or distinctive gear/macabre claim the listener is invited to imagine (HUD kitsch, streetlight camera wink, bush jacket with sixty-four sewn clusters, dead kittens mailed to him), the cut must show a plate that stages that *distinctive* claim — not a generic stand-in. Author a supplemental plate if needed. Verify the still actually reads the claim before shipping. Metaphor, idiom, finance slang, and internal sensation are not D10 spectacles — see D17.
+severity: fail
+gates:
+- scripts/validate_cut.py
+instances:
+- cite: S53
+  note: kitsch
+- cite: S88
+  note: jacket clusters
+- cite: S104
+  note: |
+    kitten-mail (operator 2026-08-02). The same principle covers narrated PLACE, not only named events: prose that describes the room, the yard, the weather or the crowd earns a picture of it (harvest class P5b narration_scenery), cut onto the words it quotes (P11). Starving scenic VO of picture while description leftovers hold the screen is the defect D10 exists to prevent, at scene scale
+banned:
+- |
+  Harvesting narration/dialog text as a description plate prompt (unless marked inventory_kind: supplemental_spectacle for a concrete D10 claim)
+- Hearing a named visual spectacle in VO with no matching plate (D10)
+- Generic stand-in plate that fails to stage the distinctive VO claim (D10)
+- |
+  A derivation that introduces an object, person, or place absent from both its anchor and the scene's source text (that is a new claim, D10/P5, dressed as camera work)

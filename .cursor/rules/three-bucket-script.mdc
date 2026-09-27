@@ -1,0 +1,208 @@
+# Three-bucket script model (Accelerando5)
+
+This form is an **audio-image book**. **Narration is core** — it carries story,
+voice, and meaning. Description is the carve-out (picture-only). Dialog is
+character speech.
+
+The script is the **source chapter prose**, not the A4 compressed cut, and not
+vendor prompts (`gpt2_prompt`, `motion_prompt`, negatives).
+
+## Buckets
+
+| Bucket | Audio? | Role |
+|---|---|---|
+| `dialog` | yes | Speech a character produces in-world (quoted dialogue, including phone/AI voices). |
+| `narration` | yes | Narrator VO — primary carrier. Selected when the cold listener needs the claim (plot, causation, character, thesis, foreshadow, load-bearing interior). |
+| `description` | never | Visual-only: stageable picture business, **or** texture/impression that is not critical to reader context (including orphan deixis → visual impression). |
+
+## Fidelity
+
+Every source character of the chapter body appears in exactly one unit.
+Buckets recolor; they never delete or paraphrase.
+
+**Default on hard ties:** `narration` (keep meaning in audio rather than
+silently demote to picture).
+
+## Atomic unit
+
+1. Split at **sentence** boundaries. Periods in **title abbreviations**
+   (`Mr.` / `Mrs.` / `Dr.` / …) are **not** sentence ends — do not emit a
+   lone honorific fragment as its own unit (ch01 `S147` failure class).
+2. Split again when a single sentence contains both recoverable-visual and
+   non-visual claims (claim-boundary split).
+3. Quoted in-world speech is its own `dialog` unit.
+4. Attribution crumbs (*he says*, *she asks*, *she asks plaintively*) attach
+   to the adjacent `dialog` unit as metadata — not separate VO. If already
+   segmented alone, bucket them **`description`**
+   (`dialog_attribution_crumb` / performance-already-carries) — never
+   `narration`.
+
+Canonical failure this rule prevents: classifying the whole of source line 6 as
+`description` because it mentions Amsterdam/plaza, thereby demoting *If the mood
+holds, someone out there is going to become very rich indeed* out of audio.
+
+## Decision procedure (ordered — not keywords)
+
+For each claim unit, apply **in order**; first decisive yes wins:
+
+1. **Quoted in-world speech?** → `dialog` (including KGB/AI/phone). If a whole
+   paragraph is quote-wrapped but clearly third-person VO (not character
+   speech), treat as prose and continue.
+2. **Scene break / typographic separator** (`* * *`)? → `description`
+   (structural, never spoken).
+3. **Picture-cannot-carry test** — can a **motivated visual interpretation**
+   (still + motion + diegetic UI) stage this unit’s *cinematic job*?
+   - Interior cognition/emotion that must be *understood*, not merely mimed →
+     candidate for `narration`
+   - Evaluation / thesis / irony / abstract economics → candidate
+   - Causation / load-bearing backstory / institutional identity not readable
+     from wardrobe alone → candidate
+   - Named load-bearing tech the plot hangs on (*state vector* as a plot
+     object) → candidate when 3a also says yes
+   - **Visual interpretation → `description`:** ambient HUD surface
+     (jabbering channels, competing chrome, news-chrome without payload),
+     stageable crowd/local-color (punks by mopeds, including throwaway
+     “maybe drifters…” color), gesture/blocking/weather/place. The director
+     interprets these into visuals; they are not automatic VO.
+   - **Caption ≠ claim → `description`:** if prose only *names or metaphors*
+     what motivated visuals already stage — UI type for on-screen chrome
+     (*instant messenger boxes*), affect with a clear performance read
+     (*enjoying*), sensory/tech contrast identical to muted-HUD vs physical
+     scene (*low-bandwidth, high-sensation*) — that is **not** a separate
+     non-visual claim. Instance: ch01 `S17` (operator 2026-08-01).
+   - **Still-only carrier (this version):** “Picture” means what a **still
+     image** can assert — blocking, props, wardrobe, UI chrome, readable
+     affect. It does **not** assume diegetic sound, motion-only onset, or
+     timed events a single frame cannot show. If the unit’s cinematic job
+     is an auditory or onset event the still cannot assert (*the box rings*,
+     *a siren cuts in*, *grunt or whimper around the gag*, *he swears*) →
+     **`narration`** (or `dialog` if spoken), even when cinema-with-SFX
+     could stage it. Instances: ch01 `S31`, `S619` (operator 2026-08-02).
+   - **Performance already carries it → `description`:** if an adjacent
+     `dialog` unit already *enacts* the claim — accent, broken L2,
+     translationese, drunk slur, robotic timbre, **alarm/emotion of the
+     voice** — do **not** narrate a gloss that only *describes the voice*
+     (*heavy Russian accent*, *parody of cheap translation*, *sounds as
+     alarmed as it's possible to sound over a VoiP link*). Carrier is cast
+     voice + spoken line. Narration stays when the claim is **not**
+     recoverable from the performed line (identity, motive, institution,
+     thesis). Instances: ch01 `S34`, `S67` (operator 2026-08-02).
+   - **Dialog attribution crumb → `description`:** bare delivery tags and
+     performance crumbs beside dialog (*she asks plaintively*, *Manfred says
+     ruefully*, *he shakes his head, bemused*, *they share a long look of
+     mutual incomprehension*) are caption≠claim / performance-already-carries
+     — **not** VO. Instances: ch01 `S587`, `S368`, `S481` (peers `S212`,
+     `S370`, `S526`) (operator 2026-08-02).
+   - **World ≠ scene → `narration` when world-primary:** if the unit’s
+     load-bearing job is how the *world* works (tech ecology, institutions,
+     era texture, systemic cause — e.g. junkbuster / phage / filter spawn,
+     *corporate earrings* that cannot see an out-of-band mime) rather than
+     only what *this shot* looks like, → **`narration`**, even when a still
+     could show a local symptom (HUD spam flash / face mime). Description
+     is scene staging; narration carries world. **When both apply, world
+     wins for the audio bucket** (stills may still stage the symptom).
+     Instances: ch01 `S53`, `S182` (operator 2026-08-02).
+   - **Banned bar (extreme):** “cold viewer cannot recover the *exact
+     phrasing*” (*filtered press releases*, *magnetic field of tolerance*).
+     Lexical recovery is not the test — cinematic job is. Instances: ch01
+     `S11`–`S13` (operator 2026-08-01).
+3a. **Critical-to-reader-context gate** — for every candidate from step 3, ask:
+   does a cold listener **need** this claim to follow the chapter (plot spine,
+   causation, character, thesis, foreshadow, **world how-it-works**)? If
+   **no** — pure scene texture, mood glaze, ambient chrome with no world
+   payload, stageable extras, dialog-performance gloss — → **`description`**.
+   Instances: `S5`, `S11`–`S13`. Do **not** use 3a to silence
+   world-primary units (`S53`). (`S34` is performance-already-carries under
+   R3, not an R3a instance.)
+3b. **Orphan deixis / visual impression** — if the line’s load-bearing sense
+   depends on a deictic (*here*, *this*, *that*, *the whole scene*) whose
+   place or object referent is **not already established in earlier audio**,
+   and speaking it would leave a cold *listener* asking “where is here?”,
+   treat it as **`description`** (visual impression), not VO. Instance: ch01
+   `S5` / *The bandwidth is good here, he realizes…* (operator 2026-08-01).
+   **Scene-scale:** after a scene break, audio-establish the new place before
+   dialog there (`S107` De Wildemann's after `S105`; ch04 flashback living-room
+   carpet `S141`). Intentional stageable gesture with performance gloss rides
+   as description (`performance_already_carries` — ch04 `S148` sigh/pout), not
+   as VO that re-states what the still already shows.
+4. **Split mixed claims (R4):** split the sentence at the claim boundary; do
+   not majority-vote the whole line. **R5 parking is banned when an R4 split
+   is available** — unresolved mixes are a split debt, not a tie. Targeted tip
+   splits (insert claim units; cites after the insert shift) are preferred
+   over documenting the bug. Instance: ch01 `S224`/`S225`.
+5. **Tie → narration (R5):** still unsure → `narration` + `needs_review: true`.
+   A reason that cites R5 **must** set `needs_review: true`. Do not invent
+   stageability in the reason (*decides* is not visible).
+
+These gates select what stays **description**. They do **not** redefine
+narration as optional — narration remains the spine of the audio-image book.
+
+## Banned
+
+- Keyword score totals
+- “More scene nouns than think-verbs”
+- Whole-line majority vote
+- Importing A4 `gpt2_prompt` / `motion_prompt` into the script document
+- A parallel “gold seed” calibration YAML (redundant once classes live here +
+  in `docs/classification-rules.md`)
+- **Rule sprawl** — adding R6 / R3c / a new named class without first checking
+  whether an edit to R1–R5 (or an `S{n}` example under an existing class) would
+  suffice. See [`CLAUDE.md`](../../CLAUDE.md) § Rule elegance (anti-slop).
+- **Instance patching** — flipping one unit in a chapter YAML as the “fix”
+  without redesigning the rule and re-running classification. Operator sentence
+  cites train the **tool**; the chapter file is regenerated output. See
+  [`CLAUDE.md`](../../CLAUDE.md) § Operator feedback path.
+- **Source-line cites as primary** — retired. Authoritative cite is sentence
+  number `S{n}` (see `src/accelerando5/cite.py`). `src:N` is metadata only.
+- **Exact-phrase recovery as the picture test** — banned extreme bar; see R3
+  `visual_interpretation`.
+- **Re-touching already-reviewed sentences** — when operator debate starts at
+  `Sn`, re-run from the agreed start (often `S(n-1)` or `Sn`)→end only; leave
+  earlier reviewed sentences alone.
+- **Assuming diegetic SFX in this version** — stills only; see R3 still-only
+  carrier (`S31`).
+- **Narrating accent/timbre gloss beside dialog that already enacts it** —
+  see R3 performance-already-carries (`S34`). When adjacent dialog enacts the
+  delivery, that clause wins over still-only for pure delivery tags.
+- **Silencing world-primary prose as “ambient HUD”** — see R3 world≠scene
+  (`S53`). When scene symptom and world ecology co-occur, world wins audio.
+- **Parking an unexplained description-event plate under foreign VO** — cut
+  rule D12 (`.cursor/skills/illustrated-audiobook-cut`). Near-miss / dodge /
+  gag-action stills need spoken backup or stay unused; if the cut needs the
+  picture, promote the event to narration (see `docs/classification-rules.md`
+  Cut D12 bridge). Instance: `S46`.
+- **Leaving a presupposed prior event unspoken** — if later VO says *It hits
+  the water*, the throw must already be narration (`S70` before `S71`).
+- **Narrating bare attribution / delivery crumbs** — see dialog attribution
+  crumb (`S587`); peers are `description`.
+- **Honorific abbreviation splits** — `Mr.` alone is not a sentence
+  (`segment.py` + atomic unit); do not VO the fragment (`S147`).
+
+## Who classifies
+
+**Canonical judge = the agent in-session** (`extractor: agent`).
+
+Code may **segment** (quotes + sentences) and **audit** (fidelity, schema,
+contradiction). Code must **not** own the prose verdict.
+
+Every unit carries a one-line `reason`. No reason → invalid unit.
+
+## Audits before freeze
+
+1. Fidelity — reconstruct source == concat(units.text)
+2. Coverage — every unit has `bucket` ∈ `{dialog, narration, description}` and
+   non-empty `reason`
+3. Contradiction — deictic `narration` without prior thesis/antecedent in
+   earlier audio units → FAIL
+4. Spot-check — re-read every `description` unit longer than ~40 words
+
+## Tooling
+
+- `scripts/segment_chapter.py` — quote + sentence segmentation only
+- `scripts/bucket_fidelity_check.py` — reconstruct + schema + spot-check list
+- `movie/ch01_buckets_v1.yaml` — full chapter units (classified script)
+- `docs/ch01_buckets_color.html` — review UI (`S11` sentence cites)
+- `src/accelerando5/cite.py` — cite assign/resolve (`S{n}`)
+- `scripts/verify_debated_sentence.py` — anti-cheat: rule verdict == sought bucket
+- `docs/classification-rules.md` — operator-facing class catalog + examples
+- `AGENTS.md` — start here

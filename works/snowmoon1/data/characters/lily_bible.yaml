@@ -1,0 +1,70 @@
+character: lily
+bible_version: v1
+source: works/snowmoon1/movie/ch01_buckets_v1.yaml
+harvested_by: name_gate + shared facet vocabulary (no per-character regex)
+name_gate: \bLily\b
+generator_policy: cursor_generate_image
+gaps:
+- face
+- hair
+- skin_tone
+- height_build
+canon:
+- category: body_look
+  unit_n: 296
+  unit_id: ch01_u0296
+  bucket: narration
+  quote: The bathroom door opened, and Lily slowly walked out, her eyes looking to the ground.
+- category: body_look
+  unit_n: 303
+  unit_id: ch01_u0303
+  bucket: narration
+  quote: Lily turned her face further away from Seila and the family.
+- category: gesture_bearing
+  unit_n: 304
+  unit_id: ch01_u0304
+  bucket: narration
+  quote: She ran forward, and sat down on the couch.
+  added_by: 'coreference: she is Lily, after turning her face away'
+- category: props
+  unit_n: 308
+  unit_id: ch01_u0308
+  bucket: narration
+  quote: On the couch, Lily took out her hand device, and began intently watching and quickly tapping
+    on the screen.
+  added_by: named; the hand device is the prop
+implied: []
+invented_locked:
+  provenance: agent_invented
+  not_stross_canon: true
+  age_range: school age; daughter of Gladias and Seila; has a history exam. Not described as a teenager.
+    No age number.
+  face: 'Invented features: narrow face, dark eyes, no marks. Canon bearing: eyes to the ground, then
+    she turns her face away.'
+  hair: Invented. Dark, falling forward because she is looking down.
+  skin_tone: Invented. Medium warm brown, the same invented coloring as Seila and Zven.
+  height_build: Invented. School-age, shorter than teenage Febric. No build in the text.
+  default_expression: 'Canon: eyes down, face turned away from Seila and the family. Not a smile.'
+  signature_silhouette: 'Canon: walks out looking at the ground, sits on the couch, hand device, a game.
+    Invented clothes: plain top, no logo.'
+look_summary: 'Lily, school age; daughter of Gladias and Seila; has a history exam. Not described as a
+  teenager. No age number.: Invented features: narrow face, dark eyes, no marks. Canon bearing: eyes to
+  the ground, then she turns her face away.. Hair: Invented. Dark, falling forward because she is looking
+  down.. Build: Invented. School-age, shorter than teenage Febric. No build in the text.. Skin: Invented.
+  Medium warm brown, the same invented coloring as Seila and Zven.. Expression: Canon: eyes down, face
+  turned away from Seila and the family. Not a smile.. Wardrobe silhouette (locked): Canon: walks out
+  looking at the ground, sits on the couch, hand device, a game. Invented clothes: plain top, no logo..
+  Photoreal cinematic character reference, identity-stable, no logo text.'
+next_steps:
+- Locks decided and labeled agent_invented. No reference image yet — do not generate a still from an unlabeled
+  face.
+provenance:
+  ref_root: null
+  reference_images: []
+  policy: Every reference_images entry must be traceable to this bible's canon harvest or invented_locked
+    (labeled). Face-match measurement is a later gate.
+display_name: Lily
+embodiment: embodied
+canon_notes:
+- 'Daughter of Gladias and Seila. School age: she has a history exam. Not described as a teenager. Eyes
+  to the ground and face turned away are canon bearing, not a description of her features.'

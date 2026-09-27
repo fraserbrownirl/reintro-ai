@@ -1,0 +1,63 @@
+character: zven
+display_name: Zven
+bible_version: v1
+embodiment: embodied
+source: works/snowmoon1/movie/ch01_buckets_v1.yaml
+harvested_by: agent, from sentences the name gate split into attribution crumbs
+name_gate: \bZven\b
+generator_policy: cursor_generate_image
+canon:
+- category: body_look
+  unit_n: 285
+  unit_id: ch01_u0285
+  bucket: narration
+  quote: the younger boy, Zven, shouted.
+  added_by: the unit text is only the attribution crumb; younger boy is the look
+- category: gesture_bearing
+  unit_n: 286
+  unit_id: ch01_u0286
+  bucket: narration
+  quote: Zven jumped down the stairs three steps at a time, and ran up to hug Gladias, who obliged.
+  added_by: the action sentence follows the crumb and does not repeat a facet word beside the name
+- category: voice_manner
+  unit_n: 292
+  unit_id: ch01_u0292
+  bucket: dialog
+  quote: '"Number five, I win!"'
+  added_by: his line; the next unit is the shout crumb
+canon_notes:
+- Son of Gladias and Seila. Younger than teenage Febric. No age number.
+implied: []
+invented_locked:
+  provenance: agent_invented
+  not_stross_canon: true
+  age_range: child; the younger boy, son of Gladias and Seila, younger than teenage Febric. No age number
+    in the text.
+  face: Invented. Round child face, dark eyes, no marks. Not the footpath boy who catches the drone.
+  hair: Invented. Short dark hair.
+  skin_tone: Invented. Medium warm brown, the same invented coloring as Seila and Lily.
+  height_build: 'Canon: a boy who jumps three stairs at a time. Invented scale: clearly shorter than teenage
+    Febric.'
+  default_expression: 'Canon: he shouts, then hugs. Invented: open face, not a scowl.'
+  signature_silhouette: Invented. Plain short-sleeve shirt, no logo. No clothes are described. In motion
+    down the stairs, then a hug.
+look_summary: 'Zven, child; the younger boy, son of Gladias and Seila, younger than teenage Febric. No
+  age number in the text.: Invented. Round child face, dark eyes, no marks. Not the footpath boy who catches
+  the drone.. Hair: Invented. Short dark hair.. Build: Canon: a boy who jumps three stairs at a time.
+  Invented scale: clearly shorter than teenage Febric.. Skin: Invented. Medium warm brown, the same invented
+  coloring as Seila and Lily.. Expression: Canon: he shouts, then hugs. Invented: open face, not a scowl..
+  Wardrobe silhouette (locked): Invented. Plain short-sleeve shirt, no logo. No clothes are described.
+  In motion down the stairs, then a hug.. Photoreal cinematic character reference, identity-stable, no
+  logo text.'
+next_steps:
+- Locks decided and labeled agent_invented. No reference image yet — do not generate a still from an unlabeled
+  face.
+provenance:
+  ref_root: null
+  reference_images: []
+  policy: Every reference image must trace to this bible. None exist yet.
+gaps:
+- face
+- hair
+- skin_tone
+- signature_silhouette

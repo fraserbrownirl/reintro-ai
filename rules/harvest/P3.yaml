@@ -1,0 +1,7 @@
+id: P3
+title: Staged phrase is a literal substring
+statement: For description harvest, stages_phrase must be a literal substring of the source
+  unit
+severity: fail
+gates:
+- scripts/build_plates.py

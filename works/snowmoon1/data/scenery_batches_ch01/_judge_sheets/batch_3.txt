@@ -1,0 +1,46 @@
+# ch01 narration-scenery harvest — batch 3
+
+For each spoken unit below decide whether it authors a picture.
+Most do not: keep the bar at 'a camera could be pointed at this'.
+
+  photographable: Could a camera be pointed at this? Name the place / structure / light / crowd / prop-in-state / body-in-location it would frame.
+  literal: Is the noun doing literal work, or serving a figure of speech? Idiom, finance slang, market abstraction and internal sensation are D17 — those lines hold place, they do not author a picture.
+  scene_member: Does this belong to the scene already locked (feeds its anchor), or does it name a NEW place that needs its own lock card?
+
+Answer in YAML per harvested unit (skip the rest, silence = not stageable):
+
+  - n: <S number>
+    stages_phrase: "<literal substring of the sentence>"
+    scene: <scene lock id>
+    tests: {photographable: "…", literal: "…", scene_member: "…"}
+    why: "<intention — what the picture does for this line>"
+
+------------------------------------------------------------------------
+
+S324 [narration] A doorbell rang.
+
+S325 [narration] Gladias walked to the door, opened the door, and got a bag full of food boxes.
+
+S326 [narration] He set the bag on the table, and took out and gave each person the food box with their number on it.
+
+S328 [dialog] "Any plans once Vil is here?"
+
+S330 [dialog] "I'm going to visit Freetown for a month or two, see Jahn, maybe figure out some blog post to write on the United Cities. I've spent so much time reading about their co-governance, actually looking forward to seeing more how it all connects to what's on the ground."
+
+S331 [dialog] "Nice! I'm going to go on some long walks in the forest and take a deep dive with the bot on the environment and biology rubrics. Still have four more audits to do before I can become a Sentinel!"
+
+S333 [narration] Quietly, Lily walked up to the table, and began to open her food box as well.
+
+S334 [narration] At that moment, Gladias's hand device buzzed.
+
+S335 [narration] He took it out.
+
+S336 [narration] A single notification popped up.
+
+S338 [dialog] Anonymous Rep score ≥ 200 Verified ✓ | → | I saw you at the concert, I know that you are in the Order. | 60259
+
+S339 [narration] And a few ticks later, another:
+
+S341 [dialog] Anonymous Rep score ≥ 200 Verified ✓ | → | Don't worry, I'm not intending to report you for the bounty.
+
+S342 [dialog] But I do have a request that I would like to make. | 60266
