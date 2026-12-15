@@ -1,3 +1,22 @@
+## North Star
+
+- **Mission:** Turn any script into an illustrated audiobook in one unattended pass. Narration is the soundtrack; pictures are cut onto the words.
+- **Who it's for:** TODO(Fraser): who is the customer? e.g. authors/publishers with books or scripts, audiobook creators, storytellers on YouTube, or is this an internal studio tool?
+- **The one success metric:** TODO(Fraser): the product goal in this repo is a one-shot run with no human steering. What is the go-to-market success metric (paying customers, finished books delivered, views)?
+- **What we're deliberately not doing:** TODO(Fraser): confirm. From the repo: no commercial use of *Accelerando* (CC BY-NC-ND, no derivatives).
+
+## How Atlas uses these files
+
+Atlas is Fraser's go-to-market assistant (positioning, audience, channels, launch, distribution, pricing, growth), not product engineering.
+
+- Before any task, Atlas reads the North Star above and [STRATEGY.md](STRATEGY.md).
+- After work, Atlas adds a dated entry to the top of [LOG.md](LOG.md). Decisions go there too, tagged `Decision:`.
+- If STRATEGY.md conflicts with the North Star, STRATEGY.md wins and Atlas flags the conflict to Fraser.
+
+Repo guidance files: `AGENTS.md` (this file), `STRATEGY.md`, `LOG.md`.
+
+---
+
 # AGENTS.md — Accelerando5
 
 **Purpose: a script goes in, a movie comes out, in one pass.** That is the
