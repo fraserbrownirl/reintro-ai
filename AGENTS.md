@@ -1,9 +1,6 @@
 ## North Star
 
-- **Mission:** Turn any script into an illustrated audiobook in one unattended pass. Narration is the soundtrack; pictures are cut onto the words.
-- **Who it's for:** TODO(Fraser): who is the customer? e.g. authors/publishers with books or scripts, audiobook creators, storytellers on YouTube, or is this an internal studio tool?
-- **The one success metric:** TODO(Fraser): the product goal in this repo is a one-shot run with no human steering. What is the go-to-market success metric (paying customers, finished books delivered, views)?
-- **What we're deliberately not doing:** TODO(Fraser): confirm. From the repo: no commercial use of *Accelerando* (CC BY-NC-ND, no derivatives).
+Turn any script into an illustrated audiobook in one unattended pass. Later, script to movie.
 
 ## How Atlas uses these files
 
