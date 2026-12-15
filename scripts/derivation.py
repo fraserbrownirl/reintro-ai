@@ -92,9 +92,10 @@ OPERATORS: dict[str, dict] = {
         "tolerance": "subject",
         "faces": "bigger",
         "brief": (
-            "Tighter medium-close shot moving in on the named subject already "
+            "Medium-close chest-up shot moving in on the named subject already "
             "visible in the scene photograph: same lighting and moment, with "
-            "the whole head centered and generous headroom above the hair; "
+            "the face centered in the middle third and at least 20% open "
+            "headroom above the top of the hair so nothing nears the top edge; "
             "when the subject is a person, the head occupies at least a tenth "
             "of the frame height"
         ),

@@ -157,3 +157,20 @@ def test_british_narrator_does_not_receive_the_american_preference():
     planned, errors, _reused = plan(cast, installed)
     assert errors == []
     assert planned["narrator"] == "Serena (Premium)"
+
+
+def test_machine_voice_reuses_across_non_overlapping_scenes():
+    installed = INSTALLED | {"Trinoids"}
+    cast = _cast({
+        "hand_device": _speaker("machine", "Zarvox"),
+        "gate_machine": _speaker("machine", "Albert"),
+        "cafe_robot": _speaker("machine", "Trinoids"),
+        "arena_pa": _speaker(
+            "machine",
+            "Albert",
+            voice_reused=True,
+            shares_scene_with=[],
+            notes="Voice reused across chapters.",
+        ),
+    })
+    assert assignment_errors(cast, installed) == []

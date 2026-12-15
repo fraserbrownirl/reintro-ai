@@ -403,9 +403,8 @@ def contrast_ratio(dark: float, light: float) -> float:
     return (hi + 0.05) / (lo + 0.05)
 
 
-def contrast_errors(dark: float, light: float) -> list[str]:
+def ratio_contrast_errors(ratio: float) -> list[str]:
     """Words on a rendered screen have to clear a contrast floor."""
-    ratio = contrast_ratio(dark, light)
     floor = threshold("figure.min_contrast")
     if ratio + 1e-6 < floor:
         return [
@@ -413,6 +412,11 @@ def contrast_errors(dark: float, light: float) -> list[str]:
             f"the words are too faint to read (P13)"
         ]
     return []
+
+
+def contrast_errors(dark: float, light: float) -> list[str]:
+    """Words on a rendered screen have to clear a contrast floor."""
+    return ratio_contrast_errors(contrast_ratio(dark, light))
 
 
 def ink_errors(height: float) -> list[str]:
@@ -451,8 +455,7 @@ def still_legibility_errors(path: Path) -> list[str]:
     _thr, bw = cv2.threshold(diff, 8, 255, cv2.THRESH_BINARY)
     count, _labels, stats, _cent = cv2.connectedComponentsWithStats(bw)
     heights: list[int] = []
-    inks: list[float] = []
-    grounds: list[float] = []
+    ratios: list[float] = []
     for i in range(1, count):
         area = int(stats[i, cv2.CC_STAT_AREA])
         h = int(stats[i, cv2.CC_STAT_HEIGHT])
@@ -473,11 +476,12 @@ def still_legibility_errors(path: Path) -> list[str]:
         ground = float(np.median(outer))
         # The stroke is the tail of the box farthest from the surface it sits on.
         ink = float(np.percentile(inner, 10 if ground >= 128 else 90))
-        grounds.append(ground)
-        inks.append(ink)
+        # Pair each glyph with its own surface so a screen combining light-on-dark
+        # labels and dark-on-light tiles does not average opposite polarities to gray.
+        ratios.append(contrast_ratio(ink, ground))
     errors: list[str] = []
-    if len(inks) >= 8:
-        errors.extend(contrast_errors(float(np.median(inks)), float(np.median(grounds))))
+    if len(ratios) >= 8:
+        errors.extend(ratio_contrast_errors(float(np.median(ratios))))
     if len(heights) >= 8:
         heights.sort()
         errors.extend(ink_errors(heights[len(heights) // 2]))

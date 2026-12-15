@@ -124,6 +124,26 @@ def test_fal_unpeopled_anchor_without_refs_uses_kontext_t2i():
     assert body["seed"] == 7
 
 
+def test_nsfw_blanked_output_raises_media_error():
+    def fake_urlopen(req, timeout=0):
+        return _FakeResp(
+            json.dumps(
+                {
+                    "images": [{"url": "https://fal.media/files/black.png"}],
+                    "has_nsfw_concepts": [True],
+                }
+            ).encode()
+        )
+
+    with pytest.raises(media_backend.MediaBackendError, match="has_nsfw_concepts"):
+        media_backend.generate_still(
+            "a portrait",
+            [],
+            api_key="fal-test-key",
+            opener=fake_urlopen,
+        )
+
+
 def test_missing_fal_key_fails_loudly_nonzero(tmp_path: Path, monkeypatch):
     monkeypatch.delenv("FAL_KEY", raising=False)
     with pytest.raises(media_backend.MissingApiKeyError, match="FAL_KEY"):

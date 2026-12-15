@@ -206,6 +206,7 @@ def pack_shots(
     caps: list[float | None] = []
     min_ends: list[float] = []
     max_starts: list[float] = []
+    pinned_starts: list[bool] = []
     for sh in shots:
         s = float(by_n[int(sh["from_spoken"])]["start"]) + float(sh["at_offset_seconds"])
         e = s + float(sh["hold_seconds"])
@@ -213,8 +214,10 @@ def pack_shots(
         pl = plates.get(sh["plate_id"])
         caps.append(_hold_cap(pl))
         me, ms = _word_bounds(sh, pl, by_n, units)
+        pinned = sh.get("pre_roll_seconds") is not None
+        pinned_starts.append(pinned)
         min_ends.append(me)
-        max_starts.append(ms)
+        max_starts.append(s if pinned else ms)
 
     def room(idx: int) -> float:
         cap = caps[idx]
@@ -248,7 +251,12 @@ def pack_shots(
                 continue
             slide_slack = float("inf")
             for m in range(i + 1, j):
+                if pinned_starts[m]:
+                    slide_slack = 0.0
+                    break
                 slide_slack = min(slide_slack, intervals[m][1] - min_ends[m])
+            if pinned_starts[j]:
+                slide_slack = 0.0
             max_pull = min(remain, rj, max(slide_slack, 0.0), intervals[i + 1][0])
             if max_pull <= 1e-6:
                 continue
@@ -304,6 +312,7 @@ def pack_shots(
             remain -= max_push
 
     # 4. Write normalized timestamps back onto shots.
+    claimed_pre: set[int] = set()
     for i, sh in enumerate(shots):
         s, e = intervals[i]
         start_entry = _unit_at_time(spine, s)
@@ -314,8 +323,9 @@ def pack_shots(
         sh["at_offset_seconds"] = offset
         sh["hold_seconds"] = hold
         sh["through_spoken"] = _through_unit(spine, s, e, fn)
-        if fn in pre_rolls and offset <= 1e-3 and sh.get("pre_roll_seconds") is not None:
+        if fn in pre_rolls and offset <= 1e-3 and fn not in claimed_pre:
             sh["pre_roll_seconds"] = pre_rolls[fn]
+            claimed_pre.add(fn)
         else:
             sh.pop("pre_roll_seconds", None)
 

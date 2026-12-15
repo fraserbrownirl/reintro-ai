@@ -83,7 +83,7 @@ def pick_phrase(text: str) -> str:
     if len(t) <= 90:
         return t
     for m in re.finditer(
-        r"[^.!?]{10,90}(?:stands?|walks?|sits?|enters?|turns?|holds?|wears?|hangs?)[^.!?]{0,40}",
+        r"\b[^.!?]{10,90}(?:stands?|walks?|sits?|enters?|turns?|holds?|wears?|hangs?)[^.!?]{0,40}",
         t,
         re.I,
     ):

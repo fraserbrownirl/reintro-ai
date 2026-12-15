@@ -37,7 +37,10 @@ def plate_staging_unit(plate: dict) -> int:
     """
     raw = plate.get("serves_spoken")
     if raw is None or raw == "":
-        return int(plate["source_unit_n"])
+        raw = plate.get("serves_beat")
+    if raw is None or raw == "":
+        src_n = plate.get("source_unit_n")
+        return int(src_n) if src_n is not None else 0
     if isinstance(raw, int):
         return raw
     text = str(raw).strip()
@@ -46,7 +49,8 @@ def plate_staging_unit(plate: dict) -> int:
     cited = re.match(r"S(\d+)\b", text)
     if cited:
         return int(cited.group(1))
-    return int(plate["source_unit_n"])
+    src_n = plate.get("source_unit_n")
+    return int(src_n) if src_n is not None else 0
 
 
 def staging_source_distance(

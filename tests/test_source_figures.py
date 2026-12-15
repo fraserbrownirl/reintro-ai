@@ -119,3 +119,26 @@ def test_legibility_scores_the_words_not_the_margin(tmp_path):
     assert any("too faint" in e or "too small" in e for e in faint)
     clear = still_legibility_errors(frame(245, 1.4))
     assert clear == []
+
+
+def test_legibility_handles_mixed_polarity_card(tmp_path):
+    """A card with both light-on-dark headers and dark-on-light buttons passes
+    because each glyph is measured against its own local surface."""
+    import cv2
+    import numpy as np
+
+    from source_figures import still_legibility_errors
+
+    img = np.full((720, 1280), 20, np.uint8)
+    cv2.putText(
+        img, "Please choose your meal!",
+        (140, 180), cv2.FONT_HERSHEY_SIMPLEX, 1.4, 248, 3, cv2.LINE_AA,
+    )
+    img[320:540, 140:1140] = 228
+    cv2.putText(
+        img, "Noodles Rice Soup Tea Cake",
+        (170, 450), cv2.FONT_HERSHEY_SIMPLEX, 1.4, 28, 3, cv2.LINE_AA,
+    )
+    path = tmp_path / "mixed-polarity.png"
+    cv2.imwrite(str(path), img)
+    assert still_legibility_errors(path) == []

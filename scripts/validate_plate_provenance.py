@@ -340,20 +340,35 @@ def check_plates(
         # Named character in phrase/text/subject must pull that work's canonical
         # refs — never a silent wrong-chapter default (ch04: Manfred on Amber)
         # and never a work-root miss (snowmoon1 ch03: Gladias dropped on S4_1).
+        op = str(p.get("derivation") or "")
         if (p.get("inventory_kind") or "") != "source_figure" and not is_unpeopled_plate(
-            p, operator=str(p.get("derivation") or "")
+            p, operator=op
         ):
-            blob = " ".join(
-                [
-                    str(p.get("stages_phrase") or ""),
-                    str(p.get("subject") or ""),
-                    str(p.get("description_text") or ""),
-                    str(p.get("prompt") or ""),
-                ]
-            )
             refs = [str(r) for r in (p.get("reference_images") or [])]
             refs_joined = " ".join(refs).replace("\\", "/").lower()
-            for name in named_chars_in_text(blob, set(work_refs)):
+            parent_id = p.get("derived_from")
+            subj_text = str(p.get("subject") or "")
+            if parent_id:
+                # A derivation inherits its anchor's stages_phrase/description_text
+                # (which may name two people in a two-shot). Who is on camera in
+                # *this* angle is named by its subject (and explicit prompt refs).
+                subject_chars = named_chars_in_text(subj_text, set(work_refs))
+                prompt_chars = named_chars_in_text(
+                    re.sub(r'Moment:\s*"[^"]*"', "", str(p.get("prompt") or "")),
+                    set(work_refs),
+                )
+                required_chars = sorted(set(subject_chars) | set(prompt_chars))
+            else:
+                blob = " ".join(
+                    [
+                        str(p.get("stages_phrase") or ""),
+                        subj_text,
+                        str(p.get("description_text") or ""),
+                        str(p.get("prompt") or ""),
+                    ]
+                )
+                required_chars = named_chars_in_text(blob, set(work_refs))
+            for name in required_chars:
                 if f"refs/{name}/" not in refs_joined:
                     errors.append(
                         f"{pid}: stages/description names {name!r} but "
@@ -361,8 +376,9 @@ def check_plates(
                         f"(have {refs or ['∅']}) — wrong-cast refs "
                         f"(D15 / audit class 6)"
                     )
-            parent_id = p.get("derived_from")
-            if parent_id and parent_id in by_id:
+            if parent_id and parent_id in by_id and op != "insert" and not required_chars:
+                # Continuing shot of the anchor's cast with no narrower single-person
+                # subject: must keep the parent anchor's character canonicals.
                 parent_chars = ref_char_names(by_id[parent_id].get("reference_images"))
                 for name in parent_chars:
                     if name in work_refs and f"refs/{name}/" not in refs_joined:

@@ -141,17 +141,23 @@ def _reuse_voice(
     entry: dict,
     role: str,
     catalog: dict,
+    *,
+    human: bool = True,
 ) -> str | None:
-    """A Premium or Enhanced voice not held by someone in this speaker's scenes.
+    """A catalog voice not held by someone in this speaker's scenes.
 
-    A second person of the same role gets a different voice while one remains.
+    A second speaker of the same role gets a different voice while one remains.
+    Human roles stay inside Premium/Enhanced tiers; machine/effect roles reuse
+    within their own preference pool across non-overlapping chapters/scenes.
     """
     holders = _holders(seated)
     partners = _partners(entry)
     same_role = {voice for who, voice in seated.items() if roles.get(who) == role}
     ranked = []
     for index, voice in enumerate(pref):
-        if voice not in installed or not _legal_human_voice(voice, catalog):
+        if voice not in installed:
+            continue
+        if human and not _legal_human_voice(voice, catalog):
             continue
         if holders.get(voice, set()) & partners:
             continue
@@ -200,31 +206,26 @@ def _seat(
         free = [v for v in pref if v not in used and v in installed]
     if free:
         return free[0], None, False
-    if human:
-        labeled = entry.get("say_voice") or entry.get("voice") or ""
-        if (
-            entry.get("voice_reused")
-            and labeled in pref
-            and labeled in installed
-            and _legal_human_voice(labeled, catalog)
-            and not (_holders(seated).get(labeled, set()) & _partners(entry))
-        ):
-            return labeled, None, True
-        pick = _reuse_voice(pref, installed, seated, roles, entry, role, catalog)
-        if pick is not None:
-            return pick, None, True
-        missing = [v for v in pref if v not in installed]
-        if missing:
-            return None, _download(name, role, missing[0], pref), False
-        return None, (
-            f"{name}: {role} pool exhausted ({', '.join(pref)}). "
-            f"Every remaining voice shares a scene with this speaker."
-        ), False
-    missing = [v for v in pref if v not in installed and v not in used]
+    labeled = entry.get("say_voice") or entry.get("voice") or ""
+    if (
+        entry.get("voice_reused")
+        and labeled in pref
+        and labeled in installed
+        and (not human or _legal_human_voice(labeled, catalog))
+        and not (_holders(seated).get(labeled, set()) & _partners(entry))
+    ):
+        return labeled, None, True
+    pick = _reuse_voice(
+        pref, installed, seated, roles, entry, role, catalog, human=human
+    )
+    if pick is not None:
+        return pick, None, True
+    missing = [v for v in pref if v not in installed and (human or v not in used)]
     if missing:
         return None, _download(name, role, missing[0], pref), False
     return None, (
-        f"{name}: {role} pool exhausted ({', '.join(pref)})."
+        f"{name}: {role} pool exhausted ({', '.join(pref)}). "
+        f"Every remaining voice shares a scene with this speaker."
     ), False
 
 
