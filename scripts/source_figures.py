@@ -184,7 +184,7 @@ html, body {{
   width: 1160px !important; height: 640px !important; max-width: none !important;
 }}
 .device-view svg text {{
-  fill: #f7f9ff !important; font-size: 22px !important; font-weight: 700 !important;
+  fill: #f7f9ff !important; font-weight: 700 !important;
 }}
 </style></head>
 <body>
@@ -196,6 +196,15 @@ const r = inner.getBoundingClientRect();
    at reading size. */
 const fit = Math.min(1200 / Math.max(r.width, 1), 680 / Math.max(r.height, 1));
 inner.style.transform = "scale(" + Math.max(1, fit) + ")";
+/* Preserve SVG text proportions when the scaled viewBox already clears the
+   reading floor, and lift only labels whose rendered glyph height is <18px. */
+for (const t of inner.querySelectorAll("svg text")) {{
+  const tr = t.getBoundingClientRect();
+  if (tr.height > 0 && tr.height < 18) {{
+    const cur = parseFloat(getComputedStyle(t).fontSize) || 12;
+    t.style.fontSize = (cur * (20 / tr.height)).toFixed(1) + "px";
+  }}
+}}
 </script>
 </body></html>
 """

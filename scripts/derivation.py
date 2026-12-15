@@ -123,9 +123,10 @@ OPERATORS: dict[str, dict] = {
         "tolerance": "subject",
         "faces": "any",
         "brief": (
-            "Over-the-shoulder shot from behind a person already in the scene "
-            "photograph, foreground shoulder framed cleanly with the same "
-            "scene and light beyond"
+            "Over-the-shoulder shot from behind one person's blurred foreground "
+            "shoulder facing the other person in the same scene and light; the "
+            "foreground shoulder's owner is seen only from behind and never "
+            "appears a second time facing the camera"
         ),
     },
     "orbit": {
@@ -271,15 +272,20 @@ def reference_grounding(
             bits.append(
                 f"Match {label}'s appearance and wardrobe to {label}'s reference image."
             )
+    if has_scene_ref or len(char_names or []) >= 2:
+        bits.append(
+            "Single continuous unsplit photograph in one shared physical space; "
+            "never a split-screen, diptych, collage, or vertical divider."
+        )
     return " ".join(bits)
 
 
 # Fixed scaffold every derivation prompt carries. Kept as one constant so the
 # vocabulary check below can subtract it: craft language is not scene content.
-PROMPT_TEMPLATE = (
-    "{brief}. Focus on {subject}. {refs} {locked} "
-    'Moment: "{phrase}". {framing}'
-)
+# Raw story prose (`stages_phrase`) stays in YAML metadata for gates (R-P11 /
+# subject grounding) and is intentionally omitted here so text-capable models
+# do not paint quoted sentences onto walls or literalize figurative terms.
+PROMPT_TEMPLATE = "{brief}. Focus on {subject}. {refs} {locked} {framing}"
 
 LOCK_TEMPLATE = (
     "Place: {place} ({interior_exterior}). Layout: {layout}. "
@@ -473,7 +479,9 @@ def scenery_prompt(
 ) -> str:
     """Positive-only anchor/scenery prompt. Never pastes layout or invented[]."""
     parts = [f"{framing.rstrip('.')}. {size_brief.rstrip('.')}."]
-    parts.append(f'Moment: "{phrase}".')
+    beat = visual_clause(phrase).rstrip(".")
+    if beat:
+        parts.append(f"Scene beat: {beat}.")
     look = _lock_visual_summary(lock, include_place=True)
     if look:
         parts.append(look)
@@ -494,6 +502,7 @@ def prompt_for(
     char_tags: dict[str, str] | None = None,
 ) -> str:
     """Derivation prompt: positive camera move over the scene photograph."""
+    _ = anchor_phrase  # retained for signature compatibility; kept out of prompt
     look = _lock_visual_summary(lock, include_place=False)
     held = continuity_hold(lock, omit_wardrobe=bool(char_names))
     locked = " ".join(p for p in (look, held) if p)
@@ -504,7 +513,6 @@ def prompt_for(
             subject=subject or "the place",
             refs=refs,
             locked=locked,
-            phrase=anchor_phrase,
             framing=POSITIVE_FRAMING_CUE,
         ).split()
     )

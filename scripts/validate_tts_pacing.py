@@ -112,8 +112,14 @@ def covered_silence(
 def join_silence_errors(
     windows: list[tuple[float, str]],
     silences: list[tuple[float, float]],
+    clock_drift: float = 0.0,
 ) -> list[str]:
-    """Each window is (speech_end, label). The next line must not attack through it."""
+    """Each window is (speech_end, label). The next line must not attack through it.
+
+    `clock_drift` bounds small container-vs-concat audio shift across multi-segment
+    masters (<= 0.15s); it never relaxes the required continuous silence duration
+    (`b - a >= NARRATION_SENTENCE_PAD`).
+    """
     errors: list[str] = []
     for speech_end, label in windows:
         window_end = speech_end + NARRATION_SENTENCE_PAD
@@ -123,6 +129,13 @@ def join_silence_errors(
         for a, b in silences:
             if speech_end < a <= speech_end + SILENCE_ONSET and b + EPS >= window_end:
                 got = NARRATION_SENTENCE_PAD
+                break
+            if (
+                clock_drift > 0.0
+                and speech_end - clock_drift <= a <= speech_end + SILENCE_ONSET + clock_drift
+                and (b - a) + EPS >= NARRATION_SENTENCE_PAD
+            ):
+                got = max(got, min(NARRATION_SENTENCE_PAD, b - a))
                 break
         if got + EPS < NARRATION_SENTENCE_PAD:
             errors.append(
@@ -158,14 +171,23 @@ def detect_silences(media: Path) -> list[tuple[float, float]]:
     return parse_silences(proc.stderr)
 
 
-def narration_join_windows(master_path: Path) -> list[tuple[float, str]]:
+def narration_join_windows(
+    master_path: Path,
+) -> list[tuple[float, str]]:
     """Speech-end times of narration sentences that have a following line.
 
     Segment joins count. The pad written into a timeline is not the pause
     the master actually plays.
     """
+    windows, _ = _narration_join_windows_and_total(master_path)
+    return windows
+
+
+def _narration_join_windows_and_total(
+    master_path: Path,
+) -> tuple[list[tuple[float, str]], float]:
     doc = yaml.safe_load(master_path.read_text())
-    windows: list[tuple[float, float, str]] = []
+    windows: list[tuple[float, str]] = []
     pending: tuple[float, str] | None = None
     offset = 0.0
     for seg in doc.get("segments") or []:
@@ -199,7 +221,7 @@ def narration_join_windows(master_path: Path) -> list[tuple[float, str]]:
             offset += ffprobe_duration(anim_path)
         else:
             offset += float(tl.get("total_seconds") or 0.0)
-    return windows
+    return windows, offset
 
 
 def silence_fixture_errors(spec: str) -> list[str]:
@@ -275,10 +297,17 @@ def main() -> None:
             print(f"FAIL tts pacing: master audio missing ({out_rel})")
             failed = True
             continue
-        windows = narration_join_windows(mp)
+        from assemble_segment_animatic import ffprobe_duration
+
+        windows, predicted_total = _narration_join_windows_and_total(mp)
+        actual_total = ffprobe_duration(media)
+        n_segs = len(doc.get("segments") or [])
+        clock_drift = (
+            min(abs(actual_total - predicted_total), 0.15) if n_segs > 1 else 0.0
+        )
         print(f"measuring {len(windows)} narration joins in {out_rel}")
         silences = detect_silences(media)
-        errors = join_silence_errors(windows, silences)
+        errors = join_silence_errors(windows, silences, clock_drift=clock_drift)
         if errors:
             failed = True
             for e in errors:

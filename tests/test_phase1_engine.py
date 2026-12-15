@@ -400,3 +400,71 @@ def test_packer_fails_closed_with_structured_shortage():
     assert shortages[0]["seconds"] == pytest.approx(11.0, abs=0.1)
     assert 2 in shortages[0]["spoken_units"]
     assert set(shortages[0]["refused_reuse_plates"]) == {"p1", "p4"}
+
+
+# --- 4. Audit-driven visual & pacing guards ---------------------------------
+
+
+def test_derivation_prompt_omits_raw_moment_quote_and_forbids_split_screen():
+    lock = {
+        "id": "sc_elevator",
+        "units": [119, 123],
+        "place": "A dark stone elevator cab.",
+        "interior_exterior": "interior",
+        "layout": "Zei enters and puts his watch on the tray.",
+        "light": "Soft overhead recessed light",
+        "time_of_day": "daytime",
+        "cast": ["zei"],
+        "props": [{"name": "tray", "state": "open in the wall"}],
+        "palette": "Matte charcoal and brushed steel",
+        "invented": [],
+    }
+    prompt = derivation.prompt_for(
+        "insert",
+        lock,
+        "A tray opened up in the wall.",
+        "the metal tray inside the elevator wall",
+        char_names=["zei"],
+    )
+    assert 'Moment: "' not in prompt
+    assert "A tray opened up" not in prompt
+    assert "Single continuous unsplit photograph" in prompt
+
+
+def test_split_screen_detector_catches_divider_and_passes_continuous_frame():
+    import numpy as np
+    import framing
+
+    rng = np.random.default_rng(7)
+    clean = rng.integers(80, 120, size=(720, 1280, 3), dtype=np.uint8)
+    assert framing.split_screen_error(clean) is None
+
+    split = clean.copy()
+    # Left half darker studio wall, crisp white 4px vertical divider, right half lighter.
+    split[:, :638] = 65
+    split[:, 638:642] = 248
+    split[:, 642:] = 155
+    err = framing.split_screen_error(split)
+    assert err is not None
+    assert "split-screen" in err
+
+
+def test_join_silence_errors_tolerates_concat_clock_drift_but_fails_short_pause():
+    import validate_tts_pacing as vtp
+
+    # True 0.59s silence shifted by +0.06s due to multi-segment AAC concat priming.
+    silences_ok = [(10.06, 10.65)]
+    assert vtp.join_silence_errors([(10.0, "S272")], silences_ok, clock_drift=0.10) == []
+    # Truncated 0.30s silence must STILL fail even with clock_drift.
+    silences_short = [(10.06, 10.36)]
+    errs = vtp.join_silence_errors([(10.0, "S272")], silences_short, clock_drift=0.10)
+    assert len(errs) == 1
+    assert "S272" in errs[0]
+
+
+def test_render_html_preserves_svg_text_proportions():
+    import source_figures as sf
+
+    html = sf.render_html('<div class="device-view"><svg viewBox="0 0 318 307"><text font-size="12">dze</text></svg></div>', "")
+    assert "font-size: 22px !important" not in html
+    assert "tr.height < 18" in html

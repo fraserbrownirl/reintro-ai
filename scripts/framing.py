@@ -280,3 +280,49 @@ def effective_preset(fr: dict, preset: str) -> str:
     if preset in ("push", "pull") and fr["max_zoom"] < 1.01:
         return "hold_breath"
     return preset
+
+
+def split_screen_error(img) -> str | None:
+    """Detect a synthetic split-screen / diptych vertical divider seam.
+
+    Multi-reference image models occasionally stitch two portrait references
+    side-by-side with a crisp vertical border running the full height of the
+    central band. Real architectural pillars break across floors, tables, or
+    subjects; a split-screen seam runs unbroken from top to bottom (>=85% of
+    central 90% height) with a sharp horizontal intensity jump.
+    """
+    import cv2
+    import numpy as np
+
+    if img is None or getattr(img, "ndim", 0) < 2:
+        return None
+    h, w = img.shape[:2]
+    if min(h, w) < 128:
+        return None
+    gray = (
+        cv2.cvtColor(img, cv2.COLOR_BGR2GRAY).astype(np.float32)
+        if img.ndim == 3
+        else img.astype(np.float32)
+    )
+    r0, r1 = int(h * 0.05), int(h * 0.95)
+    x0, x1 = int(w * 0.35), int(w * 0.65)
+    if r1 <= r0 or x1 <= x0 + 2:
+        return None
+    band = gray[r0:r1, :]
+    col_diff = np.abs(np.diff(band, axis=1))
+    wide_diff = np.abs(band[:, 3:] - band[:, :-3])
+    best_frac = 0.0
+    best_x = x0
+    for x in range(x0, x1):
+        jump = np.maximum(col_diff[:, x], wide_diff[:, x - 1])
+        frac = float((jump > 25.0).mean())
+        if frac > best_frac:
+            best_frac = frac
+            best_x = x
+    if best_frac >= 0.85:
+        return (
+            f"split-screen vertical divider detected at x={best_x} "
+            f"(seam covers {best_frac:.0%} of frame height) — regenerate as "
+            f"one continuous unsplit photograph"
+        )
+    return None

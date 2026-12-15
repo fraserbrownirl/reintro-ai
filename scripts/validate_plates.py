@@ -31,6 +31,7 @@ from framing import (
     MAX_ZOOM,
     SAFE_AREA_BRIEF,
     solve_framing,
+    split_screen_error,
 )
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -133,6 +134,11 @@ def validate(
         p["still_path"] = still_rel
         w, h, faces = detect_faces(still)
         fr = solve_framing(w, h, faces)
+        if fr["ok"] and p.get("inventory_kind") != "source_figure" and p.get("screen") is not True:
+            split_err = split_screen_error(cv2.imread(str(still)))
+            if split_err:
+                fr["ok"] = False
+                fr["reason"] = split_err
         fr["plate_id"] = p["id"]
         fr["still_path"] = still_rel
         fr["source_unit_n"] = p["source_unit_n"]
