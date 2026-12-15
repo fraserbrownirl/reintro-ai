@@ -1,0 +1,4 @@
+interval_seconds: 3
+frames:
+  - {id: f0001, t: 0.0, plate_id: plate_a}
+  - {id: f0002, t: 3.0, plate_id: plate_a}

@@ -1,0 +1,13 @@
+lines:
+- n: 1
+  bucket: narration
+  speaker: narrator
+  text: The path ran between the trees.
+  speed: 1.0
+  atempo: 1.0
+- n: 2
+  bucket: dialog
+  speaker: gladias
+  text: Stop.
+  speed: 1.0
+  atempo: 1.0

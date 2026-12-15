@@ -1,0 +1,12 @@
+scenes:
+  - id: sc_field
+    units: [1, 4]
+    place: An open grass field
+    interior_exterior: exterior
+    layout: Field
+    light: Daytime
+    time_of_day: daytime
+    cast: []
+    props: []
+    palette: Green grass
+    invented: []

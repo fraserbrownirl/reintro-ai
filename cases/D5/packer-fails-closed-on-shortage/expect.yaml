@@ -1,0 +1,9 @@
+rule: D5
+why: >
+  When honest unused plates cannot cover a spoken bed inside the 12s cap, the
+  packer fails closed with a structured shortage naming the uncovered sentence
+  range and the plates it refused to reuse.
+gate: scripts/seat_on_words.py
+args: ["--fixture", "{case}/fixture.yaml"]
+verdict: fail
+matches: "bed shortage"

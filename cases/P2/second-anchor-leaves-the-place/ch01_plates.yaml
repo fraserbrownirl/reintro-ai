@@ -1,0 +1,18 @@
+package_id: case_ch01_plates
+plates:
+  - id: plate_open
+    source_unit_n: 1
+    scene: sc_field
+    anchor: true
+    still_path: cases/P2/second-anchor-leaves-the-place/stills/plate_open.png
+    reference_images: []
+    inventory_kind: narration_scenery
+  - id: plate_other_world
+    source_unit_n: 3
+    scene: sc_field
+    anchor: true
+    anchor_reason: the crowd is now on its feet
+    still_path: cases/P2/second-anchor-leaves-the-place/stills/plate_other_world.png
+    reference_images:
+      - cases/P2/second-anchor-leaves-the-place/stills/plate_open.png
+    inventory_kind: narration_scenery

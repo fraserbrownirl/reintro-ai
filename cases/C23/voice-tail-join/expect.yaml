@@ -1,0 +1,6 @@
+rule: C23
+why: A voice tail a few centiseconds into the pad is the syllable decaying, not a missing pause, when silence then runs the rest of the narration window.
+gate: scripts/validate_tts_pacing.py
+args: ["--silence-fixture", "0.03:0.60"]
+verdict: pass
+matches: "PASS tts pacing"

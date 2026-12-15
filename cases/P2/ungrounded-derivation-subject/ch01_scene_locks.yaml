@@ -1,0 +1,15 @@
+scenes:
+  - id: sc_tunnel
+    units: [5, 32]
+    place: A concrete pedestrian tunnel sloping down from the street.
+    interior_exterior: interior
+    layout: Walkers enter the tunnel and stop at a taped poster.
+    light: Low overhead tunnel strips
+    time_of_day: daytime
+    cast: [gladias]
+    props:
+      - name: poster
+        state: taped to the concrete wall at four corners
+    palette: Cool grey concrete, muted warm strip light
+    invented:
+      - concrete surface texture

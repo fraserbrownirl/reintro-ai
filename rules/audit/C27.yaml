@@ -1,13 +1,15 @@
 id: C27
 title: Foreign-chapter / wrong-package still
 statement: |
-  Tip still does not belong to this chapter's package: still_path under another chapter's tree, source_unit_id chapter prefix mismatch, or — blunt ship-killer — PNG bytes identical to another chapter's same plate_id. Plate ids (plate_S10_1) are NOT globally unique across chapters; path + bytes must prove ownership.
+  Tip still does not belong to this chapter's package: still_path under another chapter's tree, source_unit_id chapter prefix mismatch, PNG bytes identical to a still in another work (any plate id, including the same chapter number — a workbook's chapter 1 is not Accelerando's chapter 1), or a workbook character_ref_root that resolves outside that work's refs/. Plate ids (plate_S10_1) are NOT globally unique across chapters; path + bytes must prove ownership.
 severity: block
 class: F
 related:
 - validate_plate_provenance
 - D12
 - D15
+gates:
+- scripts/validate_plate_provenance.py
 instances:
 - cite: ''
   note: ch02 tip shipping ch01 stills under colliding ids (operator 2026-08-05)

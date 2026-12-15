@@ -1,0 +1,9 @@
+provider: macos_say
+default_model: macos_say
+voices:
+  narrator:
+    model: macos_say
+    say_role: narrator
+    say_language: American
+    say_voice: Zoe (Premium)
+    voice: Zoe (Premium)

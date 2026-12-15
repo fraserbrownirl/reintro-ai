@@ -128,15 +128,45 @@ thresholds:
     consumers: [scripts/derivation.py]
     set_by: unrecorded
 
-  derivation.min_ladder_operators:
-    value: 6
-    unit: operators tried
-    rule: D5
+  derivation.hue_exempt_hist_corr:
+    value: 0.75
+    unit: histogram correlation
+    rule: P2
     guards: >
-      `ladder_exhausted` claimed cheaply. A scene may only buy longer holds after
-      genuinely working the derivation vocabulary.
-    consumers: [scripts/validate_cut.py]
-    set_by: unrecorded
+      A reframe whose palette still matches the anchor. Mean hue shifts when a
+      coloured object enters or leaves the frame; that is not a new light
+      source. Below this correlation, a hue shift still fails.
+    consumers: [scripts/derivation.py]
+    set_by: >
+      A reverse of the same street measured correlation 0.83 with a 58° mean-hue
+      shift (a blue sign entered the frame). A different grade of that street
+      measured 0.46 with a 166° shift. 0.75 sits between those two.
+
+  derivation.reverse_wall_hist_corr:
+    value: 0.55
+    unit: histogram correlation
+    rule: P2
+    guards: >
+      A reverse onto the opposite wall. The palette still overlaps the anchor.
+      Below this, a hue shift is a different grade, not the other wall.
+    consumers: [scripts/derivation.py]
+    set_by: >
+      A reverse onto the opposite wall of one room measured correlation 0.61
+      with unchanged luma (the painted mural filled the frame). A different
+      grade of a street measured 0.46. 0.55 sits between those two.
+
+  derivation.reverse_wall_hue_delta:
+    value: 32.0
+    unit: degrees
+    rule: P2
+    guards: >
+      How far mean hue may move on that opposite-wall reverse. The other wall's
+      colour enters the frame. A larger move is a different grade.
+    consumers: [scripts/derivation.py]
+    set_by: >
+      The opposite-wall reverse measured 29°. A frame filled with a different
+      colour measured 50° at correlation 0.58 and still fails. 32 covers the
+      wall and not that fill.
 
   # --- inventory variety (D16 / class 25) -----------------------------------
 
@@ -226,8 +256,33 @@ thresholds:
     unit: seconds
     rule: D2
     guards: Cuts so fast the picture cannot be read.
-    consumers: [scripts/author_directed_cut.py, scripts/chapter_status.py]
+    consumers:
+      - scripts/author_directed_cut.py
+      - scripts/chapter_status.py
+      - scripts/validate_cut.py
     set_by: unrecorded
+
+  hold.flash_seconds:
+    value: 1.0
+    unit: seconds
+    rule: D5
+    guards: >
+      A single shot too short to read. The 0.2s check in validate_cut is only
+      the assembler crash guard; this is the readability floor.
+    consumers: [scripts/validate_cut.py]
+    set_by: >
+      audit 2026-09-28 — subsecond and near-second bursts passed because the
+      gate only failed a hold at or under 0.2s.
+
+  hold.burst_count:
+    value: 3
+    unit: consecutive shots
+    rule: D5
+    guards: >
+      A run of holds each under hold.author_min. One short beat between
+      readable holds is a cut; three in a row is a burst.
+    consumers: [scripts/validate_cut.py]
+    set_by: audit 2026-09-28 — snowmoon ch01 s001-022 held a run of 1.1s shots.
 
   hold.p50_fail:
     value: 8.0
@@ -378,3 +433,135 @@ thresholds:
     guards: Trimming a line's release, which makes joins sound abrupt.
     consumers: [scripts/pacing.py]
     set_by: unrecorded
+
+  pacing.dialog_snap_pad:
+    value: 0.10
+    unit: seconds
+    rule: D2
+    guards: The gap after a snappy dialog line. Back-and-forth stays taut.
+    consumers: [scripts/pacing.py]
+    set_by: moved out of breath_pad (2026-09-28); the number was already 0.10.
+
+  pacing.continuation_pad:
+    value: 0.15
+    unit: seconds
+    rule: D2
+    guards: The gap when a line does not end a sentence, because it continues.
+    consumers: [scripts/pacing.py]
+    set_by: moved out of breath_pad (2026-09-28); the number was already 0.15.
+
+  pacing.long_sentence_pad:
+    value: 0.42
+    unit: seconds
+    rule: D2
+    guards: The gap after a long sentence that is not narration.
+    consumers: [scripts/pacing.py]
+    set_by: moved out of breath_pad (2026-09-28); the number was already 0.42.
+
+  pacing.sentence_pad:
+    value: 0.26
+    unit: seconds
+    rule: D2
+    guards: The gap after a dialog sentence of ordinary length.
+    consumers: [scripts/pacing.py]
+    set_by: moved out of breath_pad (2026-09-28); the number was already 0.26.
+
+  pacing.narration_sentence_pad:
+    value: 0.55
+    unit: seconds
+    rule: C23
+    guards: >
+      The gap after a narration sentence. Shorter than this and the next line
+      starts before this one has landed. Dialog keeps the shorter pads.
+    consumers:
+      - scripts/pacing.py
+      - scripts/validate_tts_pacing.py
+    set_by: >
+      audit 2026-09-28 — narration inherited the 0.26s dialog sentence pad,
+      which was shortened so dialog would not stall.
+
+  pacing.silence_onset:
+    value: 0.05
+    unit: seconds
+    rule: C23
+    guards: >
+      How long a voice may stay above the silence detector after the pad
+      has started. A pause that then runs the rest of the narration window
+      has landed. A join that ends inside the window still fails.
+    consumers:
+      - scripts/validate_tts_pacing.py
+    set_by: >
+      The -35dB detector holds the last of a syllable for a few centiseconds.
+      Measured joins sat 0.01–0.03s under the 0.55s pad for that reason.
+
+  figure.min_contrast:
+    value: 3.0
+    unit: contrast ratio
+    rule: P13
+    guards: >
+      A rendered screen whose light and dark are too close to read. 3 is the
+      large-text contrast floor; a screen under it is faint at video size.
+    consumers: [scripts/source_figures.py]
+    set_by: audit 2026-09-28
+
+  continuity.saw_min_words:
+    value: 8
+    unit: words in one observation
+    rule: C24
+    guards: >
+      An observation too short to say what the two frames show. "holds" and
+      "same scene" are stamps. Eight words is enough to name a prop, a light,
+      or a body and say whether it continued.
+    consumers: [scripts/validate_audit_continuity.py]
+    set_by: >
+      Operator 2026-10-04 — the audit compared shots to the scene's first
+      still and sampled sheets. Continuity is each frame against the one
+      before it, and the observation has to record that look.
+
+  continuity.identical_saw_fail:
+    value: 2
+    unit: cuts sharing one observation
+    rule: C24
+    guards: >
+      The same sentence pasted onto a second cut. A real look at the next
+      frame does not produce the previous frame's sentence.
+    consumers: [scripts/validate_audit_continuity.py]
+    set_by: >
+      Operator 2026-10-04. One repeat is already the stamp; waiting for a
+      higher count is how a sampled audit writes "consistent" down the column.
+
+  continuity.stamp_family_fail:
+    value: 0.50
+    unit: share of observations matching a lazy continuity phrase
+    rule: C24
+    guards: >
+      A closed set of phrases that claim continuity without naming anything
+      in the two frames (continuity holds, gels with the previous, same scene
+      continues). Heuristic: it only recognises families already shipped.
+    consumers: [scripts/validate_audit_continuity.py]
+    set_by: >
+      Same shape as why.stamp_family_fail, applied to the continuity column
+      after the 2026-10-04 audit skipped the cut-to-cut look.
+
+  continuity.frame_interval_seconds:
+    value: 3
+    unit: seconds between extracted movie frames inside one hold
+    rule: C24
+    guards: >
+      A hold watched only at the cut. The auditor also needs a frame every
+      few seconds through the hold, or a wardrobe and prop change mid-shot
+      never enters the trace.
+    consumers: [scripts/watch_chapter.py]
+    set_by: >
+      2026-10-05. Pair sheets of the source stills are one image per cut.
+      The watch is the assembled movie, sampled at the cut and through the hold.
+
+  figure.min_ink_px:
+    value: 16
+    unit: pixels
+    rule: P13
+    guards: >
+      Glyphs under this height on the delivered frame cannot be read when the
+      movie is watched. Measured on the still, not the stylesheet.
+    consumers: [scripts/source_figures.py]
+    set_by: audit 2026-09-28

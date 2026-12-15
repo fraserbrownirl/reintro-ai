@@ -1,0 +1,10 @@
+rule: C24
+why: A continuity log that names both frames and what they show is the audit's look at that cut.
+gate: scripts/validate_audit_continuity.py
+args:
+  - --master
+  - "{case}/master.yaml"
+  - --audit
+  - "{case}/audit.md"
+verdict: pass
+matches: "PASS continuity"

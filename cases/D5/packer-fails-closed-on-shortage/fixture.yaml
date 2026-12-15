@@ -1,0 +1,36 @@
+cut:
+  package_id: test_shortage
+  unit_range: [1, 4]
+  shots:
+    - plate_id: plate_S1_1
+      why: establish the tunnel bore
+    - plate_id: plate_S4_1
+      why: reach the exit arch
+units:
+  - id: ch01_u0001
+    bucket: narration
+    text: The concrete tunnel slopes downward into dim light.
+    seconds: 10.0
+  - id: ch01_u0002
+    bucket: narration
+    text: He thinks through the treaty terms one clause at a time.
+    seconds: 10.0
+  - id: ch01_u0003
+    bucket: narration
+    text: Neither of them says a word as the concrete echoes.
+    seconds: 10.0
+  - id: ch01_u0004
+    bucket: narration
+    text: Daylight opens through the stone arch ahead.
+    seconds: 5.0
+plates:
+  - id: plate_S1_1
+    source_unit_n: 1
+    serves_spoken: 1
+    stages_phrase: The concrete tunnel slopes downward
+    inventory_kind: narration_scenery
+  - id: plate_S4_1
+    source_unit_n: 4
+    serves_spoken: 4
+    stages_phrase: Daylight opens through the stone arch
+    inventory_kind: narration_scenery

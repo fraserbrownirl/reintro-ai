@@ -33,6 +33,9 @@ from thresholds import threshold
 ROOT = Path(__file__).resolve().parents[1]
 EPS = 0.05
 SOFT_HOLD_SECONDS = threshold("hold.soft_seconds")
+FLASH_HOLD_SECONDS = threshold("hold.flash_seconds")
+AUTHOR_MIN_HOLD = threshold("hold.author_min")
+FLASH_BURST_COUNT = int(threshold("hold.burst_count"))
 UNIFORM_HOLD_FAIL = threshold("hold.uniform_share_fail")
 D12_ANY_RATE_FAIL = threshold("d12.source_disjoint_rate_fail")
 # Tip cuts whose why admits the algorithm are not directed (D1∩D3).
@@ -136,6 +139,39 @@ def ffprobe_duration(path: Path) -> float:
         text=True,
     ).strip()
     return float(out)
+
+
+def flash_hold_errors(durations: list[float]) -> list[str]:
+    """Holds the eye cannot read, and runs of holds under the authoring floor.
+
+    The 0.2s check in resolve_shots is only the assembler crash guard. A shot
+    at or under hold.flash_seconds is a flash. A run of hold.burst_count shots
+    each under hold.author_min is a burst even when each one clears the flash
+    floor. One short beat between readable holds is a cut, not a burst.
+    """
+    errors: list[str] = []
+    run = 0
+    run_start = 0
+    for i, dur in enumerate(durations):
+        if dur <= FLASH_HOLD_SECONDS + 1e-3:
+            errors.append(
+                f"shot {i}: flash hold {dur:.2f}s ≤ {FLASH_HOLD_SECONDS:g}s — "
+                f"a picture the eye cannot read (D5 / class 25)"
+            )
+        if dur < AUTHOR_MIN_HOLD - 1e-3:
+            if run == 0:
+                run_start = i
+            run += 1
+            if run == FLASH_BURST_COUNT:
+                errors.append(
+                    f"flash burst shots {run_start}–{i}: {FLASH_BURST_COUNT} "
+                    f"consecutive holds under {AUTHOR_MIN_HOLD:g}s — authored "
+                    f"below the floor (D5 / class 25)"
+                )
+                run = 0
+        else:
+            run = 0
+    return errors
 
 
 def resolve_shots(cut: dict, spine: list[dict]) -> list[dict]:
@@ -397,7 +433,24 @@ def duplicate_image_error(uses: list[tuple[str, str]], scope: str) -> str:
     )
 
 
-MIN_LADDER_OPERATORS = threshold("derivation.min_ladder_operators")
+def hold_cap_errors(
+    resolved: list[dict], plates: dict[str, dict]
+) -> list[str]:
+    """Photographic plates stay <= MAX_HOLD_SECONDS; source_figures hold their span once."""
+    errors: list[str] = []
+    for i, sh in enumerate(resolved):
+        pid = sh["plate_id"]
+        pl = plates.get(pid) or {}
+        if pl.get("inventory_kind") == "source_figure":
+            continue
+        dur = float(sh["seconds"])
+        if dur > MAX_HOLD_SECONDS + EPS:
+            errors.append(
+                f"shot {i} ({pid}): hold {dur:.2f}s exceeds hard "
+                f"MAX_HOLD_SECONDS={MAX_HOLD_SECONDS:g}s (D5) — split with a "
+                f"same-scene angle before the cap"
+            )
+    return errors
 
 
 def ladder_exhausted_defect(
@@ -405,17 +458,18 @@ def ladder_exhausted_defect(
 ) -> str | None:
     """Why a `ladder_exhausted` declaration does not stand, or None if it does.
 
-    D16 forbids repeating an image and D5 wants holds in the 3–5s band; on a
-    genuinely thin scene those two can deadlock. The only exit is a declared
-    exhaustion of the derivation ladder — and the declaration has to be true:
-    the scene must name the camera operators it tried and the cut must already
-    be using every in-range image it has. Otherwise the answer is harvest.
+    D16 forbids repeating an image and D5 wants photographic holds in the 3–5s
+    band; on a genuinely thin scene those two can deadlock. The only exit is a
+    declared exhaustion of legal derivation operators ("no legal operator left")
+    — without a fixed operator quota that forces object-inventing angles — and
+    the cut must already be using every in-range photographic image it has.
     """
     decl = cut.get("ladder_exhausted")
     if not decl:
         return (
             "no `ladder_exhausted` declaration — holds above the band need one "
-            "(D5∩D16), naming the scene and the derivation operators tried"
+            "(D5∩D16), naming the scene, legal operators tried, and why no "
+            "legal operator remains"
         )
     if isinstance(decl, dict):
         decl = [decl]
@@ -430,21 +484,35 @@ def ladder_exhausted_defect(
                 f"{', '.join(sorted(unknown))} — not in the derivation "
                 f"vocabulary ({', '.join(sorted(OPERATORS))})"
             )
-        if len(tried) < MIN_LADDER_OPERATORS:
+        reason = str(
+            entry.get("no_legal_operator_left") or entry.get("reason") or ""
+        ).strip()
+        if not tried and not reason:
             return (
-                f"scene {entry['scene']}: only {len(tried)} operator(s) tried "
-                f"({', '.join(sorted(tried)) or '∅'}) — a ladder is exhausted "
-                f"after ≥{MIN_LADDER_OPERATORS} of "
-                f"{', '.join(sorted(OPERATORS))}, not before"
+                f"scene {entry['scene']}: `ladder_exhausted` must name the "
+                f"legal `operators_tried` or state `no_legal_operator_left`"
             )
     used = {sh.get("plate_id") for sh in shots}
+    # The unit a source screen opens is pictured by that screen. The generated
+    # still harvested from the same unit is the stand-in it replaced, not idle
+    # harvest the ladder still has to spend.
+    screen_units = {
+        int(pl["source_unit_n"])
+        for pl in plates.values()
+        if pl.get("inventory_kind") == "source_figure" and pl.get("source_unit_n")
+    }
     idle = sorted(
         pid
         for pid, pl in plates.items()
         if pl.get("source_unit_n") is not None
         and lo <= int(pl["source_unit_n"]) <= hi
+        and int(pl["source_unit_n"]) not in screen_units
+        and pl.get("inventory_kind") != "source_figure"
         and pid not in used
-        and (ROOT / str(pl.get("still_path") or "")).is_file()
+        and (
+            (ROOT / str(pl.get("still_path") or "")).is_file()
+            or pl.get("_available") is True
+        )
     )
     if idle:
         return (
@@ -453,6 +521,35 @@ def ladder_exhausted_defect(
             f"is not exhausted while harvest is sitting idle"
         )
     return None
+
+
+def description_pickup(
+    sh: dict,
+    pl: dict,
+    units: list[dict],
+    pre_rolls: dict[int, float],
+) -> bool:
+    """A description plate in the silence before the next spoken sentence.
+
+    The description is the picture. It is not spoken. It may take the pickup
+    before the following sentence and must be gone when that sentence starts.
+    """
+    src = plate_staging_unit(pl)
+    if not (1 <= src <= len(units)):
+        return False
+    if units[src - 1].get("bucket") != "description":
+        return False
+    fn = int(sh["from_spoken"])
+    tn = int(sh.get("through_spoken", fn))
+    if fn != tn or fn <= src:
+        return False
+    for n in range(src + 1, fn):
+        if units[n - 1].get("bucket") in ("narration", "dialog"):
+            return False
+    off = float(sh.get("at_offset_seconds") or 0.0)
+    hold = float(sh.get("hold_seconds") or 0.0)
+    pre = float(pre_rolls.get(fn) or 0.0)
+    return hold > 0 and off >= -1e-3 and off + hold <= pre + 1e-3
 
 
 def advisory_d12_and_captions(
@@ -467,6 +564,8 @@ def advisory_d12_and_captions(
     errors: list[str] = []
     pictured = pictured_units(plates) if units else set()
     scene_hi = hi if hi is not None else (len(units) if units else 10**9)
+    pre_rolls = collect_pre_rolls(shots) if units else {}
+    prev_pid = None
     for i, sh in enumerate(shots):
         pid = sh.get("plate_id")
         if not pid:
@@ -476,26 +575,46 @@ def advisory_d12_and_captions(
         fn = int(sh["from_spoken"])
         tn = int(sh.get("through_spoken", fn))
         if src is not None:
-            # D12 signal: plate staged outside the spoken span
+            # The picture quotes a different sentence than the one being spoken.
+            # A place hold may keep the picture already on screen, or a plate
+            # from the neighbouring line, under words that author no picture.
+            # A description plate may sit in the silence before the next
+            # spoken sentence: that sentence is not its words, and the picture
+            # is not spoken over them. Anything else is the wrong image.
             if src < fn or src > tn:
-                if src < fn - 2 or src > tn + 2:
-                    why = sh.get("why") or ""
-                    if FRAMING_SWAP.search(why):
-                        errors.append(
-                            f"shot {i} ({pid}): framing-fail→foreign plate swap "
-                            f"banned (D4∩D15 / class 15) — regenerate the fail "
-                            f"still or harvest a same-scene angle; do not clear "
-                            f"F1–F3 by substitution"
-                        )
-                    elif units and unpictured_continuation(
-                        sh, pl, units, pictured, lo, scene_hi
-                    ):
-                        pass
-                    else:
-                        warns.append(
-                            f"WARN D12 signal shot {i} ({pid}): plate staging S{src} "
-                            f"disjoint from spoken S{fn}–S{tn}"
-                        )
+                why = sh.get("why") or ""
+                far = src < fn - 2 or src > tn + 2
+                holding = prev_pid is not None and prev_pid == pid
+                continuation = bool(
+                    units
+                    and unpictured_continuation(sh, pl, units, pictured, lo, scene_hi)
+                    and (holding or not far)
+                )
+                if FRAMING_SWAP.search(why) and far:
+                    errors.append(
+                        f"shot {i} ({pid}): framing-fail→foreign plate swap "
+                        f"banned (D4∩D15 / class 15) — regenerate the fail "
+                        f"still or harvest a same-scene angle; do not clear "
+                        f"F1–F3 by substitution"
+                    )
+                elif continuation:
+                    pass
+                elif units and description_pickup(sh, pl, units, pre_rolls):
+                    pass
+                elif units and unpictured_continuation(
+                    sh, pl, units, pictured, lo, scene_hi
+                ):
+                    errors.append(
+                        f"shot {i} ({pid}): plate staging S{src} is a different "
+                        f"picture under S{fn}–S{tn}, which it does not quote "
+                        f"(D4∩D12 / class 29)"
+                    )
+                else:
+                    errors.append(
+                        f"shot {i} ({pid}): picture stages S{src} while "
+                        f"S{fn}–S{tn} is spoken — the image is not the words "
+                        f"(D12 / class 29)"
+                    )
         phrase = (pl.get("stages_phrase") or "").strip()
         if units and CAPTION_STAGE.search(phrase):
             if any(
@@ -507,6 +626,7 @@ def advisory_d12_and_captions(
                     f"WARN caption-plate shot {i} ({pid}): stages {phrase[:60]!r} "
                     f"under narration (audit class 1/28 — not place coverage)"
                 )
+        prev_pid = pid
     return errors, warns
 
 
@@ -520,8 +640,11 @@ def validate(cut_path: Path) -> list[str]:
             f"pass it to validate_cut (master recursion) or validate each segment cut"
         ]
     lo, hi = cut["unit_range"]
-    plates_pkg = yaml.safe_load((ROOT / cut["plates"]).read_text())
-    plates = {p["id"]: p for p in plates_pkg["plates"]}
+    plates_path = ROOT / cut["plates"]
+    plates_pkg = yaml.safe_load(plates_path.read_text())
+    from source_figures import manifest_path_for, merged_plates, screen_errors
+
+    plates = {p["id"]: p for p in merged_plates(plates_pkg.get("plates") or [], plates_path)}
     tts = yaml.safe_load((ROOT / cut["tts_manifest"]).read_text())
     tts_by_n = {ln["n"]: ln for ln in tts["lines"]}
     units = yaml.safe_load((ROOT / cut["buckets"]).read_text())["units"]
@@ -534,6 +657,10 @@ def validate(cut_path: Path) -> list[str]:
     tts_by_n = {n: ln for n, ln in tts_by_n.items() if n in spoken_ns}
 
     errors: list[str] = []
+    manifest_path = manifest_path_for(plates_path)
+    if manifest_path is not None and manifest_path.is_file():
+        manifest = yaml.safe_load(manifest_path.read_text()) or {}
+        errors.extend(screen_errors(cut, plates, manifest))
 
     if not cut.get("scene_brief"):
         errors.append("missing scene_brief — write intention before plate IDs")
@@ -705,14 +832,10 @@ def validate(cut_path: Path) -> list[str]:
                 f"and shot {i + 1} ({resolved[i + 1]['plate_id']})"
             )
 
-    for i, sh in enumerate(resolved):
-        dur = float(sh["seconds"])
-        if dur > MAX_HOLD_SECONDS + EPS:
-            errors.append(
-                f"shot {i} ({sh['plate_id']}): hold {dur:.2f}s exceeds hard "
-                f"MAX_HOLD_SECONDS={MAX_HOLD_SECONDS:g}s (D5) — split with a "
-                f"same-scene angle before the cap"
-            )
+    errors.extend(
+        flash_hold_errors([float(sh["seconds"]) for sh in resolved])
+    )
+    errors.extend(hold_cap_errors(resolved, plates))
 
     covered = set()
     for sh in resolved:
@@ -723,8 +846,13 @@ def validate(cut_path: Path) -> list[str]:
     if missing_spoken:
         errors.append(f"spoken units with no picture: {missing_spoken}")
 
+    photo_resolved = [
+        (i, sh)
+        for i, sh in enumerate(resolved)
+        if (plates.get(sh["plate_id"]) or {}).get("inventory_kind") != "source_figure"
+    ]
     long_holds = [
-        (i, sh) for i, sh in enumerate(resolved)
+        (i, sh) for i, sh in photo_resolved
         if SOFT_HOLD_SECONDS - EPS <= float(sh["seconds"]) <= MAX_HOLD_SECONDS + EPS
     ]
     for i, sh in long_holds:
@@ -733,8 +861,8 @@ def validate(cut_path: Path) -> list[str]:
             f"— {MAX_HOLD_SECONDS:g}s is a cap, not a target; prefer a second angle "
             f"(D11) or supplemental plate (D16 / audit class 25)"
         )
-    if resolved:
-        durs = sorted(float(sh["seconds"]) for sh in resolved)
+    if photo_resolved:
+        durs = sorted(float(sh["seconds"]) for _, sh in photo_resolved)
         p50 = durs[len(durs) // 2]
         print(
             f"INFO hold stats: shots={len(durs)} p50={p50:.2f}s "
@@ -757,11 +885,11 @@ def validate(cut_path: Path) -> list[str]:
                 )
         # Uniform-hold metronome: riding under p50≥8 by setting every shot to
         # the same 6–7s value is the same class defect as authoring to the cap.
-        hold_counts = Counter(round(float(sh["seconds"]), 2) for sh in resolved)
+        hold_counts = Counter(round(float(sh["seconds"]), 2) for _, sh in photo_resolved)
         mode_hold, mode_n = hold_counts.most_common(1)[0]
-        if len(resolved) >= 8 and mode_n / len(resolved) >= UNIFORM_HOLD_FAIL:
+        if len(photo_resolved) >= 8 and mode_n / len(photo_resolved) >= UNIFORM_HOLD_FAIL:
             errors.append(
-                f"uniform hold {mode_hold:g}s on {mode_n}/{len(resolved)} shots "
+                f"uniform hold {mode_hold:g}s on {mode_n}/{len(photo_resolved)} shots "
                 f"(≥{UNIFORM_HOLD_FAIL:.0%}) — metronome authoring, not directed "
                 f"3–5s judgment (D5∩D16 / class 25); vary holds with the beat"
             )
@@ -900,6 +1028,8 @@ def validate(cut_path: Path) -> list[str]:
 
 def validate_master(master_path: Path) -> list[str]:
     """Recurse tip master segments[].cut."""
+    from source_figures import merged_plates
+
     doc = yaml.safe_load(master_path.read_text())
     if not isinstance(doc, dict) or "segments" not in doc:
         return [f"{master_path.name}: not a master YAML (no segments)"]
@@ -932,7 +1062,8 @@ def validate_master(master_path: Path) -> list[str]:
         cut = yaml.safe_load(cut_path.read_text())
         plates_rel = cut.get("plates")
         if plates_rel:
-            for p in yaml.safe_load((ROOT / plates_rel).read_text())["plates"]:
+            pkg = yaml.safe_load((ROOT / plates_rel).read_text()) or {}
+            for p in merged_plates(pkg.get("plates") or [], ROOT / plates_rel):
                 plates.setdefault(p["id"], p)
         sid = seg.get("id") or cut_path.stem
         for i, sh in enumerate(cut.get("shots") or []):
@@ -948,10 +1079,105 @@ def validate_master(master_path: Path) -> list[str]:
     return errors
 
 
+def picture_fixture_errors(spec: str) -> list[str]:
+    """One shot, no audio: does the picture quote the words being spoken?"""
+    parts = [p.strip() for p in spec.split(",")]
+    if len(parts) != 4:
+        raise SystemExit(
+            "--picture-fixture expects src,from,through,pictured "
+            "(pictured may be empty or 5+6)"
+        )
+    src, fn, tn = (int(parts[0]), int(parts[1]), int(parts[2]))
+    pictured_ns = [int(p) for p in parts[3].split("+") if p]
+    hi = max(src, fn, tn, *(pictured_ns or [1]))
+    units = [{"bucket": "narration", "text": "A sentence."} for _ in range(hi)]
+    plates = {"shown": {"id": "shown", "source_unit_n": src, "stages_phrase": "elsewhere"}}
+    for n in pictured_ns:
+        plates[f"own{n}"] = {"id": f"own{n}", "source_unit_n": n}
+    shots = [{"plate_id": "shown", "from_spoken": fn, "through_spoken": tn, "why": ""}]
+    errors, _warns = advisory_d12_and_captions(shots, plates, units, lo=1, hi=hi)
+    return errors
+
+
+def d5_fixture_errors(path: Path) -> list[str]:
+    """Audio-free D5/D16 fixture: hold caps, source_figure exemption, ladder_exhausted."""
+    doc = yaml.safe_load(path.read_text()) or {}
+    plates = {p["id"]: p for p in (doc.get("plates") or [])}
+    shots = list(doc.get("shots") or [])
+    lo, hi = doc.get("unit_range") or [1, 100]
+    errors: list[str] = []
+    errors.extend(flash_hold_errors([float(sh["seconds"]) for sh in shots]))
+    errors.extend(hold_cap_errors(shots, plates))
+    photo = [
+        sh
+        for sh in shots
+        if (plates.get(sh["plate_id"]) or {}).get("inventory_kind") != "source_figure"
+    ]
+    if photo:
+        durs = sorted(float(sh["seconds"]) for sh in photo)
+        p50 = durs[len(durs) // 2]
+        if p50 >= HOLD_P50_FAIL - EPS:
+            invalid = ladder_exhausted_defect(doc, plates, shots, int(lo), int(hi))
+            if invalid:
+                errors.append(
+                    f"hold p50={p50:.2f}s ≥ {HOLD_P50_FAIL:g}s — {invalid}"
+                )
+    return errors
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--cut", type=Path, required=True)
+    ap.add_argument("--cut", type=Path)
+    ap.add_argument(
+        "--hold-fixture",
+        help="Comma-separated shot durations. Checks the flash floor only, "
+        "so a case can prove the burst rule without audio.",
+    )
+    ap.add_argument(
+        "--picture-fixture",
+        help="src,from,through,pictured. pictured is '+' joined unit numbers "
+        "that have their own plate. Proves a shot of the wrong sentence fails "
+        "without audio.",
+    )
+    ap.add_argument(
+        "--d5-fixture",
+        type=Path,
+        help="YAML fixture proving D5 hold caps, source_figure span holds, "
+        "and ladder_exhausted without audio.",
+    )
     args = ap.parse_args()
+    if args.d5_fixture:
+        fp = args.d5_fixture if args.d5_fixture.is_absolute() else ROOT / args.d5_fixture
+        errors = d5_fixture_errors(fp)
+        if errors:
+            print("FAIL cut validation:")
+            for e in errors:
+                print(f"  - {e}")
+            sys.exit(1)
+        print(f"PASS d5 fixture ({fp.name})")
+        return
+    if args.picture_fixture:
+        errors = picture_fixture_errors(args.picture_fixture)
+        if errors:
+            print("FAIL cut validation:")
+            for e in errors:
+                print(f"  - {e}")
+            sys.exit(1)
+        print("PASS picture fixture")
+        return
+    if args.hold_fixture:
+        durations = [float(part) for part in args.hold_fixture.split(",") if part.strip()]
+        errors = flash_hold_errors(durations)
+        if errors:
+            print("FAIL cut validation:")
+            for e in errors:
+                print(f"  - {e}")
+            sys.exit(1)
+        print(f"PASS hold fixture ({len(durations)} shots)")
+        return
+    if args.cut is None:
+        print("FAIL: pass --cut, --hold-fixture, or --picture-fixture", file=sys.stderr)
+        sys.exit(2)
     path = args.cut if args.cut.is_absolute() else ROOT / args.cut
     if not path.is_file():
         print(f"FAIL: cut/master not found: {path}", file=sys.stderr)

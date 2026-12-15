@@ -95,8 +95,75 @@ def test_status_reports_every_stage_for_an_empty_chapter():
     ch = chapter_status.Chapter(99)
     stages = chapter_status.evaluate(ch, RAIL)
     assert [s.id for s in stages] == IDS
-    assert {s.verdict.state for s in stages} == {chapter_status.TODO}
-    assert chapter_status.next_stage(stages).id == IDS[0]
+    # No published page means there is no screen to render. Every other stage
+    # of an unstarted chapter is still waiting on its artifact.
+    states = {s.id: s.verdict.state for s in stages}
+    assert states["figures"] == chapter_status.OK
+    # No chapter text on disk. Segment is blocked, not a todo the run should invent.
+    assert states["segment"] == chapter_status.BLOCKED
+    assert {state for sid, state in states.items() if sid not in ("figures", "segment")} == {
+        chapter_status.TODO
+    }
+    nxt = chapter_status.next_stage(stages)
+    assert nxt.id == "segment"
+    payload = chapter_status.status_payload(ch, stages)
+    assert payload["blocked"] == "no source"
+    assert payload["next_actor"] == "script"
+    assert payload["next_command"] is None
+
+
+def test_unaudited_tip_outranks_an_earlier_short_stage():
+    """A published movie with no audit is the release check, not a return to harvest."""
+    plates = chapter_status.Stage(
+        spec={"id": "plates"},
+        verdict=chapter_status.Verdict(chapter_status.SHORT, "short harvest"),
+    )
+    master = chapter_status.Stage(
+        spec={"id": "master"},
+        verdict=chapter_status.Verdict(chapter_status.OK, "pinned"),
+    )
+    audit = chapter_status.Stage(
+        spec={"id": "audit"},
+        verdict=chapter_status.Verdict(chapter_status.TODO, "no audit"),
+    )
+    assert chapter_status.next_stage([plates, master, audit]).id == "audit"
+
+
+def test_missing_master_still_comes_before_the_audit():
+    plates = chapter_status.Stage(
+        spec={"id": "plates"},
+        verdict=chapter_status.Verdict(chapter_status.SHORT, "short harvest"),
+    )
+    master = chapter_status.Stage(
+        spec={"id": "master"},
+        verdict=chapter_status.Verdict(chapter_status.TODO, "no master"),
+    )
+    audit = chapter_status.Stage(
+        spec={"id": "audit"},
+        verdict=chapter_status.Verdict(chapter_status.TODO, "no audit"),
+    )
+    assert chapter_status.next_stage([plates, master, audit]).id == "plates"
+
+
+def test_framing_short_outranks_the_audit():
+    """Parentless stills are not past framing, so the audit does not go first."""
+    plates = chapter_status.Stage(
+        spec={"id": "plates"},
+        verdict=chapter_status.Verdict(chapter_status.SHORT, "short harvest"),
+    )
+    framing = chapter_status.Stage(
+        spec={"id": "framing"},
+        verdict=chapter_status.Verdict(chapter_status.SHORT, "parentless"),
+    )
+    master = chapter_status.Stage(
+        spec={"id": "master"},
+        verdict=chapter_status.Verdict(chapter_status.OK, "pinned"),
+    )
+    audit = chapter_status.Stage(
+        spec={"id": "audit"},
+        verdict=chapter_status.Verdict(chapter_status.TODO, "no audit"),
+    )
+    assert chapter_status.next_stage([plates, framing, master, audit]).id == "framing"
 
 
 def test_advisory_staleness_never_outranks_a_missing_artifact():
@@ -196,3 +263,88 @@ def test_judgment_stages_name_where_their_output_goes(stage):
         f"{stage['id']} produces {missing} but its command never names them — "
         "say the output path in the rail instead of leaving it to precedent"
     )
+
+
+def test_audit_that_skips_the_cut_stays_short(tmp_path, monkeypatch):
+    """A trace that never compared a frame to the one before it is not an audit.
+
+    The place sheets are a different question. The gauge stays on the audit
+    until every cut has a row.
+    """
+    monkeypatch.setattr(chapter_status, "ROOT", tmp_path)
+    import workroot
+
+    monkeypatch.setattr(workroot, "REPO", tmp_path)
+    root = tmp_path / "works" / "demo"
+    movie = root / "movie"
+    audits = root / "docs" / "audits"
+    movie.mkdir(parents=True)
+    audits.mkdir(parents=True)
+    (root / "work.yaml").write_text("id: demo\n")
+    plates = movie / "ch01_plates.yaml"
+    plates.write_text(
+        yaml.safe_dump(
+            {
+                "plates": [
+                    {"id": "plate_a", "scene": "sc"},
+                    {"id": "plate_b", "scene": "sc"},
+                ]
+            }
+        )
+    )
+    cut = movie / "cut.yaml"
+    cut.write_text(
+        yaml.safe_dump(
+            {
+                "plates": str(plates),
+                "shots": [
+                    {"plate_id": "plate_a", "at_offset_seconds": 0, "hold_seconds": 4},
+                    {"plate_id": "plate_b", "at_offset_seconds": 4, "hold_seconds": 4},
+                ],
+            }
+        )
+    )
+    (movie / "ch01_master.yaml").write_text(
+        yaml.safe_dump({"segments": [{"cut": str(cut)}]})
+    )
+    (audits / "ch01_2026-10-04.md").write_text("# audit\n\nOpened the place sheets.\n")
+    ch = chapter_status.Chapter(1, "demo")
+    verdict = chapter_status._audit(ch, {"id": "audit"})
+    assert verdict is not None
+    assert verdict.state == chapter_status.SHORT
+    assert "Continuity" in (verdict.note or "")
+
+
+def test_missing_unit_spans_names_the_hole():
+    assert chapter_status.missing_unit_spans(10, [(1, 4), (8, 10)]) == [(5, 7)]
+    assert chapter_status.missing_unit_spans(4, [(1, 4)]) == []
+
+
+def test_partial_cut_stays_short(tmp_path, monkeypatch):
+    """A segment file is not a finished cut. The spans it skips stay owed.
+
+    Stopping to describe that failure is how a chapter run ended with no movie.
+    The gauge has to name the hole and keep the stage blocking.
+    """
+    monkeypatch.setattr(chapter_status, "ROOT", tmp_path)
+    monkeypatch.setattr(chapter_status, "RAIL", tmp_path / "rail.yaml")
+    import workroot
+
+    monkeypatch.setattr(workroot, "REPO", tmp_path)
+    root = tmp_path / "works" / "demo"
+    (root / "movie").mkdir(parents=True)
+    (root / "work.yaml").write_text("id: demo\nchapters: {1: {source: source/chapter-1.txt}}\n")
+    units = [{"id": f"u{n}", "bucket": "narration", "text": "A line."} for n in range(1, 11)]
+    (root / "movie" / "ch01_buckets_v1.yaml").write_text(
+        yaml.safe_dump({"units": units})
+    )
+    (root / "movie" / "ch01_fresh_s001-004_cut_v1.yaml").write_text(
+        yaml.safe_dump({"unit_range": [1, 4], "shots": [{"plate_id": "plate_S1_1", "why": "arrive"}]})
+    )
+    ch = chapter_status.Chapter(1, "demo")
+    verdict = chapter_status._cut(ch, {"id": "cut"})
+    assert verdict is not None
+    assert verdict.state == chapter_status.SHORT
+    assert "S5–S10" in (verdict.note or "")
+    assert "Stay in the stage" in (verdict.note or "")
+    assert "do not thin the harvest" in (verdict.note or "")

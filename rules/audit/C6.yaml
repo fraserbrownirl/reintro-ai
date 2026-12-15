@@ -1,8 +1,10 @@
 id: C6
 title: Recurring non-human identity break
 statement: |
-  Iconic creature/prop (e.g. Aineko) free-rolls look between plates instead of locked refs. Includes wrong-chapter face refs on GenerateImage (e.g. Manfred refs on Amber habitat plates) when the source names another character — harvest must pull refs/<name>/ for every named subject.
+  Iconic creature/prop (e.g. Aineko) free-rolls look between plates instead of locked refs. A delivered still the framing pass measured as containing a staged face, with no character reference, free-rolled that person the same way. A path in reference_images counts only when it lives under the work's refs directory: naming the scene's own still keeps the room and does not keep the face. Includes wrong-chapter face refs on GenerateImage (e.g. Manfred refs on Amber habitat plates) when the source names another character — harvest must pull refs/<name>/ for every named subject.
 severity: should-fix
 class: A
+gates:
+- scripts/validate_plate_provenance.py
 related:
 - D15

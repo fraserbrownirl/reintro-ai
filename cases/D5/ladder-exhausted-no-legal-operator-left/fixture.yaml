@@ -1,0 +1,24 @@
+unit_range: [5, 12]
+ladder_exhausted:
+  - scene: sc_tunnel
+    operators_tried: [wider, closer, empty]
+    no_legal_operator_left: >
+      only the concrete bore and taped poster exist; further operators would
+      invent objects absent from the anchor
+plates:
+  - id: plate_S5_1
+    source_unit_n: 5
+    inventory_kind: narration_scenery
+  - id: plate_S5_2
+    source_unit_n: 5
+    inventory_kind: narration_scenery
+  - id: plate_S6_1
+    source_unit_n: 6
+    inventory_kind: narration_scenery
+shots:
+  - plate_id: plate_S5_1
+    seconds: 10.0
+  - plate_id: plate_S5_2
+    seconds: 11.0
+  - plate_id: plate_S6_1
+    seconds: 9.5

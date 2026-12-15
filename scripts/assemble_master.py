@@ -79,6 +79,10 @@ def main() -> None:
         ],
         text=True,
     ).strip()
+    # The pin is both the input and a produced artifact. Leaving its mtime
+    # behind the cuts makes a finished stitch look stale, and the runner
+    # stitches again.
+    path.touch()
     print(f"master OK  duration={float(dur):.2f}s  segments={len(parts)}")
 
 

@@ -1,0 +1,6 @@
+plates:
+- id: source_fig_01
+  generator: source_render
+  inventory_kind: source_figure
+  description_text: "Vote on: Somewhere Summary here."
+  still_path: cases/P13/rendered-screen/still.png

@@ -68,9 +68,33 @@ def load_batch_outs(batch_dir: Path) -> dict[int, dict]:
     return by_span
 
 
-def structural_override(sp: dict, prev_kind: str | None) -> tuple[str, str, bool] | None:
+# The next unit says these words were not uttered. Quotation marks are not
+# speech when the prose immediately takes them back (he wanted to shout, he
+# kept quiet). The agent's judgment stands; forcing dialog would perform a
+# line the chapter says was swallowed.
+UNSPOKEN = re.compile(
+    r"\b(?:wanted to (?:shout|say|yell|scream|whisper|call)|"
+    r"almost (?:said|shouted|yelled)|"
+    r"(?:didn't|did not) (?:say|speak|shout)|"
+    r"kept (?:quiet|silent)|"
+    r"swallowed (?:the|his|her|their)|"
+    r"bit (?:his|her|their) (?:tongue|lip)|"
+    r"thought better of)\b",
+    re.I,
+)
+
+
+def next_says_unspoken(text: str) -> bool:
+    return bool(UNSPOKEN.search(text or ""))
+
+
+def structural_override(
+    sp: dict, prev_kind: str | None, next_text: str = ""
+) -> tuple[str, str, bool] | None:
     """R1 structural cases code may assert; never general prose."""
     if sp["kind"] == "dialog_quote":
+        if next_says_unspoken(next_text):
+            return None
         return "dialog", "R1 in-world quoted speech.", False
     if sp["kind"] == "scene_break":
         return (
@@ -116,7 +140,8 @@ def build_chapter(chapter: int, work_id: str = ACCELERANDO) -> Path:
     missing = []
     for i, sp in enumerate(spans):
         prev_kind = spans[i - 1]["kind"] if i else None
-        override = structural_override(sp, prev_kind)
+        next_text = spans[i + 1]["text"] if i + 1 < len(spans) else ""
+        override = structural_override(sp, prev_kind, next_text)
         if override:
             bucket, reason, needs_review = override
         else:

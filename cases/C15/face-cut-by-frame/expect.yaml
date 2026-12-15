@@ -1,0 +1,6 @@
+rule: C15
+why: A face flush with the delivered frame is already cropped. Clamping that head back into the picture is not a pass.
+gate: scripts/validate_plates.py
+args: ["--face-fixture", "400,0,220,200,1280,720"]
+verdict: fail
+matches: "FAIL framing"

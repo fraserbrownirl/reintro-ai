@@ -12,6 +12,8 @@ Workers loop (always declare which model you generate on):
   python3 scripts/stills_queue.py --chapter 5 next --claim <worker> --model <slug>
   # GenerateImage(description=prompt, aspect_ratio=16:9,
   #               reference_image_paths=reference_images)
+  # A later plate of a locked scene is not served, and copy refuses it, until
+  # reference_images includes that scene's first still.
   python3 scripts/stills_queue.py --chapter 5 copy <asset.png> <plate_id>
   # on repeated generation failure (moderation refusal, connection death):
   python3 scripts/stills_queue.py --chapter 5 fail <plate_id> --reason "..." --model <slug>
@@ -116,12 +118,59 @@ def _refs_ready(plate: dict) -> bool:
     )
 
 
+def _scene_root(plates: list[dict], scene: str) -> dict | None:
+    """The scene's first still. Later images are generated from it, not beside it."""
+    anchors = [
+        p
+        for p in plates
+        if p.get("anchor")
+        and str(p.get("scene")) == scene
+        and p.get("screen") is not True
+        and (p.get("inventory_kind") or "")
+        not in {"source_figure", "supplemental_spectacle"}
+    ]
+    if not anchors:
+        return None
+    return min(anchors, key=lambda p: (int(p.get("source_unit_n") or 10**9), p["id"]))
+
+
+def _free_roll(plate: dict, plates: list[dict]) -> bool:
+    """A later image of a locked scene with no path back to its first still.
+
+    Serving it is how one field becomes a nightclub, a coast, and a colosseum.
+    A rendered page is not a photograph of the place. A second anchor may
+    change the moment; it still has to name the first still. Any other later
+    plate names that still in derived_from.
+    """
+    if plate.get("screen") is True:
+        return False
+    if (plate.get("inventory_kind") or "") == "source_figure":
+        return False
+    scene = plate.get("scene")
+    if not scene:
+        return False
+    root = _scene_root(plates, str(scene))
+    if root is None or root["id"] == plate["id"]:
+        return False
+    if plate.get("anchor"):
+        root_still = str(root.get("still_path") or "")
+        refs = [str(r) for r in (plate.get("reference_images") or [])]
+        return root_still not in refs
+    if not plate.get("derived_from"):
+        return True
+    root_still = str(root.get("still_path") or "")
+    refs = [str(r) for r in (plate.get("reference_images") or [])]
+    return root_still not in refs
+
+
 def _census(chapter: int, state: dict) -> dict:
     plates = _load_plates(chapter)
-    delivered, owed, blocked, failed = [], [], [], []
+    delivered, owed, blocked, failed, free = [], [], [], [], []
     for p in plates:
         if _delivered(p):
             delivered.append(p)
+        elif _free_roll(p, plates):
+            free.append(p)
         elif p["id"] in state["failed"]:
             failed.append(p)
         elif _refs_ready(p):
@@ -134,6 +183,7 @@ def _census(chapter: int, state: dict) -> dict:
         "owed": owed,
         "blocked": blocked,
         "failed": failed,
+        "free": free,
     }
 
 
@@ -165,6 +215,7 @@ def cmd_status(chapter: int) -> None:
                 "delivered": len(c["delivered"]),
                 "owed": len(c["owed"]),
                 "blocked": len(c["blocked"]),
+                "free_rolls": [p["id"] for p in c["free"]],
                 "failed": sorted(state["failed"]),
                 "failed_models": {
                     pid: entry["models"] for pid, entry in state["failed"].items()
@@ -206,11 +257,18 @@ def cmd_next(chapter: int, worker: str, model: str) -> None:
                     {
                         "done": not c["owed"]
                         and not c["blocked"]
-                        and not c["failed"],
+                        and not c["failed"]
+                        and not c["free"],
                         "owed": len(c["owed"]),
                         "blocked": len(c["blocked"]),
+                        "free_rolls": len(c["free"]),
                         "failed": len(c["failed"]),
-                        "note": "nothing unclaimed servable for this model",
+                        "note": (
+                            "later plates of a locked scene are not served until "
+                            "reference_images includes the scene's first still"
+                            if c["free"]
+                            else "nothing unclaimed servable for this model"
+                        ),
                     }
                 )
             )
@@ -231,6 +289,19 @@ def cmd_copy(chapter: int, asset: str, plate_id: str) -> None:
     with _Locked(chapter):
         plates = {p["id"]: p for p in _load_plates(chapter)}
         plate = plates[plate_id]
+        if _free_roll(plate, list(plates.values())):
+            root = _scene_root(list(plates.values()), str(plate.get("scene")))
+            root_id = root["id"] if root else "?"
+            if not plate.get("anchor") and not plate.get("derived_from"):
+                raise SystemExit(
+                    f"{plate_id}: not copied — no derived_from. "
+                    f"Generate it from {root_id}; do not land a fresh roll."
+                )
+            raise SystemExit(
+                f"{plate_id}: not copied — scene {plate.get('scene')} opens on "
+                f"{root_id} and this still does not name it. "
+                f"Generate it from that still; do not land a fresh roll."
+            )
         subprocess.run(
             [
                 sys.executable,

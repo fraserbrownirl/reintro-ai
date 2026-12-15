@@ -1,0 +1,6 @@
+rule: D5
+why: Three holds under the 2.8s authoring floor are a burst even when each clears the one-second flash floor.
+gate: scripts/validate_cut.py
+args: ["--hold-fixture", "1.1,1.1,1.1"]
+verdict: fail
+matches: flash burst

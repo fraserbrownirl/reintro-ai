@@ -1,0 +1,34 @@
+movie_id: case_withheld_shout
+version: 1
+extractor: fixture
+model: agent-judge
+bucket_model: three-bucket
+source:
+  path: cases/R1/withheld-shout/source.txt
+  line_start: 1
+  line_end: 4
+units:
+- id: case_u0001
+  source_lines: [1, 1]
+  bucket: narration
+  text: The joke landed and he almost said it aloud.
+  reason: Interior setup (R3).
+  needs_review: false
+- id: case_u0002
+  source_lines: [2, 2]
+  bucket: dialog
+  text: '"Just like the emperor."'
+  reason: R1 in-world quoted speech.
+  needs_review: false
+- id: case_u0003
+  source_lines: [3, 3]
+  bucket: narration
+  text: ', he wanted to shout.'
+  reason: R3 interior — the shout was withheld.
+  needs_review: false
+- id: case_u0004
+  source_lines: [4, 4]
+  bucket: narration
+  text: But he kept quiet.
+  reason: R3 interior — he did not say it.
+  needs_review: false

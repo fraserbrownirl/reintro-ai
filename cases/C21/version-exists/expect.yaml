@@ -1,0 +1,12 @@
+rule: C21
+why: Publishing v1 when that directory already exists overwrites an earlier chapter. The publish fails instead.
+gate: scripts/publish_chapter.py
+args:
+  - --master
+  - "{case}/master.yaml"
+  - --work-root
+  - "{case}/work"
+  - --version
+  - v1
+verdict: fail
+matches: already exists

@@ -1,6 +1,7 @@
 .env
 out/
 audio/
+chapters/
 *.mp4
 __pycache__/
 *.pyc

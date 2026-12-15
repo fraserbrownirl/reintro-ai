@@ -1,0 +1,15 @@
+rule: C27
+why: >
+  A workbook chapter 1 whose still bytes match an Accelerando chapter 1 still
+  under a different plate id is a foreign script. Same chapter number is not
+  the same package.
+gate: scripts/validate_plate_provenance.py
+args:
+  - --plates
+  - "{case}/repo/works/book/movie/ch01_plates.yaml"
+  - --chapter
+  - "1"
+  - --scan-root
+  - "{case}/repo"
+verdict: fail
+matches: identical to foreign-work

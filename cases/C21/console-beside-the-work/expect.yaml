@@ -1,0 +1,8 @@
+rule: C21
+why: A workbook's review console lives beside that work. Pointing the check at the repo docs directory reports a missing Accelerando page and never looks at the chapter that was cut.
+gate: scripts/validate_review_consoles.py
+args:
+  - --master
+  - "{case}/master.yaml"
+verdict: fail
+matches: "cases/C21/console-beside-the-work/docs/"

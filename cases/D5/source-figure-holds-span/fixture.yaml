@@ -1,0 +1,18 @@
+unit_range: [1, 32]
+plates:
+  - id: plate_S5_1
+    source_unit_n: 5
+    inventory_kind: narration_scenery
+  - id: source_fig_01
+    source_unit_n: 8
+    inventory_kind: source_figure
+  - id: plate_S33_1
+    source_unit_n: 33
+    inventory_kind: narration_scenery
+shots:
+  - plate_id: plate_S5_1
+    seconds: 4.5
+  - plate_id: source_fig_01
+    seconds: 45.0
+  - plate_id: plate_S33_1
+    seconds: 4.0

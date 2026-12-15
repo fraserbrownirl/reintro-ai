@@ -1,0 +1,5 @@
+plates:
+- id: plate_S1_1
+  generator: cursor_generate_image
+  inventory_kind: narration_scenery
+  description_text: "Vote on: Somewhere Summary here."

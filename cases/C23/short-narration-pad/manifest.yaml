@@ -1,0 +1,14 @@
+lines:
+- n: 1
+  bucket: narration
+  speaker: narrator
+  text: The path ran between the trees.
+  speed: 1.0
+  atempo: 1.0
+  pad: 0.10
+- n: 2
+  bucket: narration
+  speaker: narrator
+  text: He stopped.
+  speed: 1.0
+  atempo: 1.0

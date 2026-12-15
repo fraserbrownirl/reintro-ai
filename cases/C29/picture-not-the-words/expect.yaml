@@ -1,0 +1,6 @@
+rule: C29
+why: A shot harvested from another sentence, while this sentence has its own picture, is the wrong image. A warning does not stop the cut.
+gate: scripts/validate_cut.py
+args: ["--picture-fixture", "3,9,9,9"]
+verdict: fail
+matches: "not the words"

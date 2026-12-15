@@ -1,0 +1,6 @@
+rule: C23
+why: A narration sentence whose recorded pad is under the narration floor lets the next line attack too soon. Dialog is not this check.
+gate: scripts/validate_tts_pacing.py
+args: ["--cut", "{case}/cut.yaml"]
+verdict: fail
+matches: narration sentence pad

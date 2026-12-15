@@ -1,7 +1,7 @@
 id: R1
 title: Quoted in-world speech
 statement: |
-  Quoted character/AI/phone speech → dialog (incl. quote-continuation closing halves). Third-person VO wrongly quote-wrapped stays prose.
+  Quoted character/AI/phone speech → dialog (incl. quote-continuation closing halves). Third-person VO wrongly quote-wrapped stays prose. A quote the next unit says was not uttered (wanted to shout, kept quiet) is not speech; the agent's prose judgment stands, and a fold must not force dialog.
 severity: fail
 bucket: dialog
 gates:

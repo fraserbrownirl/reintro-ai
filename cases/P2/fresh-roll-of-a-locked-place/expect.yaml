@@ -1,0 +1,10 @@
+rule: P2
+why: A new moment in a locked place is still that place. A reason for a second anchor does not license a fresh text roll of a nightclub, a coast, or a colosseum.
+gate: scripts/validate_plate_derivation.py
+args:
+  - --plates
+  - "{case}/ch01_plates.yaml"
+  - --locks
+  - "{case}/ch01_scene_locks.yaml"
+verdict: fail
+matches: "was not generated from it"

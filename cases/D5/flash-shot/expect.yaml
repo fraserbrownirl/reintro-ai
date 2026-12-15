@@ -1,0 +1,6 @@
+rule: D5
+why: A shot at or under one second is a flash. The 0.2s check only stops the assembler crashing.
+gate: scripts/validate_cut.py
+args: ["--hold-fixture", "0.4,4.0"]
+verdict: fail
+matches: flash hold

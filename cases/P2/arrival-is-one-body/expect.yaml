@@ -1,0 +1,10 @@
+rule: P2
+why: A person who enters is one body, the still of that entrance. A later image of them rolled from an earlier photograph is a second person.
+gate: scripts/validate_plate_derivation.py
+args:
+  - --plates
+  - "{case}/ch01_plates.yaml"
+  - --locks
+  - "{case}/ch01_scene_locks.yaml"
+verdict: fail
+matches: "who arrives in plate_enter"

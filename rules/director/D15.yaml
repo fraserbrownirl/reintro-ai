@@ -1,10 +1,11 @@
 id: D15
 title: Recurring non-human + place geography lock
 statement: |
-  Recurring creatures / iconic props that appear in ≥2 plates (Aineko, etc.) need a canonical reference image under refs/<name>/ used on every GenerateImage call — same discipline as Manfred. Named humans in the plate source (Amber, Pierre, …) likewise pull refs/<name>/ — never a silent wrong-chapter default (ch04 Manfred refs on Amber habitat plates). Do not free-roll a new cat each suite beat. Established places keep geography AND interior/exterior identity: once a continuous scene is in the hotel suite / bedroom / bathroom, adjacent plates must stay in that room family unless spoken VO moves location. No silent inside↔outside flips. Bedroom/suite coverage is a locked room family of coherent angles (FOV, furniture layout, time-of-day), not a random hotel collage. Diegetic media-on-screen stays in established place (Barney on Amber's viewport — not a desert dinosaur).
+  Recurring creatures / iconic props that appear in ≥2 plates (Aineko, etc.) need a canonical reference image under refs/<name>/ used on every GenerateImage call — same discipline as Manfred. A plate whose delivered still contains a staged face and whose reference_images are empty free-rolled that person. Named humans in the plate source (Amber, Pierre, …) likewise pull refs/<name>/ — never a silent wrong-chapter default (ch04 Manfred refs on Amber habitat plates). Do not free-roll a new cat each suite beat. Established places keep geography AND interior/exterior identity: once a continuous scene is in the hotel suite / bedroom / bathroom, adjacent plates must stay in that room family unless spoken VO moves location. No silent inside↔outside flips. Bedroom/suite coverage is a locked room family of coherent angles (FOV, furniture layout, time-of-day), not a random hotel collage. Diegetic media-on-screen stays in established place (Barney on Amber's viewport — not a desert dinosaur).
 severity: fail
 gates:
 - scripts/validate_cut.py
+- scripts/validate_plate_provenance.py
 instances:
 - cite: ''
   note: Aineko + suite (S106)

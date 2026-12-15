@@ -1,0 +1,6 @@
+rule: C23
+why: A narration sentence followed by a full narration pause has landed before the next line.
+gate: scripts/validate_tts_pacing.py
+args: ["--silence-fixture", "0.55"]
+verdict: pass
+matches: "PASS tts pacing"

@@ -1,0 +1,12 @@
+rule: C24
+why: A continuity table written from plate names has not watched the movie frames.
+gate: scripts/validate_audit_continuity.py
+args:
+  - --master
+  - "{case}/master.yaml"
+  - --audit
+  - "{case}/audit.md"
+  - --frames
+  - "{case}/frames.yaml"
+verdict: fail
+matches: "frame\\(s\\) not cited"

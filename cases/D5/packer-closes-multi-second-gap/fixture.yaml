@@ -1,0 +1,43 @@
+cut:
+  package_id: test_close_gap
+  unit_range: [1, 4]
+  shots:
+    - plate_id: plate_S1_1
+      why: establish the hall
+    - plate_id: plate_S3_1
+      why: hold on the lamp at the far end
+    - plate_id: plate_S4_1
+      why: show the doorway closing
+units:
+  - id: ch01_u0001
+    bucket: narration
+    text: The hall stretches ahead in quiet shadow.
+    seconds: 10.0
+  - id: ch01_u0002
+    bucket: narration
+    text: Nobody speaks while the floor cools beneath them.
+    seconds: 7.0
+  - id: ch01_u0003
+    bucket: narration
+    text: A single lamp glows at the far end.
+    seconds: 5.0
+  - id: ch01_u0004
+    bucket: narration
+    text: The heavy doorway shuts behind them.
+    seconds: 5.0
+plates:
+  - id: plate_S1_1
+    source_unit_n: 1
+    serves_spoken: 1
+    stages_phrase: The hall stretches ahead
+    inventory_kind: narration_scenery
+  - id: plate_S3_1
+    source_unit_n: 3
+    serves_spoken: 3
+    stages_phrase: A single lamp glows
+    inventory_kind: narration_scenery
+  - id: plate_S4_1
+    source_unit_n: 4
+    serves_spoken: 4
+    stages_phrase: The heavy doorway shuts
+    inventory_kind: narration_scenery

@@ -30,16 +30,22 @@ re-enters as a rule edit, never a checkpoint the run waits on; and every
 iteration's product is a smaller distance to one-shot on the *next* script.
 Accelerando4 is left alone.
 
-**Start here (agent, any chapter task):**
+**Start here (agent, any chapter task):** follow
+[`.cursor/skills/chapter-run/SKILL.md`](.cursor/skills/chapter-run/SKILL.md).
+`chapter_status.py` is the gauge. `run_script_stages.py` is the loop. Do not
+return after a stage finishes.
 
 ```bash
-python3 scripts/chapter_status.py 4   # what a one-shot run of ch04 still owes
+python3 scripts/run_script_stages.py 4
+python3 scripts/run_script_stages.py --work snowmoon1 1
 ```
 
 A script that is not Accelerando is a **workbook**. It runs this same rail.
 Its artifacts live under `works/<id>/` with the same relative layout
 (`data/ch{NN}_…`, `movie/ch{NN}_…`); Accelerando stays at the repo root.
 `{WORK}` on a rail command expands to `--work <id>` there and to nothing here.
+
+The gauge, when you need to read it rather than run it:
 
 ```bash
 python3 scripts/chapter_status.py --work snowmoon1 1
@@ -161,8 +167,8 @@ Review: [`docs/ch01_units_1-37_stills.html`](docs/ch01_units_1-37_stills.html),
 
 **The executable rail is [`config/rail.yaml`](config/rail.yaml)** — stage order,
 artifacts, commands, gates, and which stages are judgment rather than
-generation. `python3 scripts/chapter_status.py N` evaluates it against a
-chapter and hands you the next command, so read that before this section. What
+generation. `python3 scripts/run_script_stages.py N` walks it;
+`python3 scripts/chapter_status.py N` is the gauge it reads. What
 follows is the *reasoning* behind those stages: the failures that put each one
 on the rail. Change the order or a command in `rail.yaml`; change the why here.
 
@@ -192,14 +198,21 @@ existing script with `--chapter` / `--buckets` args instead.
    GenerateImage call. `harvest_character_bible.py` is Manfred-hardcoded —
    generalize it (`--character`) before ch03 use; do not skip bibles for
    non-protagonist recurring cast (Annette etc.).
-4. **Voice cast** — `harvest_voice_cast.py --buckets movie/ch0N_buckets_v1.yaml
-   --out data/voice_cast_cues_ch0N.yaml`; extend `data/voice_cast.yaml` with
-   cue acknowledgments (every trait cue, not just language accents);
-   `validate_voice_cast.py --cues data/voice_cast_cues_ch0N.yaml`.
+4. **Voice cast** — `harvest_voice_cast.py` for the cues, then judge one
+   `say_role` per speaker (`narrator`, `adult_female`, `adult_male`,
+   `teen_male`, `child_female`, `child_male`, `machine`, `rough`, `shout`)
+   and `python3 scripts/assign_say_voices.py --cast data/voice_cast.yaml --write`.
+   The voice comes from [`config/say_voices.yaml`](config/say_voices.yaml)
+   (P12). A compact or eloquence voice on a human speaker fails
+   `validate_voice_cast.py`. Cue acknowledgments are still required.
 5. **Plates** — description units **plus judged narration scenery**
-   (R-P1…R-P11), composition classes per scene (D16: ≥3 sizes, prompts state
+   (R-P1…R-P13), composition classes per scene (D16: ≥3 sizes, prompts state
    size, no lens gaze, affect per beat, D17 no figurative staging). Stills under
    `out/ch0N/stills/` only.
+   **A screen the published page draws is the still (P13).** A device card, a
+   chart, or a figure between the paragraphs that address it is rendered from
+   that markup (`harvest_source_figures.py`) and cut in once. A generated
+   photograph of someone looking at the device does not stand in for it.
    **Narration is picture material (R-P5).** Classification asks what is spoken,
    not what is visible, so most scenic prose lands in `narration`; harvesting
    description alone builds inventory from leftovers and the movie looks starved

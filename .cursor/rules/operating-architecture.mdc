@@ -27,8 +27,10 @@ Corollaries an agent should act on without being asked:
 1. **A brief is a bug.** Needing to be told which stages are done, what the cut
    owes, or which command is next is a defect in `config/rail.yaml` or
    `scripts/chapter_status.py`. Fix it there — a longer prompt buys one run, a
-   fixed rail buys every run. Start any chapter task with
-   `python3 scripts/chapter_status.py N`.
+   fixed rail buys every run. Start a chapter run with
+   `python3 scripts/run_script_stages.py N` and follow
+   `.cursor/skills/chapter-run`. `chapter_status.py` is the gauge that
+   runner reads; it is not a place to stop.
 2. **Never block on the operator.** Their review is asynchronous and arrives as
    a rule edit. A run that pauses for approval has already failed the target.
 3. **Judgment stays judged.** One-shot means the *agent* decides per item and
@@ -37,6 +39,11 @@ Corollaries an agent should act on without being asked:
    failure the one-shot target exists to expose.
 4. **Every intervention is a finding.** Each time a human had to step in, name
    the missing rule or gate before the run is called done.
+5. **Thoroughness is the standard.** How soon a file appears is not a score.
+   The pass stays unattended, and it does not get shorter to end the turn: every
+   stage, every gate, every sheet. A video that exists because a stage was
+   thinned, a check was stamped past, or the audit was left for later has not
+   finished.
 
 Distance to one-shot is the metric. It only goes down if lessons land in the
 rail, the registry, the thresholds, or the gates — never in a chapter's output.
@@ -44,8 +51,9 @@ rail, the registry, the thresholds, or the gates — never in a chapter's output
 # Operating architecture (read this before acting)
 
 **Build builds. Audit verifies — and the audit's main job is improving the build
-skill from its findings, until the build one-shots.** Never mix roles in one
-session.
+skill from its findings, until the build one-shots.** The chapter run does both
+in one pass: it builds, then it audits, and the audit still does not patch the
+tip. A second chat is not how the loop continues.
 
 | Role | Does | Never does |
 |---|---|---|
@@ -59,14 +67,16 @@ session.
 3. **Parameterize, never fork.** Extend existing stage scripts with arguments.
 4. **Fix the class, not the cell.** Repair the procedure, re-derive outputs.
 5. **Skill edits stay general.** Class-level, transferable; widen before adding; no anecdotes-as-rules or instance-tuned thresholds.
-6. **Gates-green is not done.** A build completes by triggering the audit on its own tip — a fresh session in the audit role, unprompted, every build. The tip is operator-ready only after that pass; its findings become skill edits before (or alongside) the operator ever watching. Handing the operator an unaudited tip is an incomplete build, not a finished one.
+6. **Gates-green is not done.** The same run continues into the audit: watch the chapter, write `docs/audits/ch{NN}_<date>.md`, and land findings as rule, gate, or skill edits. The audit does not patch that chapter's plates, cuts, or buckets. If those edits make a stage stale, the gauge sends the run back. The tip is operator-ready only after that pass. Handing the operator an unaudited tip, or stopping between stages for a status report, is an incomplete build.
 
 ## Where everything lives (this repo)
 
 - **The rail (executable):** `config/rail.yaml` — stage order, artifacts,
   commands, gates, and which stages are judgment. `python3
   scripts/chapter_status.py N` evaluates it against a chapter and prints the
-  next command. The *why* behind each stage stays in `AGENTS.md`.
+  next command. `python3 scripts/run_script_stages.py N` runs every consecutive
+  script stage and stops only for judgment, a clear rail, or a missing source.
+  The *why* behind each stage stays in `AGENTS.md`.
 - **Every rule (R1–R5, D1–D17, R-P1–P11, audit classes 1–29):** one record under
   `rules/`. Edit the record, then `python3 scripts/compile_rules.py --write`.
   `docs/*_catalog.json` are **compiled artifacts** — hand-editing one is a drift

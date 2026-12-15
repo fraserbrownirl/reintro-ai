@@ -1,0 +1,6 @@
+rule: P13
+why: Glyphs a few pixels tall on the delivered frame cannot be read when the movie is watched.
+gate: scripts/validate_source_figures.py
+args: ["--ink-fixture", "8"]
+verdict: fail
+matches: "too small"

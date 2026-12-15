@@ -18,6 +18,8 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import contextlib
+import io
 import json
 import re
 from dataclasses import dataclass, field
@@ -27,6 +29,7 @@ from typing import Callable
 
 import yaml
 
+from say_voices import assignment_errors, installed_names
 from thresholds import threshold
 from workroot import ACCELERANDO, resolve_work
 
@@ -37,13 +40,21 @@ TODO = "todo"
 OK = "ok"
 STALE = "stale"
 SHORT = "short"
+BLOCKED = "blocked"
 
-MARKS = {OK: "ok    ", TODO: "todo  ", STALE: "check ", SHORT: "SHORT "}
+MARKS = {
+    OK: "ok    ",
+    TODO: "todo  ",
+    STALE: "check ",
+    SHORT: "SHORT ",
+    BLOCKED: "BLOCK ",
+}
 
 # What blocks the build, in the order the rail cares about. `stale` is advisory:
 # it is an mtime observation, which is evidence that something upstream moved,
-# not proof the output is wrong.
-BLOCKING = (TODO, SHORT)
+# not proof the output is wrong. `blocked` is a missing source: the run cannot
+# invent the chapter text, so it stops instead of starting the stage.
+BLOCKING = (BLOCKED, TODO, SHORT)
 
 
 @lru_cache(maxsize=None)
@@ -190,12 +201,37 @@ Check = Callable[["Chapter", dict], "Verdict | None"]
 CHECKS: "dict[str, Check]" = {}
 
 
+def source_path(ch: "Chapter") -> Path:
+    """Where this chapter's text would be, whether or not the file is there."""
+    if ch.work.id == ACCELERANDO:
+        return ROOT / "source" / "accelerando.txt"
+    chapters = ch.work.spec().get("chapters") or {}
+    entry = chapters.get(ch.n) or chapters.get(str(ch.n)) or {}
+    rel = entry.get("source") or f"source/chapter-{ch.n}.txt"
+    path = Path(rel)
+    return path if path.is_absolute() else ch.work.root / path
+
+
 def check(stage_id: str):
     def wrap(fn: "Check") -> "Check":
         CHECKS[stage_id] = fn
         return fn
 
     return wrap
+
+
+@check("segment")
+def _segment(ch: Chapter, spec: dict) -> "Verdict | None":
+    if ch.paths("data/ch{NN}_segments.json"):
+        return None
+    src = source_path(ch)
+    if src.is_file():
+        return None
+    try:
+        shown = src.relative_to(ROOT)
+    except ValueError:
+        shown = src
+    return Verdict(BLOCKED, f"no source at {shown}", "no source")
 
 
 @check("classify")
@@ -259,6 +295,70 @@ def _bibles(ch: Chapter, spec: dict) -> "Verdict | None":
     return Verdict(OK, detail)
 
 
+@check("figures")
+def _figures(ch: Chapter, spec: dict) -> "Verdict | None":
+    """A published page that draws screens owes those screens, rendered."""
+    html = ch.work.root / "source" / f"chapter-{ch.n}.html"
+    spec_doc = ch.work.spec()
+    chapters = spec_doc.get("chapters") or {}
+    entry = chapters.get(ch.n) or chapters.get(str(ch.n)) or {}
+    origin = entry.get("origin") or ""
+    manifest = ch.work.root / "data" / f"source_figures_ch{ch.nn}.yaml"
+    if not html.is_file() and not origin:
+        return Verdict(OK, "no published page")
+    if not manifest.is_file():
+        return Verdict(
+            SHORT,
+            "published page not harvested",
+            "the page draws screens the prose addresses — render them with "
+            "harvest_source_figures.py",
+        )
+    doc = read_yaml(manifest)
+    figures = doc.get("figures") or []
+    missing = []
+    for fig in figures:
+        rel = str(fig.get("still_path") or "")
+        still = (ROOT / rel) if rel else None
+        if still is None or not still.is_file():
+            missing.append(fig.get("plate_id") or rel)
+    if missing:
+        return Verdict(
+            SHORT,
+            f"{len(figures) - len(missing)}/{len(figures)} source screens rendered",
+            f"missing still for {', '.join(missing)}",
+        )
+    return Verdict(OK, f"{len(figures)} source screen(s)")
+
+
+@check("voice")
+def _voice(ch: Chapter, spec: dict) -> "Verdict | None":
+    """A cast file can exist and still be the compact synthesizer.
+
+    P12 seats the voice from config/say_voices.yaml. Presence of the YAML is
+    not that seating: Kathy passes a file listing and fails a listener.
+    """
+    cast_path = ch.work.root / "data" / "voice_cast.yaml"
+    if not cast_path.is_file():
+        return None
+    cast = read_yaml(cast_path)
+    voices = cast.get("voices") or {}
+    models = {
+        (v.get("model") or cast.get("default_model") or cast.get("provider"))
+        for v in voices.values()
+        if isinstance(v, dict)
+    }
+    if "macos_say" not in models:
+        return None
+    try:
+        seated = installed_names()
+    except RuntimeError as exc:
+        return Verdict(SHORT, "say voices", str(exc))
+    errors = assignment_errors(cast, seated)
+    if not errors:
+        return Verdict(OK, f"{len(voices)} speakers on the say catalog")
+    return Verdict(SHORT, f"{len(errors)} speaker(s) off the say catalog", errors[0])
+
+
 @check("scenery")
 def _scenery(ch: Chapter, spec: dict) -> "Verdict | None":
     spoken = sum(1 for u in ch.buckets if u.get("bucket") in ("narration", "dialog"))
@@ -320,11 +420,127 @@ def _stills(ch: Chapter, spec: dict) -> "Verdict | None":
     return Verdict(OK, detail)
 
 
+def missing_unit_spans(last: int, spans: "list[tuple[int, int]]") -> "list[tuple[int, int]]":
+    """Units 1..last that no segment cut claims. A partial chapter is not a cut."""
+    covered = [False] * (last + 1)
+    for lo, hi in spans:
+        for n in range(max(1, int(lo)), min(last, int(hi)) + 1):
+            covered[n] = True
+    missing: "list[tuple[int, int]]" = []
+    n = 1
+    while n <= last:
+        if covered[n]:
+            n += 1
+            continue
+        start = n
+        while n <= last and not covered[n]:
+            n += 1
+        missing.append((start, n - 1))
+    return missing
+
+
+def _format_spans(spans: "list[tuple[int, int]]") -> str:
+    return ", ".join(f"S{lo}–S{hi}" if lo != hi else f"S{lo}" for lo, hi in spans)
+
+
+def tip_cut_paths(ch: "Chapter") -> "list[Path]":
+    """The cuts that are the tip: the master pin, or the newest file per span.
+
+    Older `_v1` files stay on disk beside the pin. Without a master, a later
+    version of the same span replaces the earlier one; a span with no file is
+    still owed.
+    """
+    if ch.pinned_cut_paths:
+        return ch.pinned_cut_paths
+    best: dict[tuple, tuple[int, Path]] = {}
+    for path in ch.paths("movie/ch{NN}_fresh_*_cut_v*.yaml"):
+        match = re.search(r"_v(\d+)$", path.stem)
+        version = int(match.group(1)) if match else 0
+        doc = read_yaml(path)
+        span = tuple(doc.get("unit_range") or [])
+        key = span if len(span) == 2 else (path.stem,)
+        prev = best.get(key)
+        if prev is None or version >= prev[0]:
+            best[key] = (version, path)
+    return [path for _version, path in best.values()]
+
+
+def _cut_error_digest(errors: "list[str]") -> str:
+    spoken = [e for e in errors if e.startswith("spoken units")]
+    gaps = [e for e in errors if e.startswith("gap/")]
+    bits: list[str] = []
+    if spoken:
+        bits.append(spoken[0])
+    if gaps:
+        bits.append(f"{len(gaps)} gap(s); {gaps[0]}")
+    other = [
+        e
+        for e in errors
+        if e not in spoken and not e.startswith("gap/")
+    ]
+    if other:
+        bits.append(other[0])
+    return "; ".join(bits)
+
+
+def _validate_cut_quiet(path: Path) -> "list[str]":
+    import validate_cut
+
+    with contextlib.redirect_stdout(io.StringIO()):
+        return validate_cut.validate(path)
+
+
+CONTINUE_CUT = (
+    "A failing or partial cut is still the cut. Derive a same-scene angle "
+    "onto every uncovered stretch, reseat, and validate again. Stay in the "
+    "stage until that is done. Do not report the failure and stop, and do "
+    "not thin the harvest to produce a file sooner."
+)
+
+
 @check("cut")
 def _cut(ch: Chapter, spec: dict) -> "Verdict | None":
-    cuts = ch.pinned_cuts
-    if not cuts:
+    paths = tip_cut_paths(ch)
+    if not paths:
         return None
+    cuts = [read_yaml(p) for p in paths]
+    # A master pin is the tip that already shipped. Re-probing it on every
+    # status would turn a finished chapter red whenever the gate grew, and
+    # the run would stop to report that. An unpinned cut is still in progress:
+    # a span with no file, or a file the gate rejects, is the rest of the stage.
+    if not ch.pinned_cut_paths:
+        spans = []
+        for cut, path in zip(cuts, paths):
+            span = cut.get("unit_range") or []
+            if len(span) != 2:
+                return Verdict(
+                    SHORT,
+                    path.name,
+                    f"{path.name} has no unit_range. {CONTINUE_CUT}",
+                )
+            spans.append((int(span[0]), int(span[1])))
+        last = len(ch.buckets)
+        missing = missing_unit_spans(last, spans) if last else []
+        problems: list[str] = []
+        if missing:
+            problems.append(f"no segment cut for {_format_spans(missing)}")
+        for path in paths:
+            try:
+                errors = _validate_cut_quiet(path)
+            except Exception as exc:
+                problems.append(f"{path.name}: {exc.__class__.__name__}: {exc}")
+                continue
+            if errors:
+                problems.append(f"{path.name}: {_cut_error_digest(errors)}")
+        detail = (
+            f"{len(cuts)} segment(s), "
+            f"{sum(len(c.get('shots') or []) for c in cuts)} shots"
+        )
+        if problems:
+            shown = "; ".join(problems)
+            if len(shown) > 500:
+                shown = shown[:497] + "…"
+            return Verdict(SHORT, detail, f"{shown}. {CONTINUE_CUT}")
     shots = [s for c in cuts for s in (c.get("shots") or [])]
     images = {s.get("plate_id") for s in shots}
     detail = f"{len(cuts)} segment(s), {len(shots)} shots, {len(images)} distinct images"
@@ -333,14 +549,28 @@ def _cut(ch: Chapter, spec: dict) -> "Verdict | None":
         return Verdict(
             SHORT,
             detail,
-            f"D16: {len(shots) - len(images)} shot(s) reuse an image already on screen",
+            f"D16: {len(shots) - len(images)} shot(s) reuse an image already on screen. "
+            f"{CONTINUE_CUT}",
         )
     if scaffolded:
         return Verdict(
             SHORT,
             detail,
             f"{len(scaffolded)} cut(s) still stamped by the scaffold author — a "
-            f"scaffold is not a directed tip cut",
+            f"scaffold is not a directed tip cut. {CONTINUE_CUT}",
+        )
+    manifest = read_yaml(ch.work.root / "data" / f"source_figures_ch{ch.nn}.yaml")
+    unseated = [
+        fig.get("plate_id")
+        for fig in (manifest.get("figures") or [])
+        if fig.get("plate_id") and not fig.get("same_as") and fig.get("plate_id") not in images
+    ]
+    if unseated:
+        return Verdict(
+            SHORT,
+            detail,
+            f"source screen(s) not in the cut: {', '.join(unseated)} — "
+            f"harvest_source_figures.py seats the page's own picture. {CONTINUE_CUT}",
         )
     return Verdict(OK, detail)
 
@@ -362,7 +592,14 @@ def _master(ch: Chapter, spec: dict) -> "Verdict | None":
 @check("audit")
 def _audit(ch: Chapter, spec: dict) -> "Verdict | None":
     traces = ch.paths("docs/audits/ch{NN}_*.md")
-    video = ch.paths("out/video/ch{NN}_master.mp4")
+    current = ch.work.root / "chapters" / f"ch{ch.nn}" / "CURRENT"
+    published = None
+    if current.is_file():
+        version = current.read_text().strip()
+        candidate = ch.work.root / "chapters" / f"ch{ch.nn}" / version / "chapter.mp4"
+        if candidate.is_file():
+            published = candidate
+    video = [published] if published else ch.paths("out/video/ch{NN}_master.mp4")
     if not traces:
         return Verdict(
             TODO,
@@ -370,13 +607,70 @@ def _audit(ch: Chapter, spec: dict) -> "Verdict | None":
             "a tip nobody audited is an incomplete build, not a finished one",
         )
     newest = max(t.stat().st_mtime for t in traces)
+    newest_trace = max(traces, key=lambda p: p.stat().st_mtime)
     if video and newest < video[0].stat().st_mtime:
         return Verdict(
             STALE,
-            f"newest audit {Path(max(traces, key=lambda p: p.stat().st_mtime)).name}",
+            f"newest audit {newest_trace.name}",
             "the tip was reassembled after its last audit",
         )
+    masters = ch.paths("movie/ch{NN}_master.yaml")
+    if masters:
+        from validate_audit_continuity import coverage_errors
+
+        frames = ch.paths("out/ch{NN}/watch/frames/manifest.yaml")
+        errors = coverage_errors(
+            masters[0], newest_trace, frames[0] if frames else None
+        )
+        if errors:
+            hint = (
+                "cite every extracted frame id"
+                if any("frame" in err for err in errors)
+                else "open every watch pairs/ image and write one Continuity row per cut"
+            )
+            return Verdict(
+                SHORT,
+                f"{newest_trace.name} skips the cut-to-cut look",
+                errors[0] + " — " + hint,
+            )
     return Verdict(OK, f"{len(traces)} audit(s) on record")
+
+
+@check("framing")
+def _framing(ch: Chapter, spec: dict) -> "Verdict | None":
+    """A later still with no parent is not past framing.
+
+    The derivation gate already fails these plates. This check is what the
+    runner reads, so a red derivation is not skipped on the way to the audit.
+    """
+    plates = ch.plates
+    if not plates:
+        return None
+    anchored = {
+        str(p.get("scene"))
+        for p in plates
+        if p.get("anchor") and p.get("scene")
+    }
+    parentless = []
+    for p in plates:
+        if p.get("anchor") or p.get("derived_from"):
+            continue
+        if p.get("screen") is True:
+            continue
+        if (p.get("inventory_kind") or "") == "source_figure":
+            continue
+        if str(p.get("scene") or "") not in anchored:
+            continue
+        parentless.append(p["id"])
+    if not parentless:
+        return None
+    sample = ", ".join(parentless[:3])
+    return Verdict(
+        SHORT,
+        f"{len(parentless)} parentless plate(s)",
+        f"{sample} has no derived_from — derive it from the scene's first still "
+        f"before the cut (R-P2)",
+    )
 
 
 def _images_needed(ch: Chapter) -> "int | None":
@@ -407,8 +701,9 @@ def one_shot_distance(stages: "list[Stage]") -> str:
         f"one-shot: {len(stages) - len(owed)}/{len(stages)} stages complete · "
         f"{len(owed)} owed ({len(judged)} judgment, {len(owed) - len(judged)} script)",
         "  " + ", ".join(s.id for s in owed),
-        "  every one of those is the agent's to run unattended; if any needs the "
-        "operator, that gap is a missing rule or gate, not a question to ask",
+        "  every one of those is part of the movie. Do each completely. "
+        "If one seems to need the operator, that gap is a missing rule or "
+        "gate, not a question to ask and not a reason to ship short",
     ]
     return "\n".join(lines)
 
@@ -480,12 +775,41 @@ def evaluate(ch: Chapter, rail: dict) -> "list[Stage]":
 
         # Staleness is upstream truth, not a per-stage opinion: if a dependency
         # moved after this stage's output was written, the output is a claim
-        # about a version that no longer exists.
-        if verdict.state == OK and artifacts:
+        # about a version that no longer exists. A cut stage's history of
+        # earlier versions is not the tip — the master pins the cuts that
+        # are the output, and an old v1 must not keep the stage stale after
+        # the pin was rewritten.
+        clock = artifacts
+        if spec["id"] == "cut" and ch.pinned_cut_paths:
+            clock = ch.pinned_cut_paths
+        # Bibles are one directory for the whole work. Another chapter's
+        # character must not make this chapter look unharvested.
+        if spec["id"] == "bibles" and artifacts:
+            cast_doc = read_yaml(ch.work.root / "data" / "dialog_cast.yaml").get(
+                "by_unit_id"
+            ) or {}
+            names = {
+                name
+                for unit_id, name in cast_doc.items()
+                if str(unit_id).startswith(f"ch{ch.nn}_")
+            }
+            mine = [
+                p
+                for p in artifacts
+                if p.name.endswith("_bible.yaml")
+                and p.name[: -len("_bible.yaml")] in names
+            ]
+            if mine:
+                clock = mine
+        # An earlier audit of a previous tip is history. The stage is current
+        # when the newest trace is newer than the master it reviews.
+        if spec["id"] == "audit" and artifacts:
+            clock = [max(artifacts, key=lambda p: p.stat().st_mtime)]
+        if verdict.state == OK and clock:
             behind = [
                 dep
                 for dep in spec.get("depends_on") or []
-                if newest(found.get(dep) or []) > oldest(artifacts)
+                if newest(found.get(dep) or []) > oldest(clock)
             ]
             if behind:
                 verdict = Verdict(
@@ -503,12 +827,71 @@ def next_stage(stages: "list[Stage]") -> "Stage | None":
 
     An mtime advisory must not outrank a stage with nothing on disk, or the
     build gets sent to re-derive a bible when what it is missing is a scene.
+
+    A published tip with no audit is the release check. An earlier short
+    harvest does not postpone it: the audit is what decides whether that
+    shortfall ships. A short framing stage does: parentless stills are not
+    a finished movie, so the audit waits. Once the trace exists, the short
+    stage is next again.
     """
+    by_id = {s.id: s for s in stages}
+    audit = by_id.get("audit")
+    master = by_id.get("master")
+    framing = by_id.get("framing")
+    audit_blocks = (
+        audit is not None
+        and audit.verdict.state in BLOCKING
+        and master is not None
+        and master.verdict.state not in BLOCKING
+    )
+    # A parentless still is not a finished movie. The audit of that movie
+    # waits until framing is actually past.
+    if (
+        audit_blocks
+        and framing is not None
+        and framing.verdict.state in BLOCKING
+    ):
+        return framing
+    if audit_blocks:
+        return audit
     for wanted in (BLOCKING, (STALE,)):
         for st in stages:
             if st.verdict.state in wanted:
                 return st
     return None
+
+
+def status_payload(ch: Chapter, stages: "list[Stage]") -> dict:
+    """What the runner needs. The prose report is for a person; this is the loop."""
+    nxt = next_stage(stages)
+    blocked = "no source" if nxt and nxt.verdict.state == BLOCKED else None
+    gate = ""
+    if nxt and nxt.spec.get("gate") and not blocked:
+        gate = ch.expand_command(str(nxt.spec["gate"])).strip()
+    return {
+        "work": ch.work.id,
+        "chapter": ch.n,
+        "stages": [
+            {
+                "id": s.id,
+                "actor": s.spec.get("actor"),
+                "state": s.verdict.state,
+                "detail": s.verdict.detail,
+                "note": s.verdict.note,
+            }
+            for s in stages
+        ],
+        "images_needed": _images_needed(ch),
+        "next": nxt.id if nxt else None,
+        "next_actor": (nxt.spec.get("actor") if nxt else None),
+        "next_command": (
+            ch.expand_command(str(nxt.spec.get("command") or "")).strip()
+            if nxt and not blocked
+            else None
+        ),
+        "next_gate": gate or None,
+        "blocked": blocked,
+    }
 
 
 def render(ch: Chapter, stages: "list[Stage]") -> str:
@@ -538,27 +921,34 @@ def render(ch: Chapter, stages: "list[Stage]") -> str:
         lines.append("NEXT: nothing — every stage is current and audited.")
     else:
         lines.append(f"NEXT ({nxt.id}): {nxt.spec['title']}")
-        if nxt.spec.get("actor") == "agent":
+        if nxt.verdict.state == BLOCKED:
+            lines.append(
+                "  blocked: no source — the chapter text is not on disk. "
+                "Stop. Do not invent it and do not start this stage."
+            )
+        elif nxt.spec.get("actor") == "agent":
             # The rule file already says never block on the operator, and an
             # agent still stopped at ch05 classify to ask whether to continue.
             # The instruction has to be where the decision is made — in the
             # output the agent is acting on, not only in a document it read.
             lines.append(
-                "  yours to do now, unattended. Decide per item and write the "
-                "decision down; a generator producing judgment-shaped output is "
-                "the violation this stage exists to prevent."
+                "  This stage is yours. Do it completely: every item, every "
+                "gate, every sheet it names. Decide per item and write the "
+                "decision down. A generator producing judgment-shaped output "
+                "is the violation this stage exists to prevent."
             )
             lines.append(
-                "  do not ask whether to proceed — there is no approval to "
-                "collect, and a run that pauses for one has already failed the "
-                "one-shot target. Operator review is asynchronous."
+                "  Do not pause for approval; operator review is asynchronous. "
+                "Do not shorten the stage to finish the turn. A file that "
+                "exists because a check was skipped is not the movie."
             )
-        command = ch.expand_command(str(nxt.spec.get("command") or "")).strip()
-        lines += [f"  {line}" for line in command.splitlines()]
-        if nxt.spec.get("gate"):
-            lines.append("  gate: " + ch.expand_command(nxt.spec["gate"]).strip())
-        if nxt.spec.get("rules"):
-            lines.append("  rules: " + ", ".join(nxt.spec["rules"]) + " (see rules/)")
+        if nxt.verdict.state != BLOCKED:
+            command = ch.expand_command(str(nxt.spec.get("command") or "")).strip()
+            lines += [f"  {line}" for line in command.splitlines()]
+            if nxt.spec.get("gate"):
+                lines.append("  gate: " + ch.expand_command(nxt.spec["gate"]).strip())
+            if nxt.spec.get("rules"):
+                lines.append("  rules: " + ", ".join(nxt.spec["rules"]) + " (see rules/)")
     return "\n".join(lines)
 
 
@@ -578,30 +968,7 @@ def main() -> int:
     stages = evaluate(ch, rail)
 
     if args.json:
-        nxt = next_stage(stages)
-        print(
-            json.dumps(
-                {
-                    "work": ch.work.id,
-                    "chapter": ch.n,
-                    "stages": [
-                        {
-                            "id": s.id,
-                            "state": s.verdict.state,
-                            "detail": s.verdict.detail,
-                            "note": s.verdict.note,
-                        }
-                        for s in stages
-                    ],
-                    "images_needed": _images_needed(ch),
-                    "next": nxt.id if nxt else None,
-                    "next_command": ch.expand_command(str(nxt.spec.get("command") or "")).strip()
-                    if nxt
-                    else None,
-                },
-                indent=2,
-            )
-        )
+        print(json.dumps(status_payload(ch, stages), indent=2))
     else:
         print(render(ch, stages))
     return 0

@@ -1,0 +1,14 @@
+rule: P12
+why: >
+  A compact narrator is a synthesizer a listener cannot follow. The catalog
+  already names a speakable voice, so the cast may not keep the compact one.
+gate: scripts/validate_voice_cast.py
+args:
+  - --cast
+  - "{case}/cast.yaml"
+  - --cues
+  - "{case}/cues.yaml"
+  - --installed
+  - "{case}/installed.txt"
+verdict: fail
+matches: "narrator: say_voice is Kathy; catalog assigns Zoe \\(Premium\\) for narrator"

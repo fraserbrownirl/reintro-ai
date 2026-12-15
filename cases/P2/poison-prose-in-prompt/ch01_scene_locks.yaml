@@ -1,0 +1,12 @@
+scenes:
+  - id: sc_tunnel
+    units: [5, 10]
+    place: A dim concrete tunnel sloping down from the street.
+    interior_exterior: interior
+    layout: Concrete tunnel bore
+    light: Low overhead strip lighting
+    time_of_day: daytime
+    cast: [gladias]
+    props: []
+    palette: Cool grey concrete
+    invented: []

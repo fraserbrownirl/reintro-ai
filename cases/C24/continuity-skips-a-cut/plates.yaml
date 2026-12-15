@@ -1,0 +1,7 @@
+plates:
+  - id: plate_a
+    scene: sc_field
+  - id: plate_b
+    scene: sc_field
+  - id: plate_c
+    scene: sc_room

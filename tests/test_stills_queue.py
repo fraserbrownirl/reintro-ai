@@ -72,6 +72,76 @@ def test_other_model_picks_up_the_refused_plate(queue_root, capsys):
     assert served["retry_after_refusal_by"] == ["grok"]
 
 
+def test_later_plate_is_not_served_without_the_place_still(queue_root, capsys):
+    plates = {
+        "plates": [
+            {
+                "id": "plate_S1_1",
+                "prompt": "the field",
+                "scene": "sc_field",
+                "anchor": True,
+                "source_unit_n": 1,
+                "reference_images": [],
+                "still_path": f"out/ch{CH}/stills/plate_S1_1.png",
+            },
+            {
+                "id": "plate_S2_1",
+                "prompt": "a fresh roll",
+                "scene": "sc_field",
+                "anchor": True,
+                "anchor_reason": "the crowd stands",
+                "source_unit_n": 2,
+                "reference_images": [],
+                "still_path": f"out/ch{CH}/stills/plate_S2_1.png",
+            },
+        ]
+    }
+    (queue_root / f"movie/ch{CH}_plates.yaml").write_text(yaml.safe_dump(plates))
+    stills_queue.cmd_next(CH, "w", "composer")
+    served = _out(capsys)
+    assert served["id"] == "plate_S1_1"
+    (queue_root / f"out/ch{CH}/stills/plate_S1_1.png").write_bytes(b"x")
+    stills_queue.cmd_next(CH, "w2", "composer")
+    held = _out(capsys)
+    assert "id" not in held
+    assert held["free_rolls"] == 1
+    assert held["done"] is False
+    with pytest.raises(SystemExit):
+        stills_queue.cmd_copy(CH, "asset.png", "plate_S2_1")
+
+
+def test_parentless_plate_is_not_copied_even_with_the_anchor_ref(queue_root, capsys):
+    plates = {
+        "plates": [
+            {
+                "id": "plate_S1_1",
+                "prompt": "the field",
+                "scene": "sc_field",
+                "anchor": True,
+                "source_unit_n": 1,
+                "reference_images": [],
+                "still_path": f"out/ch{CH}/stills/plate_S1_1.png",
+            },
+            {
+                "id": "plate_S2_1",
+                "prompt": "a later angle",
+                "scene": "sc_field",
+                "source_unit_n": 2,
+                "reference_images": [f"out/ch{CH}/stills/plate_S1_1.png"],
+                "still_path": f"out/ch{CH}/stills/plate_S2_1.png",
+            },
+        ]
+    }
+    (queue_root / f"movie/ch{CH}_plates.yaml").write_text(yaml.safe_dump(plates))
+    (queue_root / f"out/ch{CH}/stills/plate_S1_1.png").write_bytes(b"x")
+    stills_queue.cmd_next(CH, "w", "composer")
+    held = _out(capsys)
+    assert "id" not in held
+    assert held["free_rolls"] == 1
+    with pytest.raises(SystemExit, match="derived_from"):
+        stills_queue.cmd_copy(CH, "asset.png", "plate_S2_1")
+
+
 def test_plate_refused_by_every_model_parks_until_retry_failed(
     queue_root, capsys
 ):

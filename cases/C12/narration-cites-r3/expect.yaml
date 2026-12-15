@@ -1,0 +1,5 @@
+rule: C12
+why: R3 allows narration or description, so citing it on a spoken line is not a description-only mismatch.
+gate: scripts/bucket_fidelity_check.py
+args: ["{case}/buckets.yaml"]
+verdict: pass

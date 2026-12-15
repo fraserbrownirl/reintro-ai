@@ -1,7 +1,7 @@
 id: C12
 title: Reason / class mismatch
 statement: |
-  Bucket might be right, but reason cites the wrong rule or named class (procedure not transferable).
+  Bucket might be right, but reason cites the wrong rule or named class (procedure not transferable). A narration or dialog unit whose reason cites a rule whose bucket is only description (R2, R3a, R3b) fails: that rule cannot decide a spoken line. The director re-decides the sentence.
 severity: doc-clarify
 class: B
 related:
@@ -10,3 +10,5 @@ related:
 - R3
 - R4
 - R5
+gates:
+- scripts/bucket_fidelity_check.py

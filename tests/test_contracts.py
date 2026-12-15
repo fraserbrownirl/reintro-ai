@@ -41,6 +41,20 @@ def test_composition_no_crop_can_save_is_refused():
     assert solved["ok"] is False and solved["reason"]
 
 
+def test_sixteen_by_nine_close_up_is_shown_full_frame():
+    """Nothing is left to crop. Withhold the push instead of refusing the plate."""
+    solved = framing.solve_framing(1280, 720, [(675, 12, 504, 542)])
+    assert solved["ok"] is True
+    assert solved["max_zoom"] == 1.0
+    assert solved["pan_x"] == 0.0 and solved["pan_y"] == 0.0
+
+
+def test_face_cut_by_the_frame_is_refused():
+    """A detector box flush with the frame means the head was not delivered."""
+    solved = framing.solve_framing(1280, 720, [(400, 0, 220, 200)])
+    assert solved["ok"] is False and solved["reason"]
+
+
 def test_background_extra_does_not_veto_the_hero():
     """Crowd texture is not a staged subject, or the detector edits the film."""
     hero = (700, 400, 300, 300)
@@ -66,8 +80,46 @@ def test_closer_must_actually_get_closer():
     assert derivation.face_verdict("closer", 0.20, 0.40) is None
 
 
+def test_closer_on_a_prop_is_not_failed_by_a_bystander():
+    """A poster that fills the frame is a closer of the poster."""
+    assert (
+        derivation.face_verdict(
+            "closer", 0.0, 0.08, subject="the harbor poster"
+        )
+        is None
+    )
+    assert derivation.face_verdict(
+        "closer", 0.0, 0.08, subject="the children at the fountain"
+    )
+    assert derivation.face_verdict(
+        "closer", 0.0, 0.08, subject="Gladias at the poster"
+    )
+    assert "tenth" in derivation.OPERATORS["closer"]["brief"]
+
+
+def test_a_park_photograph_is_the_place():
+    import build_plates
+
+    _framing, brief, nxt = build_plates.description_framing(
+        "The second was of a major park, taken from in front of an entrance gate.",
+        1,
+    )
+    assert "unpeopled" in brief
+    assert nxt == 1
+    prompt = build_plates.make_prompt("a poster", "Close-up", "writing", brief)
+    assert "should not exist" not in prompt
+    assert "centre-cropped" not in prompt
+    assert "words in this instruction" not in prompt.lower()
+    assert "generous headroom" in prompt
+
+
 def test_closer_onto_nobody_is_an_insert():
     assert "insert" in derivation.face_verdict("closer", 0.20, 0.0)
+
+
+def test_rear_view_closer_is_not_judged_by_a_face_the_anchor_also_lacks():
+    """People walking away have no detectable face in either frame."""
+    assert derivation.face_verdict("closer", 0.0, 0.0) is None
 
 
 def test_empty_means_unpeopled():
@@ -78,6 +130,58 @@ def test_empty_means_unpeopled():
 def test_day_for_night_is_caught_as_illumination_drift():
     measured = {"hist_corr": 0.9, "luma_ratio": 0.25, "hue_delta": 2.0, "saturation": 90.0}
     assert "illumination" in derivation.drift_verdict("reverse", measured)
+
+
+def test_matching_palette_is_not_a_new_light_source():
+    """Mean hue moves when a coloured object enters; the palette match is enough."""
+    same_place = {
+        "hist_corr": 0.85, "luma_ratio": 1.0, "hue_delta": 60.0, "saturation": 40.0,
+    }
+    assert derivation.drift_verdict("reverse", same_place) is None
+    other_grade = {
+        "hist_corr": 0.40, "luma_ratio": 1.0, "hue_delta": 60.0, "saturation": 40.0,
+    }
+    assert "colour of the light" in derivation.drift_verdict("reverse", other_grade)
+
+
+def test_a_close_subject_fills_the_frame_so_its_hue_is_the_object():
+    """Hands and inserts are the object's colour. The same numbers on a place move still fail."""
+    filled = {
+        "hist_corr": 0.32, "luma_ratio": 0.85, "hue_delta": 145.0, "saturation": 40.0,
+    }
+    assert derivation.drift_verdict("hands", filled) is None
+    assert derivation.drift_verdict("insert", filled) is None
+    assert "colour of the light" in derivation.drift_verdict("reverse", filled)
+    night = {
+        "hist_corr": 0.90, "luma_ratio": 0.25, "hue_delta": 2.0, "saturation": 90.0,
+    }
+    assert "illumination" in derivation.drift_verdict("hands", night)
+
+
+def test_foreground_shoulder_and_a_filled_depth_are_not_a_new_light():
+    """An over-the-shoulder darkens the average. A depth onto a tree fills the frame with leaves."""
+    shoulder = {
+        "hist_corr": 0.80, "luma_ratio": 0.69, "hue_delta": 55.0, "saturation": 40.0,
+    }
+    assert derivation.drift_verdict("ots", shoulder) is None
+    canopy = {
+        "hist_corr": 0.58, "luma_ratio": 0.95, "hue_delta": 50.0, "saturation": 40.0,
+    }
+    assert derivation.drift_verdict("depth", canopy) is None
+    assert "colour of the light" in derivation.drift_verdict("reverse", canopy)
+    night = {
+        "hist_corr": 0.90, "luma_ratio": 0.25, "hue_delta": 2.0, "saturation": 90.0,
+    }
+    assert "illumination" in derivation.drift_verdict("ots", night)
+
+
+def test_reverse_onto_the_other_wall_is_not_a_new_light():
+    """The opposite wall changes which colour is large. The light does not change."""
+    wall = {
+        "hist_corr": 0.61, "luma_ratio": 1.01, "hue_delta": 29.0, "saturation": 59.0,
+    }
+    assert derivation.drift_verdict("reverse", wall) is None
+    assert "colour of the light" in derivation.drift_verdict("orbit", wall)
 
 
 def test_hue_verdicts_are_not_issued_on_near_grey_frames():
@@ -99,6 +203,39 @@ LOCK = {
     "palette": "amber and brown",
     "invented": ["stool upholstery"],
 }
+
+
+def test_derivation_prompt_does_not_illustrate_the_lock_prose():
+    """The reference photograph is the place. Pasting the layout makes the model repaint it."""
+    prompt = derivation.prompt_for("depth", LOCK, "He waits in the hotel bar.", "the bottles")
+    assert "long counter" not in prompt
+    assert "Light:" in prompt
+    assert "Place: hotel bar." in prompt
+    # The prop list and the cast are the scene's whole inventory. Pasting
+    # them paints a later object, or a person who has not entered, into this shot.
+    assert "Props:" not in prompt
+    assert "Cast:" not in prompt
+    assert "a glass of beer" not in prompt
+
+
+def test_derivation_prompt_does_not_paint_the_place_inventory():
+    """Later sentences of the place card are the sign list. The photograph is the street."""
+    lock = dict(LOCK)
+    lock["place"] = "hotel bar. Signs with colored blinking lights for sensors."
+    prompt = derivation.prompt_for("wider", lock, "He waits in the hotel bar.", "the bottles")
+    assert "Place: hotel bar." in prompt
+    assert "blinking" not in prompt
+    assert "sensors" not in prompt
+
+
+def test_derivation_prompt_holds_continuity_fields_when_the_lock_has_them():
+    lock = dict(LOCK)
+    lock["wardrobe"] = "a blue coat"
+    lock["direction"] = "walking toward frame left"
+    prompt = derivation.prompt_for("closer", lock, "He waits in the hotel bar.", "manfred")
+    assert "Wardrobe: a blue coat." in prompt
+    assert "Direction: walking toward frame left." in prompt
+    assert "long counter" not in prompt
 
 
 def test_prompt_scaffold_words_are_not_read_as_scene_content():
@@ -169,6 +306,8 @@ def test_staging_source_distance_uses_serves_spoken():
     assert cut_timing.plate_staging_unit(plate) == 154
     assert cut_timing.staging_source_distance(plate, 152, 156) == 0
     assert cut_timing.staging_source_distance(plate, 140, 145) > 0
+    noted = {"source_unit_n": 2, "serves_spoken": "S39 he checks the watch"}
+    assert cut_timing.plate_staging_unit(noted) == 39
 
 
 def test_phrase_window_tracks_position_inside_the_sentence():
@@ -252,6 +391,51 @@ def test_covering_another_lines_picture_is_not_a_place_hold():
     assert not validate_cut.unpictured_continuation(
         shot, plates["plate_S2_1"], units, pictured, 1, 12
     )
+
+
+def test_dissolve_chain_keeps_the_narration_breath():
+    """The last shot used to be rendered without the fade extension, so the
+    picture ran one fade short of the voice and the mux cut the sentence
+    pause off the end of every segment."""
+    import assemble_segment_animatic as asm
+
+    holds = [4.0, 5.5, 3.2, 6.0]
+    assert asm.xfade_output_seconds(holds) == pytest.approx(sum(holds))
+    assert asm.clip_render_seconds(4.0, 1) == pytest.approx(4.0)
+    assert asm.clip_render_seconds(4.0, len(holds)) == pytest.approx(4.0 + asm.FADE)
+
+
+def test_a_description_picture_may_take_the_silence_before_the_next_sentence():
+    import validate_cut
+
+    units = [
+        {"bucket": "narration", "text": "The houses."},
+        {"bucket": "description", "text": "Thick green shrubbery."},
+        {"bucket": "narration", "text": "The path became a bridge."},
+    ]
+    plate = {"source_unit_n": 2, "stages_phrase": "Thick green shrubbery."}
+    pickup = {
+        "plate_id": "shrub",
+        "from_spoken": 3,
+        "through_spoken": 3,
+        "at_offset_seconds": 0.0,
+        "hold_seconds": 2.5,
+        "pre_roll_seconds": 2.5,
+        "why": "the shrubbery, before the bridge is spoken",
+    }
+    over_the_words = dict(pickup, hold_seconds=6.0)
+    plates = {
+        "shrub": plate,
+        "bridge": {"source_unit_n": 3, "stages_phrase": "The path became a bridge."},
+    }
+    errors, _ = validate_cut.advisory_d12_and_captions(
+        [pickup], plates, units, 1, 3
+    )
+    assert errors == []
+    errors, _ = validate_cut.advisory_d12_and_captions(
+        [over_the_words], plates, units, 1, 3
+    )
+    assert any("not the words" in e for e in errors)
 
 
 def test_a_plate_from_another_scene_cannot_hold_the_lecture():

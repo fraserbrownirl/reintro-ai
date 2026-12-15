@@ -21,11 +21,24 @@ from pathlib import Path
 
 import yaml
 
-from derivation import OPERATORS, prompt_for
-from plate_character_refs import char_refs_for_derivation
+from derivation import (
+    OPERATORS,
+    POSITIVE_FRAMING_CUE,
+    prompt_for,
+    reference_grounding,
+    scenery_prompt,
+)
+from plate_character_refs import (
+    char_refs_for_derivation,
+    discover_work_refs,
+    is_unpeopled_plate,
+    known_character_names,
+    ref_char_names,
+    resolve_refs_for_beat,
+    work_root_for,
+)
 from framing import CANVAS_AR, SAFE_AREA_BRIEF
 from scenery import (
-    SCENERY_BRIEF,
     SCENERY_KIND,
     normalize,
     record_defects,
@@ -36,29 +49,6 @@ ROOT = Path(__file__).resolve().parents[1]
 
 from workroot import ACCELERANDO, add_work_argument, resolve_work  # noqa: E402
 
-REF_MAP = {
-    "manfred": ["refs/manfred/master_portrait.png", "refs/manfred/master_three_quarter.png"],
-    "annette": ["refs/annette/canonical.png"],
-    "pamela": ["refs/pamela/canonical.png"],
-    "aineko": ["refs/aineko/canonical.png"],
-    "monica": ["refs/monica/canonical.png"],
-    "spring_heeled_jack": ["refs/spring_heeled_jack/canonical.png"],
-    "bob": ["refs/bob/canonical.png"],
-    "ivan": ["refs/ivan/canonical.png"],
-    "gianni": [],  # no refs yet
-    "amber": ["refs/amber/canonical.png"],
-    "pierre": ["refs/pierre/canonical.png"],
-    "sadeq": ["refs/sadeq/canonical.png"],
-    # Snowmoon chapter 1. No canonical stills yet; an empty list is a known
-    # face with nothing to attach, the same state as gianni. Voice-only
-    # speakers are absent on purpose.
-    "gladias": [],
-    "seila": [],
-    "zven": [],
-    "febric": [],
-    "lily": [],
-}
-
 COMPOSITION_CYCLE = [
     (
         "Wide establishing shot, grounded location light",
@@ -66,21 +56,19 @@ COMPOSITION_CYCLE = [
     ),
     (
         "Medium mid-shot waist-up, grounded location light",
-        "waist-up medium mid-shot; subject eyes look within the scene, never into the lens",
+        "waist-up medium mid-shot; candid eyelines within the scene",
     ),
     (
         "Close-up insert, tight detail, grounded location light",
-        "close-up / insert; face or prop detail dominant with ≥15% headroom "
-        "above the top of the head and room below — never edge-flush",
+        "tight close-up or insert detail; heads centered with generous headroom",
     ),
     (
         "Over-the-shoulder shot from behind, grounded location light",
-        "true over-the-shoulder: foreground shoulder/head large but fully "
-        "inside safe area; midground subject ahead with headroom",
+        "over-the-shoulder framing with foreground shoulder and midground subject centered",
     ),
     (
         "Environment only, unpeopled place, grounded location light",
-        "environment only — empty / no people / unpeopled; place alone",
+        "unpeopled environment frame showing the place alone",
     ),
 ]
 
@@ -110,46 +98,33 @@ def pick_phrase(text: str) -> str:
 
 
 def pick_refs(
-    text: str, *, default_identity: str = "amber", fallback: bool = True
+    text: str,
+    *,
+    default_identity: str | None = None,
+    fallback: bool = True,
+    work_root: Path = ROOT,
+    repo: Path = ROOT,
+    lock: dict | None = None,
+    unit_n: int | None = None,
+    units: list[dict] | None = None,
+    prior_stage: list[str] | None = None,
+    unpeopled: bool = False,
+    keep_walker: bool = False,
 ) -> list[str]:
-    tl = text.lower()
-    refs: list[str] = []
-
-    def add(key: str) -> None:
-        for r in REF_MAP.get(key) or []:
-            if Path(ROOT / r).exists() and r not in refs:
-                refs.append(r)
-
-    if "amber" in tl:
-        add("amber")
-    if "pierre" in tl:
-        add("pierre")
-    if "sadeq" in tl or "khurasani" in tl:
-        add("sadeq")
-    if "annette" in tl:
-        add("annette")
-    if "pamela" in tl or re.search(r"\bpam\b", tl):
-        add("pamela")
-    if "aineko" in tl or re.search(r"\bthe cat\b", tl):
-        add("aineko")
-    if "monica" in tl:
-        add("monica")
-    if "spring-heeled" in tl or "spring heeled" in tl:
-        add("spring_heeled_jack")
-    if "manfred" in tl or ("macx" in tl and "amber" not in tl):
-        add("manfred")
-    # Any other registered face whose name is actually in the words. The
-    # aliases above cover names that are not the ref key.
-    for key in REF_MAP:
-        if re.search(rf"\b{re.escape(key).replace('_', '[- ]')}\b", tl):
-            add(key)
-    if not refs and fallback:
-        # Chapter protagonist when the description underspecifies identity —
-        # never silently default to another chapter's face. Callers staging
-        # scenery pass fallback=False: an unpeopled place needs no face, and
-        # attaching one is how a warehouse plate grows a protagonist.
-        add(default_identity)
-    return refs[:3]
+    """Work-rooted, on-stage character reference resolution."""
+    refs, _names = resolve_refs_for_beat(
+        text,
+        work_root=work_root,
+        repo=repo,
+        lock=lock,
+        unit_n=unit_n,
+        units=units,
+        prior_stage=prior_stage,
+        default_walker=default_identity if fallback else None,
+        unpeopled=unpeopled,
+        keep_walker=keep_walker or fallback,
+    )
+    return refs
 
 
 def is_excluded(u: dict) -> str | None:
@@ -195,14 +170,57 @@ def is_excluded(u: dict) -> str | None:
     return None
 
 
-def make_prompt(phrase: str, framing: str, full: str, size_brief: str) -> str:
-    return (
-        f"{framing}. {size_brief}. 16:9 photoreal cinematic still staging only "
-        f'this line of description: "{phrase}". Wider context for continuity: '
-        f"{norm(full)}. Subject never looks into the camera lens unless the "
-        f"source stages being addressed. Affect matches the beat. Grounded "
-        f"realism, no caption text, no logos. {SAFE_AREA_BRIEF}"
+def description_framing(
+    text: str, cycle_i: int, *, work_root: Path = ROOT
+) -> tuple[str, str, int]:
+    """Content-matched composition. A place with nobody in it is the place.
+
+    The cycle is only for lines that name neither a person nor a place, so a
+    photograph of a park is not rotated into a waist-up portrait.
+    """
+    tl = text.lower()
+    known = sorted(known_character_names(work_root, ROOT))
+    extra = "|".join(re.escape(k).replace("_", "[- ]") for k in known)
+    person_pat = (
+        r"\b(he|she|him|her|they|them|man|woman|men|women|"
+        r"crowd|tourist|blond|victim|youth|humans?|couple|partner"
+        + (f"|{extra}" if extra else "")
+        + r")\b"
     )
+    has_person = bool(re.search(person_pat, tl))
+    if not has_person and re.search(
+        r"\b(street|plaza|room|hall|airport|hotel|pub|bridge|statue|"
+        r"park|gate|downtown|fountain)\b",
+        tl,
+    ):
+        framing, size_brief = COMPOSITION_CYCLE[4]
+        return framing, size_brief, cycle_i
+    if re.search(r"\b(face|eyes?|glasses|hand|ring|plaque|detail)\b", tl):
+        framing, size_brief = COMPOSITION_CYCLE[2]
+        return framing, size_brief, cycle_i
+    framing, size_brief = COMPOSITION_CYCLE[cycle_i % 4]
+    return framing, size_brief, cycle_i + 1
+
+
+def make_prompt(
+    phrase: str,
+    framing: str,
+    full: str,
+    size_brief: str,
+    *,
+    char_names: list[str] | None = None,
+) -> str:
+    """Positive-only description prompt. Governance prose stays in gates."""
+    parts = [f"{framing.rstrip('.')}. {size_brief.rstrip('.')}."]
+    parts.append(f'Moment: "{phrase}".')
+    ctx = norm(full)
+    if ctx and ctx != norm(phrase):
+        parts.append(f"Context: {ctx}")
+    refs = reference_grounding(char_names, has_scene_ref=False)
+    if refs:
+        parts.append(refs)
+    parts.append(POSITIVE_FRAMING_CUE)
+    return " ".join(parts)
 
 
 def literal_phrase(u: dict, phrase: str) -> str:
@@ -270,8 +288,9 @@ def scenery_mode(
     locks_path: Path,
     units: list[dict],
     chapter: int,
-    default_identity: str,
+    default_identity: str | None,
     still_root: str | None = None,
+    work_root: Path | None = None,
 ) -> int:
     """Turn judged narration-scenery records into plate records.
 
@@ -279,6 +298,7 @@ def scenery_mode(
     refs so they cannot drift, and refuses records that do not carry their
     evidence (literal phrase, three answered tests, a scene, a why).
     """
+    eff_work_root = work_root or work_root_for(plates_path, ROOT)
     doc = yaml.safe_load(judged_path.read_text()) or {}
     records = doc.get("harvest") or doc.get("units") or []
     locks = {
@@ -300,6 +320,12 @@ def scenery_mode(
 
     problems: list[str] = []
     added: list[str] = []
+    # Track who is on stage in reading order across beats so pronouns and
+    # walk continuations keep the active walker without pulling in a later
+    # arrival from `lock.cast` before their entrance unit.
+    active_stage: list[str] = []
+    by_class = {c[0]: c for c in COMPOSITION_CYCLE}
+
     for rec in records:
         defects = record_defects(rec, units)
         if defects:
@@ -318,14 +344,26 @@ def scenery_mode(
         rank = 1 if f"plate_S{n}_1" not in by_id else next_rank(by_id, n)
         pid = f"plate_S{n}_{rank}"
         lock = locks[scene]
-        # Who is in frame is decided by the words being staged, not by the
-        # sentence around them and never by a protagonist default: narrated
-        # scenery is often a place with nobody in it.
-        refs = pick_refs(phrase, default_identity=default_identity, fallback=False)
-        framing, size_brief = COMPOSITION_CYCLE[4 if not refs else 1]
-        by_class = {c[0]: c for c in COMPOSITION_CYCLE}
-        if rec.get("framing_class") in by_class:
-            framing, size_brief = by_class[rec["framing_class"]]
+        declared_framing = str(rec.get("framing_class") or "")
+        unpeopled = is_unpeopled_plate(framing=declared_framing)
+        refs, on_stage = resolve_refs_for_beat(
+            phrase,
+            work_root=eff_work_root,
+            repo=ROOT,
+            lock=lock,
+            unit_n=n,
+            units=units,
+            prior_stage=active_stage,
+            default_walker=default_identity,
+            unpeopled=unpeopled,
+            keep_walker=False,
+        )
+        if on_stage:
+            active_stage = list(on_stage)
+        framing, size_brief = COMPOSITION_CYCLE[4 if not on_stage else 1]
+        if declared_framing in by_class:
+            framing, size_brief = by_class[declared_framing]
+        char_names = ref_char_names(refs)
         entry = {
             "id": pid,
             "source_unit_n": n,
@@ -340,15 +378,8 @@ def scenery_mode(
             "stageability": rec.get("tests"),
             "harvest_why": rec.get("why"),
             "framing": framing,
-            "prompt": (
-                f"{framing}. {size_brief}. 16:9 photoreal cinematic still "
-                f'staging only what these narrated words name: "{phrase}". '
-                f"Place: {lock['place']} ({lock['interior_exterior']}); "
-                f"{lock['light']} ({lock['time_of_day']}); palette "
-                f"{lock['palette']}. {SCENERY_BRIEF} Subject never looks into "
-                f"the camera lens unless the source stages being addressed. "
-                f"Affect matches the beat. Grounded realism, no caption text, "
-                f"no logos. {SAFE_AREA_BRIEF}"
+            "prompt": scenery_prompt(
+                framing, size_brief, phrase, lock, char_names=char_names
             ),
             "reference_images": refs,
             "still_path": f"{still_root}/{pid}.png",
@@ -380,7 +411,37 @@ def scenery_mode(
     return 0
 
 
-def derive_mode(plan_path: Path, plates_path: Path, locks_path: Path) -> int:
+def scene_root_still(plates: list[dict], scene: str) -> str | None:
+    """The scene's first anchor still.
+
+    A later moment is still that place. A derivation of the later moment must
+    name this still in reference_images, or the queue will not serve it and
+    the derivation gate will call it a fresh roll of the scene (R-P2).
+    """
+    anchors = [
+        p
+        for p in plates
+        if p.get("anchor")
+        and str(p.get("scene")) == scene
+        and p.get("screen") is not True
+        and (p.get("inventory_kind") or "")
+        not in {"source_figure", "supplemental_spectacle"}
+    ]
+    if not anchors:
+        return None
+    root = min(anchors, key=lambda p: (int(p.get("source_unit_n") or 10**9), p["id"]))
+    still = str(root.get("still_path") or "")
+    return still or None
+
+
+def derive_mode(
+    plan_path: Path,
+    plates_path: Path,
+    locks_path: Path,
+    *,
+    work_root: Path | None = None,
+    repo: Path = ROOT,
+) -> int:
     """Write derivation records from an agent-authored derivation plan.
 
     Judgment stays in the plan (which operator serves which beat, and why);
@@ -389,6 +450,7 @@ def derive_mode(plan_path: Path, plates_path: Path, locks_path: Path) -> int:
     claim: it inherits its anchor's `stages_phrase`, because a second camera
     position is not a second assertion about the text.
     """
+    eff_work_root = work_root or work_root_for(plates_path, repo)
     plan = yaml.safe_load(plan_path.read_text())
     locks = {
         s["id"]: s
@@ -413,12 +475,17 @@ def derive_mode(plan_path: Path, plates_path: Path, locks_path: Path) -> int:
             raise SystemExit(
                 f"scene {sid}: anchor {anchor_id} is not in {plates_path.name}"
             )
+        # Read the place's first still before this moment is marked an anchor,
+        # so a newly declared moment cannot become the root of its own scene.
+        root_still = scene_root_still(plates, sid)
         anchor["anchor"] = True
         anchor["scene"] = sid
         if scene.get("anchor_reason"):
             anchor["anchor_reason"] = scene["anchor_reason"]
         n = int(anchor["source_unit_n"])
-        char_refs = char_refs_for_derivation(anchor, lock)
+        base_refs = [str(anchor["still_path"])]
+        if root_still and root_still not in base_refs:
+            base_refs.append(root_still)
         for spec in scene.get("derivations") or []:
             op = spec["operator"]
             if op not in OPERATORS:
@@ -426,6 +493,17 @@ def derive_mode(plan_path: Path, plates_path: Path, locks_path: Path) -> int:
                     f"scene {sid}: unknown operator {op!r} — the vocabulary is "
                     f"{', '.join(sorted(OPERATORS))} (R-P2)"
                 )
+            subj = spec.get("subject") or ""
+            char_refs = char_refs_for_derivation(
+                anchor,
+                lock,
+                root=eff_work_root,
+                repo=repo,
+                operator=op,
+                subject=subj,
+                unit_n=n,
+            )
+            char_names = ref_char_names(char_refs)
             rank = next_rank(by_id, n)
             pid = f"plate_S{n}_{rank}"
             entry = {
@@ -441,8 +519,14 @@ def derive_mode(plan_path: Path, plates_path: Path, locks_path: Path) -> int:
                 "subject": spec.get("subject"),
                 "serves_spoken": spec.get("beat"),
                 "framing": OPERATORS[op]["size"],
-                "prompt": prompt_for(op, lock, anchor["stages_phrase"]),
-                "reference_images": [anchor["still_path"], *char_refs],
+                "prompt": prompt_for(
+                    op,
+                    lock,
+                    anchor["stages_phrase"],
+                    subj,
+                    char_names=char_names,
+                ),
+                "reference_images": [*base_refs, *char_refs],
                 "still_path": f"{Path(anchor['still_path']).parent}/{pid}.png",
                 "generator": "cursor_generate_image",
                 "aspect_ratio": "16:9",
@@ -522,7 +606,9 @@ def main() -> int:
             *(
                 p if p.is_absolute() else art / p
                 for p in (args.plan, args.plates, args.locks)
-            )
+            ),
+            work_root=art,
+            repo=ROOT,
         )
 
     chapter = args.chapter
@@ -548,8 +634,13 @@ def main() -> int:
             f"need --default-identity for chapter {chapter} "
             f"(e.g. amber for Halo chapters)"
         )
-    if default_identity not in REF_MAP:
-        raise SystemExit(f"unknown --default-identity {default_identity!r}")
+    known = known_character_names(art, ROOT)
+    if known and default_identity.lower() not in known:
+        raise SystemExit(
+            f"unknown --default-identity {default_identity!r} "
+            f"(known under {art.relative_to(ROOT) if art != ROOT else 'repo'}: "
+            f"{', '.join(sorted(known))})"
+        )
 
     units = yaml.safe_load(buckets_path.read_text())["units"]
     by_n = {i + 1: u for i, u in enumerate(units)}
@@ -573,6 +664,7 @@ def main() -> int:
             chapter,
             default_identity,
             still_root=work.still_root(chapter),
+            work_root=art,
         )
 
     out = args.out
@@ -615,32 +707,19 @@ def main() -> int:
                 phrase = " ".join(w[: min(8, len(w))])
         # Prefer content-matched composition; cycle only among fitting classes
         # so character beats are never stamped "environment only".
-        tl = u["text"].lower()
-        # Pronouns, crowd words, and any registered face. A name that is only
-        # in REF_MAP still counts as a person, so a new book's cast is not
-        # framed as an empty place.
-        registered = "|".join(
-            re.escape(key).replace("_", "[- ]") for key in REF_MAP
+        framing, size_brief, cycle_i = description_framing(
+            u["text"], cycle_i, work_root=art
         )
-        has_person = bool(
-            re.search(
-                r"\b(he|she|him|her|they|them|man|woman|men|women|"
-                r"crowd|tourist|blond|victim|youth|humans?|couple|partner|"
-                + registered
-                + r")\b",
-                tl,
-            )
+        unpeopled = is_unpeopled_plate(framing=framing)
+        refs = pick_refs(
+            u["text"],
+            default_identity=default_identity,
+            fallback=not unpeopled,
+            work_root=art,
+            repo=ROOT,
+            unpeopled=unpeopled,
         )
-        if not has_person and re.search(
-            r"\b(street|plaza|room|hall|airport|hotel|pub|bridge|statue)\b", tl
-        ):
-            framing, size_brief = COMPOSITION_CYCLE[4]  # environment
-        elif re.search(r"\b(face|eyes?|glasses|hand|ring|plaque|detail)\b", tl):
-            framing, size_brief = COMPOSITION_CYCLE[2]  # close
-        else:
-            framing, size_brief = COMPOSITION_CYCLE[cycle_i % 4]  # skip env-only in rotate
-            cycle_i += 1
-        refs = pick_refs(u["text"], default_identity=default_identity)
+        char_names = ref_char_names(refs)
         still = f"{still_root}/{pid}.png"
         entry = {
             "id": pid,
@@ -650,7 +729,9 @@ def main() -> int:
             "stages_phrase": literal_phrase(u, phrase),
             "description_text": norm(u["text"]),
             "framing": framing,
-            "prompt": make_prompt(phrase, framing, u["text"], size_brief),
+            "prompt": make_prompt(
+                phrase, framing, u["text"], size_brief, char_names=char_names
+            ),
             "reference_images": refs,
             "still_path": still,
             "reuse_of": None,
@@ -687,7 +768,11 @@ def main() -> int:
             "gate": "scripts/validate_plates.py",
             "safe_area_brief": SAFE_AREA_BRIEF,
         },
-        "character_ref_root": f"refs/",
+        "character_ref_root": (
+            "refs/"
+            if work.root == ROOT
+            else f"{work.root.relative_to(ROOT).as_posix()}/refs/"
+        ),
         "generator": "cursor_generate_image",
         "notes": existing.get("notes")
         or (

@@ -1,0 +1,12 @@
+scenes:
+  - id: sc_room
+    units: [1, 8]
+    place: A classroom
+    interior_exterior: interior
+    layout: The students sit. Later one of them raises a hand. The instructor enters and closes the door.
+    light: Interior, no lamp described
+    time_of_day: daytime
+    cast: [instructor, students]
+    props: []
+    palette: Grey walls
+    invented: []

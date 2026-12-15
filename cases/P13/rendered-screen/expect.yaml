@@ -1,0 +1,5 @@
+rule: P13
+why: The still is a render of the screen the page drew.
+gate: scripts/validate_source_figures.py
+args: ["--html", "{case}/page.html", "--plates", "{case}/plates.yaml"]
+verdict: pass

@@ -13,19 +13,23 @@ description: >-
 (canonical:
 [`.cursor/rules/operating-architecture.mdc`](../../rules/operating-architecture.mdc)).
 Direct straight through and let the gates catch you; never pause for the
-operator, and never bank on a note arriving mid-run. `python3
+operator, and never bank on a note arriving mid-run. Time is not the
+constraint. A cut that reuses one prompt across a scene, labels a
+hold-filling angle as a spectacle so drift is not measured, or sits on the
+hold cap to avoid another angle is not directed. `python3
 scripts/chapter_status.py N` says what the cut is owed before you start.
 
 ## Where things live
 
 | Layer | Home | Owns |
 |---|---|---|
-| **D-rule text (canonical)** | `rules/director/D*.yaml` + `rules/harvest/P*.yaml` | **D1–D17**, **R-P1–P11**, and the bans each guards — one record per rule |
+| **D-rule text (canonical)** | `rules/director/D*.yaml` + `rules/harvest/P*.yaml` | **D1–D17**, **R-P1–P13**, and the bans each guards — one record per rule |
 | Compiled for the console | `docs/director_rules_catalog.json` | build artifact of `scripts/compile_rules.py`; never hand-edit it |
 | Thresholds | `config/thresholds.yaml` | every number a gate judges by, with what it guards and where it came from |
 | Director judgment | **this skill** | how to think about the cut; workflow; pacing |
 | Classification | `rules/classification/R*.yaml` + `docs/classification-rules.md` | dialog / narration / description |
 | Plate inventory | `scripts/build_plates.py` (R-P1…R-P11) | description harvest + judged narration scenery + supplemental spectacle |
+| Source screens | `scripts/harvest_source_figures.py` (P13) | a device card, chart, or figure the published page already draws |
 | **The cut** | `movie/*_cut.yaml` | which plate is on screen when, and **why** |
 | **Sound map** | `movie/*_sound.yaml` | place beds + source-named accent hits under VO |
 | Dumb executor | `scripts/assemble_segment_animatic.py` | dissolves, Ken Burns, mix, mux — **never invents cuts or cues** |
@@ -47,6 +51,11 @@ this skill duplicating the catalog is how the two surfaces drifted last time.
   sub-5: it looks starved beside the words it is reading (operator 2026-08-06).
   Narrated place is legitimate picture material under the judged R-P5 class, and
   it is cut **onto the words it quotes** (R-P11). See *Growing inventory*.
+- **A screen the page draws is the still (P13).** `harvest_source_figures.py`
+  renders each device card, chart, or figure in the published HTML. Seat that
+  still on the words that address it, once. Do not generate a photograph of
+  someone looking at the device in its place, and do not read the screen's own
+  words as voice.
 - **Harvest before you cut.** If a scene's spoken bed is long and its distinct
   usable plates are few, the fix is **more inventory** — derived off the scene
   anchor (see *Growing inventory* below), *then* selection. Stretching holds or recycling the
@@ -71,10 +80,20 @@ this skill duplicating the catalog is how the two surfaces drifted last time.
   `validate_cut` to WARN at ≥5s and **FAIL** when median hold ≥8s (authored
   toward the cap — ch04 free-TTS segments rode p50=10.5s under an 11s floor)
   **or** when ≥80% of shots share one identical `hold_seconds` (metronome
-  under the p50 gate — remade tip fixed every shot at 6–7s). Vary holds with
+  under the p50 gate — remade tip fixed every shot at 6–7s)
+  **or** when a shot is at or under 1.0s, or three consecutive shots each sit
+  under the 2.8s authoring floor (a burst). One short beat between readable
+  holds is a cut. Vary holds with
   the beat. A segment whose **median** hold sits near the cap was authored to
   the cap — redo it. Holds are *not* the lever for thin inventory: a longer
   hold and a repeated image are the same defect wearing different clothes.
+- **A capped hold must not open a hole.** When every angle of a sentence is
+  already at 12s and speech remains before the next picture, pull the next
+  angle back to the cap and give whatever is left to the following shots'
+  unused room under the cap. `seat_on_words.py` stops at the cap and leaves
+  that remainder untiled; `validate_cut` then FAILs the gap. Close it in the
+  cut. Do not invent silence, and do not start a later sentence's only picture
+  so early that its own words fall outside the shot.
 - **Runtime is the spoken bed.** No inserted silence to advance inventory or pad
   duration. Directed pickup before a spoken unit is D9's job (cap ≤2.5s;
   assembler never invents it).
@@ -280,7 +299,13 @@ derivation:
    `validate_plate_derivation.py`, which compares the delivered pixels to the
    anchor (illumination, palette, face geometry vs the declared operator). A
    derivation that drifted gets regenerated from the anchor — not accepted
-   because the prompt asked nicely.
+   because the prompt asked nicely. The lock's continuity fields — place,
+   light, wardrobe, body, props, direction, action, scale, cast — are carried
+   into that derivation prompt when the card has them. Layout is not pasted
+   back in; the anchor photograph is the room. A later plate with no
+   `derived_from` is not served, and `stills_queue.py copy` will not land it.
+   `chapter_status` treats that parentless plate as framing still owed, so
+   the runner does not walk past it to the audit.
 
 ```yaml
 # movie/ch0N_scene_locks.yaml — one card per scene, written before any image
@@ -312,9 +337,17 @@ scenes:
 **A derivation may not add content.** If the shot you want needs an object,
 person or place that is in neither the anchor nor the scene's text, it is a new
 claim: either the text supports it as a D10 spectacle plate, or it does not
-belong in the movie. Same-scene means same anchor — a second anchor is legal
-only when the moment genuinely changed (light, occupancy, prop state), and it
-must say so in `anchor_reason`.
+belong in the movie. Same-scene means same place. A second anchor is a new
+moment in that place (light, occupancy, prop state) and it must say so in
+`anchor_reason` — and it is still generated from the scene's first still.
+`reference_images` lists that still first. A reason without it is a fresh text
+roll, and the stills queue will not serve the plate or accept the file.
+`scripts/watch_chapter.py` lays every later shot beside that first still so the
+audit can see whether the scene stayed one place. The continuity pass is the
+other sheet it writes: `pairs/`, each frame beside the frame before it. A plate
+can keep the anchor's light and face size and still replace the person, the
+clothes, or a prop. That is a break when the words on that cut do not do it.
+Matching the operator's face size is not the same person.
 
 **When the ladder runs out.** Nine operators on a scene with two people and a
 corridor eventually stops yielding distinct pictures. That is a real corner, and

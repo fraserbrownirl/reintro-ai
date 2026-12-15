@@ -1,0 +1,8 @@
+unit_range: [1, 10]
+plates:
+  - id: plate_S5_1
+    source_unit_n: 5
+    inventory_kind: narration_scenery
+shots:
+  - plate_id: plate_S5_1
+    seconds: 15.0

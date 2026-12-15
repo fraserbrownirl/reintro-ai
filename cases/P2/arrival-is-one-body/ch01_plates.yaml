@@ -1,0 +1,36 @@
+package_id: case_arrival_body
+plates:
+  - id: plate_open
+    source_unit_n: 1
+    scene: sc_room
+    anchor: true
+    stages_phrase: They sat down in the room.
+    description_text: They sat down in the room.
+    still_path: stills/plate_open.png
+    reference_images: []
+    prompt: They sat down in the room.
+    inventory_kind: narration_scenery
+  - id: plate_enter
+    source_unit_n: 4
+    scene: sc_room
+    anchor: true
+    anchor_reason: the instructor walks in
+    stages_phrase: The instructor walked in and closed the door.
+    description_text: The instructor walked in and closed the door.
+    still_path: stills/plate_enter.png
+    reference_images:
+      - stills/plate_open.png
+    prompt: The instructor walked in and closed the door.
+    inventory_kind: narration_scenery
+  - id: plate_later
+    source_unit_n: 6
+    scene: sc_room
+    anchor: false
+    derived_from: plate_open
+    derivation: closer
+    subject: the instructor
+    stages_phrase: They sat down in the room.
+    still_path: stills/plate_later.png
+    reference_images:
+      - stills/plate_open.png
+    prompt: Closer on the instructor, same room and light.

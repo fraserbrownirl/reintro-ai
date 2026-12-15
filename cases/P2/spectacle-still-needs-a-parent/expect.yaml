@@ -1,0 +1,10 @@
+rule: P2
+why: A hold-filling angle labeled a spectacle is still a camera on the locked place. The label does not excuse it from having the anchor as a parent.
+gate: scripts/validate_plate_derivation.py
+args:
+  - --plates
+  - "{case}/ch01_plates.yaml"
+  - --locks
+  - "{case}/ch01_scene_locks.yaml"
+verdict: fail
+matches: "neither an anchor"

@@ -1,0 +1,6 @@
+rule: C29
+why: A shot that quotes the sentence being spoken is the picture of those words.
+gate: scripts/validate_cut.py
+args: ["--picture-fixture", "5,5,5,5"]
+verdict: pass
+matches: "PASS picture fixture"

@@ -1,0 +1,14 @@
+rule: P12
+why: >
+  Two people who are not in the same scene may share a Premium or Enhanced
+  voice once that reuse is labeled. Eloquence is not the alternative.
+gate: scripts/validate_voice_cast.py
+args:
+  - --cast
+  - "{case}/cast.yaml"
+  - --cues
+  - "{case}/cues.yaml"
+  - --installed
+  - "{case}/installed.txt"
+verdict: pass
+matches: "PASS voice cast"

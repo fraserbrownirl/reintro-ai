@@ -1,0 +1,13 @@
+rule: P12
+why: >
+  The narrator holds the first installed voice on the preference list, so the
+  gate is quiet.
+gate: scripts/validate_voice_cast.py
+args:
+  - --cast
+  - "{case}/cast.yaml"
+  - --cues
+  - "{case}/cues.yaml"
+  - --installed
+  - "{case}/installed.txt"
+verdict: pass

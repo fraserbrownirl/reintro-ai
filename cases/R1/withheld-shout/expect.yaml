@@ -1,0 +1,9 @@
+rule: R1
+why: >
+  Quotation marks around a line the next unit says was not uttered are not
+  speech. Performing that line as dialog contradicts the prose that takes it
+  back.
+gate: scripts/bucket_fidelity_check.py
+args: ["{case}/buckets.yaml"]
+verdict: fail
+matches: not spoken

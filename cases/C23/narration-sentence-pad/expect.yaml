@@ -1,0 +1,5 @@
+rule: C23
+why: Narration with no recorded pad takes the narration sentence floor. A one-word dialog reply is not held to that floor.
+gate: scripts/validate_tts_pacing.py
+args: ["--cut", "{case}/cut.yaml"]
+verdict: pass

@@ -1,0 +1,17 @@
+provider: macos_say
+default_model: macos_say
+voices:
+  gladias:
+    model: macos_say
+    say_role: adult_male
+    say_language: American
+    say_voice: Evan (Enhanced)
+    voice: Evan (Enhanced)
+  fin:
+    model: macos_say
+    say_role: adult_male
+    say_language: American
+    say_voice: Evan (Enhanced)
+    voice: Evan (Enhanced)
+    voice_reused: true
+    notes: Voice reused. They are not in the same scene.

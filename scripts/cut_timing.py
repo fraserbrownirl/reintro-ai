@@ -29,8 +29,24 @@ MAX_HOLD_SECONDS = threshold("hold.max_seconds")
 
 
 def plate_staging_unit(plate: dict) -> int:
-    """Sentence the plate quotes on screen (R-P11), else its harvest unit."""
-    return int(plate.get("serves_spoken") or plate["source_unit_n"])
+    """Sentence the plate quotes on screen (R-P11), else its harvest unit.
+
+    `serves_spoken` is that sentence. A bare integer is the sentence number.
+    A note that starts with the cite (`S39 he checks the watch`) is the same
+    number plus the reason it was chosen; the cite is what the cut seats on.
+    """
+    raw = plate.get("serves_spoken")
+    if raw is None or raw == "":
+        return int(plate["source_unit_n"])
+    if isinstance(raw, int):
+        return raw
+    text = str(raw).strip()
+    if text.isdigit():
+        return int(text)
+    cited = re.match(r"S(\d+)\b", text)
+    if cited:
+        return int(cited.group(1))
+    return int(plate["source_unit_n"])
 
 
 def staging_source_distance(

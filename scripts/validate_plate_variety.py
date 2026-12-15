@@ -8,6 +8,8 @@ slideshow no matter the timing (D16 / audit classes 1, 25).
 Checks the plates actually USED by each segment cut:
   1. Prompt-template monoculture: if the most common normalized prompt prefix
      (first 8 words) covers > MAX_PREFIX_SHARE of used plates -> FAIL.
+     A segment shorter than MIN_SHOTS_FOR_MIX is not a mix, so one plate
+     being 100% of itself does not fail.
   2. Shot-size vocabulary: prompts are classified by composition keywords
      (wide/establishing, medium, close/insert, over-shoulder, environment).
      A segment using >= MIN_SHOTS_FOR_MIX shots with < MIN_DISTINCT_SIZES
@@ -64,6 +66,29 @@ def classify_size(prompt: str, plate: dict | None = None) -> str:
     return "unclassified"
 
 
+def prefix_monoculture_error(prompts: list[str]) -> str | None:
+    """Share of one opening, only once a segment is long enough to be a mix.
+
+    One plate is the whole of a one-shot scene. That share is 1.0 and it is
+    not a template wearing many ids.
+    """
+    filled = [p for p in prompts if p.strip()]
+    if len(filled) < MIN_SHOTS_FOR_MIX:
+        return None
+    prefixes = Counter(norm_prefix(p) for p in filled)
+    if not prefixes:
+        return None
+    top_prefix, top_n = prefixes.most_common(1)[0]
+    share = top_n / len(filled)
+    if share <= MAX_PREFIX_SHARE:
+        return None
+    return (
+        f"prompt monoculture: {top_n}/{len(filled)} used plates share the "
+        f"same {PREFIX_WORDS}-word prompt prefix ({share:.0%} > "
+        f"{MAX_PREFIX_SHARE:.0%}) — '{top_prefix[:70]}…' (D16 / class 25)"
+    )
+
+
 def norm_prefix(prompt: str) -> str:
     words = re.sub(r"\s+", " ", prompt.strip().lower()).split(" ")
     return " ".join(words[:PREFIX_WORDS])
@@ -73,10 +98,22 @@ def check_cut(cut_path: Path) -> list[str]:
     cut = yaml.safe_load(cut_path.read_text())
     if "unit_range" not in cut:
         raise SystemExit(f"{cut_path.name}: not a segment cut (no unit_range)")
-    plates_pkg = yaml.safe_load((ROOT / cut["plates"]).read_text())
-    plates = {p["id"]: p for p in plates_pkg["plates"]}
+    plates_path = ROOT / cut["plates"]
+    plates_pkg = yaml.safe_load(plates_path.read_text())
+    from source_figures import merged_plates
+
+    plates = {
+        p["id"]: p
+        for p in merged_plates(plates_pkg.get("plates") or [], plates_path)
+    }
+    # A source screen is the page's own picture, not a composed shot size.
+    shots = [
+        sh
+        for sh in (cut.get("shots") or [])
+        if plates.get(sh.get("plate_id"), {}).get("inventory_kind") != "source_figure"
+    ]
     used_ids = []
-    for sh in cut.get("shots") or []:
+    for sh in shots:
         pid = sh.get("plate_id")
         if pid and pid in plates:
             used_ids.append(pid)
@@ -87,21 +124,18 @@ def check_cut(cut_path: Path) -> list[str]:
 
     prompts = {pid: (plates[pid].get("prompt") or "") for pid in uniq}
 
-    prefixes = Counter(norm_prefix(p) for p in prompts.values() if p.strip())
-    if prefixes:
-        top_prefix, top_n = prefixes.most_common(1)[0]
-        share = top_n / len(uniq)
-        if share > MAX_PREFIX_SHARE:
-            errors.append(
-                f"prompt monoculture: {top_n}/{len(uniq)} used plates share the "
-                f"same {PREFIX_WORDS}-word prompt prefix ({share:.0%} > "
-                f"{MAX_PREFIX_SHARE:.0%}) — '{top_prefix[:70]}…' (D16 / class 25)"
-            )
+    # A one-shot scene is 100% of its own prefix. The size-mix floor already
+    # refuses to demand a mix from a segment too short to carry one; the
+    # prefix share uses that same floor so a gate or a single insert is not
+    # a slideshow.
+    mono = prefix_monoculture_error(list(prompts.values()))
+    if mono:
+        errors.append(mono)
 
     sizes = Counter(
         classify_size(prompts[pid], plates[pid]) for pid in uniq
     )
-    n_shots = len(cut.get("shots") or [])
+    n_shots = len(shots)
     distinct = [s for s in sizes if s != "unclassified"]
     if n_shots >= MIN_SHOTS_FOR_MIX and len(distinct) < MIN_DISTINCT_SIZES:
         errors.append(

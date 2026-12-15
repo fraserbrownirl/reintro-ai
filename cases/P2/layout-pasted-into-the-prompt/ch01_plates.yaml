@@ -1,0 +1,26 @@
+package_id: case_layout_pasted
+plates:
+  - id: plate_open
+    source_unit_n: 1
+    scene: sc_room
+    anchor: true
+    stages_phrase: They sat down in the room.
+    still_path: stills/plate_open.png
+    reference_images: []
+    prompt: They sat down in the room.
+    inventory_kind: narration_scenery
+  - id: plate_poster
+    source_unit_n: 1
+    scene: sc_room
+    anchor: false
+    derived_from: plate_open
+    derivation: orbit
+    subject: the two figures
+    stages_phrase: They sat down in the room.
+    still_path: stills/plate_poster.png
+    reference_images:
+      - stills/plate_open.png
+    prompt: >
+      Orbit the room. Layout: The students sit. Later one of them raises
+      a hand. The instructor enters and closes the door. The moment is
+      the two figures holding a poster.

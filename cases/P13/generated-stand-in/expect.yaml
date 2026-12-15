@@ -1,0 +1,6 @@
+rule: P13
+why: A generated photograph whose words are the screen is not the screen the page drew.
+gate: scripts/validate_source_figures.py
+args: ["--html", "{case}/page.html", "--plates", "{case}/plates.yaml"]
+verdict: fail
+matches: "source drew"

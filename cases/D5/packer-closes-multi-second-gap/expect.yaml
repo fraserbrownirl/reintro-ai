@@ -1,0 +1,9 @@
+rule: D5
+why: >
+  When a capped hold leaves a multi-second remainder before the next sentence
+  and later shots have cap headroom, the packer pulls and closes the hole
+  inside hold bounds instead of emitting an illegal gap.
+gate: scripts/seat_on_words.py
+args: ["--fixture", "{case}/fixture.yaml"]
+verdict: pass
+matches: "PASS packer fixture"

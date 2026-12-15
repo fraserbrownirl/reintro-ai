@@ -1,0 +1,8 @@
+rule: C12
+why: >
+  R3b's bucket is picture-only. Citing it to keep a line in narration is a
+  reason that names a rule which does not decide a spoken line.
+gate: scripts/bucket_fidelity_check.py
+args: ["{case}/buckets.yaml"]
+verdict: fail
+matches: description-only rule

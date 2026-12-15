@@ -22,22 +22,16 @@ from pathlib import Path
 
 import yaml
 
+from plate_character_refs import (
+    discover_work_refs,
+    is_unpeopled_plate,
+    named_chars_in_text,
+    ref_char_names,
+    work_root_for as _resolve_work_root,
+)
+
 ROOT = Path(__file__).resolve().parents[1]
 CHUNK = 1024 * 1024
-
-# Character names that imply locked refs when they appear in stages_phrase /
-# description_text. Wrong-chapter defaults (Manfred refs on Amber lines) are
-# class 6 / harvest defects — path+bytes alone do not catch them.
-NAMED_REF_CHARS = {
-    "amber": "refs/amber/",
-    "pierre": "refs/pierre/",
-    "sadeq": "refs/sadeq/",
-    "manfred": "refs/manfred/",
-    "annette": "refs/annette/",
-    "aineko": "refs/aineko/",
-    "monica": "refs/monica/",
-    "pamela": "refs/pamela/",
-}
 
 
 def sha256(path: Path) -> str:
@@ -87,21 +81,73 @@ def chapter_stills_roots(chapter: int, artifact_root: Path | None = None) -> lis
     return out
 
 
-def foreign_stills_index(chapter: int) -> dict[str, list[Path]]:
-    """Map filename → paths under other chapters' stills trees."""
-    index: dict[str, list[Path]] = {}
-    for d in ROOT.glob("out/ch*/stills"):
-        if not d.is_dir():
+def work_id_of(path: Path, repo: Path) -> str:
+    """accelerando at the repo root; a workbook is works/<id>/."""
+    try:
+        rel = path.resolve().relative_to(repo.resolve())
+    except ValueError:
+        return "accelerando"
+    if len(rel.parts) >= 2 and rel.parts[0] == "works":
+        return rel.parts[1]
+    return "accelerando"
+
+
+def chapter_of_dir(stills_dir: Path) -> int | None:
+    """`.../ch01/stills` → 1. The chapter number is the parent directory."""
+    m = re.match(r"ch0*(\d+)", stills_dir.parent.name)
+    return int(m.group(1)) if m else None
+
+
+def iter_still_dirs(repo: Path) -> list[Path]:
+    dirs = list(repo.glob("out/ch*/stills"))
+    dirs.extend(repo.glob("works/*/out/ch*/stills"))
+    return [d for d in dirs if d.is_dir()]
+
+
+def foreign_byte_hits(still: Path, work_id: str, chapter: int, repo: Path) -> list[Path]:
+    """Stills in another work, any plate id, including the same chapter number.
+
+    Same work and same chapter is this package (a repeated image is D16, not
+    class 27). Same work and a different chapter still matches on the filename,
+    which is the original colliding-id check.
+    """
+    mine = sha256(still)
+    hits: list[Path] = []
+    for directory in iter_still_dirs(repo):
+        wid = work_id_of(directory, repo)
+        ch = chapter_of_dir(directory)
+        same_package = wid == work_id and ch == chapter
+        if same_package:
             continue
-        name = d.parent.name  # ch01_units_1-37 or ch02
-        m = re.match(r"ch0*(\d+)", name)
-        if not m:
-            continue
-        if int(m.group(1)) == chapter:
-            continue
-        for p in d.glob("plate_*.png"):
-            index.setdefault(p.name, []).append(p)
-    return index
+        names = directory.glob("*.png") if wid != work_id else directory.glob(still.name)
+        for twin in names:
+            try:
+                if twin.resolve() == still.resolve():
+                    continue
+                if sha256(twin) == mine:
+                    hits.append(twin)
+                    return hits
+            except OSError:
+                continue
+    return hits
+
+
+def foreign_ref_errors(package: dict, plates_path: Path, repo: Path) -> list[str]:
+    """A workbook must not borrow another script's character refs."""
+    wid = work_id_of(plates_path, repo)
+    if wid == "accelerando":
+        return []
+    raw = str(package.get("character_ref_root") or "").strip()
+    if not raw:
+        return []
+    resolved = (repo / raw).resolve()
+    own = (repo / "works" / wid / "refs").resolve()
+    if resolved == own or own in resolved.parents:
+        return []
+    return [
+        f"character_ref_root {raw!r} resolves to {resolved}, outside this "
+        f"work's refs/ — another script's cast (class 27)"
+    ]
 
 
 def path_chapter(rel: str) -> int | None:
@@ -128,12 +174,62 @@ def load_tip_plate_ids(master: dict) -> dict[str, list[str]]:
     return used
 
 
-def work_root_for(plates_path: Path) -> Path:
+def work_root_for(plates_path: Path, repo: Path = ROOT) -> Path:
     """`movie/` sits directly under the work root, repo root for Accelerando."""
-    root = plates_path.resolve().parent.parent
-    if root == ROOT.resolve() or (root / "work.yaml").is_file():
-        return root
-    return ROOT
+    return _resolve_work_root(plates_path, repo)
+
+
+def framing_beside(plates_path: Path) -> dict | None:
+    """Framing measured for this plate package, when a gate has written it."""
+    if not plates_path.stem.endswith("_plates"):
+        return None
+    cand = plates_path.with_name(plates_path.stem[: -len("_plates")] + "_framing.yaml")
+    if not cand.is_file():
+        return None
+    return yaml.safe_load(cand.read_text()) or {}
+
+
+def _is_character_reference(path: str, ref_root: str) -> bool:
+    """A character reference lives under a refs directory.
+
+    Naming the scene's own still in `reference_images` keeps the room. It does
+    not keep a face: the next plate of that person is still a free roll.
+    """
+    norm = str(path).replace("\\", "/")
+    if norm.startswith("refs/") or "/refs/" in f"/{norm}":
+        return True
+    root = ref_root.replace("\\", "/").strip("/")
+    return bool(root) and (norm == root or norm.startswith(root + "/"))
+
+
+def unreferenced_face_errors(
+    plates: list[dict],
+    framing: dict,
+    only_ids: set[str] | None,
+    ref_root: str = "",
+) -> list[str]:
+    """A measured face with no character reference is a new person every still.
+
+    A staged face whose only reference is another still of the scene was
+    free-rolled. The scene still is not a character reference.
+    """
+    by_id = {p.get("id"): p for p in plates}
+    errors: list[str] = []
+    for fr in framing.get("framings") or []:
+        if not fr.get("staged_faces"):
+            continue
+        pid = fr.get("plate_id")
+        if only_ids is not None and pid not in only_ids:
+            continue
+        plate = by_id.get(pid) or {}
+        refs = [str(r) for r in (plate.get("reference_images") or [])]
+        if any(_is_character_reference(r, ref_root) for r in refs):
+            continue
+        errors.append(
+            f"{pid}: staged face with no character reference — "
+            f"the still free-rolls a person (D15 / class 6)"
+        )
+    return errors
 
 
 def check_plates(
@@ -143,14 +239,34 @@ def check_plates(
     only_ids: set[str] | None = None,
     used_by: dict[str, list[str]] | None = None,
     artifact_root: Path | None = None,
+    repo: Path | None = None,
+    package: dict | None = None,
+    plates_path: Path | None = None,
 ) -> tuple[list[str], list[str]]:
     """Return (errors, advisories)."""
     errors: list[str] = []
     advisories: list[str] = []
+    repo = repo or ROOT
     legal_roots = chapter_stills_roots(chapter, artifact_root)
     legal_resolved = {r.resolve() for r in legal_roots if r.exists()}
-    foreign = foreign_stills_index(chapter)
     prefix = f"ch{chapter:02d}_"
+    if package is not None and plates_path is not None:
+        errors.extend(foreign_ref_errors(package, plates_path, repo))
+        framing = framing_beside(plates_path)
+        if framing:
+            errors.extend(
+                unreferenced_face_errors(
+                    plates, framing, only_ids, str(package.get("character_ref_root") or "")
+                )
+            )
+
+    by_id = {p.get("id"): p for p in plates if p.get("id")}
+    eff_work_root = (
+        artifact_root
+        if artifact_root is not None
+        else (work_root_for(plates_path, repo) if plates_path is not None else repo)
+    )
+    work_refs = discover_work_refs(eff_work_root, repo)
 
     for p in plates:
         pid = p.get("id")
@@ -181,7 +297,7 @@ def check_plates(
                 f"{pid}: still_path escapes chapter {chapter} → {rel}{where}"
             )
 
-        still = ROOT / rel
+        still = repo / rel
         if not still.is_file():
             errors.append(f"{pid}: missing still {rel}{where}")
             continue
@@ -205,58 +321,57 @@ def check_plates(
                 f"{pid}: still_path not under out/ch{chapter:02d}*/stills → {rel}{where}"
             )
 
-        # Byte-identity with another chapter's same-id file = foreign pixels.
-        twins = foreign.get(f"{pid}.png") or []
-        if twins:
+        # Byte-identity with another work's still, any plate id. Same chapter
+        # number is not the same package: a workbook's ch01 is not Accelerando's.
+        wid = work_id_of(plates_path, repo) if plates_path is not None else "accelerando"
+        hits = foreign_byte_hits(still, wid, chapter, repo)
+        if hits:
+            twin = hits[0]
             try:
-                mine = sha256(still)
-            except OSError as e:
-                errors.append(f"{pid}: cannot hash {rel}: {e}{where}")
-                continue
-            for twin in twins:
-                try:
-                    if sha256(twin) == mine:
-                        errors.append(
-                            f"{pid}: still bytes identical to foreign-chapter "
-                            f"{twin.relative_to(ROOT)} — ch{chapter:02d} tip is "
-                            f"shipping another chapter's picture{where}"
-                        )
-                        break
-                except OSError:
-                    continue
-            else:
-                # Collision without byte match: blunt risk if path resolution ever
-                # falls back by id alone across packages.
-                advisories.append(
-                    f"INFO id collision {pid}: also exists under "
-                    f"{twins[0].relative_to(ROOT).parent} (bytes differ; "
-                    f"ids are not globally unique — path must stay chapter-scoped)"
-                )
+                shown = twin.resolve().relative_to(repo.resolve())
+            except ValueError:
+                shown = twin
+            errors.append(
+                f"{pid}: still bytes identical to foreign-work "
+                f"{shown} — ch{chapter:02d} tip is shipping another "
+                f"script's picture{where}"
+            )
 
-        # Named character in phrase/text must pull that character's refs — never
-        # a silent wrong-chapter default (ch04: Manfred refs on Amber plates).
-        blob = " ".join(
-            [
-                str(p.get("stages_phrase") or ""),
-                str(p.get("description_text") or ""),
-                str(p.get("prompt") or ""),
-            ]
-        ).lower()
-        refs = [str(r) for r in (p.get("reference_images") or [])]
-        refs_joined = " ".join(refs).lower()
-        for name in NAMED_REF_CHARS:
-            if not re.search(rf"\b{re.escape(name)}\b|{re.escape(name)}'s", blob):
-                continue
-            ref_dir = ROOT / "refs" / name
-            if not ref_dir.is_dir():
-                continue
-            if f"refs/{name}/" not in refs_joined:
-                errors.append(
-                    f"{pid}: stages/description names {name!r} but "
-                    f"reference_images omit refs/{name}/ "
-                    f"(have {refs or ['∅']}) — wrong-cast refs "
-                    f"(D15 / audit class 6)"
-                )
+        # Named character in phrase/text/subject must pull that work's canonical
+        # refs — never a silent wrong-chapter default (ch04: Manfred on Amber)
+        # and never a work-root miss (snowmoon1 ch03: Gladias dropped on S4_1).
+        if (p.get("inventory_kind") or "") != "source_figure" and not is_unpeopled_plate(
+            p, operator=str(p.get("derivation") or "")
+        ):
+            blob = " ".join(
+                [
+                    str(p.get("stages_phrase") or ""),
+                    str(p.get("subject") or ""),
+                    str(p.get("description_text") or ""),
+                    str(p.get("prompt") or ""),
+                ]
+            )
+            refs = [str(r) for r in (p.get("reference_images") or [])]
+            refs_joined = " ".join(refs).replace("\\", "/").lower()
+            for name in named_chars_in_text(blob, set(work_refs)):
+                if f"refs/{name}/" not in refs_joined:
+                    errors.append(
+                        f"{pid}: stages/description names {name!r} but "
+                        f"reference_images omit refs/{name}/ "
+                        f"(have {refs or ['∅']}) — wrong-cast refs "
+                        f"(D15 / audit class 6)"
+                    )
+            parent_id = p.get("derived_from")
+            if parent_id and parent_id in by_id:
+                parent_chars = ref_char_names(by_id[parent_id].get("reference_images"))
+                for name in parent_chars:
+                    if name in work_refs and f"refs/{name}/" not in refs_joined:
+                        errors.append(
+                            f"{pid}: derived from {parent_id} (carrying {name!r}) "
+                            f"but reference_images omit refs/{name}/ "
+                            f"(have {refs or ['∅']}) — derivation dropped "
+                            f"character canonical (D15 / audit class 6)"
+                        )
 
     return errors, advisories
 
@@ -266,6 +381,12 @@ def main() -> int:
     ap.add_argument("--master", type=Path, help="Tip master YAML (preferred)")
     ap.add_argument("--plates", type=Path, help="Plates package YAML")
     ap.add_argument("--chapter", type=int, help="Chapter number (required with --plates)")
+    ap.add_argument(
+        "--scan-root",
+        type=Path,
+        help="Repo root to scan for foreign stills. Defaults to this repo. "
+        "Cases pass a fixture root so the check does not read the real library.",
+    )
     ap.add_argument(
         "--inventory",
         action="store_true",
@@ -328,12 +449,20 @@ def main() -> int:
         f"scope={scope}"
     )
 
+    scan_repo = (
+        (args.scan_root if args.scan_root.is_absolute() else ROOT / args.scan_root)
+        if args.scan_root
+        else ROOT
+    )
     errors, advisories = check_plates(
         plates,
         chapter,
         only_ids=only_ids,
         used_by=used_by,
-        artifact_root=work_root_for(plates_path),
+        artifact_root=work_root_for(plates_path, scan_repo),
+        repo=scan_repo,
+        package=pkg,
+        plates_path=plates_path,
     )
     for a in advisories:
         print(a)
@@ -342,11 +471,15 @@ def main() -> int:
         print(f"FAIL plate provenance ({len(errors)}):")
         for e in errors:
             print(f"  - {e}")
-        print(
-            "\nClass 27 / layer F — foreign-chapter or wrong-package still. "
-            "Regenerate or replace the still under out/"
-            f"ch{chapter:02d}/stills/; do not ship twin bytes from another chapter."
-        )
+        kinds = []
+        if any("staged face" in e for e in errors):
+            kinds.append("a staged face with no character reference free-rolled a person")
+        if any("foreign-work" in e or "still_path" in e or "source_unit_id" in e or "character_ref_root" in e for e in errors):
+            kinds.append(
+                "foreign-chapter or wrong-package still — regenerate under this chapter's stills"
+            )
+        if kinds:
+            print("\n" + "; ".join(kinds) + ".")
         return 1
 
     print(f"PASS plate provenance (chapter {chapter})")

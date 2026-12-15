@@ -1,0 +1,5 @@
+character_ref_root: works/book/refs/
+plates:
+- id: plate_S9_1
+  still_path: works/book/out/ch01/stills/plate_S9_1.png
+  source_unit_id: ch01_u0009

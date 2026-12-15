@@ -1,0 +1,12 @@
+scenes:
+  - id: sc_field
+    units: [1, 4]
+    place: An open grass field inside a soundproof barrier
+    interior_exterior: exterior
+    layout: Field, low stage at the far side, barrier around it
+    light: Daytime, no stage lighting
+    time_of_day: daytime
+    cast: [walker]
+    props: []
+    palette: Green grass, blue sky, dark robe
+    invented: []

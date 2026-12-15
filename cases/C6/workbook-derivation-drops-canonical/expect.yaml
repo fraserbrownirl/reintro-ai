@@ -1,0 +1,15 @@
+rule: C6
+why: >
+  A derivation in a workbook whose anchor carries a character canonical must
+  keep that canonical in reference_images; resolving refs against the repo root
+  drops workbook characters on derivations like plate_S4_1.
+gate: scripts/validate_plate_provenance.py
+args:
+  - --plates
+  - "{case}/repo/works/book/movie/ch01_plates.yaml"
+  - --chapter
+  - "1"
+  - --scan-root
+  - "{case}/repo"
+verdict: fail
+matches: "derivation dropped character canonical"

@@ -1,0 +1,25 @@
+package_id: case_ch01_plates
+plates:
+  - id: plate_a_open
+    source_unit_n: 1
+    scene: sc_field
+    anchor: true
+    still_path: stills/plate_a_open.png
+    reference_images: []
+    inventory_kind: narration_scenery
+  - id: plate_b_later
+    source_unit_n: 3
+    scene: sc_field
+    anchor: true
+    anchor_reason: the crowd is now on its feet
+    still_path: stills/plate_b_later.png
+    reference_images:
+      - stills/plate_a_open.png
+    inventory_kind: narration_scenery
+  - id: plate_c_screen
+    source_unit_n: 4
+    scene: sc_field
+    screen: true
+    still_path: stills/plate_c_screen.png
+    reference_images: []
+    inventory_kind: narration_scenery

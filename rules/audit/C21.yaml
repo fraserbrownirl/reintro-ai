@@ -1,10 +1,12 @@
 id: C21
 title: Layer desync
 statement: |
-  Spoken unit lacks TTS; cut references missing/unknown plate; sound anchors outside spoken bed; master pin points at stale segment animatic; review HTML lagging YAML version. Includes plate still_path escaping the chapter package root (see class 27).
+  Spoken unit lacks TTS; cut references missing/unknown plate; sound anchors outside spoken bed; master pin points at stale segment animatic; review HTML lagging YAML version. Includes plate still_path escaping the chapter package root (see class 27). A published chapter version is immutable: publishing vN when that directory already exists fails, and publishing the next version leaves the earlier chapter.mp4 byte-identical.
 severity: block
 class: F
 related:
 - D13
 - validate_review_consoles
 - validate_plate_provenance
+gates:
+- scripts/publish_chapter.py

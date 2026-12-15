@@ -33,19 +33,22 @@ def breath_pad(unit: dict) -> float:
 
     - snappy dialog (<=4 words): almost no gap, so back-and-forth stays taut
     - mid-thought (no terminal punctuation): short, it continues
-    - long sentence end: a real beat
+    - narration that ends a sentence: a beat the next sentence does not attack through
+    - long non-narration sentence end: a real beat
     - default sentence end: modest
     """
     text = (unit.get("text") or "").strip()
     bucket = unit.get("bucket")
     words = word_count(text)
     if bucket == "dialog" and words <= 4:
-        return 0.10
+        return threshold("pacing.dialog_snap_pad")
     if not ends_sentence(text):
-        return 0.15
+        return threshold("pacing.continuation_pad")
+    if bucket == "narration":
+        return threshold("pacing.narration_sentence_pad")
     if words >= 18:
-        return 0.42
-    return 0.26
+        return threshold("pacing.long_sentence_pad")
+    return threshold("pacing.sentence_pad")
 
 
 def trim_filter() -> str:

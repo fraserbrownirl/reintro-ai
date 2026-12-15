@@ -1,7 +1,7 @@
 id: C15
 title: Framing / crop salvage failure
 statement: |
-  Delivered still fails safe-area / motion budget (heads cut, unsavable composition) — unverified producer↔consumer contract. Clearing F1–F3 by substituting a foreign / prior-scene still into the cut (`framing-safe swap`) is the same class defect as shipping the unsavable crop — regenerate or harvest a same-scene angle.
+  Delivered still fails safe-area / motion budget (heads cut, unsavable composition) — unverified producer↔consumer contract. A detected face whose head does not fit inside the delivered frame fails; clamping the missing head back into the picture is not a pass. Clearing F1–F3 by substituting a foreign / prior-scene still into the cut (`framing-safe swap`) is the same class defect as shipping the unsavable crop — regenerate or harvest a same-scene angle.
 severity: block
 class: C
 related:

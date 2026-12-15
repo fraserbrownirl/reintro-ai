@@ -1,0 +1,5 @@
+rule: D5
+why: One short beat between readable holds is a cut, not a burst.
+gate: scripts/validate_cut.py
+args: ["--hold-fixture", "4.0,1.5,4.0"]
+verdict: pass

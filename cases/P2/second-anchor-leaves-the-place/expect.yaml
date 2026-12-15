@@ -1,0 +1,10 @@
+rule: P2
+why: A second anchor with a reason and a reference path can still be a different place. The pixels are what the gate measures.
+gate: scripts/validate_plate_derivation.py
+args:
+  - --plates
+  - "{case}/ch01_plates.yaml"
+  - --locks
+  - "{case}/ch01_scene_locks.yaml"
+verdict: fail
+matches: "later anchor of plate_open"

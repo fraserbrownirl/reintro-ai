@@ -1,0 +1,14 @@
+rule: P12
+why: >
+  A person who has run out of Premium and Enhanced voices is not given an
+  eloquence synthesizer. The failure names the human voice to reuse.
+gate: scripts/validate_voice_cast.py
+args:
+  - --cast
+  - "{case}/cast.yaml"
+  - --cues
+  - "{case}/cues.yaml"
+  - --installed
+  - "{case}/installed.txt"
+verdict: fail
+matches: "reuse Evan \\(Enhanced\\) for adult_male and set voice_reused"

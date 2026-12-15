@@ -1,0 +1,8 @@
+character_ref_root: cases/C6/scene-still-is-not-a-face-ref/refs/
+plates:
+  - id: plate_S1_1
+    source_unit_n: 1
+    source_unit_id: ch01_u0001
+    still_path: out/ch01/stills/plate_S1_1.png
+    reference_images:
+      - out/ch01/stills/plate_S2_1.png

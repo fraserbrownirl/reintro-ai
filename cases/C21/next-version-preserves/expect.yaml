@@ -1,0 +1,14 @@
+rule: C21
+why: Publishing the next version leaves the earlier chapter.mp4 byte-identical.
+gate: scripts/publish_chapter.py
+args:
+  - --master
+  - "{case}/master.yaml"
+  - --work-root
+  - "{case}/work"
+  - --version
+  - v2
+  - --preserve
+  - v1
+verdict: pass
+matches: preserved v1

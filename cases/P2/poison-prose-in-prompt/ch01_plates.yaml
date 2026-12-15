@@ -1,0 +1,12 @@
+package_id: case_poison_prose
+plates:
+  - id: plate_S5_1
+    source_unit_n: 5
+    scene: sc_tunnel
+    anchor: true
+    stages_phrase: the road sloped down into a tunnel
+    still_path: stills/plate_S5_1.png
+    reference_images: []
+    prompt: >
+      Wide establishing shot. Tunnel light. No lamp color is named. If the
+      words name no photographable thing, this plate should not exist.

@@ -1,0 +1,10 @@
+rule: C24
+why: An audit that logs one cut and skips the next has not watched the movie. The missing cut is the finding.
+gate: scripts/validate_audit_continuity.py
+args:
+  - --master
+  - "{case}/master.yaml"
+  - --audit
+  - "{case}/audit.md"
+verdict: fail
+matches: "missing plate_b → plate_c"

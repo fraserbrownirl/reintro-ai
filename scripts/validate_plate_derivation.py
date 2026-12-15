@@ -34,13 +34,17 @@ import yaml
 from derivation import (
     OPERATORS,
     SCENE_LOCK_FIELDS,
+    arrival_body_errors,
     biggest_face_fraction,
     drift,
     drift_verdict,
     face_verdict,
     foreign_nouns,
     illumination,
+    layout_pasted,
+    prompt_poison_matches,
     scene_vocabulary,
+    subject_grounding_error,
 )
 from validate_plates import detect_faces, resolve_still
 
@@ -111,7 +115,10 @@ def check(
     legacy = [
         p["id"]
         for p in plates
-        if not p.get("anchor") and not p.get("derived_from")
+        if not p.get("anchor")
+        and not p.get("derived_from")
+        and p.get("screen") is not True
+        and (p.get("inventory_kind") or "") not in {"source_figure"}
     ]
     if legacy:
         errors.append(
@@ -121,6 +128,30 @@ def check(
             f"same scene re-invent the place (R-P2); declare one anchor per "
             f"scene and derive the rest from it"
         )
+
+    # The layout is every later action in the scene. A prompt that pastes it
+    # asks one sentence's still to stage the others (hands up, a person who
+    # has not entered). A person who arrives is the still of that entrance;
+    # a later image of them whose first reference is an earlier photograph
+    # is a second person.
+    all_plates = list(by_id.values())
+    for plate in plates:
+        lock = locks.get(str(plate.get("scene"))) or {}
+        prompt_text = str(plate.get("prompt") or "")
+        if layout_pasted(prompt_text, str(lock.get("layout") or "")):
+            errors.append(
+                f"{plate['id']}: prompt pastes the scene layout — that asks "
+                f"this still to stage the scene's other actions on a sentence "
+                f"that does not name them (R-P2 / class 24)"
+            )
+        poison = prompt_poison_matches(prompt_text)
+        if poison:
+            errors.append(
+                f"{plate['id']}: prompt carries governance or absence prose "
+                f"({', '.join(repr(p) for p in poison[:3])}) — prompts must "
+                f"render positive visual clauses only (R-P2)"
+            )
+    errors.extend(arrival_body_errors(all_plates, locks, only_ids))
 
     anchors_by_scene: dict[str, list[str]] = defaultdict(list)
     for p in plates:
@@ -142,8 +173,55 @@ def check(
                     f"`anchor_reason`, otherwise derive from the first anchor"
                 )
 
+    # A new moment is still the same place. anchor_reason does not license a
+    # fresh text roll — that is how one field becomes a nightclub, a coast,
+    # and a colosseum. Every later image names the scene's first anchor still.
+    # A rendered page (P13) is the words on the device, not a photograph of the
+    # locked place, so it is not a fresh roll of that place.
+    # A source figure is the published page, not a camera on the lock.
+    # A supplemental still is still a camera on the lock: labeling it a
+    # spectacle does not excuse it from having the anchor as a parent.
+    skip_kinds = {"source_figure"}
+    for scene, ids in sorted(anchors_by_scene.items()):
+        roots = [
+            by_id[i]
+            for i in ids
+            if (by_id[i].get("inventory_kind") or "") not in skip_kinds
+        ]
+        if not roots:
+            continue
+        root = min(roots, key=lambda p: (int(p.get("source_unit_n") or 10**9), p["id"]))
+        root_still = str(root.get("still_path") or "")
+        if not root_still:
+            continue
+        for p in plates:
+            if str(p.get("scene")) != scene or p["id"] == root["id"]:
+                continue
+            if (p.get("inventory_kind") or "") in skip_kinds or p.get("screen") is True:
+                continue
+            refs = [str(r) for r in (p.get("reference_images") or [])]
+            if root_still not in refs:
+                errors.append(
+                    f"{p['id']}: scene {scene} opens on {root['id']} but this "
+                    f"still was not generated from it — a new moment stays in "
+                    f"that place; reference_images must include {root_still} "
+                    f"(R-P2 / class 24)"
+                )
+
     # (anchor, operator) may repeat only when the derivations name different
     # subjects — two `closer` shots of the same face are near-duplicate images.
+    roots_by_scene: dict[str, dict] = {}
+    for scene, ids in anchors_by_scene.items():
+        roots = [
+            by_id[i]
+            for i in ids
+            if (by_id[i].get("inventory_kind") or "") not in skip_kinds
+            and by_id[i].get("screen") is not True
+        ]
+        if roots:
+            roots_by_scene[scene] = min(
+                roots, key=lambda p: (int(p.get("source_unit_n") or 10**9), p["id"])
+            )
     seen_ops: dict[tuple[str, str], list[str]] = defaultdict(list)
     metrics_cache: dict[str, dict] = {}
     faces_cache: dict[str, float] = {}
@@ -162,6 +240,32 @@ def check(
     for p in plates:
         pid = p["id"]
         if p.get("anchor"):
+            # A second anchor is a new moment, not a new place. The reason
+            # says what changed; the pixels still have to be that room.
+            # Measuring only `derived_from` plates is how a snow street and a
+            # dry street, or a foil classroom and a different wrecked school,
+            # both ship as anchors.
+            root = roots_by_scene.get(str(p.get("scene")))
+            if root is None or pid == root["id"]:
+                continue
+            if (p.get("inventory_kind") or "") in skip_kinds or p.get("screen") is True:
+                continue
+            a_metrics, _a_face, a_missing = measure(root["id"])
+            d_metrics, _d_face, d_missing = measure(pid)
+            if a_missing or d_missing:
+                if require_stills:
+                    errors.append(
+                        f"{pid}: missing still {a_missing or d_missing} — "
+                        "cannot measure a later anchor against the scene's first still"
+                    )
+                continue
+            verdict = drift_verdict("wider", drift(a_metrics, d_metrics))
+            if verdict:
+                errors.append(
+                    f"{pid} (later anchor of {root['id']}): {verdict} — "
+                    "a new moment stays in that place; regenerate from the "
+                    "first still (R-P2 / class 24)"
+                )
             continue
         parent = p.get("derived_from")
         if not parent:
@@ -208,6 +312,9 @@ def check(
 
         lock = locks.get(str(anchor.get("scene"))) or {}
         if lock:
+            subj_err = subject_grounding_error(p, anchor, lock)
+            if subj_err:
+                errors.append(f"{pid}: {subj_err}")
             vocab = scene_vocabulary(
                 lock,
                 [
@@ -240,7 +347,7 @@ def check(
                 f"{pid} ({op} of {parent}): {verdict} — regenerate from the "
                 f"anchor (D15 / R-P2)"
             )
-        fv = face_verdict(op, a_face, d_face)
+        fv = face_verdict(op, a_face, d_face, subject=str(p.get("subject") or ""))
         if fv:
             errors.append(f"{pid} ({op} of {parent}): {fv}")
 

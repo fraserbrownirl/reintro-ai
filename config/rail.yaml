@@ -62,6 +62,15 @@ stages:
       # classifier, and no checkpoint between sheets.
     gate: python3 scripts/bucket_fidelity_check.py movie/ch{NN}_buckets_v1.yaml
 
+  - id: figures
+    title: Render screens the published page already draws
+    rules: [P13]
+    depends_on: [classify]
+    actor: script
+    produces: ["data/source_figures_ch{NN}.yaml"]
+    command: python3 scripts/harvest_source_figures.py --chapter {N}{WORK}
+    gate: python3 scripts/validate_source_figures.py --chapter {N}{WORK}
+
   - id: bibles
     title: Character bibles + refs for every recurring character
     rules: [P3]
@@ -77,13 +86,18 @@ stages:
 
   - id: voice
     title: Cast voices from the source's own characterization cues
-    rules: [P4]
+    rules: [P12]
     depends_on: [classify]
-    actor: script
+    actor: agent
     produces: ["data/voice_cast_cues_ch{NN}.yaml", "data/voice_cast.yaml"]
-    command: >-
+    command: |
       python3 scripts/harvest_voice_cast.py --buckets movie/ch{NN}_buckets_v1.yaml
       --out data/voice_cast_cues_ch{NN}.yaml
+      # Judge say_role for each speaker from the text and write it on
+      # data/voice_cast.yaml, chapter-carriers before one-line speakers.
+      # Roles: narrator, adult_female, adult_male, teen_male, child_female,
+      # child_male, machine, rough, shout. The catalog assigns the voice.
+      python3 scripts/assign_say_voices.py --cast data/voice_cast.yaml --write
     gate: python3 scripts/validate_voice_cast.py --cast data/voice_cast.yaml --cues data/voice_cast_cues_ch{NN}.yaml
 
   - id: locks
@@ -151,6 +165,9 @@ stages:
       # when it is on a Cursor-pool model and workers keep dying unbanked.
       # Never on an API-billed model. Worker loop (~12 plates per lease):
       #   python3 scripts/stills_queue.py --chapter {N}{WORK} next --claim <worker> --model <slug>
+      #   A later plate of a locked scene is not served until reference_images
+      #   includes that scene's first still, and a plate with no derived_from
+      #   is refused. copy refuses a fresh roll.
       #   → GenerateImage(prompt verbatim, 16:9, reference_images) →
       #   python3 scripts/stills_queue.py --chapter {N}{WORK} copy <asset.png> <plate_id>
       #   — lands the still at out/ch{NN}/stills/<plate_id>.png per the plate record.
@@ -167,9 +184,12 @@ stages:
     produces: ["movie/ch{NN}_framing.yaml"]
     command: >-
       python3 scripts/validate_plates.py --plates movie/ch{NN}_plates.yaml --write
+    # Faces are measured by the command above. Provenance on the stills stage
+    # runs before that measurement, so a free-rolled face is invisible there.
     gate: >-
       python3 scripts/validate_plate_derivation.py --plates movie/ch{NN}_plates.yaml
       --locks movie/ch{NN}_scene_locks.yaml
+      && python3 scripts/validate_plate_provenance.py --plates movie/ch{NN}_plates.yaml
 
   - id: tts
     title: Render VO for narration + dialog
@@ -182,14 +202,21 @@ stages:
 
   - id: cut
     title: Direct a cut per segment (not a schedule)
-    rules: [D1, D5, D16, P11]
-    depends_on: [framing, tts]
+    rules: [D1, D5, D16, P11, P13]
+    depends_on: [framing, tts, figures]
     produces: ["movie/ch{NN}_fresh_*_cut_v*.yaml"]
     actor: agent
     command: >-
       Direct per .cursor/skills/illustrated-audiobook-cut, one
-      movie/ch{NN}_fresh_<span>_cut_v<n>.yaml per segment. author_directed_cut.py
-      is a scaffold, never the tip cut.
+      movie/ch{NN}_fresh_<span>_cut_v<n>.yaml per segment, covering every unit.
+      author_directed_cut.py is a scaffold, never the tip cut. Then seat any
+      source screen the page drew, in place of a generated still of looking
+      at it: python3 scripts/harvest_source_figures.py --chapter {N}{WORK}.
+      A validate_cut failure, a gap, or a sentence with no picture is still
+      this stage: derive a same-scene angle onto that stretch, reseat, and
+      validate again. Stay until every stretch is covered. Do not describe
+      the failure and stop, and do not thin the harvest to assemble sooner.
+      The only returns are the runner's done and blocked: no source.
     gate: python3 scripts/validate_cut.py --cut movie/ch{NN}_master.yaml
 
   - id: master
@@ -199,14 +226,29 @@ stages:
     produces:
       - movie/ch{NN}_master.yaml
       - out/video/ch{NN}_master.mp4
-    command: python3 scripts/assemble_master.py --master movie/ch{NN}_master.yaml
+      - chapters/ch{NN}/CURRENT
+    command: >-
+      python3 scripts/assemble_master.py --master movie/ch{NN}_master.yaml
+      && python3 scripts/publish_chapter.py --master movie/ch{NN}_master.yaml
+      # immutable tip: chapters/ch{NN}/CURRENT names the version directory.
+      # publish refuses a version directory that already exists.
 
   - id: audit
-    title: Audit the tip in a fresh session, unprompted
+    title: Audit the tip in this run, then let the gauge continue
     depends_on: [master]
     produces: ["docs/audits/ch{NN}_*.md"]
     actor: agent
-    command: >-
-      Fresh session in the audit role: .cursor/skills/production-audit on
-      movie/ch{NN}_master.yaml, writing docs/audits/ch{NN}_<YYYY-MM-DD>.md.
+    command: |
+      In this same chapter run (.cursor/skills/chapter-run), follow
+      .cursor/skills/production-audit on movie/ch{NN}_master.yaml. This is
+      next once the master exists, even when an earlier stage is short.
+      First
+      python3 scripts/watch_chapter.py --master movie/ch{NN}_master.yaml
+      Open every image under watch/pairs/, in order. Each image is one cut:
+      the frame that just played on the left, the frame that plays now on
+      the right. Write one Continuity row per cut (prev, curr, verdict, saw)
+      in docs/audits/ch{NN}_<YYYY-MM-DD>.md.
+      python3 scripts/validate_audit_continuity.py --master movie/ch{NN}_master.yaml --audit docs/audits/ch{NN}_<YYYY-MM-DD>.md
+      The place sheets stay a second look. A sample of either is not this stage.
       Its product is general skill/rule/gate edits, never a patch to this tip.
+      Then continue the chapter run; do not stop to report.

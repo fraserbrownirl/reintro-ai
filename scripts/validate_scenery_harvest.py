@@ -208,7 +208,37 @@ def check(
         f"{share:.0%} of inventory) spoken_units={spoken_units} "
         f"sheets={len(sheets)}"
     )
+    for n, _text in uncovered_narration(units, plates):
+        warns.append(
+            f"WARN uncovered narration S{n}: no plate quotes this line — "
+            f"picture-only if it only paints the scene (class 8), or a plate "
+            f"on these words if it stays narration (class 13)"
+        )
     return errors, warns
+
+
+def uncovered_narration(
+    units: list[dict], plates: list[dict]
+) -> list[tuple[int, str]]:
+    """Narration lines no plate quotes. A worksheet, not a quota.
+
+    A quota would be stamped. The director decides whether an uncovered line
+    is picture-only or still spoken; the audit answers the list.
+    """
+    phrases = [
+        re.sub(r"\s+", " ", str(p.get("stages_phrase") or "").strip())
+        for p in plates
+    ]
+    phrases = [p for p in phrases if p]
+    uncovered: list[tuple[int, str]] = []
+    for n, unit in enumerate(units, 1):
+        if unit.get("bucket") != "narration":
+            continue
+        text = re.sub(r"\s+", " ", str(unit.get("text") or "").strip())
+        if any(phrase in text for phrase in phrases):
+            continue
+        uncovered.append((n, text))
+    return uncovered
 
 
 def main() -> int:

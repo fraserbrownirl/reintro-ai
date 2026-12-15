@@ -22,7 +22,7 @@
       "n": "1",
       "title": "Quoted in-world speech",
       "bucket": "dialog",
-      "text": "Quoted character/AI/phone speech → dialog (incl. quote-continuation closing halves). Third-person VO wrongly quote-wrapped stays prose. Gates: scripts/bucket_fidelity_check.py."
+      "text": "Quoted character/AI/phone speech → dialog (incl. quote-continuation closing halves). Third-person VO wrongly quote-wrapped stays prose. A quote the next unit says was not uttered (wanted to shout, kept quiet) is not speech; the agent's prose judgment stands, and a fold must not force dialog. Gates: scripts/bucket_fidelity_check.py."
     },
     {
       "n": "2",
@@ -35,7 +35,7 @@
       "title": "Picture-cannot-carry",
       "bucket": "narration|description",
       "class": "visual_interpretation",
-      "text": "Stills-only picture test. Caption≠claim (S17; ch04 S747 inventory naming). Still-only onset/vocal struggle → narration (S31, S619). Performance-already-carries + dialog attribution crumbs → description (S34, S67, S587; ch04 S148 sigh/pout). Interior cognition is narration, not a crumb (ch04 S403). World≠scene: world-primary → narration; when both, world wins audio (S53, S182). Cut D12 bridge + presupposed prior event (S46, S70). Gates: scripts/bucket_fidelity_check.py."
+      "text": "Stills-only picture test. Caption≠claim (S17; ch04 S747 inventory naming). Still-only onset/vocal struggle → narration (S31, S619). Performance-already-carries + dialog attribution crumbs → description (S34, S67, S587; ch04 S148 sigh/pout). Interior cognition is narration, not a crumb (ch04 S403). World≠scene: world-primary → narration; when both, world wins audio (S53, S182). World-primary is a mechanism the still cannot assert. A stageable view with no mechanism, plot, or character claim is not world-primary. Cut D12 bridge + presupposed prior event (S46, S70). Gates: scripts/bucket_fidelity_check.py."
     },
     {
       "n": "3a",

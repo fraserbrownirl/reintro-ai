@@ -1,0 +1,13 @@
+rule: P2
+why: >
+  A derivation whose declared subject is absent from the served sentence,
+  anchor, and lock props is an invented object (like a parcel under a tunnel
+  slope line), not a camera move.
+gate: scripts/validate_plate_derivation.py
+args:
+  - --plates
+  - "{case}/ch01_plates.yaml"
+  - --locks
+  - "{case}/ch01_scene_locks.yaml"
+verdict: fail
+matches: "absent from the served sentence, anchor, and lock props"

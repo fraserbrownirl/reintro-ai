@@ -1,0 +1,5 @@
+id: book
+title: Book Fixture
+chapters:
+  1:
+    source: source/chapter-1.txt

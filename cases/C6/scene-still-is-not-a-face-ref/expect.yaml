@@ -1,0 +1,12 @@
+rule: C6
+why: Naming the scene's own still does not keep a face. A measured face needs a character reference.
+gate: scripts/validate_plate_provenance.py
+args:
+  - --plates
+  - "{case}/ch01_plates.yaml"
+  - --chapter
+  - "1"
+  - --scan-root
+  - "{case}"
+verdict: fail
+matches: "no character reference"

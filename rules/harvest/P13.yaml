@@ -1,0 +1,14 @@
+id: P13
+title: A screen the page draws is the still
+statement: |
+  When the published page draws a picture between the paragraphs that address it — a device-view, a figure, or a story-flow chart — that markup is the still. Render it with the page's own CSS and cut it onto those words, once. The render is the settled screen at reading size: the page's entrance fade is not the still, and shrinking a tall card to fit the frame is not either. The measurement is the words, not the margin around them. Contrast under figure.min_contrast, or ink under figure.min_ink_px, is too faint or too small to read. A generated photograph of someone looking at a device does not stand in for a screen the source already drew. A page that draws nothing owes nothing. Two identical screens are one image.
+severity: fail
+gates:
+- scripts/validate_source_figures.py
+- scripts/harvest_source_figures.py
+rationale: |
+  Flattening the page kept the words on the screen and dropped the picture, so the cut generated a photograph of the act of looking. The screen was already in the source. The next chapter has to render it, or the same gap opens wherever a page draws what the prose is looking at.
+banned:
+- Generating a still of a person looking at a device when the page already draws the screen
+- Reading the screen's own words aloud as narration
+- Showing the same rendered screen twice

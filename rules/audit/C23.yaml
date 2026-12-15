@@ -1,10 +1,12 @@
 id: C23
 title: VO truncated or mid-sentence seam
 statement: |
-  Voice cuts off mid-sentence, or an abrupt spoken-bed seam (hard pre_roll silence / missing TTS / over-trim) makes a complete line sound truncated. Measure file vs text; inspect spine junctions (~scene breaks, D9 pickups).
+  Voice cuts off mid-sentence, or an abrupt spoken-bed seam (hard pre_roll silence / missing TTS / over-trim) makes a complete line sound truncated, or a narration sentence's following pad is under pacing.narration_sentence_pad so the next line starts before this one has landed. The delivered master is measured: a narration sentence join, including the join between segments, whose silence is under that floor fails even when a timeline pad claims the gap. Dialog keeps its shorter pads. Measure file vs text; inspect spine junctions (~scene breaks, D9 pickups) and the pad breath_pad will append.
 severity: block
 class: E
 related:
 - D9
 - trim_silence
 - spoken_spine
+gates:
+- scripts/validate_tts_pacing.py

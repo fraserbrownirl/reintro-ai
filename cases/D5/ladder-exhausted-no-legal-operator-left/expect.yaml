@@ -1,0 +1,9 @@
+rule: D5
+why: >
+  When no legal derivation operator remains without inventing an absent object,
+  ladder_exhausted stands with the honest operators tried rather than requiring
+  a six-operator quota.
+gate: scripts/validate_cut.py
+args: ["--d5-fixture", "{case}/fixture.yaml"]
+verdict: pass
+matches: "PASS d5 fixture"

@@ -102,6 +102,30 @@ def check_artifact_labels() -> list[str]:
     return errors
 
 
+def docs_dir_for(path: Path) -> Path:
+    """Consoles live beside the work that owns the cut.
+
+    Accelerando's movie directory has no work.yaml, so its consoles stay in
+    the repo `docs/`. A workbook's consoles are `works/<id>/docs/`.
+    """
+    resolved = path.resolve()
+    for parent in resolved.parents:
+        if parent.name == "movie" and (parent.parent / "work.yaml").is_file():
+            return parent.parent / "docs"
+    return ROOT / "docs"
+
+
+def buckets_pair_for(master_path: Path) -> tuple[Path, Path] | None:
+    match = re.search(r"ch(\d+)", master_path.name)
+    if not match:
+        return None
+    nn = f"{int(match.group(1)):02d}"
+    return (
+        docs_dir_for(master_path) / f"ch{nn}_buckets_color.html",
+        master_path.parent / f"ch{nn}_buckets_v1.yaml",
+    )
+
+
 def tip_cuts_from_master(master_path: Path) -> list[tuple[Path, Path]]:
     """Return (html_path, cut_path) pairs for each tip segment."""
     doc = yaml.safe_load(master_path.read_text())
@@ -110,10 +134,8 @@ def tip_cuts_from_master(master_path: Path) -> list[tuple[Path, Path]]:
         rel = seg.get("cut")
         if not rel:
             continue
-        cut_path = ROOT / rel
-        # Console name: cut stem + .html under docs/
-        html_path = ROOT / "docs" / (cut_path.stem + ".html")
-        # fresh cuts often render as ch01_fresh_s001-084_cut.html
+        cut_path = Path(rel) if Path(rel).is_absolute() else ROOT / rel
+        html_path = docs_dir_for(cut_path) / (cut_path.stem + ".html")
         pairs.append((html_path, cut_path))
     return pairs
 
@@ -139,17 +161,23 @@ def main() -> int:
     )
     args = ap.parse_args()
     errors: list[str] = []
-    errors.extend(check_buckets(args.buckets_html, args.buckets_yaml))
     errors.extend(check_artifact_labels())
 
     masters = args.master
     if not masters:
+        errors.extend(check_buckets(args.buckets_html, args.buckets_yaml))
         masters = []
         for rel in ("movie/ch01_master.yaml", "movie/ch02_master.yaml"):
             p = ROOT / rel
             if p.is_file():
                 masters.append(p)
     for master in masters:
+        if args.master:
+            pair = buckets_pair_for(
+                master if Path(master).is_absolute() else ROOT / master
+            )
+            if pair is not None:
+                errors.extend(check_buckets(*pair))
         master_path = master if Path(master).is_absolute() else ROOT / master
         if not master_path.is_file():
             errors.append(f"missing master {master_path}")

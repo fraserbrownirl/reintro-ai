@@ -27,6 +27,41 @@ W, H = 1920, 1080
 FADE = 0.6
 PRESETS = ("push", "pull", "pan_r", "pan_l", "drift_up", "hold_breath")
 
+
+def clip_render_seconds(shot_seconds: float, shot_count: int, fade: float = FADE) -> float:
+    """How long each shot clip is rendered before the dissolve chain.
+
+    A cross-dissolve overlaps the next shot by `fade`. Every clip in a
+    multi-shot chain is rendered that much longer, including the last. The
+    overlap is borrowed from the extension, and the chain lasts the sum of
+    the holds. Leaving the last clip unextended makes the picture `fade`
+    shorter than the voice, and the mux then cuts the narration breath off
+    the end of the segment.
+    """
+    if shot_count > 1:
+        return shot_seconds + fade
+    return shot_seconds
+
+
+def xfade_output_seconds(holds: list[float], fade: float = FADE) -> float:
+    """Duration of the dissolve chain `build_video_track` writes.
+
+    ffmpeg's xfade output lasts `offset + second_input`. With the offset this
+    assembler uses (each hold, minus one fade), that equals the sum of the
+    holds only when the last clip carries the same fade extension as the rest.
+    """
+    if not holds:
+        return 0.0
+    if len(holds) == 1:
+        return holds[0]
+    clips = [clip_render_seconds(s, len(holds), fade) for s in holds]
+    acc = 0.0
+    dur = clips[0]
+    for i in range(1, len(clips)):
+        acc += holds[i - 1]
+        dur = (acc - fade) + clips[i]
+    return dur
+
 from cut_timing import build_spoken_spine, collect_pre_rolls
 from framing import effective_preset, video_filter
 
@@ -415,6 +450,9 @@ def main() -> None:
     lo, hi = cut["unit_range"]
     plates_path = ROOT / cut["plates"]
     plates_pkg = yaml.safe_load(plates_path.read_text())
+    from source_figures import merged_plates
+
+    plates_pkg["plates"] = merged_plates(plates_pkg.get("plates") or [], plates_path)
     plates = {p["id"]: p for p in plates_pkg["plates"]}
 
     # Hard gate: plate ids collide across chapters — refuse foreign twin bytes.
@@ -450,6 +488,23 @@ def main() -> None:
                 "foreign-chapter / wrong-package stills"
             )
 
+        from validate_plate_derivation import check as check_derivation
+
+        locks_path = plates_path.with_name(
+            plates_path.name.split("_plates")[0] + "_scene_locks.yaml"
+        )
+        if locks_path.is_file():
+            deriv_errs, _deriv_warns = check_derivation(
+                plates_path, locks_path, tip_ids, require_stills=False
+            )
+            if deriv_errs:
+                for e in deriv_errs:
+                    print(f"  - {e}")
+                raise SystemExit(
+                    "plate derivation FAILED (R-P2 / class 24) — refusing to "
+                    "assemble a fresh roll of a place the scene already locked"
+                )
+
     # Hard gate: a plate whose composition cannot survive the 16:9 crop must be
     # regenerated, not silently decapitated on the way into the cut.
     # Gate only tip-selected plates — unused inventory may still be harvesting.
@@ -483,9 +538,19 @@ def main() -> None:
         framing_doc["failing"] = [
             f["plate_id"] for f in framing_doc["framings"] if not f.get("ok", True)
         ]
-    framing_path.write_text(
-        yaml.safe_dump(framing_doc, sort_keys=False, allow_unicode=True, width=100)
-    )
+    # Rewriting an unchanged measurement bumps the file and the gauge sends
+    # the run back to the cut, which depends on framing. Write only a change.
+    previous = {}
+    if framing_path.exists():
+        previous = {
+            f["plate_id"]: f
+            for f in (yaml.safe_load(framing_path.read_text()) or {}).get("framings") or []
+        }
+    current = {f["plate_id"]: f for f in framing_doc["framings"]}
+    if previous != current:
+        framing_path.write_text(
+            yaml.safe_dump(framing_doc, sort_keys=False, allow_unicode=True, width=100)
+        )
     framings = {f["plate_id"]: f for f in framing_doc["framings"]}
     tts = yaml.safe_load((ROOT / cut["tts_manifest"]).read_text())
     tts_by_n = {ln["n"]: ln for ln in tts["lines"]}
@@ -532,7 +597,7 @@ def main() -> None:
     clips: list[Path] = []
     durs: list[float] = []
     for i, sh in enumerate(shots):
-        length = sh["seconds"] + (FADE if i < len(shots) - 1 else 0.0)
+        length = clip_render_seconds(sh["seconds"], len(shots))
         clip = work / f"shot_{i:02d}_{sh['plate_id']}.mp4"
         motion = sh["motion_preset"]
         if motion != sh["motion_requested"]:

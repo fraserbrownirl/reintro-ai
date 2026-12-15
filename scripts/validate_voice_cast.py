@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gate: fail when a stated accent/trait cue is not satisfied by the cast.
+"""Gate: fail when a cast misses a cue, or a human speaker is off the say catalog.
 
 Usage:
   python3 scripts/validate_voice_cast.py
@@ -13,6 +13,8 @@ import sys
 from pathlib import Path
 
 import yaml
+
+from say_voices import assignment_errors, installed_names, language_of, read_installed_file
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -74,7 +76,7 @@ def voice_native_language(model: str, voice: str, entry: dict | None = None) -> 
         return KOKORO_PREFIX_LANG.get(voice.split("_")[0])
     if model == "macos_say" or (entry and entry.get("say_voice")):
         say_v = (entry or {}).get("say_voice") or voice
-        return SAY_VOICE_LANG.get(say_v)
+        return language_of(say_v) or SAY_VOICE_LANG.get(say_v)
     return None
 
 
@@ -199,7 +201,7 @@ def _resolve(path: Path) -> Path:
     return path if path.is_absolute() else ROOT / path
 
 
-def run(cast_path: Path, cues_path: Path) -> list[str]:
+def run(cast_path: Path, cues_path: Path, installed: set[str] | None = None) -> list[str]:
     cast_path = _resolve(cast_path)
     cues_path = _resolve(cues_path)
     if not cast_path.is_file():
@@ -210,16 +212,29 @@ def run(cast_path: Path, cues_path: Path) -> list[str]:
             f"missing {cues_path} — run python3 scripts/harvest_voice_cast.py first"
         ]
     cues = yaml.safe_load(cues_path.read_text())
-    return validate(cast, cues)
+    errors = validate(cast, cues)
+    if installed is None:
+        try:
+            installed = installed_names()
+        except RuntimeError as exc:
+            return errors + [str(exc)]
+    errors.extend(assignment_errors(cast, installed))
+    return errors
 
 
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--cast", type=Path, default=ROOT / "data" / "voice_cast.yaml")
     ap.add_argument("--cues", type=Path, default=ROOT / "data" / "voice_cast_cues.yaml")
+    ap.add_argument(
+        "--installed",
+        type=Path,
+        help="newline-separated voice names (tests). Default: say -v '?'",
+    )
     args = ap.parse_args()
 
-    errors = run(args.cast, args.cues)
+    installed = read_installed_file(_resolve(args.installed)) if args.installed else None
+    errors = run(args.cast, args.cues, installed)
     if errors:
         print("FAIL voice cast validation:")
         for e in errors:

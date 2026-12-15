@@ -140,13 +140,16 @@ def solve_framing(sw: int, sh: int, faces: list[tuple[int, int, int, int]]) -> d
         )
         for x, y, fw, fh in faces
     ]
-    fx0 = _clamp(min(h[0] for h in heads), 0.0, sw)
-    fy0 = _clamp(min(h[1] for h in heads), 0.0, sh)
-    fx1 = _clamp(max(h[2] for h in heads), 0.0, sw)
-    fy1 = _clamp(max(h[3] for h in heads), 0.0, sh)
+    # Do not clamp the head into the frame before the test. Clamping is what
+    # let a face already cut by the delivery count as safe: the missing
+    # forehead was discarded, then the crop was declared fine.
+    fx0 = min(h[0] for h in heads)
+    fy0 = min(h[1] for h in heads)
+    fx1 = max(h[2] for h in heads)
+    fy1 = max(h[3] for h in heads)
 
     # Centring the crop on the faces is what maximises the zoom the plate can
-    # afford, so anchor there and clamp back inside the image.
+    # afford, so anchor there and clamp the centre back inside the image.
     cx = _clamp((fx0 + fx1) / 2, cx_lo, cx_hi)
     cy = _clamp((fy0 + fy1) / 2, cy_lo, cy_hi)
 
@@ -156,6 +159,33 @@ def solve_framing(sw: int, sh: int, faces: list[tuple[int, int, int, int]]) -> d
     z_x = cw / (2 * reach_x) if reach_x > 0 else MAX_ZOOM
     z_y = ch / (2 * reach_y) if reach_y > 0 else MAX_ZOOM
     zoom = min(MAX_ZOOM, z_x, z_y)
+
+    # The delivery is already 16:9, so the crop removes nothing. A face box
+    # that sits inside that frame is on screen at zoom 1. The guessed hair
+    # above a close-up can stick out of the picture without the crop having
+    # cut the head; refusing the plate there only asks for the same close-up
+    # again. The push is withheld, which is what would cut the face.
+    already_canvas = abs(sw / sh - CANVAS_AR) < 0.01
+    boxes_inside = all(
+        x > 0 and y > 0 and x + fw < sw and y + fh < sh
+        for x, y, fw, fh in faces
+    )
+    if zoom < 1.0 and already_canvas and boxes_inside:
+        return {
+            **base,
+            "ok": True,
+            "crop_x": 0,
+            "crop_y": 0,
+            "max_zoom": 1.0,
+            "pan_x": 0.0,
+            "pan_y": 0.0,
+            "anchor": "faces",
+            "face_box": [int(fx0), int(fy0), int(fx1), int(fy1)],
+            "note": (
+                "already 16:9 and the face boxes are inside the frame — "
+                "no crop remains, so the push is withheld"
+            ),
+        }
 
     if zoom < 1.0:
         short = []

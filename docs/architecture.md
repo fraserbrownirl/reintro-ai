@@ -162,7 +162,7 @@ flowchart TB
   s7["7. CUT - agent authors shot by shot<br/>+ sound map"]
   g7["validate_cut.py - uniqueness D16, holds D5,<br/>whys D6, phrase timing R-P11<br/>validate_sound.py"]
   s8["8. assemble_master.py → out/video/ch0N_master.mp4"]
-  s9["9. AUDIT the tip - fresh session, audit role"]
+  s9["9. AUDIT the tip in this run, then the gauge continues"]
 
   s1 --> s2 --> g2 --> s3 --> s4 --> g4 --> s5a --> s5b --> g5b --> s5c --> g5c --> s6 --> g6 --> s7 --> g7 --> s8 --> s9
   s9 -->|"general edits to SKILL.md / catalogs / gates"| s2

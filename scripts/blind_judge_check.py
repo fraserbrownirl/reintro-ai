@@ -60,7 +60,12 @@ R5ISH = re.compile(r"\bR5\b|default|tie\b", re.I)
 def blind_dir(buckets_path: Path) -> Path:
     m = re.search(r"ch(\d+)", buckets_path.name)
     ch = m.group(1) if m else "XX"
-    d = ROOT / "data" / f"classify_batches_ch{ch}" / "_blind"
+    parent = buckets_path.resolve().parent
+    if parent.name == "movie" and (parent.parent / "work.yaml").is_file():
+        base = parent.parent / "data"
+    else:
+        base = ROOT / "data"
+    d = base / f"classify_batches_ch{ch}" / "_blind"
     d.mkdir(parents=True, exist_ok=True)
     return d
 

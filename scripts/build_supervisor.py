@@ -111,7 +111,6 @@ def main() -> None:
     ch = args.chapter
     work = resolve_work(args.work)
     work_flag = work.flag
-    prefix = "" if work.root == ROOT else f"{work.root.relative_to(ROOT).as_posix()}/"
 
     queue_cmd = f"python3 scripts/stills_queue.py --chapter {ch}{work_flag}"
     last_kind = None
@@ -124,11 +123,10 @@ def main() -> None:
             prompt = (
                 f"ch{ch:02d} stills complete ({status['delivered']} delivered, "
                 f"{len(status['failed'])} failed marks — `{queue_cmd} retry-failed` "
-                f"if any deserve another roll). Run the gate: python3 "
-                f"scripts/validate_plate_provenance.py --plates "
-                f"{prefix}movie/ch{ch:02d}_plates.yaml, then python3 "
-                f"scripts/chapter_status.py{work_flag} {ch} and start the next stage "
-                f"unattended. Supervisor has exited; restart it if a later "
+                f"if any deserve another roll). Continue this same turn: "
+                f"python3 scripts/run_script_stages.py{work_flag} {ch} "
+                f"and follow .cursor/skills/chapter-run. Do not stop to report "
+                f"status. Supervisor has exited; restart it if a later "
                 f"stage regenerates stills."
             )
         elif age is not None and age > args.stall_minutes * 60:

@@ -1,0 +1,6 @@
+rule: P13
+why: A screen with a real light-to-dark gap is readable.
+gate: scripts/validate_source_figures.py
+args: ["--contrast-fixture", "20,230"]
+verdict: pass
+matches: "PASS source figures"

@@ -1,0 +1,6 @@
+rule: P13
+why: A rendered screen whose light and dark are nearly the same cannot be read, even when the page drew the right words.
+gate: scripts/validate_source_figures.py
+args: ["--contrast-fixture", "210,200"]
+verdict: fail
+matches: "too faint"

@@ -1,0 +1,10 @@
+plates: cases/C24/continuity-frames-uncited/plates.yaml
+shots:
+  - plate_id: plate_a
+    at_offset_seconds: 0
+    hold_seconds: 4
+    why: the field
+  - plate_id: plate_b
+    at_offset_seconds: 4
+    hold_seconds: 4
+    why: he looks

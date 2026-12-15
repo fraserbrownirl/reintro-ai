@@ -1,0 +1,16 @@
+movie_id: case_description_only_cite
+version: 1
+extractor: fixture
+model: agent-judge
+bucket_model: three-bucket
+source:
+  path: cases/C12/description-only-cite/source.txt
+  line_start: 1
+  line_end: 1
+units:
+- id: case_u0001
+  source_lines: [1, 1]
+  bucket: narration
+  text: The path ran between the trees.
+  reason: R3b scene establishment — the cold listener needs this place before the next beat.
+  needs_review: false

@@ -82,10 +82,9 @@ OPERATORS: dict[str, dict] = {
         "tolerance": "place",
         "faces": "smaller",
         "brief": (
-            "Pull the camera back from the reference view to a true wide / "
-            "establishing frame of the same place: same room and geometry, same "
-            "light direction and time of day, same people in the same "
-            "positions, now small in frame with the environment dominant"
+            "Wide establishing shot pulled back from the scene photograph: "
+            "same architecture, lighting, and positions, with subjects smaller "
+            "and the environment dominant"
         ),
     },
     "closer": {
@@ -93,9 +92,11 @@ OPERATORS: dict[str, dict] = {
         "tolerance": "subject",
         "faces": "bigger",
         "brief": (
-            "Move the camera in on a subject already present in the reference "
-            "view: tighter medium-close / close-up of that same person in that "
-            "same place, same wardrobe, same light, same moment"
+            "Tighter medium-close shot moving in on the named subject already "
+            "visible in the scene photograph: same lighting and moment, with "
+            "the whole head centered and generous headroom above the hair; "
+            "when the subject is a person, the head occupies at least a tenth "
+            "of the frame height"
         ),
     },
     "insert": {
@@ -103,9 +104,8 @@ OPERATORS: dict[str, dict] = {
         "tolerance": "subject",
         "faces": "any",
         "brief": (
-            "Frame a close insert of a prop or surface already visible in the "
-            "reference view, in the same place and light and in the same state "
-            "it holds there — no new object"
+            "Close insert of a prop or surface already visible in the scene "
+            "photograph, in the same light and state"
         ),
     },
     "reverse": {
@@ -113,20 +113,18 @@ OPERATORS: dict[str, dict] = {
         "tolerance": "place",
         "faces": "any",
         "brief": (
-            "Move the camera to the opposite side of the reference view's "
-            "eyeline and shoot back: same room, same furniture layout, same "
-            "light source, same moment, seen from the reverse angle — invent no "
-            "new door, window, or wall feature"
+            "Reverse-angle medium shot from the opposite side of the scene "
+            "photograph's eyeline: same room geometry, lighting, and moment"
         ),
     },
     "ots": {
         "size": "ots",
-        "tolerance": "place",
+        "tolerance": "subject",
         "faces": "any",
         "brief": (
-            "True over-the-shoulder of the reference view: foreground "
-            "shoulder/head of a person already present, the rest of the same "
-            "scene beyond them, same light and layout"
+            "Over-the-shoulder shot from behind a person already in the scene "
+            "photograph, foreground shoulder framed cleanly with the same "
+            "scene and light beyond"
         ),
     },
     "orbit": {
@@ -134,9 +132,8 @@ OPERATORS: dict[str, dict] = {
         "tolerance": "place",
         "faces": "any",
         "brief": (
-            "Step the camera around the reference view by no more than 45° "
-            "(three-quarter or profile) at the same distance: same room, same "
-            "furniture, same light direction, same moment"
+            "Medium shot orbiting up to 45 degrees around the scene photograph "
+            "at the same distance: same geometry, lighting, and moment"
         ),
     },
     "empty": {
@@ -144,18 +141,17 @@ OPERATORS: dict[str, dict] = {
         "tolerance": "place",
         "faces": "none",
         "brief": (
-            "The same place from the reference view with no people in frame at "
-            "all: identical geometry, furniture, props and light, unpeopled"
+            "Unpeopled frame of the exact same place from the scene photograph: "
+            "identical geometry, props, and light, empty of people"
         ),
     },
     "depth": {
         "size": "medium",
-        "tolerance": "place",
+        "tolerance": "subject",
         "faces": "any",
         "brief": (
-            "Shift focus and framing onto an element already visible deeper in "
-            "the reference view (background detail, doorway, window, far side "
-            "of the room), same place and light"
+            "Medium shot shifting focus onto a background element already "
+            "visible deeper in the scene photograph, same place and light"
         ),
     },
     "hands": {
@@ -163,8 +159,8 @@ OPERATORS: dict[str, dict] = {
         "tolerance": "subject",
         "faces": "any",
         "brief": (
-            "Close detail of the hands / gesture / handled object already "
-            "staged in the reference view, same wardrobe and light, same moment"
+            "Close detail of the hands, gesture, or handled object already "
+            "present in the scene photograph, same light and moment"
         ),
     },
 }
@@ -190,16 +186,86 @@ MIN_HUE_SATURATION = threshold("derivation.min_hue_saturation")
 METRIC_SIZE = (160, 90)
 
 
+# Positive framing cue for image generation. SAFE_AREA_BRIEF stays in
+# framing.py / delivery_contract for the gate; diffusion prompts stay concise.
+POSITIVE_FRAMING_CUE = (
+    "Photoreal 16:9 cinematic still, grounded natural light, candid eyelines, "
+    "generous headroom above heads."
+)
+
+# Sentences that record provenance absences or governance rules rather than a
+# visual look. Stripped when compiling prompts so the generator never receives
+# meta-commentary or "no color is named" blanks.
+PROMPT_POISON_PATTERNS: tuple[re.Pattern[str], ...] = (
+    re.compile(
+        r"\bno\s+[^.!?]{0,60}\b(?:is|are|was|were)\s+"
+        r"(?:described|named|restated|given|stated|specified|chosen|mentioned)\b",
+        re.I,
+    ),
+    re.compile(
+        r"\bnot\s+(?:described|named|restated|a\s+new\s+costume|a\s+color\s+chosen)\b",
+        re.I,
+    ),
+    re.compile(r"\bshould\s+not\s+exist\b", re.I),
+    re.compile(r"\bthis\s+is\s+narrated\s+scenery\b", re.I),
+    re.compile(r"\bcentre-?cropped\s+to\s+16:9\b", re.I),
+    re.compile(r"\bwords\s+in\s+this\s+instruction\b", re.I),
+    re.compile(r"\btop\s+and\s+bottom\s+bands\s+are\s+discarded\b", re.I),
+)
+
+
+def prompt_poison_matches(prompt: str) -> list[str]:
+    """Return governance/absence disclaimer hits that must not appear in a prompt."""
+    hits: list[str] = []
+    for rx in PROMPT_POISON_PATTERNS:
+        m = rx.search(prompt or "")
+        if m:
+            hits.append(m.group(0))
+    return hits
+
+
+def visual_clause(text: str, *, first_sentence_only: bool = False) -> str:
+    """Keep positive visual description; drop provenance absence disclaimers."""
+    cleaned = " ".join(str(text or "").split())
+    if not cleaned:
+        return ""
+    kept: list[str] = []
+    for sent in re.split(r"(?<=[.!?])\s+", cleaned):
+        s = sent.strip()
+        if not s:
+            continue
+        if any(rx.search(s) for rx in PROMPT_POISON_PATTERNS):
+            continue
+        kept.append(s)
+        if first_sentence_only:
+            break
+    return " ".join(kept).strip()
+
+
+def reference_grounding(
+    char_names: list[str] | None = None, *, has_scene_ref: bool = False
+) -> str:
+    """Name attached references by content (for multi-reference image models)."""
+    bits: list[str] = []
+    if has_scene_ref:
+        bits.append(
+            "Match the scene photograph's architecture, lighting, color grade, "
+            "and spatial layout."
+        )
+    for name in char_names or []:
+        label = str(name).replace("_", " ").strip().title()
+        if label:
+            bits.append(
+                f"Match {label}'s appearance and wardrobe to {label}'s reference image."
+            )
+    return " ".join(bits)
+
+
 # Fixed scaffold every derivation prompt carries. Kept as one constant so the
 # vocabulary check below can subtract it: craft language is not scene content.
 PROMPT_TEMPLATE = (
-    "{brief}. The first reference image is the scene anchor — match its place, "
-    "light, wardrobe and prop state exactly; change only the camera. {locked} "
-    'The moment being staged is still: "{phrase}". Introduce no object, person, '
-    "or place that is not already in the anchor or that description. 16:9 "
-    "photoreal cinematic still. Subject never looks into the camera lens unless "
-    "the source stages being addressed. Affect matches the beat. Grounded "
-    "realism, no caption text, no logos. {safe_area}"
+    "{brief}. Focus on {subject}. {refs} {locked} "
+    'Moment: "{phrase}". {framing}'
 )
 
 LOCK_TEMPLATE = (
@@ -208,16 +274,224 @@ LOCK_TEMPLATE = (
 )
 
 
-def prompt_for(operator: str, lock: dict, anchor_phrase: str) -> str:
-    """Derivation prompt: the operator's camera move over the locked scene."""
-    return PROMPT_TEMPLATE.format(
-        brief=OPERATORS[operator]["brief"],
-        locked=LOCK_TEMPLATE.format(**{k: lock[k] for k in (
-            "place", "interior_exterior", "layout", "light", "time_of_day",
-            "palette",
-        )}),
-        phrase=anchor_phrase,
-        safe_area=SAFE_AREA_BRIEF,
+# Every derivation names the light when positively specified. Pasting layout,
+# cast, props, or invented[] makes the model paint later actions or blanks.
+TIGHT_LOCK_TEMPLATE = "Light: {light} ({time_of_day}). Palette: {palette}."
+
+# Optional continuity fields. Present on the lock, they are held in every
+# derivation. Layout, cast, props, and action stay out. Wardrobe lives on the
+# character canonical when character refs are attached.
+CONTINUITY_HOLD = (
+    ("place", "Place"),
+    ("wardrobe", "Wardrobe"),
+    ("body", "Body"),
+    ("direction", "Direction"),
+    ("scale", "Scale"),
+)
+HOLD_PREFACE = "Hold from the scene photograph:"
+
+
+def _hold_text(key: str, val) -> str:
+    """A continuity fact, not an inventory for the model to paint."""
+    if isinstance(val, list):
+        parts = []
+        for item in val:
+            if isinstance(item, dict) and item.get("name"):
+                parts.append(str(item["name"]))
+            else:
+                parts.append(str(item))
+        val = ", ".join(parts)
+    return visual_clause(str(val), first_sentence_only=(key == "place"))
+
+
+def continuity_hold(lock: dict, *, omit_wardrobe: bool = False) -> str:
+    """The continuity facts the derivation must hold."""
+    bits = []
+    for key, label in CONTINUITY_HOLD:
+        if omit_wardrobe and key == "wardrobe":
+            continue
+        val = lock.get(key)
+        if val is None or val == "" or val == []:
+            continue
+        cleaned = _hold_text(key, val)
+        if not cleaned:
+            continue
+        if not cleaned.endswith("."):
+            cleaned = f"{cleaned}."
+        bits.append(f"{label}: {cleaned}")
+    if not bits:
+        return ""
+    return f"{HOLD_PREFACE} " + " ".join(bits)
+
+
+def layout_pasted(prompt: str, layout: str) -> bool:
+    """True when the derivation was asked to stage the lock's other events.
+
+    The layout is every later action in the scene (who enters, whose hands go
+    up). A prompt that contains it paints those actions onto a sentence that
+    does not name them.
+    """
+    def norm(text: str) -> str:
+        return re.sub(r"\s+", " ", text or "").strip().lower()
+
+    lay = norm(layout)
+    if len(lay) < 24:
+        return False
+    return lay in norm(prompt)
+
+
+# A person who arrives is absent from every earlier still. "Walked down the
+# street" is not an arrival into a room; the verb has to be the entrance.
+ARRIVAL_VERB = re.compile(
+    r"\b(walked in|walks in|entered|enters|came in|comes in|"
+    r"arrived|arrives|stepped in)\b",
+    re.I,
+)
+
+
+def _role_token(role: str) -> str:
+    return str(role).replace("_", " ").strip()
+
+
+def _names_role(text: str, role: str) -> bool:
+    token = _role_token(role)
+    if not token:
+        return False
+    return re.search(rf"\b{re.escape(token)}\b", text, re.I) is not None
+
+
+def arrival_bodies(plates: list[dict], lock: dict) -> dict[str, dict]:
+    """The first anchor whose text says this cast role arrives.
+
+    That still is the body. A later image of the same role that was rolled
+    from an earlier photograph invents a second person.
+    """
+    roles = [
+        r for r in (lock.get("cast") or [])
+        if isinstance(r, str) and _role_token(r)
+    ]
+    ordered = sorted(
+        (p for p in plates if str(p.get("scene")) == str(lock.get("id"))),
+        key=lambda p: (int(p.get("source_unit_n") or 10**9), str(p.get("id"))),
+    )
+    found: dict[str, dict] = {}
+    for role in roles:
+        for plate in ordered:
+            if not plate.get("anchor"):
+                continue
+            text = (
+                f"{plate.get('stages_phrase') or ''} "
+                f"{plate.get('description_text') or ''}"
+            )
+            if _names_role(text, role) and ARRIVAL_VERB.search(text):
+                found[role] = plate
+                break
+    return found
+
+
+def arrival_body_errors(
+    plates: list[dict],
+    locks: dict[str, dict],
+    only_ids: set[str] | None = None,
+) -> list[str]:
+    """A later image of someone who arrives must be generated from that still."""
+    by_scene: dict[str, list[dict]] = {}
+    for plate in plates:
+        by_scene.setdefault(str(plate.get("scene")), []).append(plate)
+    errors: list[str] = []
+    for sid, lock in locks.items():
+        for role, intro in arrival_bodies(by_scene.get(sid, []), lock).items():
+            still = str(intro.get("still_path") or "")
+            who = _role_token(role)
+            for plate in by_scene.get(sid, []):
+                if plate.get("id") == intro.get("id"):
+                    continue
+                if only_ids is not None and plate.get("id") not in only_ids:
+                    continue
+                named_in = str(plate.get("subject") or "")
+                if plate.get("anchor"):
+                    named_in = (
+                        f"{named_in} {plate.get('stages_phrase') or ''} "
+                        f"{plate.get('description_text') or ''}"
+                    )
+                if not _names_role(named_in, role):
+                    continue
+                refs = [str(r) for r in (plate.get("reference_images") or [])]
+                if still and refs and refs[0] == still:
+                    continue
+                errors.append(
+                    f"{plate['id']}: names {who}, who arrives in {intro['id']}, "
+                    f"but the first reference is not that still — a person who "
+                    f"enters is one body (R-P2 / class 24)"
+                )
+    return errors
+
+
+def _lock_visual_summary(lock: dict, *, include_place: bool = False) -> str:
+    """Positive visual summary of place/light/palette without absence prose."""
+    bits: list[str] = []
+    if include_place:
+        place = visual_clause(str(lock.get("place") or ""), first_sentence_only=True)
+        ie = str(lock.get("interior_exterior") or "").strip()
+        if place:
+            place_s = place.rstrip(".")
+            bits.append(f"Place: {place_s} ({ie})." if ie else f"Place: {place_s}.")
+    light = visual_clause(str(lock.get("light") or ""))
+    tod = str(lock.get("time_of_day") or "").strip()
+    if light:
+        light_s = light.rstrip(".")
+        bits.append(f"Light: {light_s} ({tod})." if tod else f"Light: {light_s}.")
+    elif tod:
+        bits.append(f"Light: {tod}.")
+    palette = visual_clause(str(lock.get("palette") or ""))
+    if palette:
+        bits.append(f"Palette: {palette.rstrip('.')}.")
+    return " ".join(bits)
+
+
+def scenery_prompt(
+    framing: str,
+    size_brief: str,
+    phrase: str,
+    lock: dict,
+    *,
+    char_names: list[str] | None = None,
+) -> str:
+    """Positive-only anchor/scenery prompt. Never pastes layout or invented[]."""
+    parts = [f"{framing.rstrip('.')}. {size_brief.rstrip('.')}."]
+    parts.append(f'Moment: "{phrase}".')
+    look = _lock_visual_summary(lock, include_place=True)
+    if look:
+        parts.append(look)
+    refs = reference_grounding(char_names, has_scene_ref=False)
+    if refs:
+        parts.append(refs)
+    parts.append(POSITIVE_FRAMING_CUE)
+    return " ".join(p for p in parts if p).strip()
+
+
+def prompt_for(
+    operator: str,
+    lock: dict,
+    anchor_phrase: str,
+    subject: str = "",
+    *,
+    char_names: list[str] | None = None,
+) -> str:
+    """Derivation prompt: positive camera move over the scene photograph."""
+    look = _lock_visual_summary(lock, include_place=False)
+    held = continuity_hold(lock, omit_wardrobe=bool(char_names))
+    locked = " ".join(p for p in (look, held) if p)
+    refs = reference_grounding(char_names, has_scene_ref=True)
+    return " ".join(
+        PROMPT_TEMPLATE.format(
+            brief=OPERATORS[operator]["brief"],
+            subject=subject or "the place",
+            refs=refs,
+            locked=locked,
+            phrase=anchor_phrase,
+            framing=POSITIVE_FRAMING_CUE,
+        ).split()
     )
 
 
@@ -277,8 +551,27 @@ def drift_verdict(operator: str, measured: dict) -> str | None:
         )
     # Circular mean hue is meaningless on a near-grey frame, so a hue verdict on
     # one would be the detector inventing a constraint.
-    if measured["saturation"] >= MIN_HUE_SATURATION and (
-        measured["hue_delta"] > tol["hue_delta_max"]
+    # Mean hue moves when a coloured object enters or leaves the frame. A
+    # matching palette (high histogram correlation) is the same light; hue
+    # only convicts a frame whose palette has also left the anchor.
+    # A subject move (closer, insert, hands) is filled by the named object, so
+    # its mean hue is that object's colour, not a new light on the place.
+    # Luma still catches a day/night flip on those shots.
+    exempt = threshold("derivation.hue_exempt_hist_corr")
+    # A reverse puts the opposite wall in frame, so mean hue moves by that
+    # wall's colour while the light is unchanged. Luma was already checked.
+    # A larger hue move, or a palette that has left the anchor, still fails.
+    opposite_wall = (
+        operator == "reverse"
+        and measured["hist_corr"] >= threshold("derivation.reverse_wall_hist_corr")
+        and measured["hue_delta"] <= threshold("derivation.reverse_wall_hue_delta")
+    )
+    if (
+        not opposite_wall
+        and tol is not TOLERANCE["subject"]
+        and measured["saturation"] >= MIN_HUE_SATURATION
+        and measured["hue_delta"] > tol["hue_delta_max"]
+        and measured["hist_corr"] < exempt
     ):
         return (
             f"colour of the light changed (hue delta {measured['hue_delta']:.0f}°"
@@ -303,7 +596,31 @@ def biggest_face_fraction(size: tuple[int, int], faces: list) -> float:
     return max(f[3] for f in subjects) / float(h)
 
 
-def face_verdict(operator: str, anchor_frac: float, derived_frac: float) -> str | None:
+def subject_names_person(subject: str) -> bool:
+    """A closer on a person is measured by that body. A closer on a prop is not.
+
+    An empty subject keeps the face floor: an unlabeled push still has to
+    land on someone. A capitalised token is a character name.
+    """
+    text = (subject or "").strip()
+    if not text:
+        return True
+    if re.search(
+        r"\b(he|she|him|her|they|them|man|woman|men|women|child|children|"
+        r"boy|girl|crowd|person|people)\b",
+        text,
+        re.I,
+    ):
+        return True
+    return bool(re.search(r"\b[A-Z][a-z]{2,}\b", text))
+
+
+def face_verdict(
+    operator: str,
+    anchor_frac: float,
+    derived_frac: float,
+    subject: str = "",
+) -> str | None:
     """Reason the delivered framing contradicts the declared operator."""
     want = OPERATORS[operator]["faces"]
     if want == "none" and derived_frac > 0.0:
@@ -314,6 +631,11 @@ def face_verdict(operator: str, anchor_frac: float, derived_frac: float) -> str 
         )
     if want == "bigger":
         if derived_frac <= 0.0:
+            if anchor_frac <= 0.0:
+                # Neither frame has a detectable face: the people are seen
+                # from behind. The detector cannot tell a push from a miss.
+                # Illumination still judges the plate.
+                return None
             return (
                 "declared `closer` but no staged subject was detected — a push "
                 "onto a person must show that person (use `insert` for a prop)"
@@ -325,6 +647,10 @@ def face_verdict(operator: str, anchor_frac: float, derived_frac: float) -> str 
                 f"height) — same shot size, so the image is a near-duplicate"
             )
         if anchor_frac == 0.0 and derived_frac < MIN_CLOSE_FACE_FRAC:
+            # The floor is the named person. A poster closer with two small
+            # bystanders at the bottom is still a closer of the poster.
+            if subject and not subject_names_person(subject):
+                return None
             return (
                 f"declared `closer` but the subject covers only "
                 f"{derived_frac:.0%} of frame height"
@@ -351,9 +677,95 @@ CRAFT_WORDS = frozenset(
         + " "
         + LOCK_TEMPLATE
         + " "
+        + HOLD_PREFACE
+        + " "
+        + " ".join(label for _, label in CONTINUITY_HOLD)
+        + " "
+        + POSITIVE_FRAMING_CUE
+        + " "
+        + reference_grounding(["character"], has_scene_ref=True)
+        + " "
         + SAFE_AREA_BRIEF
     )
 )
+
+
+# Pure spatial/camera/framing/stop tokens allowed in a derivation's `subject`
+# without having to appear verbatim in the sentence or props. Concrete objects
+# (parcel, bouquet, helicopter) are NOT here.
+GENERIC_SUBJECT_WORDS = frozenset(
+    {
+        "this", "that", "these", "those", "with", "from", "into", "onto",
+        "over", "under", "near", "beside", "behind", "front", "side", "left",
+        "right", "back", "between", "across", "along", "through", "around",
+        "toward", "towards", "after", "before", "while", "where", "when",
+        "here", "there", "same", "other", "both", "each", "every", "some",
+        "only", "still", "more", "less", "very", "just", "away", "down",
+        "ahead", "beyond", "above", "below", "inside", "outside", "place",
+        "scene", "space", "view", "shot", "frame", "angle", "moment", "detail",
+        "background", "foreground", "distance", "edge", "figure", "figures",
+        "person", "people", "body", "bodies", "face", "faces", "head", "heads",
+        "hand", "hands", "eyes", "shoulder", "shoulders", "pair", "group",
+        "empty", "wide", "close", "medium", "tight", "whole", "entire",
+        "looking", "standing", "walking", "sitting", "turning", "moving",
+    }
+)
+
+
+def _stem(word: str) -> str:
+    w = word.lower().strip("'-")
+    for suf in ("ings", "ing", "ied", "ies", "ed", "es", "s"):
+        if len(w) > len(suf) + 3 and w.endswith(suf):
+            return w[: -len(suf)]
+    return w
+
+
+def subject_grounding_error(
+    plate: dict, anchor: dict, lock: dict | None
+) -> str | None:
+    """A derivation's subject must exist in the served sentence, anchor, or lock props.
+
+    Excludes `layout` and `invented`: layout holds later actions, invented holds
+    unstated gaps. An ungrounded subject (e.g. a parcel under a slope sentence
+    when no parcel is in the anchor or props) is an invented claim, not an angle
+    (P2).
+    """
+    subject = str(plate.get("subject") or "").strip()
+    if not subject:
+        return None
+    sources = [
+        str(plate.get("stages_phrase") or ""),
+        str(plate.get("description_text") or ""),
+        str(anchor.get("stages_phrase") or ""),
+        str(anchor.get("description_text") or ""),
+    ]
+    if lock:
+        sources.append(visual_clause(str(lock.get("place") or ""), first_sentence_only=True))
+        sources.append(visual_clause(str(lock.get("light") or "")))
+        sources.append(visual_clause(str(lock.get("palette") or "")))
+        for key in ("cast", "props"):
+            val = lock.get(key)
+            if isinstance(val, (list, dict)):
+                sources.extend(str(v) for v in _flatten(val))
+            elif val:
+                sources.append(str(val))
+    allowed_raw = {w.lower() for w in WORD.findall(" ".join(sources))}
+    allowed_stems = {_stem(w) for w in allowed_raw}
+    ungrounded: list[str] = []
+    for w in WORD.findall(subject):
+        lw = w.lower()
+        if len(lw) < 4 or lw in GENERIC_SUBJECT_WORDS or lw in CRAFT_WORDS:
+            continue
+        if lw in allowed_raw or _stem(lw) in allowed_stems:
+            continue
+        if lw not in ungrounded:
+            ungrounded.append(lw)
+    if ungrounded:
+        return (
+            f"derivation subject {subject!r} names {', '.join(ungrounded[:5])} "
+            f"— absent from the served sentence, anchor, and lock props (R-P2)"
+        )
+    return None
 
 
 def scene_vocabulary(lock: dict, source_texts: list[str]) -> frozenset[str]:

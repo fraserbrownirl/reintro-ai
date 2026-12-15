@@ -1,0 +1,10 @@
+rule: P2
+why: The layout names every later action in the scene. A prompt that pastes it stages those actions on a sentence that does not name them.
+gate: scripts/validate_plate_derivation.py
+args:
+  - --plates
+  - "{case}/ch01_plates.yaml"
+  - --locks
+  - "{case}/ch01_scene_locks.yaml"
+verdict: fail
+matches: "pastes the scene layout"

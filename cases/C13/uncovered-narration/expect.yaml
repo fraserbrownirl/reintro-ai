@@ -1,0 +1,12 @@
+rule: C13
+why: >
+  A narration line no plate quotes is a worksheet line, not a quota failure.
+  The covered line is not listed. The director decides picture-only or a plate.
+gate: scripts/validate_scenery_harvest.py
+args:
+  - --plates
+  - "{case}/plates.yaml"
+  - --buckets
+  - "{case}/buckets.yaml"
+verdict: pass
+matches: uncovered narration S2

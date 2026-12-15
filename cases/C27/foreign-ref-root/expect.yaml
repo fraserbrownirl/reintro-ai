@@ -1,0 +1,12 @@
+rule: C27
+why: A workbook whose character_ref_root resolves to the repo refs/ is borrowing another script's cast.
+gate: scripts/validate_plate_provenance.py
+args:
+  - --plates
+  - "{case}/repo/works/book/movie/ch01_plates.yaml"
+  - --chapter
+  - "1"
+  - --scan-root
+  - "{case}/repo"
+verdict: fail
+matches: character_ref_root

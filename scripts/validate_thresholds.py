@@ -23,6 +23,7 @@ EXEMPT_CONSTANTS = {
     "CHUNK", "DETECT_W", "FPS", "FADE", "CONF", "EPS", "ATTR_WINDOW",
     "SHEET_BATCH", "DEFAULT_RATE", "DEFAULT_SPEED", "CANVAS_W", "CANVAS_H",
     "HEAD_ABOVE", "HEAD_BELOW", "HEAD_SIDES", "TARGET_HOLD", "CHAPTER",
+    "PAIR_H",
     "MIN_PHRASE_CHARS", "VERSION",
 }
 CONSTANT_RX = re.compile(r"^([A-Z][A-Z0-9_]{2,})\s*=\s*(-?\d+(?:\.\d+)?)\s*(?:#.*)?$")

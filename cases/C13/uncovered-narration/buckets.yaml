@@ -1,0 +1,9 @@
+units:
+- id: case_u0001
+  bucket: narration
+  text: The tram bell rang across the yard.
+  reason: R3 picture-cannot-carry — the bell is not a still.
+- id: case_u0002
+  bucket: narration
+  text: The hill was blue and empty.
+  reason: R3 picture-cannot-carry — a view.

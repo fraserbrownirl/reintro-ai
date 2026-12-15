@@ -1,0 +1,8 @@
+rule: D5
+why: >
+  Photographic plates remain hard-capped at MAX_HOLD_SECONDS (12s) even after
+  published source figures are allowed to hold their own span.
+gate: scripts/validate_cut.py
+args: ["--d5-fixture", "{case}/fixture.yaml"]
+verdict: fail
+matches: "exceeds hard MAX_HOLD_SECONDS"

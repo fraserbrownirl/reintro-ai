@@ -1,0 +1,10 @@
+rule: C24
+why: The same sentence on two cuts is a stamp. The auditor did not look at the second frame.
+gate: scripts/validate_audit_continuity.py
+args:
+  - --master
+  - "{case}/master.yaml"
+  - --audit
+  - "{case}/audit.md"
+verdict: fail
+matches: "stamp"

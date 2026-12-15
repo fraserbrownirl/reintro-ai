@@ -1,0 +1,24 @@
+package_id: ch01_plates
+character_ref_root: works/book/refs/
+plates:
+  - id: plate_S2_1
+    source_unit_n: 2
+    source_unit_id: ch01_u0002
+    scene: sc_sidewalk
+    anchor: true
+    stages_phrase: Gladias was walking forward along a sidewalk.
+    still_path: works/book/out/ch01/stills/plate_S2_1.png
+    reference_images:
+      - works/book/refs/gladias/canonical.png
+  - id: plate_S4_1
+    source_unit_n: 4
+    source_unit_id: ch01_u0004
+    scene: sc_sidewalk
+    anchor: false
+    derived_from: plate_S2_1
+    derivation: wider
+    subject: the crossing
+    stages_phrase: He crossed a street.
+    still_path: works/book/out/ch01/stills/plate_S4_1.png
+    reference_images:
+      - works/book/out/ch01/stills/plate_S2_1.png

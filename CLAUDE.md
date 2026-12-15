@@ -5,7 +5,7 @@ canonical statement in
 [`.cursor/rules/operating-architecture.mdc`](.cursor/rules/operating-architecture.mdc).
 The *Accelerando* chapters are training runs toward that, so a session's product
 is the general fix that removes the need for steering, never the steered
-chapter. Start any chapter task with `python3 scripts/chapter_status.py N`.
+chapter. Start a chapter run with `python3 scripts/run_script_stages.py N` and follow `.cursor/skills/chapter-run`. `chapter_status.py` is the gauge; it is not a place to stop.
 
 You are building a **general** tool for audio-image scripts, not a one-off
 patcher for chapter 1 of *Accelerando*. Narration is core. Read

@@ -110,7 +110,7 @@ Task:
 - [ ] 1. Lock scope (chapter + tip master + video pins)
 - [ ] 2. Load docs/audit_classes_catalog.json (source of truth for classes 1–27)
 - [ ] 3. Phase 0 — mechanical gates (incl. provenance / harvest-source / auto-why)
-- [ ] 4. Phase 1 — **thorough** judgment walk A–F (all tip segments; dense samples)
+- [ ] 4. Phase 1 — watch every extracted movie frame, then judgment walk A–F (all tip segments)
 - [ ] 5. Report: findings + clean gates + **skill review** recs
 - [ ] 6. Handoff block for the production agent — do not implement here
 - [ ] 7. Commit the trace: `docs/audits/ch0N_<YYYY-MM-DD>.md`
@@ -120,7 +120,7 @@ Task:
 distinguishes an audited tip from one nobody watched, so
 `scripts/chapter_status.py` has to report the chapter unaudited — and an
 unaudited tip is an incomplete build. The file records scope, the gate table
-(PASS/FAIL/CRASH with the tip path each gate was given), findings by class with
+(PASS/FAIL/CRASH with the tip path each gate was given), the Continuity table with one row per cut and a cite of every extracted frame id, findings by class with
 `S{n}` / plate cites, the score, and the rule/skill/gate edits the pass
 produced. A trace older than `out/video/ch0N_master.mp4` is reported stale: the
 tip moved after the audit, so the audit describes a version that no longer
@@ -158,7 +158,13 @@ python3 scripts/validate_plate_provenance.py --master movie/ch0N_master.yaml  # 
 python3 scripts/validate_cut.py --cut <tip_cut.yaml>
 python3 scripts/validate_sound.py --cut <tip_cut.yaml> --sound <tip_sound.yaml>
 python3 scripts/validate_plates.py --plates <tip_plates.yaml>  # READ-ONLY; framing F1–F3 / class 15
+# A head the delivered frame already crops fails here. Clamping it back into
+# the picture is not a pass.
 python3 scripts/validate_tts_pacing.py --master movie/ch0N_master.yaml  # class 22
+# Also measures the master audio at narration sentence joins, including the
+# join between segments (class 23). The timeline pad is not that pause.
+python3 scripts/validate_source_figures.py --chapter N --work <id>  # P13
+# A rendered screen whose type is faint or under figure.min_ink_px fails.
 # Monoculture — one prompt template / all-medium inventory cuts into a slideshow:
 python3 scripts/validate_plate_variety.py --master movie/ch0N_master.yaml  # D16 / class 25
 # Scene continuity of the harvest itself — is every image after the anchor a
@@ -220,13 +226,82 @@ Record PASS/FAIL/CRASH per gate. Do not stop the judgment pass because a gate
 failed — gates feed findings. A class-27 FAIL is enough alone to score the tip
 unshippable.
 
-### Phase 1 — thorough judgment
+### Phase 1 — watch the movie, then judge
 
-Walk catalog classes **A–F (1–29)** against tip YAML + stills + cut + cast + sound
+A human catches a continuity break by watching one frame and then the next.
+The watch is the assembled movie. Pair sheets of the source stills are not
+the frames of the mp4. A long movie is the job. The pass is not shortened
+to end the turn. A table written from plate names is a failed audit.
+
+```bash
+python3 scripts/watch_chapter.py --master movie/ch0N_master.yaml
+python3 scripts/validate_audit_continuity.py \
+    --master movie/ch0N_master.yaml \
+    --audit docs/audits/ch0N_<date>.md \
+    --frames out/ch0N/watch/frames/manifest.yaml
+```
+
+`watch_chapter.py` writes `watch/frames/` when the master names an `out`
+mp4: one frame at each cut, then another at least every few seconds through
+the hold. The interval is `continuity.frame_interval_seconds` in
+`config/thresholds.yaml`. Open those frames in play order, `f0001` onward.
+Before you open the next frame, write place, light, wardrobe, props, and
+who is in this one. Cite every frame id. The gate fails an id that does not
+appear in the trace. A repeated sentence or a stock phrase still fails.
+
+**Continuity (class 24) — every cut, before anything else.** Compare the
+frame that just played with the frame that replaces it. `watch/pairs/` is
+the source-still pair beside that cut. It is not a substitute for the movie
+frames. A scene change is still a cut. The words for the two frames are the
+`prev_phrase` and `curr_phrase` on that row of `manifest.yaml`.
+
+On every cut, look at all of these. The row records what you saw. `hold`
+means each one continues, or the words on this cut are what change it.
+`break` means one of them changed and the words do not.
+
+1. **Place** — same room, same interior or exterior.
+2. **Light** — same direction and time of day.
+3. **Wardrobe and body** — same clothes, same face, no new wound or missing part.
+4. **Props** — same object, same state (sealed stays sealed, a thing in a hand stays there). D13.
+5. **Direction** — screen direction and eyelines continue, unless this cut is a reverse the shot declares.
+6. **Action** — the pose is the action the words under this shot name. Hands raised and empty, under a line about holding something up, is a break even when that object is also somewhere in the frame.
+7. **Scale** — a person or object keeps its size, except as a closer or wider of that same thing.
+8. **Cast** — the people in the left frame are the people in the right frame. A role already shown is the same body. A different face labeled with the same role is a break.
+
+A published source figure may sit between photographs for the sentence that draws that screen. The pair into the screen and the pair back out still get a row: the photograph on the other side is still the place the words are in.
+
+The Continuity table in the trace has one row per pair, in that order. The `frames` cell cites the extracted frame ids that belong to the two shots. The `saw` cell names what those frames show (a road, a hand, a light from the left). Eight words is the floor. The same sentence on a second cut fails the gate. So does a lazy phrase (`continuity holds`, `gels with the previous`, `same scene continues`).
+
+```markdown
+## Continuity
+
+| prev | curr | frames | verdict | saw |
+| --- | --- | --- | --- | --- |
+| plate_S2_1 | plate_S4_1 | f0004 f0005 | hold | same two walkers on the same road, light still from frame left, the bus has moved closer |
+| plate_S4_1 | plate_S8_1 | f0006 f0007 | break | day street cuts to a night room; the line is still the walk |
+```
+
+Those eight items are also generation constraints, written in this pass.
+A break that is a class — the room changes, the clothes change, a prop
+appears — goes onto the scene lock as place, light, wardrobe, body, props,
+direction, action, scale, and cast. The derivation prompt carries the light
+and the palette, and the action this sentence names. It does not carry the
+layout, the cast list, or the prop list: those name every later action and
+every person in the scene, and pasting them stages a person who has not
+entered and an action this sentence does not name. A person who enters is
+one body, the still of that entrance, and that still is the first reference
+of every later image of them. A later still with no `derived_from` is refused
+before it is copied. The long frame watch runs on the next tip, after
+pictures are generated under that constraint. Do not schedule another pass
+over the same broken stills.
+
+**Place sheets, after the frames.** One sheet per page of a scene: the scene's first still on the left, the shots that follow it on the right, in the order they play, each labeled with the clock and the plate id. Read every sheet. The left image is the place. A right-hand image that is a different place — another room, night where the left is day, a coast or an amphitheatre where the left is a field — is class 26, even when the plate record names the anchor or gives a reason for a new moment. The words under the shot in `manifest.yaml` are what should be in the frame; a picture of something else is class 29. A face cut by the frame, a deformed body, or type too faint to read is a finding on the sheet you are looking at, not a defect the operator has to pause the movie to find.
+
+Then walk catalog classes **A–F (1–29)** against tip YAML + stills + cut + cast + sound
 for **every tip segment** in the master. No segment left unopened when the tip
 is known-bad or the operator asked for a remake-grade pass.
 
-- Sample **densely** on spoken units (`narration` / `dialog`) that have a plate under them.
+- Every spoken unit was already on a pair sheet. Use that look: the picture stages what the line is saying, or the pair is a finding.
 - **Image/scene mismatch (classes 1–6, 24, 26, 27, 28):** open the still PNG next
   to the spoken text it sits under — every provenance FAIL, every harvest-source
   FAIL, every auto-why shot, every `WARN D12 signal`, every repeated image, and
@@ -261,6 +336,7 @@ is known-bad or the operator asked for a remake-grade pass.
   still be late for the beat. If the estimate itself is wrong (long sentence,
   heavy accent, high `atempo`), recommend forced alignment rather than a wider
   tolerance.
+- **Shot-to-shot continuity (class 24):** the Continuity table is this check, already written from the extracted movie frames. A `break` row is a finding. Cite the frame ids and the two plate ids, name which of the eight items failed, and say whether the words on that cut allowed the change. A table of holds written from plate names is a failed audit; the gate catches a skipped cut, an uncited frame, and a repeated sentence, and the eye is what the sentence has to survive.
 - **Scene continuity of derived inventory (R-P2/R-P8 / class 26):** the volume of
   unique images D16 requires is only safe if they are derivations of one anchor.
   Open a scene's stills **side by side, anchor first**: same room, same light
@@ -368,6 +444,7 @@ Scope audited: <chapter / S range / tip cuts>
 - python3 scripts/validate_plates.py --plates …      # read-only here; --write only when deriving
 - python3 scripts/validate_tts_pacing.py --master …
 - python3 scripts/validate_voice_cast.py
+- python3 scripts/validate_audit_continuity.py --master … --audit …  # one row per cut
 - python3 scripts/validate_review_consoles.py --master …
 - python3 scripts/render_buckets_html.py   # if buckets changed
 ```
@@ -375,6 +452,8 @@ Scope audited: <chapter / S range / tip cuts>
 ## Anti-patterns (reject)
 
 - Reviewer patching tip YAML “to clear the audit”
+- Treating the place sheets or the source-still pairs as the continuity pass, or writing the Continuity table from plate names
+- Stopping the frame pass to end the turn
 - Treating mechanical PASS as full audit (judgment classes skipped)
 - Treating `validate_cut` PASS as proof pictures belong to the chapter
   (class 27 / provenance unchecked)

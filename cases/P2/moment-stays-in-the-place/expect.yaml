@@ -1,0 +1,10 @@
+rule: P2
+why: A second anchor that was generated from the scene's first still is a new moment in the same place.
+gate: scripts/validate_plate_derivation.py
+args:
+  - --plates
+  - "{case}/ch01_plates.yaml"
+  - --locks
+  - "{case}/ch01_scene_locks.yaml"
+verdict: pass
+matches: "PASS plate derivation"

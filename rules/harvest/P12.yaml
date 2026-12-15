@@ -1,0 +1,14 @@
+id: P12
+title: A human speaker gets a speakable voice
+statement: |
+  On the free TTS path the agent judges say_role from the text and config/say_voices.yaml assigns the voice. Narration is seated first. Within a role, earlier cast entries get the better remaining installed voice. A human speaker holds a Premium or Enhanced voice. Compact, eloquence, and novelty are never a human voice, including after the list has been used once. When every installed voice for that role is seated, a later human reuses a Premium or Enhanced voice that is not held by someone in the same scene, and the cast sets voice_reused. The failure names the voice to download or the voice to reuse. A machine, a rough timbre, or a shout may keep a novelty voice. Kokoro and other paid models are outside this list.
+severity: fail
+gates:
+- scripts/validate_voice_cast.py
+- scripts/assign_say_voices.py
+rationale: |
+  The free path treated any installed voice of the right language as legal, so the narrator was a compact synthesizer a listener cannot follow. Downloading a better voice does not fix the next chapter unless the build is the thing that seats it.
+banned:
+- Falling back to a compact or eloquence voice because the preferred voice is not installed yet
+- Seating a person on a compact, eloquence, or novelty voice once the Premium and Enhanced list is used up
+- Picking a different human voice per chapter when the preference list already names one

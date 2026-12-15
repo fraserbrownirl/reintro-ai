@@ -17,6 +17,9 @@ sys.path.insert(0, str(ROOT / "src"))
 
 from accelerando5.cite import assign_cites  # noqa: E402
 from thresholds import threshold  # noqa: E402
+
+sys.path.insert(0, str(ROOT / "scripts"))
+from build_buckets import next_says_unspoken  # noqa: E402
 CLOSED = {"dialog", "narration", "description"}
 DEICTIC = re.compile(
     r"\b(in return|because of that|who it'?s going to be|that(?:'s| is) why|"
@@ -84,6 +87,20 @@ def main() -> int:
 
     print(f"OK schema units={len(units)}")
 
+    description_only = _description_only_rules()
+    for u in units:
+        if u.get("bucket") not in ("narration", "dialog"):
+            continue
+        cited = set(re.findall(r"\b(R\d+[a-z]?)\b", u.get("reason") or ""))
+        bad = sorted(cited & description_only)
+        if bad:
+            fail(
+                f"{u.get('id')}: {u.get('bucket')} cites description-only rule "
+                f"{', '.join(bad)} — that rule's bucket is picture-only; "
+                f"the director re-decides this sentence (class 8 / class 12)"
+            )
+    print("OK cited rule allows the bucket")
+
     expected_cites = assign_cites(units)
     for u, exp in zip(units, expected_cites):
         got = u.get("cite")
@@ -109,6 +126,17 @@ def main() -> int:
                             f"'who it\\'s going to be' without prior thesis in audio"
                         )
             audio_so_far.append(u["text"])
+
+    # A performed line the next sentence says was never uttered.
+    for i, u in enumerate(units):
+        if u.get("bucket") != "dialog":
+            continue
+        nxt = units[i + 1] if i + 1 < len(units) else None
+        if nxt and next_says_unspoken(nxt.get("text") or ""):
+            fail(
+                f"contradiction {u.get('id')}: dialog the next unit says was "
+                f"not spoken (R1 withheld speech)"
+            )
 
     # Quote-parity / dialog-shaped text parked in description (split-quote class)
     for i, u in enumerate(units):
@@ -177,6 +205,16 @@ def main() -> int:
     print("stats words", dict(words))
     print("PASS", args.yaml_path)
     return 0
+
+
+def _description_only_rules() -> set[str]:
+    """Rule ids whose bucket is picture-only, so they cannot decide narration."""
+    ids: set[str] = set()
+    for path in sorted((ROOT / "rules" / "classification").glob("R*.yaml")):
+        doc = yaml.safe_load(path.read_text()) or {}
+        if str(doc.get("bucket") or "") == "description" and doc.get("id"):
+            ids.add(str(doc["id"]))
+    return ids
 
 
 if __name__ == "__main__":

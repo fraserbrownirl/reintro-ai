@@ -17,7 +17,7 @@ instances:
   note: ch03 one plate in 16/17 segments
 - cite: ''
   note: |
-    operator 2026-08-06 — "the movie CANNOT utilise the same image twice." The supply of unique images is the derivation ladder (P2), not more text rolls: anchor once per scene, then wider/closer/insert/reverse/ots/orbit/empty/depth/hands off that anchor, each measured against it. When the ladder is genuinely spent, declare `ladder_exhausted` (D5) — never repeat an image
+    operator 2026-08-06 — "the movie CANNOT utilise the same image twice." The supply of unique images is the derivation ladder (P2), not more text rolls: anchor once per scene, then only legal operators whose subjects exist in the served sentence, anchor, or lock props. Never mint an object-inventing angle to pad a spoken essay (snowmoon1 ch03 S5–S32). When a published source figure addresses the span (P13), let that screen hold its contiguous span once; when no legal operator remains, declare `ladder_exhausted` (D5) — never repeat an image
 banned:
 - |
   Putting the same image on screen twice anywhere in a movie — second shot in a segment, dialogue coverage return, A/B alternation, cross-segment re-establish, or twin bytes / shared still_path under a different plate id (D16)

@@ -1,0 +1,101 @@
+# Speakable macOS `say` voices, and the order the build assigns them.
+#
+# Listening pass, this Mac, 2026-10-05. One sentence was rendered with
+# `say -v` for every installed Premium and Enhanced English voice, for Alex,
+# and for the Siri Natural identifiers the system has prompt assets for
+# (Aaron, Nora, Simone, Damon). An unknown name, including
+# com.apple.siri.natural.Aaron, writes the same bytes as the system fallback.
+# Siri Natural cannot be selected per utterance without flipping the
+# machine-wide system voice, so those voices are not in this list.
+# Allison (Enhanced), Stephanie (Enhanced), and Oliver (Enhanced) are in
+# Apple's download catalog and are not installed here. They are named so a
+# machine that has downloaded them seats them. Compact, eloquence, and
+# novelty stay out of every human preference. Alex is the pre-neural
+# MacinTalk voice: it renders, and it does not sit next to Evan as a person,
+# so it is not a human preference either.
+#
+# A human speaker gets the first installed name in that role's preference
+# that nobody else holds. When that list is used up, a later speaker reuses
+# a Premium or Enhanced voice not held by someone in the same scene, and the
+# cast labels voice_reused. There is no second child boy in the neural
+# catalog. A boy is seated on an adult male voice and the age is labeled
+# invented.
+
+voices:
+  - {name: "Zoe (Premium)", tier: premium, language: American, gender: female, age: adult}
+  - {name: "Zoe (Enhanced)", tier: enhanced, language: American, gender: female, age: adult}
+  - {name: "Ava (Premium)", tier: premium, language: American, gender: female, age: adult}
+  - {name: "Ava (Enhanced)", tier: enhanced, language: American, gender: female, age: adult}
+  - {name: "Allison (Enhanced)", tier: enhanced, language: American, gender: female, age: adult}
+  - {name: "Samantha (Enhanced)", tier: enhanced, language: American, gender: female, age: adult}
+  - {name: "Susan (Enhanced)", tier: enhanced, language: American, gender: female, age: adult}
+  - {name: "Evan (Enhanced)", tier: enhanced, language: American, gender: male, age: adult}
+  - {name: "Nathan (Enhanced)", tier: enhanced, language: American, gender: male, age: adult}
+  - {name: "Tom (Enhanced)", tier: enhanced, language: American, gender: male, age: adult}
+  - {name: "Noelle (Enhanced)", tier: enhanced, language: American, gender: female, age: child}
+  - {name: "Joelle (Enhanced)", tier: enhanced, language: American, gender: female, age: child}
+  - {name: "Serena (Premium)", tier: premium, language: British, gender: female, age: adult}
+  - {name: "Jamie (Premium)", tier: premium, language: British, gender: male, age: adult}
+  - {name: "Daniel (Enhanced)", tier: enhanced, language: British, gender: male, age: adult}
+  - {name: "Kate (Enhanced)", tier: enhanced, language: British, gender: female, age: adult}
+  - {name: "Stephanie (Enhanced)", tier: enhanced, language: British, gender: female, age: adult}
+  - {name: "Oliver (Enhanced)", tier: enhanced, language: British, gender: male, age: adult}
+  - {name: Alex, tier: legacy, language: American, gender: male, age: adult}
+  - {name: Junior, tier: compact, language: American, gender: male, age: child}
+  - {name: Kathy, tier: compact, language: American, gender: female, age: adult}
+  - {name: Samantha, tier: compact, language: American, gender: female, age: adult}
+  - {name: "Reed (English (US))", tier: eloquence, language: American, gender: male, age: adult}
+  - {name: "Rocko (English (US))", tier: eloquence, language: American, gender: male, age: adult}
+  - {name: "Flo (English (US))", tier: eloquence, language: American, gender: female, age: adult}
+  - {name: "Eddy (English (US))", tier: eloquence, language: American, gender: male, age: adult}
+  - {name: "Sandy (English (US))", tier: eloquence, language: American, gender: female, age: adult}
+  - {name: "Shelley (English (US))", tier: eloquence, language: American, gender: female, age: adult}
+  - {name: "Grandpa (English (US))", tier: eloquence, language: American, gender: male, age: adult}
+  - {name: Zarvox, tier: novelty, language: American, timbre: machine}
+  - {name: Albert, tier: novelty, language: American, timbre: machine}
+  - {name: Trinoids, tier: novelty, language: American, timbre: machine}
+  - {name: Ralph, tier: novelty, language: American, timbre: rough}
+  - {name: Fred, tier: novelty, language: American, timbre: shout}
+
+roles:
+  narrator:
+    tiers: [premium, enhanced]
+    preference: ["Zoe (Premium)", "Zoe (Enhanced)", "Ava (Premium)", "Samantha (Enhanced)"]
+    by_language:
+      British: ["Serena (Premium)", "Jamie (Premium)", "Daniel (Enhanced)"]
+  adult_female:
+    tiers: [premium, enhanced]
+    preference:
+      - "Ava (Premium)"
+      - "Samantha (Enhanced)"
+      - "Ava (Enhanced)"
+      - "Susan (Enhanced)"
+      - "Allison (Enhanced)"
+      - "Zoe (Enhanced)"
+    by_language:
+      British: ["Kate (Enhanced)", "Serena (Premium)", "Stephanie (Enhanced)"]
+  adult_male:
+    tiers: [premium, enhanced]
+    preference: ["Evan (Enhanced)", "Nathan (Enhanced)", "Tom (Enhanced)"]
+    by_language:
+      British: ["Daniel (Enhanced)", "Jamie (Premium)", "Oliver (Enhanced)"]
+  teen_male:
+    tiers: [premium, enhanced]
+    preference: ["Nathan (Enhanced)", "Tom (Enhanced)", "Evan (Enhanced)"]
+    by_language:
+      British: ["Daniel (Enhanced)", "Jamie (Premium)", "Oliver (Enhanced)"]
+  child_female:
+    tiers: [premium, enhanced]
+    preference: ["Noelle (Enhanced)", "Joelle (Enhanced)"]
+  child_male:
+    tiers: [premium, enhanced]
+    preference: ["Nathan (Enhanced)", "Tom (Enhanced)", "Evan (Enhanced)"]
+  machine:
+    tiers: [novelty]
+    preference: [Zarvox, Albert, Trinoids]
+  rough:
+    tiers: [novelty]
+    preference: [Ralph]
+  shout:
+    tiers: [novelty]
+    preference: [Fred]

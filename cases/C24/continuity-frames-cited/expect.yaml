@@ -1,0 +1,12 @@
+rule: C24
+why: Citing each extracted frame is the audit's look at that moment of the movie.
+gate: scripts/validate_audit_continuity.py
+args:
+  - --master
+  - "{case}/master.yaml"
+  - --audit
+  - "{case}/audit.md"
+  - --frames
+  - "{case}/frames.yaml"
+verdict: pass
+matches: "PASS continuity"

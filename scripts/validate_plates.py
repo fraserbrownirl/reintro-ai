@@ -116,6 +116,9 @@ def validate(
     Missing stills outside the set are ignored — unused harvest is fine.
     """
     pkg = yaml.safe_load(plates_path.read_text())
+    from source_figures import merged_plates
+
+    pkg["plates"] = merged_plates(pkg.get("plates") or [], plates_path)
     errors: list[str] = []
     report: list[dict] = []
 
@@ -169,7 +172,22 @@ def main() -> None:
         action="store_true",
         help="write framing YAML (default: read-only check against existing file)",
     )
+    ap.add_argument(
+        "--face-fixture",
+        help="x,y,w,h,sw,sh of one detected face. Proves a head the frame "
+        "already crops fails without a still.",
+    )
     args = ap.parse_args()
+    if args.face_fixture:
+        from framing import solve_framing
+
+        x, y, w, h, sw, sh = (int(p) for p in args.face_fixture.split(","))
+        solved = solve_framing(sw, sh, [(x, y, w, h)])
+        if not solved.get("ok"):
+            print(f"FAIL framing: {solved.get('reason')}")
+            raise SystemExit(1)
+        print("PASS framing fixture")
+        return
 
     plates_path = args.plates if args.plates.is_absolute() else ROOT / args.plates
     if not plates_path.is_file():

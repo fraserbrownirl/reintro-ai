@@ -1,10 +1,14 @@
 id: C24
-title: Scene geography lock break
+title: Shot-to-shot continuity break
 statement: |
-  Same continuous scene free-rolls place identity: interior vs exterior, wrong room (bedroom vs suite lobby), or incompatible geography across adjacent plates without a spoken place change. When the flip is inside one scene's own inventory, class 26 owns the mechanism (unanchored angle) - report the geography break here and the derivation defect there.
+  Each frame is judged against the frame that just played, in play order, including the cut that changes scene. A pose the line under this shot does not name is a break even when the named object is also in the frame: hands raised and empty under a line about holding something up. A role already shown, returning as a different body, is a break even when both shots are labeled with that role. The still of a person who arrives is that body; a later shot of them whose first reference is an earlier photograph is a second person. The later frame continues the earlier one in place, light, wardrobe and body, prop identity and state, screen direction and eyeline, action, scale, and who is in the room. A change is allowed when the words on that cut change it. Light or face-size agreement with the scene's first still does not clear a change of person, clothes, or prop between these two frames: that comparison is class 26, and this one is the cut. Interior versus exterior, the wrong room, a prop that changes state, a person who appears or vanishes, a light that flips from day to night — each of those is this class when the words did not do it. Comparing a shot only to the scene's first still answers whether the harvest stayed in one place (class 26 when it did not); it does not answer whether the cut follows. The audit opens every pair sheet from scripts/watch_chapter.py and writes one observation per cut. Gate: scripts/validate_audit_continuity.py fails an audit trace whose Continuity table skips a cut, leaves the observation too short to name what the two frames show, or repeats one observation. When the flip is an unanchored re-roll, report the continuity break here and the derivation defect as class 26.
 severity: should-fix
 class: A
+gates:
+- scripts/validate_audit_continuity.py
 related:
 - D15
+- D13
 - D4
 - D11
+- C26

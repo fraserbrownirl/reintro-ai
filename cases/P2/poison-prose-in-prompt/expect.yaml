@@ -1,0 +1,13 @@
+rule: P2
+why: >
+  Prompts must render positive visual clauses only. Governance lectures and
+  absence disclaimers ("No lamp color is named", "should not exist") hand the
+  image generator blanks instead of a look.
+gate: scripts/validate_plate_derivation.py
+args:
+  - --plates
+  - "{case}/ch01_plates.yaml"
+  - --locks
+  - "{case}/ch01_scene_locks.yaml"
+verdict: fail
+matches: "governance or absence prose"
