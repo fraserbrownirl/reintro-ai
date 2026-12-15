@@ -30,6 +30,7 @@ from derivation import (
 )
 from plate_character_refs import (
     char_refs_for_derivation,
+    character_visual_tags,
     discover_work_refs,
     is_unpeopled_plate,
     known_character_names,
@@ -209,6 +210,7 @@ def make_prompt(
     size_brief: str,
     *,
     char_names: list[str] | None = None,
+    char_tags: dict[str, str] | None = None,
 ) -> str:
     """Positive-only description prompt. Governance prose stays in gates."""
     parts = [f"{framing.rstrip('.')}. {size_brief.rstrip('.')}."]
@@ -216,7 +218,7 @@ def make_prompt(
     ctx = norm(full)
     if ctx and ctx != norm(phrase):
         parts.append(f"Context: {ctx}")
-    refs = reference_grounding(char_names, has_scene_ref=False)
+    refs = reference_grounding(char_names, has_scene_ref=False, char_tags=char_tags)
     if refs:
         parts.append(refs)
     parts.append(POSITIVE_FRAMING_CUE)
@@ -364,6 +366,7 @@ def scenery_mode(
         if declared_framing in by_class:
             framing, size_brief = by_class[declared_framing]
         char_names = ref_char_names(refs)
+        char_tags = character_visual_tags(char_names, eff_work_root)
         entry = {
             "id": pid,
             "source_unit_n": n,
@@ -379,7 +382,7 @@ def scenery_mode(
             "harvest_why": rec.get("why"),
             "framing": framing,
             "prompt": scenery_prompt(
-                framing, size_brief, phrase, lock, char_names=char_names
+                framing, size_brief, phrase, lock, char_names=char_names, char_tags=char_tags
             ),
             "reference_images": refs,
             "still_path": f"{still_root}/{pid}.png",
@@ -504,6 +507,7 @@ def derive_mode(
                 unit_n=n,
             )
             char_names = ref_char_names(char_refs)
+            char_tags = character_visual_tags(char_names, eff_work_root)
             rank = next_rank(by_id, n)
             pid = f"plate_S{n}_{rank}"
             entry = {
@@ -525,6 +529,7 @@ def derive_mode(
                     anchor["stages_phrase"],
                     subj,
                     char_names=char_names,
+                    char_tags=char_tags,
                 ),
                 "reference_images": [*base_refs, *char_refs],
                 "still_path": f"{Path(anchor['still_path']).parent}/{pid}.png",
@@ -720,6 +725,7 @@ def main() -> int:
             unpeopled=unpeopled,
         )
         char_names = ref_char_names(refs)
+        char_tags = character_visual_tags(char_names, art)
         still = f"{still_root}/{pid}.png"
         entry = {
             "id": pid,
@@ -730,7 +736,7 @@ def main() -> int:
             "description_text": norm(u["text"]),
             "framing": framing,
             "prompt": make_prompt(
-                phrase, framing, u["text"], size_brief, char_names=char_names
+                phrase, framing, u["text"], size_brief, char_names=char_names, char_tags=char_tags
             ),
             "reference_images": refs,
             "still_path": still,

@@ -108,6 +108,45 @@ def discover_bible_names(work_root: Path) -> set[str]:
     return names
 
 
+def character_visual_tag(name: str, work_root: Path) -> str:
+    """Short positive wardrobe/silhouette cue from `<work>/data/characters/<name>_bible.yaml`.
+
+    Keeps dim or rear-view shots anchored on the character's garment (e.g.
+    Gladias's dark purple privacy robe) without pasting governance disclaimers.
+    """
+    key = name.strip().lower().replace(" ", "_")
+    bible_path = work_root / "data" / "characters" / f"{key}_bible.yaml"
+    if not bible_path.is_file():
+        return ""
+    try:
+        doc = yaml.safe_load(bible_path.read_text()) or {}
+    except (yaml.YAMLError, OSError):
+        return ""
+    inv = doc.get("invented_locked") or {}
+    raw = str(inv.get("signature_silhouette") or "").strip()
+    if not raw:
+        return ""
+    # Drop leading "Invented." marker and take only the first positive sentence.
+    raw = re.sub(r"^\s*invented\.?\s*", "", raw, flags=re.I)
+    first = re.split(r"(?<=[.!?])\s+", " ".join(raw.split()), maxsplit=1)[0].strip()
+    # Drop negative clauses like "no logo, no privacy robe — the text never..."
+    first = re.split(r"\s+[—–-]{1,2}\s+|\bno\s+(?:logo|privacy|street)\b", first, maxsplit=1, flags=re.I)[0]
+    first = first.strip(" ,.;:")
+    words = first.split()
+    if len(words) > 16:
+        first = " ".join(words[:16]).rstrip(",;:")
+    return first
+
+
+def character_visual_tags(names: list[str], work_root: Path) -> dict[str, str]:
+    tags: dict[str, str] = {}
+    for name in names:
+        tag = character_visual_tag(name, work_root)
+        if tag:
+            tags[name.lower()] = tag
+    return tags
+
+
 def known_character_names(work_root: Path, repo: Path = ROOT) -> set[str]:
     """Every character name known to this work (refs + bibles)."""
     return set(discover_work_refs(work_root, repo)) | discover_bible_names(work_root)

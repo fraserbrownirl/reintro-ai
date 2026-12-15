@@ -243,7 +243,10 @@ def visual_clause(text: str, *, first_sentence_only: bool = False) -> str:
 
 
 def reference_grounding(
-    char_names: list[str] | None = None, *, has_scene_ref: bool = False
+    char_names: list[str] | None = None,
+    *,
+    has_scene_ref: bool = False,
+    char_tags: dict[str, str] | None = None,
 ) -> str:
     """Name attached references by content (for multi-reference image models)."""
     bits: list[str] = []
@@ -252,9 +255,18 @@ def reference_grounding(
             "Match the scene photograph's architecture, lighting, color grade, "
             "and spatial layout."
         )
+    tags = {k.lower(): v for k, v in (char_tags or {}).items() if v}
     for name in char_names or []:
-        label = str(name).replace("_", " ").strip().title()
-        if label:
+        key = str(name).strip().lower()
+        label = key.replace("_", " ").title()
+        if not label:
+            continue
+        tag = tags.get(key, "")
+        if tag:
+            bits.append(
+                f"Match {label} ({tag}) appearance and wardrobe to {label}'s reference image."
+            )
+        else:
             bits.append(
                 f"Match {label}'s appearance and wardrobe to {label}'s reference image."
             )
@@ -456,6 +468,7 @@ def scenery_prompt(
     lock: dict,
     *,
     char_names: list[str] | None = None,
+    char_tags: dict[str, str] | None = None,
 ) -> str:
     """Positive-only anchor/scenery prompt. Never pastes layout or invented[]."""
     parts = [f"{framing.rstrip('.')}. {size_brief.rstrip('.')}."]
@@ -463,7 +476,7 @@ def scenery_prompt(
     look = _lock_visual_summary(lock, include_place=True)
     if look:
         parts.append(look)
-    refs = reference_grounding(char_names, has_scene_ref=False)
+    refs = reference_grounding(char_names, has_scene_ref=False, char_tags=char_tags)
     if refs:
         parts.append(refs)
     parts.append(POSITIVE_FRAMING_CUE)
@@ -477,12 +490,13 @@ def prompt_for(
     subject: str = "",
     *,
     char_names: list[str] | None = None,
+    char_tags: dict[str, str] | None = None,
 ) -> str:
     """Derivation prompt: positive camera move over the scene photograph."""
     look = _lock_visual_summary(lock, include_place=False)
     held = continuity_hold(lock, omit_wardrobe=bool(char_names))
     locked = " ".join(p for p in (look, held) if p)
-    refs = reference_grounding(char_names, has_scene_ref=True)
+    refs = reference_grounding(char_names, has_scene_ref=True, char_tags=char_tags)
     return " ".join(
         PROMPT_TEMPLATE.format(
             brief=OPERATORS[operator]["brief"],
@@ -802,7 +816,8 @@ def foreign_nouns(prompt: str, vocabulary: frozenset[str]) -> list[str]:
     seen: list[str] = []
     for w in WORD.findall(prompt):
         lw = w.lower()
-        if len(lw) < 4 or lw in vocabulary or lw in seen:
+        base = lw[:-2] if lw.endswith("'s") else lw
+        if len(base) < 4 or lw in vocabulary or base in vocabulary or lw in seen:
             continue
         seen.append(lw)
     return seen

@@ -312,6 +312,12 @@ def check(
 
         lock = locks.get(str(anchor.get("scene"))) or {}
         if lock:
+            if op == "ots" and len(lock.get("cast") or []) < 2:
+                errors.append(
+                    f"{pid}: declared `ots` (over-the-shoulder) on a "
+                    f"single-person scene (cast={lock.get('cast') or []}) — "
+                    f"ots spawns an extra body; use closer or orbit onto a prop (R-P2)"
+                )
             subj_err = subject_grounding_error(p, anchor, lock)
             if subj_err:
                 errors.append(f"{pid}: {subj_err}")

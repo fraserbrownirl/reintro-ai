@@ -149,31 +149,9 @@ stages:
     title: Generate every plate's still (anchor as first reference)
     rules: [P2, P7]
     depends_on: [plates]
-    actor: agent
+    actor: script
     produces: ["out/ch{NN}/stills"]
-    command: |
-      # Long-haul stage: drive it through the shared queue, never an ad-hoc loop.
-      # Run this stage's foreman from a chat on a Cursor-pool model (Grok 4.5 /
-      # Composer / Auto) — an API-billed foreman burns paid tokens on every wake.
-      # Supervisor (keeps the machine awake and wakes the agent until done):
-      #   caffeinate -dims python3 scripts/build_supervisor.py --chapter {N}{WORK}
-      #   (arm a monitor on ^AGENT_BUILD_WAKE_ch{NN} and act on each wake's prompt;
-      #   if the supervisor terminal ever completes while stills are owed, restart
-      #   it and re-arm in the same turn — a dead heartbeat is a dead build)
-      # GenerateImage runs ONLY on Cursor-pool models — worker subagents pinned
-      # to cursor-grok-4.5-medium / composer-2.5-fast, or the foreman itself
-      # when it is on a Cursor-pool model and workers keep dying unbanked.
-      # Never on an API-billed model. Worker loop (~12 plates per lease):
-      #   python3 scripts/stills_queue.py --chapter {N}{WORK} next --claim <worker> --model <slug>
-      #   A later plate of a locked scene is not served until reference_images
-      #   includes that scene's first still, and a plate with no derived_from
-      #   is refused. copy refuses a fresh roll.
-      #   → GenerateImage(prompt verbatim, 16:9, reference_images) →
-      #   python3 scripts/stills_queue.py --chapter {N}{WORK} copy <asset.png> <plate_id>
-      #   — lands the still at out/ch{NN}/stills/<plate_id>.png per the plate record.
-      #   (two retries then `fail <plate_id> --model <slug>`; claims self-expire on
-      #   worker death; a plate one model refuses — moderation etc. — is re-served
-      #   to workers on models that have not refused it yet)
+    command: python3 scripts/render_stills.py --chapter {N}{WORK}
     gate: python3 scripts/validate_plate_provenance.py --plates movie/ch{NN}_plates.yaml
 
   - id: framing
