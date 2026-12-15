@@ -1,11 +1,12 @@
 # Strategy — reintro
 
-_Go-to-market. The file Fraser edits most. Atlas reads it before every task. If it conflicts with the North Star in AGENTS.md, this file wins and Atlas flags the conflict._
+Atlas reads this file before every task. If it conflicts with AGENTS.md Atlas flags the conflict._
 
 ## Priorities (ranked)
 
-1. TODO(Fraser): top go-to-market priority right now.
-2. TODO(Fraser): next priority.
+1. X publishing of new artifacts "charting the story in public"
+2. Keeping the opensource github repo up to date
+3. Publishing new Accelerando and Snowmoon chapters to YouTube in the correct channel and playlist as defined here TBC
 
 ## This period's goal
 
@@ -17,7 +18,7 @@ TODO(Fraser): who are we selling or showing this to first?
 
 ## Channels
 
-TODO(Fraser): where do we reach them (e.g. X, YouTube, audiobook platforms)?
+TODO(Fraser): see above
 
 ## Pricing
 
