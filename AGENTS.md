@@ -378,4 +378,4 @@ changes; it does not patch tip YAML, regenerate stills, or assemble. Hand the
 rule-rec list back to a production agent to implement (re-classify / re-cut /
 validate).
 
-Go-to-market notes (not engineering) live in ATLAS.md, STRATEGY.md and LOG.md; coding agents can ignore them.
+Go-to-market notes (not engineering) live in ATLAS.md, GTM.md and LOG.md; coding agents can ignore them.
