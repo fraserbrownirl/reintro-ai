@@ -2,11 +2,13 @@
 
 Atlas reads this file before every task. If it conflicts with AGENTS.md Atlas flags the conflict._
 
-## Priorities (ranked)
+## Go To Market
 
 1. X publishing of new artifacts "charting the story in public"
-2. Keeping the opensource github repo up to date
-3. Publishing new Accelerando and Snowmoon chapters to YouTube in the correct channel and playlist as defined here TBC
+2. X shares of relevant developments in the space, comments on interesting tweets about the space etc.
+3. Keeping the opensource github repo up to date
+4. Publishing new Accelerando and Snowmoon chapters to YouTube in the correct channel and playlist
+5. New articles published to the site after being identified and drafted.
 
 ## This period's goal
 
@@ -14,19 +16,16 @@ TODO(Fraser): what should be true by the end of this period?
 
 ## Target audience
 
-TODO(Fraser): who are we selling or showing this to first?
+Writers
 
 ## Channels
 
-TODO(Fraser): see above
+X
+Youtube
 
 ## Pricing
 
 TODO(Fraser): free, paid, per book, licensing?
-
-## Blockers
-
-- Licensing: the repo is GPL-3.0-only because the Snowmoon example chapter is. *Accelerando* (CC BY-NC-ND) can't be used commercially or shown as a derivative. TODO(Fraser): does this limit public demos?
 
 ## Off-limits
 
