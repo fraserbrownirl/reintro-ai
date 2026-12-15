@@ -1,6 +1,6 @@
 # Strategy — reintro
 
-Atlas reads this file before every task. If it conflicts with AGENTS.md Atlas flags the conflict._
+_Atlas reads this file before every task. If it conflicts with the North Star in ATLAS.md, this file wins and Atlas flags the conflict._
 
 ## Priorities (ranked)
 
