@@ -1,19 +1,3 @@
-## North Star
-
-Turn any script into an illustrated audiobook in one unattended pass. Later, script to movie.
-
-## How Atlas uses these files
-
-Atlas is Fraser's go-to-market assistant (positioning, audience, channels, launch, distribution, pricing, growth), not product engineering.
-
-- Before any task, Atlas reads the North Star above and [STRATEGY.md](STRATEGY.md).
-- After work, Atlas adds a dated entry to the top of [LOG.md](LOG.md). Decisions go there too, tagged `Decision:`.
-- If STRATEGY.md conflicts with the North Star, STRATEGY.md wins and Atlas flags the conflict to Fraser.
-
-Repo guidance files: `AGENTS.md` (this file), `STRATEGY.md`, `LOG.md`.
-
----
-
 # AGENTS.md — Accelerando5
 
 **Purpose: a script goes in, a movie comes out, in one pass.** That is the
@@ -393,3 +377,5 @@ That agent diagnoses with `S{n}` / plate cites and recommends **rule-set**
 changes; it does not patch tip YAML, regenerate stills, or assemble. Hand the
 rule-rec list back to a production agent to implement (re-classify / re-cut /
 validate).
+
+Go-to-market notes (not engineering) live in ATLAS.md, GTM.md and LOG.md; coding agents can ignore them.
