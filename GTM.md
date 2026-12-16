@@ -21,7 +21,10 @@ Writers
 ## Channels
 
 X
+
 Youtube
+Channel https://studio.youtube.com/channel/UCyGMU714hMTHyBY7VFbaMmA
+Playlists: one for each work e.g. accelerando and snowmoon. one for work in progress, one for each version of "final" outputs. As the technology in our solution gets better, the versions will become increasingly good. each version would need to be a new playlist. 
 
 ## Pricing
 
